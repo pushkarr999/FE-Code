@@ -43,7 +43,10 @@ export class IconComponent implements OnDestroy {
   fullScreenSubscription!: Subscription;
   ctaListener!: Subscription;
 
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
@@ -144,7 +147,7 @@ export class IconComponent implements OnDestroy {
     return (
       this.element['1240'].childs &&
       (Object.values(this.element['1240'].childs).some(
-        (child: any) => child['1240'].isVisible == true
+        (child: any) => child['1240'].isVisible == true,
       ) as any)
     );
   }
@@ -171,7 +174,7 @@ export class IconComponent implements OnDestroy {
         'In callCta of icon component',
         this.isMenuOpen,
         element,
-        this.element
+        this.element,
       );
       if (this.resourceId) element.resourceId = this.resourceId;
       this.commonService.callCta(element);

@@ -1538,7 +1538,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       );
       //Handling exceptional case for m2o and dbType influx (also for influx dbType int and float fields)
       if (
-        (this.element.fType === 7 || this.element.fType === 1 || this.element.fType === 2 ) &&
+        (this.element.fType === 7 ||
+          this.element.fType === 1 ||
+          this.element.fType === 2) &&
         // this.element['dbConfig.dbType'] === 1 &&
         this.gridElement?.parentGrid == 'form'
       ) {
@@ -1550,14 +1552,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             return field;
           }
         });
-        if (relatedModal?.dbConfig?.dbType == 1 || this.element?.['dbConfig.dbType'] == 1) {
+        if (
+          relatedModal?.dbConfig?.dbType == 1 ||
+          this.element?.['dbConfig.dbType'] == 1
+        ) {
           // console.log('pusing',relatedModal,this.element,this.element?.['dbConfig.dbType'] == 1)
           valueoptions.push({
             key: 60,
             label: 'Text (Timeseries)',
             valRepresentation: 60,
             canEdit: true,
-            visibleTypes: [7,1,2],
+            visibleTypes: [7, 1, 2],
             visibleParentGrids: [1],
           });
         }

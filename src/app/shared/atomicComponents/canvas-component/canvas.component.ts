@@ -130,7 +130,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
 
-    private renderer: Renderer2
+    private renderer: Renderer2,
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -151,7 +151,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.disable();
           this.commonService.setCanvasState(
             this.toggleElement.key as string,
-            false
+            false,
           );
         }
       });
@@ -297,7 +297,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     });
     this.grid.on('resizestart', (event: any, elem) => {
       const node = (elem as any).gridstackNode;
-      
+
       // Clear all limit classes (same as your resize handler)
       elem.classList.remove(
         'max-width-hit',
@@ -307,29 +307,29 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit'
+        'min-width-max-height-hit',
       );
-    
+
       const tolerance = 0.1;
-      const maxWidthHit = node.maxW !== undefined && Math.abs(node.w - node.maxW) < tolerance;
-      const maxHeightHit = node.maxH !== undefined && Math.abs(node.h - node.maxH) < tolerance;
-      const minWidthHit = node.minW !== undefined && Math.abs(node.w - node.minW) < tolerance;
-      const minHeightHit = node.minH !== undefined && Math.abs(node.h - node.minH) < tolerance;
-    
+      const maxWidthHit =
+        node.maxW !== undefined && Math.abs(node.w - node.maxW) < tolerance;
+      const maxHeightHit =
+        node.maxH !== undefined && Math.abs(node.h - node.maxH) < tolerance;
+      const minWidthHit =
+        node.minW !== undefined && Math.abs(node.w - node.minW) < tolerance;
+      const minHeightHit =
+        node.minH !== undefined && Math.abs(node.h - node.minH) < tolerance;
+
       // Apply all possible combinations (same logic as resize handler)
       if (maxWidthHit && maxHeightHit) {
         elem.classList.add('max-both-hit');
-      } 
-      else if (minWidthHit && minHeightHit) {
+      } else if (minWidthHit && minHeightHit) {
         elem.classList.add('min-both-hit');
-      }
-      else if (maxWidthHit && minHeightHit) {
+      } else if (maxWidthHit && minHeightHit) {
         elem.classList.add('max-width-min-height-hit');
-      }
-      else if (minWidthHit && maxHeightHit) {
+      } else if (minWidthHit && maxHeightHit) {
         elem.classList.add('min-width-max-height-hit');
-      }
-      else {
+      } else {
         // Individual limits
         if (maxWidthHit) elem.classList.add('max-width-hit');
         if (maxHeightHit) elem.classList.add('max-height-hit');
@@ -337,10 +337,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         if (minHeightHit) elem.classList.add('min-height-hit');
       }
     });
-    
+
     this.grid.on('resize', (event: Event, elem: HTMLElement) => {
       const node = (elem as any).gridstackNode;
-      
+
       // Clear all limit classes
       elem.classList.remove(
         'max-width-hit',
@@ -350,29 +350,29 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit'
+        'min-width-max-height-hit',
       );
-    
+
       const tolerance = 0.1;
-      const maxWidthHit = node.maxW !== undefined && Math.abs(node.w - node.maxW) < tolerance;
-      const maxHeightHit = node.maxH !== undefined && Math.abs(node.h - node.maxH) < tolerance;
-      const minWidthHit = node.minW !== undefined && Math.abs(node.w - node.minW) < tolerance;
-      const minHeightHit = node.minH !== undefined && Math.abs(node.h - node.minH) < tolerance;
-    
+      const maxWidthHit =
+        node.maxW !== undefined && Math.abs(node.w - node.maxW) < tolerance;
+      const maxHeightHit =
+        node.maxH !== undefined && Math.abs(node.h - node.maxH) < tolerance;
+      const minWidthHit =
+        node.minW !== undefined && Math.abs(node.w - node.minW) < tolerance;
+      const minHeightHit =
+        node.minH !== undefined && Math.abs(node.h - node.minH) < tolerance;
+
       // Check all possible combinations
       if (maxWidthHit && maxHeightHit) {
         elem.classList.add('max-both-hit');
-      } 
-      else if (minWidthHit && minHeightHit) {
+      } else if (minWidthHit && minHeightHit) {
         elem.classList.add('min-both-hit');
-      }
-      else if (maxWidthHit && minHeightHit) {
+      } else if (maxWidthHit && minHeightHit) {
         elem.classList.add('max-width-min-height-hit');
-      }
-      else if (minWidthHit && maxHeightHit) {
+      } else if (minWidthHit && maxHeightHit) {
         elem.classList.add('min-width-max-height-hit');
-      }
-      else {
+      } else {
         // Individual limits
         if (maxWidthHit) elem.classList.add('max-width-hit');
         if (maxHeightHit) elem.classList.add('max-height-hit');
@@ -397,8 +397,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit'
-        
+        'min-width-max-height-hit',
       );
     });
     // let previousSizeMap = new Map<HTMLElement, { w: number, h: number }>();
@@ -531,7 +530,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -639,7 +638,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.editMode = toggleElement.fValue;
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue
+      toggleElement.fValue,
     );
   }
 

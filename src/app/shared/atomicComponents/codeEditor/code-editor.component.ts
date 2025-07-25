@@ -20,7 +20,7 @@ export class CodeEditorComponent implements AfterViewInit {
   constructor(
     private commonService: CommonService,
     public dialogRef: MatDialogRef<CodeEditorComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
@@ -41,7 +41,7 @@ export class CodeEditorComponent implements AfterViewInit {
         '$codeEditor ',
         structuredClone(this.inputValue),
         typeof this.inputValue,
-        this.inputValue.includes('\n')
+        this.inputValue.includes('\n'),
       );
 
       this.inputValue = JSON.parse(this.inputValue);
@@ -56,7 +56,7 @@ export class CodeEditorComponent implements AfterViewInit {
       this.element,
       this.inMagicModal,
       this.inputValue,
-      this.type
+      this.type,
     );
     // this.inputValue = JSON.stringify(this.inputValue, null, 3);
   }
@@ -83,7 +83,7 @@ export class CodeEditorComponent implements AfterViewInit {
     }, 100);
     ace.config.set(
       'basePath',
-      'https://unpkg.com/ace-builds@1.4.12/src-noconflict'
+      'https://unpkg.com/ace-builds@1.4.12/src-noconflict',
     );
 
     // content to be shown in code editor

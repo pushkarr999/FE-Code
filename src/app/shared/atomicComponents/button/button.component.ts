@@ -10,6 +10,7 @@ import {
   SimpleChanges,
   OnDestroy,
 } from '@angular/core';
+import { ControlValueAccessor } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
@@ -29,7 +30,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './button.component.html',
   styleUrls: ['./button.component.scss'],
 })
-export class ButtonComponent implements OnDestroy {
+export class ButtonComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() insideAccordion: boolean = false;
   @Input() insideForm: boolean = false;
@@ -62,8 +63,20 @@ export class ButtonComponent implements OnDestroy {
     private router: Router,
     private overlayContainer: OverlayContainer,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
+  writeValue(obj: any): void {
+    throw new Error('Method not implemented.');
+  }
+  registerOnChange(fn: any): void {
+    throw new Error('Method not implemented.');
+  }
+  registerOnTouched(fn: any): void {
+    throw new Error('Method not implemented.');
+  }
+  // setDisabledState?(isDisabled: boolean): void {
+  //   throw new Error('Method not implemented.');
+  // }
 
   ngOnInit() {
     this.elementType = this.element?.['1240']?.elementType || -1;
@@ -80,7 +93,7 @@ export class ButtonComponent implements OnDestroy {
         else {
           this.isMagicMode = false;
         }
-      }
+      },
     );
     if (this.insideTable) {
       this.element = structuredClone(this.element);
@@ -104,7 +117,7 @@ export class ButtonComponent implements OnDestroy {
                       row,
                       structuredClone(this.element),
 
-                      document.getElementById('00057184')
+                      document.getElementById('00057184'),
                     );
                   }
                 });
@@ -134,7 +147,7 @@ export class ButtonComponent implements OnDestroy {
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel'
+          '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';

@@ -20,7 +20,10 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(private http: HttpClient, private commonService: CommonService) {}
+  constructor(
+    private http: HttpClient,
+    private commonService: CommonService,
+  ) {}
   periodicSignals: any = [];
   readResourceType(data: any): Observable<any> {
     // console.log('readv4', data);
@@ -114,7 +117,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
   getViewMap(data: any): Observable<any> {
@@ -206,7 +209,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
   verifyLink(data: any): Observable<any> {
@@ -226,7 +229,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
   login(data: any): Observable<any> {
@@ -313,7 +316,7 @@ export class BackendService {
     const stopSignal$ = new Subject<void>();
     let matchingIndex = -1;
     matchingIndex = this.periodicSignals.findIndex(
-      (item: any) => item.id === data.widgetId
+      (item: any) => item.id === data.widgetId,
     );
     if (matchingIndex != -1) {
       // console.log('$periodicReadWidget stopping previous ', data.resourceId);
@@ -331,10 +334,10 @@ export class BackendService {
             console.error('API call failed:', error);
             // Handle error and continue with the next interval
             return of(null); // Fallback value
-          })
-        )
+          }),
+        ),
       ),
-      takeUntil(stopSignal$) // Stop periodic calls when stopSignal$ emits
+      takeUntil(stopSignal$), // Stop periodic calls when stopSignal$ emits
     );
   }
   stopOnePeriodicCall(id: number) {

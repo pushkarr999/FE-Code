@@ -28,12 +28,12 @@ export class AuthInterceptorService implements HttpInterceptor {
     private overlayContainer: OverlayContainer,
     private commonService: CommonService,
     private router: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
 
   intercept(
     req: HttpRequest<any>,
-    next: HttpHandler
+    next: HttpHandler,
   ): Observable<HttpEvent<any>> {
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
@@ -56,7 +56,7 @@ export class AuthInterceptorService implements HttpInterceptor {
             return this.authService.getAccessTokenFromRefresh(tokenData).pipe(
               switchMap((newToken) => {
                 const accessToken = newToken.headers.get(
-                  'access-token'
+                  'access-token',
                 ) as string;
                 let headers = new HttpHeaders()
                   .set('Content-Type', 'application/json')
@@ -79,7 +79,7 @@ export class AuthInterceptorService implements HttpInterceptor {
                       buttonLabel: 'Sign in Again',
                       buttonIcon: '',
                     },
-                  }
+                  },
                 );
 
                 dialogRef.afterClosed().subscribe(() => {
@@ -97,7 +97,7 @@ export class AuthInterceptorService implements HttpInterceptor {
                     .forEach((el) => (el as HTMLElement).remove());
                 });
                 return throwError(err);
-              })
+              }),
             );
           } else {
             this.commonService.setMagicModeLoaderListener(false);
@@ -131,7 +131,7 @@ export class AuthInterceptorService implements HttpInterceptor {
           }
         } else if (error.status === UNAUTHORIZED) {
           this.commonService.setMagicModeLoaderListener(false);
-          console.log('Triggering the forbidden resource modal');
+
           this.dialog.open(GenericDialogModalComponent, {
             data: {
               title: 'Forbidden',
@@ -150,7 +150,7 @@ export class AuthInterceptorService implements HttpInterceptor {
             data: {
               title: 'Forbidden',
               description: `Sorry you don't have access to this resource.`,
-              buttonLabel: 'Log Out',
+              buttonLabel: 'Sign in Again',
               buttonIcon: '',
             },
           });
@@ -175,7 +175,7 @@ export class AuthInterceptorService implements HttpInterceptor {
           // If the error is not a 401, just pass it along
           return throwError(error);
         }
-      })
+      }),
     );
   }
 }

@@ -83,8 +83,8 @@
         magicModeEnabled
           ? ''
           : hasAccess() && element?.edit?.isEditable
-          ? ''
-          : element.disabled_tooltip ?? 'This is non-editable'
+            ? ''
+            : (element.disabled_tooltip ?? 'This is non-editable')
       "
       [ngClass]="{
         disabled:
@@ -243,8 +243,8 @@
                         (isDropdownValueArray
                           ? dropdownValue?.length
                           : dropdownValue != null
-                          ? 1
-                          : 0)
+                            ? 1
+                            : 0)
                   "
                 >
                   {{ data.label || data.name || "--" }}

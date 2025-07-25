@@ -1046,8 +1046,8 @@ export class TabsComponent implements AfterViewInit {
             gridKey: this.gridKey,
           });
       }
-      let containerKey:any;
-      if(this.element?.childs?.[this.activeTabKey]?.['1240'].childs){
+      let containerKey: any;
+      if (this.element?.childs?.[this.activeTabKey]?.['1240'].childs) {
         containerKey = Object.keys(
           this.element?.childs?.[this.activeTabKey]?.['1240'].childs,
         );

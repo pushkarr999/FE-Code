@@ -1,13 +1,10 @@
-
-
-
 <div>
   <mat-expansion-panel
     [ngClass]="magicModeEnabled ? 'isMagic' : ''"
     class="expansionClass"
     [customStyle]="element"
     hideToggle="true"
-    [expanded]="magicModeEnabled || element.selected "
+    [expanded]="magicModeEnabled || element.selected"
     (opened)="expansionPanelOpened()"
     (afterCollapse)="expansionPanelClosed()"
     [disabled]="magicModeEnabled ? true : false"
@@ -22,7 +19,7 @@
         style="gap: 8px"
         [ngClass]="element.selected ? 'strokeClass' : 'iconRegular'"
       >
-        <app-icon [element]="appIcon" style="padding-top:6px;"></app-icon>
+        <app-icon [element]="appIcon" style="padding-top: 6px"></app-icon>
         <!-- (click)="callCta(element)" -->
         <p
           class="panelTitle"

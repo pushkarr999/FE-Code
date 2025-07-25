@@ -48,6 +48,8 @@ export class NavbarComponent {
       });
   }
 
+  isDarkMode = false;
+
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
 

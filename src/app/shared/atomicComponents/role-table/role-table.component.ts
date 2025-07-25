@@ -273,23 +273,22 @@ export class RoleTableComponent implements OnInit {
           pageNumber: this.activepage > 0 ? this.activepage : 1,
           page_type: 'modal',
         };
-        if(result?.result?.data?.listTable)
-        {
-        this.arrayOfModel = result.result.data.listTable;
-        // this.dataSource=result.data
-        this.dataSource = this.createDataSource(result.result.data.listTable);
-        console.log(
-          'Logging datasource',
-          this.dataSource,
-          this.updatedArray,
-          this.resourceId,
-        );
-        this.dataSource = this.updateAccessFromArrays(
-          this.updatedArray,
-          this.dataSource,
-          this.resourceId,
-        );
-      }
+        if (result?.result?.data?.listTable) {
+          this.arrayOfModel = result.result.data.listTable;
+          // this.dataSource=result.data
+          this.dataSource = this.createDataSource(result.result.data.listTable);
+          console.log(
+            'Logging datasource',
+            this.dataSource,
+            this.updatedArray,
+            this.resourceId,
+          );
+          this.dataSource = this.updateAccessFromArrays(
+            this.updatedArray,
+            this.dataSource,
+            this.resourceId,
+          );
+        }
         this.isTableLoading = false;
       },
       (error: any) => {

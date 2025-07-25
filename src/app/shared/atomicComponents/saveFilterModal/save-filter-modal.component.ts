@@ -9,7 +9,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class SaveFilterModalComponent {
   constructor(
     public dialogRef: MatDialogRef<SaveFilterModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public elementData: any
+    @Inject(MAT_DIALOG_DATA) public elementData: any,
   ) {}
 
   // clickCount:number = 0;

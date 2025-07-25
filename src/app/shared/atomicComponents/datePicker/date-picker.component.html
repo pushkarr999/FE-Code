@@ -93,11 +93,9 @@
   <div
     class="form-field-overlay"
     [customToolTip]="
-      magicModeEnabled
+      element?.edit?.isEditable || magicModeEnabled
         ? ''
-        : element?.edit?.isEditable
-        ? ''
-        : element.disabled_tooltip ?? 'This is non-editable'
+        : (element.disabled_tooltip ?? 'This is non-editable')
     "
     [ngClass]="{
       disabled:

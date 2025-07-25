@@ -166,7 +166,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {}
 
   getExistingFields(source: string = 'devices') {
-    this.query += ` and dbConfig.dbType eq 0`
+    this.query += ` and dbConfig.dbType eq 0`;
     //! OLD INPUT
     const userCredentials = this.commonService.getUserCredentials();
     const data = {

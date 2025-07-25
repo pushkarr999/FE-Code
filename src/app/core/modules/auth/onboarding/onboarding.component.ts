@@ -23,7 +23,7 @@ export class OnboardingComponent {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   verifyData: any = {};
   formData: any[] = [];
@@ -222,7 +222,7 @@ export class OnboardingComponent {
 
     // Check if the element already exists in the array, update it if necessary
     const existingElement = this.formData.find(
-      (data) => data.name === element.name
+      (data) => data.name === element.name,
     );
 
     if (existingElement) {

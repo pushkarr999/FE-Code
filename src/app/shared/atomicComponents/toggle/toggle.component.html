@@ -7,8 +7,8 @@
     magicModeEnabled
       ? ''
       : element?.edit?.isEditable
-      ? ''
-      : element.disabled_tooltip ?? 'This is non-editable'
+        ? ''
+        : (element.disabled_tooltip ?? 'This is non-editable')
   "
 >
   <div

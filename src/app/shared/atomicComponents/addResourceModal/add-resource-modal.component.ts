@@ -705,9 +705,9 @@ export class AddRecourceModalComponent {
         this.singleSelectedID = element._id;
         element['check'] = true;
         this.singleSelectedElement = element;
-        
+
         //setting checkboxes false once something else is selected
-        this.dataSource.forEach((element:any) => {
+        this.dataSource.forEach((element: any) => {
           if (element._id != this.singleSelectedElement._id) {
             element['check'] = false;
           }

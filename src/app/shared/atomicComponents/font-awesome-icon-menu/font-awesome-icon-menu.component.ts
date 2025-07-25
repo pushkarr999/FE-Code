@@ -52,12 +52,12 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
       this.element.valueOptions &&
       this.element.valueOptions.some(
         (option: { key: any }) =>
-          option.key === this.element.fValue && 'fIcon' in option
+          option.key === this.element.fValue && 'fIcon' in option,
       )
     ) {
       this.filteredFIcon = this.findFIcon(
         this.element.valueOptions,
-        this.element.fValue
+        this.element.fValue,
       );
     } else {
       this.filteredFIcon = this.element.fValue;
@@ -65,7 +65,7 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
 
     this.fValueToShow = this.findLabel(
       this.element.valueOptions,
-      this.element.fValue
+      this.element.fValue,
     );
   }
   onOptionSelect(selectedKey: any) {
@@ -90,7 +90,7 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
   }
   getObjectById(id: string) {
     return this.element.valueOptions?.find(
-      (option: IValueOptions) => option[this.keyToMap] === id
+      (option: IValueOptions) => option[this.keyToMap] === id,
     );
   }
 
@@ -111,11 +111,11 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
     this.element.fValue = this.element.valueOptions[event.value].key;
     this.filteredFIcon = this.findFIcon(
       this.element.valueOptions,
-      this.element.fValue
+      this.element.fValue,
     );
     this.fValueToShow = this.findLabel(
       this.element.valueOptions,
-      this.element.fValue
+      this.element.fValue,
     );
     // this.element.fValue = event.value;
     // this.findMatchingLabel(this.element.fValue)
@@ -124,7 +124,7 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
   }
   getKeyByLabel(label: string): string | undefined {
     const matchedOption = this.element.valueOptions?.find(
-      (option: IValueOptions) => option.label === label
+      (option: IValueOptions) => option.label === label,
     );
     return matchedOption ? matchedOption.key : undefined;
   }
@@ -203,7 +203,7 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
     console.log(
       'Select dropdown closed',
       this.searchQuery,
-      this.filteredOptions
+      this.filteredOptions,
     );
   }
   onSelectToggle(opened: boolean) {

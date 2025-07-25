@@ -20,6 +20,7 @@
       (isLoading)="(isLoading)"
       *ngIf="filteredOrgList.length > 0"
       [elementList]="filteredOrgList"
+      [orgId]="orgId"
     ></app-org-cards>
   </div>
   <div class="noOrgUc" *ngIf="filteredOrgList.length == 0 && !isLoading">

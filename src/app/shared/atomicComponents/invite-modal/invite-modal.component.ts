@@ -29,7 +29,7 @@ export class InviteModalComponent {
   selectedRole: string = '';
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   magicModeEnabled: boolean = false;
-  isLoading : boolean = false;
+  isLoading: boolean = false;
   constructor(
     private router: Router,
     private commonService: CommonService,
@@ -310,7 +310,7 @@ export class InviteModalComponent {
         });
       }
     } else {
-      this.isLoading = true
+      this.isLoading = true;
       this.backendService.sendLink(apiInput).subscribe((data: any) => {
         for (let key in data.body.data) {
           const statuses = data.body.data.map((item: any) => item.status);
@@ -374,7 +374,7 @@ export class InviteModalComponent {
             this.close(data);
             return;
           }
-          this.isLoading = false
+          this.isLoading = false;
         }
       });
     }

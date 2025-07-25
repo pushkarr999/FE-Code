@@ -63,7 +63,7 @@ export class MainComponent {
     private dialog: MatDialog,
     private backendService: BackendService,
     private location: Location,
-    private socketService: SocketService
+    private socketService: SocketService,
   ) {
     this.fullScreenSubscription = this.commonService
       .getFullScreenSubscription()
@@ -156,7 +156,7 @@ export class MainComponent {
         filter((element: string) => {
           return element != undefined && element.includes('navlist');
           // return true
-        })
+        }),
       )
       .subscribe((element: string) => {
         console.log('getGridInitialized ', element);
@@ -165,6 +165,12 @@ export class MainComponent {
           this.isLoading = false;
         }
       });
+
+    if (this.commonService.getLoginGetTokenCalled() == false) {
+      
+      this.callGetToken();
+    }
+
     this.commonService.setUserVerified(false);
     //! Navigation logic to disable forward and back button
     // this.checkForwardBackward()
@@ -242,7 +248,7 @@ export class MainComponent {
                 height: '10rem',
                 width: '25rem',
                 // data: element,
-              }
+              },
             );
             unsavedDialog.afterClosed().subscribe((result: any) => {
               this.commonService.setDashboardChanged(false);
@@ -274,7 +280,7 @@ export class MainComponent {
                 this.navbarPolicy['body'] = this.setSelectedModel(
                   navbarBody,
                   element._id,
-                  queryParams.collection['_id']
+                  queryParams.collection['_id'],
                 );
               }
               queryParams = {
@@ -325,7 +331,7 @@ export class MainComponent {
                   this.selectedElement,
                   this.firstElement,
                   queryParams,
-                  element
+                  element,
                 );
               } else {
                 queryParams = {
@@ -334,8 +340,8 @@ export class MainComponent {
                   tabId: this.selectedElement
                     ? this.selectedElement._id
                     : this.firstElement
-                    ? this.firstElement._id
-                    : queryParams?.collectionId,
+                      ? this.firstElement._id
+                      : queryParams?.collectionId,
                 };
               }
             }
@@ -396,13 +402,13 @@ export class MainComponent {
                   { name: 'Add Record' },
                   url,
                   queryParams,
-                  poppedItems
+                  poppedItems,
                 );
                 // {} as BreadcrumbInterface[]
               } else {
                 console.log();
                 let poppedItems: BreadcrumbInterface[] = JSON.parse(
-                  sessionStorage.getItem('poppedItem') as string
+                  sessionStorage.getItem('poppedItem') as string,
                 );
                 this.setBreadCrumb(element, url, queryParams, poppedItems);
                 element['stroke'] = true;
@@ -496,7 +502,7 @@ export class MainComponent {
           }
           this.viewMapRecordField.fValue = viewMapMode;
           this.commonService.setDeveloperModeSubscription(
-            this.developerModeEnabled
+            this.developerModeEnabled,
           );
         }
 
@@ -529,7 +535,7 @@ export class MainComponent {
         }
         if (!this.router.url.includes('/loader'))
           this.commonService.setWholeUrl(this.router.url);
-      }
+      },
     );
 
     // if(!this.router.url.includes('/navbar?'))(was calling read two times for magic mode navbar, one already called in navbar-view.ts)
@@ -576,7 +582,7 @@ export class MainComponent {
     element: any,
     url: any,
     queryParams: any,
-    popped?: BreadcrumbInterface[]
+    popped?: BreadcrumbInterface[],
   ) {
     const crumb = { name: element.name, url: url, params: queryParams };
 
@@ -597,7 +603,7 @@ export class MainComponent {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
       )
       .join('&');
   }
@@ -908,7 +914,7 @@ export class MainComponent {
   setSelectedModel(
     navbarBody: { [key: string]: FieldInterface },
     key?: string,
-    collectionId?: string
+    collectionId?: string,
   ) {
     for (let bodyKey in navbarBody) {
       if (
@@ -942,7 +948,7 @@ export class MainComponent {
           this.setSelectedModel(
             navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
             key,
-            collectionId
+            collectionId,
           );
           let childSelected = false;
           for (let nbodychilds in navbarBody[bodyKey].childs) {
@@ -961,7 +967,7 @@ export class MainComponent {
                   navbarBody[bodyKey].childs as {
                     [key: string]: FieldInterface;
                   }
-                )[nbodychilds]
+                )[nbodychilds],
               );
               break;
             }
@@ -1039,7 +1045,7 @@ export class MainComponent {
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0])
+          structuredClone(result.result.viewmaps[0]),
         );
 
         const [
@@ -1064,7 +1070,7 @@ export class MainComponent {
         this.isLoading = false;
 
         // this.redirectToChooseOrg();
-      }
+      },
     );
   }
 
@@ -1139,7 +1145,7 @@ export class MainComponent {
 
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
 
         makeGridsterPolicy(
@@ -1154,7 +1160,7 @@ export class MainComponent {
           null,
           null,
           null,
-          'navbarHeader'
+          'navbarHeader',
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -1170,11 +1176,11 @@ export class MainComponent {
           null,
           null,
           null,
-          'navBarBody'
+          'navBarBody',
         );
         const orgName = userCredentials.orgName;
         this.navbarPolicy['footer'] = structuredClone(
-          this.viewMap.footer
+          this.viewMap.footer,
         ) as any;
         makeGridsterPolicy(
           this.navbarPolicy['footer'],
@@ -1188,7 +1194,7 @@ export class MainComponent {
           null,
           null,
           null,
-          'navbarFooter'
+          'navbarFooter',
         );
         const navbarKeys = Object.keys(this.navbarPolicy['body']);
         navbarKeys.forEach((navFields) => {
@@ -1243,7 +1249,7 @@ export class MainComponent {
               this.navbarPolicy['body'] = this.setSelectedModel(
                 this.navbarPolicy['body'],
                 queryParam['tabId'] as string,
-                queryParam['collectionId'] as string
+                queryParam['collectionId'] as string,
               );
 
               if (
@@ -1266,7 +1272,7 @@ export class MainComponent {
                 };
 
                 this.commonService.setNavigationKey(
-                  this.firstElement.key as string
+                  this.firstElement.key as string,
                 );
               } else {
                 queryParam = {
@@ -1296,7 +1302,7 @@ export class MainComponent {
                 'queryParams firstElement ',
                 this.firstElement,
                 queryParam,
-                urlView
+                urlView,
               );
 
               if ((this.firstElement as any).expanded) {
@@ -1314,7 +1320,7 @@ export class MainComponent {
                   if (developerMode == true && developerAccess == false) {
                     developerMode = false;
                     this.commonService.setDeveloperModeSubscription(
-                      developerMode
+                      developerMode,
                     );
                   }
                   queryParam = { ...queryParam, developer: developerMode };
@@ -1323,7 +1329,7 @@ export class MainComponent {
             } else {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'No model to redirect', 'main')
+                showAPIStatus([], 'No model to redirect', 'main'),
               );
               // this.logout();
             }
@@ -1373,7 +1379,7 @@ export class MainComponent {
               }
               this.viewMapRecordField.fValue = viewMapMode;
               this.commonService.setDeveloperModeSubscription(
-                this.developerModeEnabled
+                this.developerModeEnabled,
               );
             }
             if (
@@ -1408,7 +1414,7 @@ export class MainComponent {
                 this.commonService.setDeveloperModeSubscription(false);
                 queryParams['developer'] = 'false';
                 console.log(
-                  'no access to developer mode, revert to normal mode'
+                  'no access to developer mode, revert to normal mode',
                 );
               }
 
@@ -1423,7 +1429,7 @@ export class MainComponent {
             }
             this.commonService.setCanvasState(
               'developerToggle',
-              this.developerModeEnabled
+              this.developerModeEnabled,
             );
             if (params['magic'] != undefined && magicModeAccess == true) {
               this.magicModeEnabled = params['magic'];
@@ -1439,7 +1445,7 @@ export class MainComponent {
               this.setSelectedModel(
                 this.navbarPolicy['body'],
                 params['tabId'],
-                params['collectionId']
+                params['collectionId'],
               );
             }
           });
@@ -1447,7 +1453,7 @@ export class MainComponent {
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Model does not exist', 'main')
+            showAPIStatus([], 'Model does not exist', 'main'),
           );
           // this.logout();
         }
@@ -1455,7 +1461,7 @@ export class MainComponent {
       (error) => {
         this.isLoading = false;
         console.log('erorr', error);
-      }
+      },
     );
   }
 
@@ -1465,7 +1471,7 @@ export class MainComponent {
       if (!!navBody[bKey]) {
         if (navBody[bKey].fType == REV_TYPE_ENUM['ACCORDION']) {
           found = this.checkModelExist(
-            navBody[bKey].childs as { [key: string]: FieldInterface }
+            navBody[bKey].childs as { [key: string]: FieldInterface },
           );
           if (found) return found;
         } else if (navBody[bKey].fType === REV_TYPE_ENUM['COLLECTION']) {
@@ -1488,15 +1494,15 @@ export class MainComponent {
         console.log(
           'curent childs',
           navBarBody[nbody] as any,
-          (navBarBody[nbody] as any)['expandInNav']
+          (navBarBody[nbody] as any)['expandInNav'],
         );
         currentChild = {
           ...currentChild,
           expanded: (navBarBody[nbody] as any)['expandInNav'],
         };
 
-        let minY = Infinity
-        let minYelement:any
+        let minY = Infinity;
+        let minYelement: any;
         if (
           (this.firstElement === null &&
             currentChild.valRepresentation != 14 &&
@@ -1510,13 +1516,14 @@ export class MainComponent {
                   rows: number;
                   cols: number;
                 }
-              ).y || this.commonService.getNotFoundIds().size>0) &&
+              ).y ||
+              this.commonService.getNotFoundIds().size > 0) &&
             currentChild.valRepresentation != 14 &&
             currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
         ) {
-
-          if(this.firstElement != null &&
-            (currentChild.layout.y >
+          if (
+            this.firstElement != null &&
+            currentChild.layout.y >
               (
                 this.firstElement?.layout as {
                   x: number;
@@ -1524,34 +1531,50 @@ export class MainComponent {
                   rows: number;
                   cols: number;
                 }
-              ).y) && currentChild.layout.y < minY){
-                minY = currentChild.layout.y;
-                minYelement = currentChild
-              }
-          console.log('finding childs', currentChild,this.commonService.getNotFoundIds());
+              ).y &&
+            currentChild.layout.y < minY
+          ) {
+            minY = currentChild.layout.y;
+            minYelement = currentChild;
+          }
+          console.log(
+            'finding childs',
+            currentChild,
+            this.commonService.getNotFoundIds(),
+          );
 
           let notFoundIDs = this.commonService.getNotFoundIds();
           if (notFoundIDs) {
-            if(!notFoundIDs.has(currentChild._id) && this.firstElement != null &&
-            (currentChild.layout.y <
-              (
-                this.firstElement?.layout as {
-                  x: number;
-                  y: number;
-                  rows: number;
-                  cols: number;
-                }
-              ).y) && currentChild.layout.y < minY){
-              console.log('Retry message:', notFoundIDs, currentChild, this.firstElement?.layout?.y, currentChild.layout.y,minY);
-                minY = currentChild.layout.y;
-                minYelement = currentChild
+            if (
+              !notFoundIDs.has(currentChild._id) &&
+              this.firstElement != null &&
+              currentChild.layout.y <
+                (
+                  this.firstElement?.layout as {
+                    x: number;
+                    y: number;
+                    rows: number;
+                    cols: number;
+                  }
+                ).y &&
+              currentChild.layout.y < minY
+            ) {
+              console.log(
+                'Retry message:',
+                notFoundIDs,
+                currentChild,
+                this.firstElement?.layout?.y,
+                currentChild.layout.y,
+                minY,
+              );
+              minY = currentChild.layout.y;
+              minYelement = currentChild;
               this.firstElement = currentChild;
             }
             // else{
             //   this.commonService.removeNotFoundId(currentChild)
             // }
-          }
-          else{
+          } else {
             this.firstElement = currentChild;
           }
 
@@ -1575,7 +1598,7 @@ export class MainComponent {
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
               currentChild['childs'][a]?.['1240']?.layout?.y -
-              currentChild['childs'][b]?.['1240']?.layout?.y
+              currentChild['childs'][b]?.['1240']?.layout?.y,
           );
           for (let i = 0; i < sortedChildY.length; i++) {
             if (i == 0) {
@@ -1809,7 +1832,7 @@ export class MainComponent {
       .navigateByUrl('/loader', { skipLocationChange: true })
       .then(() => {
         this.router.navigateByUrl(
-          `/detail?resourceId=${userCredentials.userId}&collection=users&collectionId=${id}&tabId=${id}&developer=${developerMode} `
+          `/detail?resourceId=${userCredentials.userId}&collection=users&collectionId=${id}&tabId=${id}&developer=${developerMode} `,
         );
       });
   }
@@ -1841,7 +1864,7 @@ export class MainComponent {
         localStorage.setItem('viewMapMode', 'false');
         this.developerModeEnabled
           ? this.commonService.setDeveloperModeSubscription(
-              this.developerModeEnabled
+              this.developerModeEnabled,
             )
           : this.commonService.setDeveloperModeSubscription(false);
         this.commonService.setViewmapModeSubscription(false);
@@ -1945,7 +1968,7 @@ export class MainComponent {
       // Check if 'navbar' is in the URL segments and replace it with 'list'
       if (
         urlTree.root.children['primary'].segments.some(
-          (segment) => segment.path === 'navbar' || segment.path === 'flow'
+          (segment) => segment.path === 'navbar' || segment.path === 'flow',
         )
       ) {
         urlTree.root.children['primary'].segments.forEach((segment) => {
@@ -1985,7 +2008,7 @@ export class MainComponent {
         const navigateUrl = this.location.path();
         const path = navigateUrl.slice(
           navigateUrl.indexOf('#/') + 2,
-          navigateUrl.indexOf('?')
+          navigateUrl.indexOf('?'),
         );
         const qParams = navigateUrl
           .slice(navigateUrl.indexOf('?') + 1)
@@ -2002,7 +2025,7 @@ export class MainComponent {
           'Main component.ts when url are different ',
           queryParam,
           ' path ',
-          path
+          path,
         );
         this.router.navigate([path], {
           queryParams: queryParam,
@@ -2040,7 +2063,7 @@ export class MainComponent {
         } else {
           this.commonService.setCanvasState(
             'developerToggle',
-            this.developerModeEnabled
+            this.developerModeEnabled,
           );
           this.router
             .navigate([], {
@@ -2139,7 +2162,7 @@ export class MainComponent {
         'curretchild, No Alert',
         this.navbarPolicy['body']?.[id],
         id,
-        this.navbarPolicy
+        this.navbarPolicy,
       );
     }
 
@@ -2192,7 +2215,7 @@ export class MainComponent {
     this.navbarPolicy['body'] = this.setSelectedModel(
       this.navbarPolicy['body'],
       id,
-      collectionId
+      collectionId,
     );
     // }
 
@@ -2200,7 +2223,7 @@ export class MainComponent {
       const getLastBreadcrumb = sessionStorage.getItem('lastBreadcrumb');
       console.log(
         'Breadcrumb component.ts common getLastBreadcrumb ',
-        getLastBreadcrumb
+        getLastBreadcrumb,
       );
       // if(){
       let poppeditem: BreadcrumbInterface[] = [];
@@ -2222,7 +2245,7 @@ export class MainComponent {
         'Main component.ts router.url ',
         this.router.url,
         ' selectedElement ',
-        this.selectedElement
+        this.selectedElement,
       );
       this.setBreadCrumb(
         this.selectedElement,
@@ -2231,7 +2254,7 @@ export class MainComponent {
           collection: this.route.snapshot.queryParams['collection'],
           collectionId: this.route.snapshot.queryParams['collectionId'],
           tabId: this.route.snapshot.queryParams['tabId'],
-        }
+        },
       );
       // }
     }
@@ -2283,5 +2306,108 @@ export class MainComponent {
     };
     history.replaceState(newState, '', window.location.href);
     return newState.direction as 'forward' | 'backward';
+  }
+
+  callGetToken() {
+    //calling gettoken
+    const rememberMe = this.commonService.getRememberMe();
+
+    console.log('rememberMe before calling', rememberMe);
+
+    let tokens: any = this.commonService.getToken();
+    let accessToken: any = tokens.accessToken;
+    // let refreshToken: any = tokens.refreshToken;
+
+    const userCredentials: any = this.commonService.getUserCredentials();
+
+    if (rememberMe) {
+      // const rememberMe = this.commonService.getRememberMe();
+      const sessionToken = sessionStorage.getItem('refreshToken');
+      const localToken = localStorage.getItem('refreshToken');
+      let finalToken: string = '';
+
+      if (rememberMe) {
+        // Use the token from localStorage
+        finalToken = localToken ?? '';
+      } else if (sessionToken) {
+        // Use the token from sessionStorage
+        finalToken = sessionToken;
+      }
+      // Fallback: finalToken = an empty string
+      else {
+        finalToken = '';
+      }
+      this.getToken(finalToken, 'refreshToken', userCredentials.orgId);
+    } else {
+      // getTokenForModal(): string {
+      this.getToken(accessToken, 'accessToken', userCredentials.orgId);
+    }
+  }
+
+  getToken(token: string, type: string, orgs_id: string) {
+    const tokenData = {
+      token: token,
+      type: type,
+      orgs_id: orgs_id,
+      // departments_id: departments_id,
+    };
+
+    // this.isLoading = true;
+    this.backendService.getToken(tokenData).subscribe(
+      (getTokenResult: any) => {
+        // this.isLoading = false;
+        this.commonService.setOrgList([]);
+        const accessToken = getTokenResult.headers.get('access-token');
+        const refreshToken = getTokenResult.headers.get('refresh-token');
+        const workflowToken = getTokenResult.headers.get('workflow-token');
+        this.commonService.setToken(accessToken, refreshToken);
+        this.commonService.setWorkflowToken(workflowToken);
+
+        if (
+          getTokenResult.body.result &&
+          getTokenResult.body.result.orgs?.length > 0
+        ) {
+          const orgId = getTokenResult.body.result.orgs[0].orgs_id;
+          const userId = getTokenResult.body.result._id;
+          const roleId = getTokenResult.body.result.orgs[0].roles_id;
+          const emailId = getTokenResult.body.result.email;
+          const orgName = getTokenResult.body.result.orgs[0].orgs_name;
+          const userName = getTokenResult.body.result.name;
+
+          const hasDeveloperModeAccess =
+            getTokenResult.body.result.developermode;
+          const hasWorkflowAccess =
+            getTokenResult.body.result.hasWorkflowAccess;
+          const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+          const rolelevel =
+            getTokenResult.body.result.roleDoc.rolelevel !== undefined
+              ? getTokenResult.body.result.roleDoc.rolelevel
+              : 10;
+
+          this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
+          this.commonService.setWorkflowAccess(hasWorkflowAccess);
+          this.commonService.setMagicModeAccess(hasMagicModeAccess);
+          this.commonService.setRoleLevel(rolelevel);
+
+          const data = {
+            orgId: orgId,
+            userId: userId,
+            roleId: roleId,
+            emailId: emailId,
+            orgName: orgName,
+            userName: userName,
+          };
+          this.commonService.setUserCredentials(data);
+        }
+      },
+      (error: any) => {
+        // this.isLoading = false;
+
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'chooseOrg'),
+        );
+      },
+    );
   }
 }

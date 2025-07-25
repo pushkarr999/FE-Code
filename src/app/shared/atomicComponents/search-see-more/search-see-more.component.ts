@@ -29,7 +29,7 @@ export class SearchSeeMoreComponent {
     private snackBar: MatSnackBar,
     private route: Router,
 
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -197,7 +197,7 @@ export class SearchSeeMoreComponent {
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
     if (
       (this.data && !this.data['isFieldList']) ||
@@ -249,7 +249,7 @@ export class SearchSeeMoreComponent {
     if (this.collectionTitle.endsWith('s')) {
       this.collectionTitle = this.collectionTitle.slice(
         0,
-        this.collectionTitle.length - 1
+        this.collectionTitle.length - 1,
       );
     }
     // this.filterElement.placeHolder = this.collectionTitle;
@@ -285,12 +285,10 @@ export class SearchSeeMoreComponent {
       },
     };
     if (this.data && this.data.data && this.data.data['expr_user']) {
-      data['fields']['listTable'][
-        'query'
-      ] += ` and ${this.data.data['expr_user']}`;
-      data['fields']['paginator'][
-        'query'
-      ] += ` and ${this.data.data['expr_user']}`;
+      data['fields']['listTable']['query'] +=
+        ` and ${this.data.data['expr_user']}`;
+      data['fields']['paginator']['query'] +=
+        ` and ${this.data.data['expr_user']}`;
     }
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
@@ -382,11 +380,11 @@ export class SearchSeeMoreComponent {
         this.data.data.selectedOption.check = true;
 
       //setting checkboxes false once something else is selected
-        this.dataSource.forEach((element:any) => {
-          if (element._id != this.singleSelectedElement._id) {
-            element['check'] = false;
-          }
-        });
+      this.dataSource.forEach((element: any) => {
+        if (element._id != this.singleSelectedElement._id) {
+          element['check'] = false;
+        }
+      });
 
       this.chipElement.fValue = 1;
     }

@@ -139,10 +139,10 @@
               !(element?.edit?.isEditable || magicModeEnabled)
                 ? element?.edit?.isEditable || magicModeEnabled
                   ? ''
-                  : element.disabled_tooltip ?? 'This is non-editable'
+                  : (element.disabled_tooltip ?? 'This is non-editable')
                 : option.label!.length >= 25
-                ? option.label + ''
-                : ''
+                  ? option.label + ''
+                  : ''
             "
           >
             {{ option.label }}

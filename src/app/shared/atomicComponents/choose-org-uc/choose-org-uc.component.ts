@@ -27,6 +27,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
   @Input() dialogRef!: any;
   @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
   // @Output() loader: EventEmitter<boolean> = new EventEmitter<boolean>();
+  orgId: string = '';
   orgList: Array<any> = [];
   filteredOrgList: Array<any> = [];
   searchOrgElement = {
@@ -50,7 +51,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     private snackBar: MatSnackBar,
     private router: Router,
     private overlayContainer: OverlayContainer,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
   isLoading: boolean = false;
   searchOrg() {
@@ -73,9 +74,10 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       });
     }
 
+    const userCredentials = this.commonService.getUserCredentials();
+    this.orgId = userCredentials?.orgId || '';
     let orgs = this.commonService.getOrgList();
     if (this.isChangeOrgModal) {
-      const userCredentials = this.commonService.getUserCredentials();
       const data = {
         roles_id: userCredentials.roleId,
         users_id: userCredentials.userId,
@@ -129,13 +131,13 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         },
         (error: any) => {
           this.isLoading = false;
-        }
+        },
       );
     }
     this.orgList = [];
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
       );
       if (indexOf == -1) {
         this.orgList.push({
@@ -162,7 +164,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       token,
       type,
       org.orgs_id,
-      org.departments_id
+      org.departments_id,
     );
     if (isNotPresent(token) || token?.length == 0) {
       const dialogRef = this.dialog.open(GenericDialogModalComponent, {
@@ -288,29 +290,25 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           });
       },
       (error: any) => {
-        this.isLoading = false
+        this.isLoading = false;
         // console.log("jwt expiredddd", error)
-        if(error.status==419){
-          const dialogRef = this.dialog.open(
-            GenericDialogModalComponent,
-            {
-              data: {
-                title: 'Session Expired',
-                description:
-                  'It looks like your session expired. Please log out.',
-                buttonLabel: 'Sign in Again',
-                buttonIcon: '',
-              },
-            }
-          );
-  
+        if (error.status == 419) {
+          const dialogRef = this.dialog.open(GenericDialogModalComponent, {
+            data: {
+              title: 'Session Expired',
+              description:
+                'It looks like your session expired. Please log out.',
+              buttonLabel: 'Sign in Again',
+              buttonIcon: '',
+            },
+          });
+
           dialogRef.afterClosed().subscribe(() => {
             localStorage.clear();
             sessionStorage.clear();
             this.router.navigate(['/login']);
-  
-            const overlayElement =
-              this.overlayContainer.getContainerElement();
+
+            const overlayElement = this.overlayContainer.getContainerElement();
             overlayElement
               .querySelectorAll('.cdk-overlay-pane')
               .forEach((el) => (el as HTMLElement).remove());
@@ -318,15 +316,13 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
               .querySelectorAll('.cdk-overlay-backdrop')
               .forEach((el) => (el as HTMLElement).remove());
           });
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message, 'chooseOrg'),
+          );
         }
-       else{
-
-         this.snackBar.openFromComponent(
-           ToasterComponent,
-           showAPIStatus([], error.error.message, 'chooseOrg')
-         );
-       }
-      }
+      },
     );
   }
 }

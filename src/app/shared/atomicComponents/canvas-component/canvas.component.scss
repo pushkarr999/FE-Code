@@ -154,7 +154,8 @@
   right: 0;
   bottom: 0;
   pointer-events: none;
-  background: linear-gradient(#2962ff 0 0) top left,
+  background:
+    linear-gradient(#2962ff 0 0) top left,
     linear-gradient(#2962ff 0 0) top center,
     linear-gradient(#2962ff 0 0) top right,
     linear-gradient(#2962ff 0 0) center left,
@@ -164,8 +165,15 @@
     linear-gradient(#2962ff 0 0) bottom right;
   background-size: 8px 8px;
   background-repeat: no-repeat;
-  background-position: top left, top center, top right, center left,
-    center right, bottom left, bottom center, bottom right;
+  background-position:
+    top left,
+    top center,
+    top right,
+    center left,
+    center right,
+    bottom left,
+    bottom center,
+    bottom right;
   z-index: 1;
 }
 .cropping:hover {
@@ -182,7 +190,7 @@
 }
 /* Base glow effect */
 .grid-stack-item::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -198,7 +206,7 @@
 /* Max width hit - glow on sides */
 .max-width-hit::before {
   opacity: 1;
-  box-shadow: 
+  box-shadow:
     0 0 16px 4px rgba(255, 0, 0, 0.4),
     inset 4px 0 8px -4px rgba(255, 0, 0, 0.8),
     inset -4px 0 8px -4px rgba(255, 0, 0, 0.8);
@@ -207,7 +215,7 @@
 /* Max height hit - glow on top/bottom */
 .max-height-hit::before {
   opacity: 1;
-  box-shadow: 
+  box-shadow:
     0 0 16px 4px rgba(255, 0, 0, 0.4),
     inset 0 4px 8px -4px rgba(255, 0, 0, 0.8),
     inset 0 -4px 8px -4px rgba(255, 0, 0, 0.8);
@@ -216,7 +224,7 @@
 /* Min width hit - glow on left */
 .min-width-hit::before {
   opacity: 1;
-  box-shadow: 
+  box-shadow:
     0 0 16px 4px rgba(255, 165, 0, 0.4),
     inset -8px 0 12px -8px rgba(255, 165, 0, 0.8),
     inset 8px 0 12px -8px rgba(255, 165, 0, 0.8);
@@ -225,7 +233,7 @@
 /* Min height hit - glow on top */
 .min-height-hit::before {
   opacity: 1;
-  box-shadow: 
+  box-shadow:
     0 0 16px 4px rgba(255, 165, 0, 0.4),
     inset 0 -8px 12px -8px rgba(255, 165, 0, 0.8),
     inset 0 8px 12px -8px rgba(255, 165, 0, 0.8);
@@ -234,7 +242,7 @@
 /* Combined max limits */
 .max-both-hit::before {
   opacity: 1;
-  box-shadow: 
+  box-shadow:
     0 0 8px 2px rgba(255, 0, 0, 0.4),
     0 0 20px 8px rgba(255, 0, 0, 0.3),
     inset 4px 4px 12px -4px rgba(255, 0, 0, 0.8);
@@ -243,7 +251,7 @@
 /* Combined min limits */
 .min-both-hit::before {
   opacity: 1;
-  box-shadow: 
+  box-shadow:
     0 0 8px 2px rgba(255, 165, 0, 0.4),
     0 0 20px 8px rgba(255, 165, 0, 0.3),
     inset -8px -8px 16px -8px rgba(255, 165, 0, 0.8);
@@ -252,7 +260,7 @@
 /* Mixed max-width + min-height */
 .max-width-min-height-hit::before {
   opacity: 1;
-  box-shadow: 
+  box-shadow:
     0 0 8px 2px rgba(255, 0, 0, 0.4),
     0 0 20px 8px rgba(255, 0, 0, 0.3),
     inset 4px 0 8px -4px rgba(255, 0, 0, 0.8),
@@ -262,7 +270,7 @@
 /* Mixed min-width + max-height */
 .min-width-max-height-hit::before {
   opacity: 1;
-  box-shadow: 
+  box-shadow:
     0 0 8px 2px rgba(255, 165, 0, 0.4),
     0 0 20px 8px rgba(255, 165, 0, 0.3),
     inset -8px 0 12px -8px rgba(255, 165, 0, 0.8),

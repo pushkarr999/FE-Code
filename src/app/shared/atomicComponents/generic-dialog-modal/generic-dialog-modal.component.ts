@@ -16,7 +16,7 @@ export class GenericDialogModalComponent {
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private activatedRoute: ActivatedRoute,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   // @Input() element!:any;
   // modalType!: string;
@@ -70,7 +70,7 @@ export class GenericDialogModalComponent {
           this.collection = params['collection'];
           // this.viewMapKey =
         }
-      }
+      },
     );
   }
 
