@@ -71,6 +71,7 @@ export class CommonService {
   refreshToken!: string;
   workflowToken!: string;
   authDetail!: any;
+  fieldViews!: any;
   orgList!: any[];
   loginToken!: string;
   loginTokenType!: string;
@@ -279,6 +280,12 @@ export class CommonService {
   }
   getEditModeToggle() {
     return this.editModeToggle;
+  }
+  setFieldviewsData(fieldViews: any) {
+    this.fieldViews = fieldViews;
+  }
+  getFieldViewsData() {
+    return this.fieldViews;
   }
   setUpdateModalData(data: any) {
     this.modalUpdateData = data;

@@ -261,7 +261,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   stopInprTimeout: boolean = false;
   fieldKeysArray: any;
   hardcodeAffectedSubscription!: Subscription;
-  timeout: any = null;
+  timeout1: any = null;
+  timeout2: any = null;
+
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
     const regex = /^[+-]?\d+$/;
@@ -352,6 +354,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             } else if (
               dataOnkey &&
               dataOnkey.value != undefined &&
+              dataOnkey.value != null &&
               dataOnkey.time == undefined
             ) {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
@@ -370,8 +373,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               dataOnkey.value == undefined &&
               dataOnkey.time != undefined
             ) {
-              value.controls[key].setValue(dataOnkey.time);
-            } else {
+              // value.controls[key].setValue(dataOnkey.time);
+            } else if (dataOnkey.value != null) {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
               console.log(
                 'Get hardware form disable here THIS IS THE VALUE NOW',
@@ -450,7 +453,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         } else if (socketData.inpr == 1) {
           this.commonService.setHardwareFormDisable(true);
           this.isHardwareFormDisable = true;
-          this.timeout = setTimeout(() => {
+          if (this.timeout1) clearTimeout(this.timeout1);
+          this.timeout1 = setTimeout(() => {
             if (this.fetchCalledFromThisInstance) {
               this.stopInprTimeout = true;
               this.isBodyLoading = false;
@@ -1068,7 +1072,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       if (inprStatus == 1) {
         this.commonService.setHardwareFormDisable(true);
         this.isHardwareFormDisable = true;
-        this.timeout = setTimeout(() => {
+        if (this.timeout2) clearTimeout(this.timeout2);
+        this.timeout2 = setTimeout(() => {
           if (this.fetchCalledFromThisInstance) {
             this.stopInprTimeout = true;
             this.isBodyLoading = false;
@@ -4215,9 +4220,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
     console.log(
       'Clear timeout calling ',
-      this.timeout,
+      // this.timeout,
       this.updateDataFromBackend,
     );
-    if (this.timeout) clearTimeout(this.timeout);
+    if (this.timeout1) clearTimeout(this.timeout1);
+    if (this.timeout2) clearTimeout(this.timeout2);
   }
 }

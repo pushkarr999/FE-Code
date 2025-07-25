@@ -198,6 +198,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           break; // Exit loop once found
         }
       }
+      // console.log('calculatingheight', id, widgetTypeKey);
       // console.log(
       //   'This is the key for this widgett:',
       //   widgetTypeKey,

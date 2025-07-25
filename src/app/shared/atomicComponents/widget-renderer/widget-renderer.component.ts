@@ -2834,6 +2834,32 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             this.isCard = true;
           }
         }
+        let fieldViews = this.commonService.getFieldViewsData();
+        makeGridsterPolicy(
+          this.element.header,
+          read.body.result.fields,
+          fieldViews,
+          this.widgetData,
+          0,
+          0,
+          0,
+          this.commonService,
+          null,
+          null,
+          null,
+          'widgetHeader',
+        );
+
+        makeGridsterPolicy(
+          this.element.body,
+          read.body.result.fields,
+          fieldViews,
+          this.widgetData,
+          0,
+          0,
+          0,
+          this.commonService,
+        );
         //Connect Socket
         // setTimeout(() => {
         this.processReadWidget(read, matchingWidget);

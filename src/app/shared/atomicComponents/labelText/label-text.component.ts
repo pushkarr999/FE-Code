@@ -92,11 +92,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
-          console.log(
-            '$tablecard affected changes in label text',
-            table,
-            structuredClone(table?.fValue?.[0]?.$affected?.[0]?.key),
-          );
+          // console.log('$tablecard affected changes in label text', table,structuredClone(table?.fValue?.[0]?.$affected?.[0]?.key))
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
               if (

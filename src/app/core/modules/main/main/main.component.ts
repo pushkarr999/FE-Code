@@ -31,7 +31,7 @@ import {
   REV_TYPE_ENUM,
   VIEW_URL_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { Subscription, filter, min } from 'rxjs';
+import { Subscription, debounce, debounceTime, filter, min } from 'rxjs';
 import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-org-modal/change-org-modal.component';
 import { Location } from '@angular/common';
 import { io } from 'socket.io-client';
@@ -167,7 +167,6 @@ export class MainComponent {
       });
 
     if (this.commonService.getLoginGetTokenCalled() == false) {
-      
       this.callGetToken();
     }
 
@@ -221,6 +220,7 @@ export class MainComponent {
 
     this.getCtaSubscription = this.commonService
       .getCtaListener()
+      // .pipe(debounceTime(300))
       .subscribe((element: FieldInterface) => {
         if (
           element.cta &&
@@ -537,6 +537,8 @@ export class MainComponent {
           this.commonService.setWholeUrl(this.router.url);
       },
     );
+
+    //calling gettoken on reload
 
     // if(!this.router.url.includes('/navbar?'))(was calling read two times for magic mode navbar, one already called in navbar-view.ts)
     this.getViewMap('');
@@ -987,7 +989,7 @@ export class MainComponent {
       window.location.hostname == 'localhost' ||
       window.location.hostname.includes('192.168.')
     ) {
-      socketUrl = 'https://uatapp.eazyiot.in/';
+      socketUrl = 'https://app.eazyiot.in/';
       // socketUrl = 'http://192.168.1.131:3009/';
       // socketUrl='https://app.eazyiot.in/';
     }
@@ -2399,6 +2401,12 @@ export class MainComponent {
           };
           this.commonService.setUserCredentials(data);
         }
+
+        // this.router
+        //   .navigateByUrl('/loader', { skipLocationChange: true })
+        //   .then(() => {
+        //     this.router.navigateByUrl('/main');
+        //   });
       },
       (error: any) => {
         // this.isLoading = false;

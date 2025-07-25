@@ -518,6 +518,7 @@ export const DETAIL_FIELDVIEW: any = {
         'font-family': 'Poppins',
         stroke: '#326EE9 !important',
         'margin-right': '1.5rem',
+        width: '96px !important',
       },
       isVisible: true,
     },
