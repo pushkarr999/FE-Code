@@ -261,7 +261,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   stopInprTimeout: boolean = false;
   fieldKeysArray: any;
   hardcodeAffectedSubscription!: Subscription;
-  timeout: any = null;
+  timeout1: any = null;
+  timeout2: any = null;
+
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
     const regex = /^[+-]?\d+$/;
@@ -352,6 +354,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             } else if (
               dataOnkey &&
               dataOnkey.value != undefined &&
+              dataOnkey.value != null &&
               dataOnkey.time == undefined
             ) {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
@@ -370,8 +373,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               dataOnkey.value == undefined &&
               dataOnkey.time != undefined
             ) {
-              value.controls[key].setValue(dataOnkey.time);
-            } else {
+              // value.controls[key].setValue(dataOnkey.time);
+            } else if (dataOnkey.value != null) {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
               console.log(
                 'Get hardware form disable here THIS IS THE VALUE NOW',
@@ -450,7 +453,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         } else if (socketData.inpr == 1) {
           this.commonService.setHardwareFormDisable(true);
           this.isHardwareFormDisable = true;
-          this.timeout = setTimeout(() => {
+          if (this.timeout1) clearTimeout(this.timeout1);
+          this.timeout1 = setTimeout(() => {
             if (this.fetchCalledFromThisInstance) {
               this.stopInprTimeout = true;
               this.isBodyLoading = false;
@@ -760,15 +764,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         filter((elementKey: GridTypeInterface) => {
           const preSelectedElement = this.commonService.getSelectedElementKey();
           const isMatchingKey =
-          elementKey.gridKey === this.gridKey ||
-          this.gridsterPolicy[preSelectedElement.key] !== undefined;
-          
+            elementKey.gridKey === this.gridKey ||
+            this.gridsterPolicy[preSelectedElement.key] !== undefined;
+
           return isMatchingKey; // Return true or false based on the condition
         })
       )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
-        console.log("elementkey in formbuilderr",elementKey,this.gridsterPolicy, this.gridsterPolicy[elementKey.key]!== undefined, elementKey.gridKey == this.gridKey,preSelectedElement.key !== elementKey.key )
+        console.log(
+          'elementkey in formbuilderr',
+          elementKey,
+          this.gridsterPolicy,
+          this.gridsterPolicy[elementKey.key] !== undefined,
+          elementKey.gridKey == this.gridKey,
+          preSelectedElement.key !== elementKey.key
+        );
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[1] &&
@@ -1061,7 +1072,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       if (inprStatus == 1) {
         this.commonService.setHardwareFormDisable(true);
         this.isHardwareFormDisable = true;
-        this.timeout = setTimeout(() => {
+        if (this.timeout2) clearTimeout(this.timeout2);
+        this.timeout2 = setTimeout(() => {
           if (this.fetchCalledFromThisInstance) {
             this.stopInprTimeout = true;
             this.isBodyLoading = false;
@@ -1681,7 +1693,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let formValue = this.commonService.getGlobalFormValue().oldValue;
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = formValue[this.element.key];
-        const returnValue = structuredClone(newValue)
+        const returnValue = structuredClone(newValue);
         // const returnValue = getPartialEditValue(newValue, oldValue);
         // console.log(
         //   'Setting global form value after updating form',
@@ -2781,13 +2793,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     console.log('selectItem', item, event);
     if (event != undefined) event.stopPropagation();
     if (this.magicModeEnabled && !this.inMagicModal) {
-      if (item !== undefined)
-        console.log('selectItemss', item);
-        this.commonService.setSelectedElement({
-          key: item,
-          grid: GRID_TYPES[1],
-          gridKey: this.gridKey,
-        });
+      if (item !== undefined) console.log('selectItemss', item);
+      this.commonService.setSelectedElement({
+        key: item,
+        grid: GRID_TYPES[1],
+        gridKey: this.gridKey,
+      });
     }
   }
 
@@ -3063,7 +3074,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         for (let field of data) {
           fields[field.key] = 1;
         }
-        let readData:any = {
+        let readData: any = {
           orgs_id: userCredentials.orgId,
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
@@ -3072,10 +3083,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           collection: this.collection,
         };
 
-        let resourceType:any = this.commonService.getResourceType();
-        if (resourceType && resourceType.length > 0 && this.collection == 'devices') {
+        let resourceType: any = this.commonService.getResourceType();
+        if (
+          resourceType &&
+          resourceType.length > 0 &&
+          this.collection == 'devices'
+        ) {
           console.log('resourceType in addExistingField', resourceType);
-          readData.typeId = resourceType
+          readData.typeId = resourceType;
         }
         this.formFieldChangeDueToDrop = true;
         //read api to insert in policy
@@ -3830,7 +3845,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.commonService.setHardwareFormDisable(false);
         }
-        
+
         // console.log('Error in updateAPI', error);
         this.isLoading = false;
         this.isSaveClicked = false;
@@ -4202,9 +4217,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
     console.log(
       'Clear timeout calling ',
-      this.timeout,
+      // this.timeout,
       this.updateDataFromBackend
     );
-    if (this.timeout) clearTimeout(this.timeout);
+    if (this.timeout1) clearTimeout(this.timeout1);
+    if (this.timeout2) clearTimeout(this.timeout2);
   }
 }
