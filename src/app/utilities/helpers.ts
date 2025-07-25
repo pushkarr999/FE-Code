@@ -1149,6 +1149,7 @@ export const makeHeaderPolicy = (
       console.log('key?.slice(0,-8)+', key?.slice(0, -8) + '');
       field = { ...field, ...fieldViews[key?.slice(0, -8) + ''] };
     }
+    // console.log("This is the key on formation of function", structuredClone(field))
 
     field.fValue = data[key + ''];
     console.log(
@@ -1465,13 +1466,24 @@ export const makeGridsterPolicy = (
         ) {
           evaluateEditCondtions(fields[fieldIndex], data, fields);
         } else {
-          if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable)
-            // console.log('onoedit',fields[fieldIndex])
+          if (
+            fields[fieldIndex] &&
+            fields[fieldIndex]?.edit &&
+            !fields[fieldIndex]?.edit?.isEditable
+          ) {
+            // console.log('onoedit',fields[fieldIndex],fields[fieldIndex].edit!.isEditable)
             fields[fieldIndex].disabled_tooltip = `This is non-editable`;
-          fields[fieldIndex].edit!.isEditable =
-            fields[fieldIndex].edit?.isEditable &&
-            fields[fieldIndex].access_control;
-          if (!fields[fieldIndex].access_control) {
+          }
+
+          if (
+            fields[fieldIndex] &&
+            fields[fieldIndex]?.edit &&
+            fields[fieldIndex]?.edit!.isEditable
+          )
+            fields[fieldIndex].edit!.isEditable =
+              fields[fieldIndex]?.edit?.isEditable &&
+              fields[fieldIndex]?.access_control;
+          if (!fields[fieldIndex]?.access_control) {
             fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
           }
 
@@ -1815,7 +1827,7 @@ export const makeGridsterPolicy = (
 
   for (let element in policy) {
     const field: any = policy[element];
-    console.log('This is the field in makeGridsterPolicyss', field, field.key);
+    // console.log('This is the field in makeGridsterPolicyss', field, field.key);
     if (
       field?.['1240']?.valRepresentation === 14 &&
       field?.childs &&
@@ -1829,7 +1841,6 @@ export const makeGridsterPolicy = (
         policy[element].childs as any,
       ).every((child: any) => child?.['1240']?.isVisible === false);
 
-      console.log('allchildsinvi', allChildsInvisible, field.key, field);
       if (allChildsInvisible) {
         field['1240'].isVisible = false;
       }

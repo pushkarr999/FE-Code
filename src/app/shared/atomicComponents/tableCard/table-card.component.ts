@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GridStackOptions } from 'gridstack';
-import { Subscription, filter } from 'rxjs';
+import { Subscription, filter, timer } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -30,6 +30,8 @@ import {
   AFFECTED_ACTION,
   CTA_ACCESS_ENUM,
   EMPTY_VALUES_PER_VALUETYPE,
+  FORM_INPR_FIELD_TIMEOUT,
+  FORM_READ_SOURCE,
   REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
   VAL_REPRESENTATION,
@@ -50,11 +52,21 @@ export class TableCardComponent {
   @Input() viewMapType!: string;
   isElementSelectedInMagicMode: boolean = false;
   tableCardLoading: boolean = false;
+  tableIconLoading: boolean = false;
   isMagicModeEnabled: boolean = false;
   viewMap!: any;
   viewMapId: string = '';
   limitFromViewMap: number = 15;
   resourcePerPage: number = 15;
+  hardwareTimeoutSubscription!: Subscription | null;
+  timeout1: any = null;
+  timeout2: any = null;
+  timeout3: any = null;
+  fetchCalledFromThisInstance: boolean = false;
+  isSaveClicked: boolean = false;
+  isFetchClicked: boolean = false;
+  stopInprTimeout: boolean = false;
+  updateDataFromBackend: any = {};
 
   socketData = true;
 
@@ -3153,7 +3165,7 @@ export class TableCardComponent {
         {
           action: [2, 0],
           dependentFields: ['00023082'],
-          expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+          expr: "function showBtn(data){     \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
         },
       ],
       edit: {
@@ -3568,10 +3580,13 @@ export class TableCardComponent {
 
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   hardwareFormDisableSubscription!: Subscription;
-  isHardwareFormDisable!: boolean;
+  isHardwareFormDisable: boolean = false;
   paginationFvalueSubscription!: Subscription;
   getTableCardValueChangesSubscription: Subscription;
   collection!: any;
+  socketDataSubscription!: Subscription;
+  FORM_READ_SOURCE = FORM_READ_SOURCE;
+  isFirstRead: boolean = false;
 
   constructor(
     private commonService: CommonService,
@@ -3586,6 +3601,7 @@ export class TableCardComponent {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
+        console.log('Affectee log triggered in tablecard', data);
         if (data && data.field && !this.isMagicModeEnabled) {
           applyAffectedv2(
             data,
@@ -3776,20 +3792,123 @@ export class TableCardComponent {
     this.selectedSubscription = this.commonService
       .getSelectedElement()
       .subscribe((elementKey: GridTypeInterface) => {
-        console.log('$tablecard This is a table card', elementKey);
+        // console.log(
+        //   '$tablecard This is a table card',
+        //   elementKey,
+        //   this.element._id
+        // );
 
         if (elementKey.key == this.element._id) {
           this.isElementSelectedInMagicMode =
             !this.isElementSelectedInMagicMode;
-        } else if (elementKey.key != 'addTab') {
+        } else {
           this.isElementSelectedInMagicMode = false;
         }
       });
+
+    this.socketDataSubscription = this.socketService
+      .getEmitDataListener()
+      .subscribe((socketData: any) => {
+        if (isNotPresent(socketData.data)) return;
+        let hasMatch = false;
+        console.log('Received data from sockett table ', socketData);
+        let receivedData = Object.keys(socketData.data);
+
+        if (receivedData.includes(this.element.key || '')) {
+          hasMatch = true;
+        }
+        // this.tableCardLoading = false;
+
+        // if (this.hardwareTimeoutSubscription) {
+
+        if (socketData.inpr == 0) {
+          console.log('Received data from sockett table inpr0', socketData);
+          if (
+            this.fetchCalledFromThisInstance &&
+            !this.stopInprTimeout &&
+            hasMatch
+          ) {
+            this.tableIconLoading = false;
+            this.clearTimeout();
+            this.commonService.setHardwareFormDisable(false);
+            this.stopInprTimeout = false;
+            this.isFirstRead = false;
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                title: 'Success',
+                message: this.isSaveClicked
+                  ? 'Configuration sync successfully'
+                  : 'Data fetched successfully',
+              },
+            });
+            this.fetchCalledFromThisInstance = false;
+          } else if (
+            !this.fetchCalledFromThisInstance &&
+            !this.stopInprTimeout &&
+            !hasMatch
+          ) {
+            this.commonService.setHardwareFormDisable(false);
+            this.stopInprTimeout = false;
+          }
+          //THIS CONDITION IS WEIRD
+          // else if (
+          //   this.fetchCalledFromThisInstance &&
+          //   !this.stopInprTimeout &&
+          //   !hasMatch
+          // ) {
+          //   this.commonService.setHardwareFormDisable(false);
+          //   this.stopInprTimeout = false;
+          //   this.snackBar.openFromComponent(ToasterComponent, {
+          //     duration: 5000,
+          //     horizontalPosition: 'start',
+          //     verticalPosition: 'bottom',
+          //     data: {
+          //       isError: true,
+          //       title: 'Error',
+          //       message: 'No Response received',
+          //     },
+          //   });
+          // }
+          // }
+        } else if (socketData.inpr == 1) {
+          // console.log('This is the inpr status received');
+          this.commonService.setHardwareFormDisable(true);
+          this.isHardwareFormDisable = true;
+          this.setTableIconDisabledState(true);
+          if (this.timeout1) clearTimeout(this.timeout1);
+
+          this.timeout1 = setTimeout(() => {
+            if (this.fetchCalledFromThisInstance) {
+              console.log('THIS IS THE TIMEOUT', this.timeout1);
+              this.stopInprTimeout = true;
+              this.tableIconLoading = false;
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: 'Error',
+                  message: 'No Response receiveddd',
+                },
+              });
+              this.commonService.setHardwareFormDisable(false);
+              this.fetchCalledFromThisInstance = false;
+            }
+          }, FORM_INPR_FIELD_TIMEOUT);
+        }
+      });
+
     this.hardwareFormDisableSubscription = this.commonService
       .getHardwareFormDisable()
       .subscribe((data) => {
         if (data != undefined) {
           this.isHardwareFormDisable = data;
+          this.setTableIconDisabledState(data);
           // this.runFetchAffectedLogic()
         }
       });
@@ -3826,9 +3945,82 @@ export class TableCardComponent {
     }
 
     this.checkAccess();
+
+    let inprStatus = this.commonService.getDbInprStatus();
+    if (inprStatus != null) {
+      if (inprStatus == 1) {
+        this.commonService.setHardwareFormDisable(true);
+        this.isHardwareFormDisable = true;
+        // console.log('This is the inpr status received');
+        this.setTableIconDisabledState(true);
+        if (this.timeout2) clearTimeout(this.timeout2);
+        this.timeout2 = setTimeout(() => {
+          if (this.fetchCalledFromThisInstance) {
+            this.stopInprTimeout = true;
+            this.tableIconLoading = false;
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: 'Error',
+                message: 'No Response receivedd',
+              },
+            });
+            this.commonService.setHardwareFormDisable(false);
+            this.fetchCalledFromThisInstance = false;
+          }
+        }, FORM_INPR_FIELD_TIMEOUT);
+      }
+    }
+    console.log('Init of table card component');
   }
   runFetchAffectedLogic() {
     throw new Error('Method not implemented.');
+  }
+
+  setTableIconDisabledState(state: boolean) {
+    console.log(
+      'Setting table icon disabled statee',
+      state,
+      this.toggleButtonElement,
+    );
+    if (!state && !this.tableIconLoading) {
+      this.paginatorElement.edit.isEditable = !state;
+      this.paginatorElement['1240'].edit.isEditable = !state;
+      this.fetchDataButton.edit.isEditable = !state;
+      this.fetchDataButton['1240'].edit.isEditable = !state;
+      this.toggleButtonElement.edit.isEditable = !state;
+      this.toggleButtonElement['1240'].edit.isEditable = !state;
+      this.saveButtonElement.edit.isEditable =
+        !state &&
+        this.toggleButtonElement.fValue &&
+        this.toggleButtonElement.edit.isEditable;
+      this.saveButtonElement['1240'].edit.isEditable =
+        !state &&
+        this.toggleButtonElement.fValue &&
+        this.toggleButtonElement.edit.isEditable;
+      this.kebabMenuElement.edit.isEditable = !state;
+      this.kebabMenuElement['1240'].edit.isEditable = !state;
+    } else if (state) {
+      this.paginatorElement.edit.isEditable = !state;
+      this.paginatorElement['1240'].edit.isEditable = !state;
+      this.fetchDataButton.edit.isEditable = !state;
+      this.fetchDataButton['1240'].edit.isEditable = !state;
+      this.toggleButtonElement.edit.isEditable = !state;
+      this.toggleButtonElement['1240'].edit.isEditable = !state;
+      this.saveButtonElement.edit.isEditable =
+        !state &&
+        this.toggleButtonElement.fValue &&
+        this.toggleButtonElement.edit.isEditable;
+      this.saveButtonElement['1240'].edit.isEditable =
+        !state &&
+        this.toggleButtonElement.fValue &&
+        this.toggleButtonElement.edit.isEditable;
+      this.kebabMenuElement.edit.isEditable = !state;
+      this.kebabMenuElement['1240'].edit.isEditable = !state;
+    }
   }
   checkAccess() {
     // this.fetchDataButton.
@@ -3889,6 +4081,7 @@ export class TableCardComponent {
       this.originalFValue = structuredClone(this.element.fValue);
 
       if (this.checkIfhasRelationSourceAccess()) {
+        this.isFirstRead = true;
         this.callReadApi();
       }
     }
@@ -3932,6 +4125,11 @@ export class TableCardComponent {
     this.commonService.setAooFvalue([]);
     if (this.paginationFvalueSubscription)
       this.paginationFvalueSubscription.unsubscribe();
+    if (this.socketDataSubscription) this.socketDataSubscription.unsubscribe();
+    if (this.hardwareFormDisableSubscription)
+      this.hardwareFormDisableSubscription.unsubscribe();
+
+    this.clearTimeout();
   }
 
   callReadApi() {
@@ -4059,6 +4257,19 @@ export class TableCardComponent {
           limit,
           sort,
         };
+        if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
+          this.isHardwareFormDisable = true;
+          // this.tableCardLoading = true;
+          // this.tableIconLoading=true
+          // console.log('This is the inpr status received');
+          this.setTableIconDisabledState(true);
+        } else if (
+          this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
+          !this.element.readSource
+        ) {
+          console.log('HEREEEEE true');
+          this.tableCardLoading = true;
+        }
         this.getViewData(
           query,
           projection,
@@ -4183,22 +4394,26 @@ export class TableCardComponent {
           this.element.fValue = [];
         }
 
+        const fValue = Array.isArray(this.element?.fValue)
+          ? this.element.fValue
+          : [];
+
         if (newFieldFormat[tableKey.key]['query'] == '') {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.localKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.localKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and ${
             this.element.relation?.localKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         }
@@ -4209,22 +4424,27 @@ export class TableCardComponent {
           this.element.fValue = [];
         }
 
+        const fValue = Array.isArray(this.element?.fValue)
+          ? this.element.fValue
+          : [];
+
         if (newFieldFormat[tableKey.key]['query'] == '') {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.queryKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
+          // if()x`
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.queryKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue?.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and ${
             this.element.relation?.queryKey
-          } [${this.element.fValue.map((item: any) => {
+          } [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         }
@@ -4235,30 +4455,28 @@ export class TableCardComponent {
           this.element.fValue = [];
         }
 
+        const fValue = Array.isArray(this.element?.fValue)
+          ? this.element.fValue
+          : [];
+
         if (newFieldFormat[tableKey.key]['query'] == '') {
           newFieldFormat[tableKey.key]['query'] = `_id eq '${
             this.resourceId
-          }' and ${this.element.key}.idx in [${this.element.fValue.map(
-            (item: any) => {
-              return `${item.idx}`;
-            },
-          )}]`;
+          }' and ${this.element.key}.idx in [${fValue.map((item: any) => {
+            return `${item.idx}`;
+          })}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
           newFieldFormat[tableKey.key]['query'] = `_id eq '${
             this.resourceId
-          }' and ${this.element.key}.idx in [${this.element.fValue.map(
-            (item: any) => {
-              return `${item.idx}`;
-            },
-          )}]`;
+          }' and ${this.element.key}.idx in [${fValue.map((item: any) => {
+            return `${item.idx}`;
+          })}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and _id eq '${
             this.resourceId
-          }' and ${this.element.key}.idx in [${this.element.fValue.map(
-            (item: any) => {
-              return `${item.idx}`;
-            },
-          )}]`;
+          }' and ${this.element.key}.idx in [${fValue.map((item: any) => {
+            return `${item.idx}`;
+          })}]`;
         }
       }
     });
@@ -4327,6 +4545,12 @@ export class TableCardComponent {
     this.tableCardLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
+        // this.isFirstRead = false;
+        if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
+          this.startTimer('fetch');
+          this.fetchCalledFromThisInstance = true;
+        }
+        this.updateDataFromBackend = result.result.data;
         for (let field of result.result.fields) {
           if (field.key.includes('textTitle')) {
             //Setting the name of field
@@ -4334,6 +4558,7 @@ export class TableCardComponent {
           }
         }
 
+        // console.log('This is the result of read API', result);
         //THIS IS JUST FOR ORGS AOO - TEMPORRARY
         let count = 0;
         if (result?.result?.data?.orgs) {
@@ -4486,8 +4711,10 @@ export class TableCardComponent {
 
         addAffectee(this.commonService, this.gridstackPolicy);
         this.applyAffecteeInTable();
-
+        // console.log('HEREEEEEEEE');
+        // if (this.element.readSource == FORM_READ_SOURCE['HARDWARE']) {
         this.tableCardLoading = false;
+        // }
 
         //this logic sets readVisulization as default valRepresentation on load
         let bodyKeys = Object.keys(this.gridstackPolicy['body']);
@@ -4564,7 +4791,7 @@ export class TableCardComponent {
 
       for (let pol in this.gridstackPolicy['body'][table].childs) {
         const perPol = this.gridstackPolicy['body'][table].childs[pol];
-        // console.log('$tablecard perPOl ', perPol);
+
         if (
           (!!perPol.affectee && perPol.affectee.length != 0) ||
           (!!perPol['1240'] &&
@@ -4572,66 +4799,57 @@ export class TableCardComponent {
             perPol['1240'].affectee.length != 0)
         ) {
           const affectee = perPol.affectee;
-          // console.log(
-          //   '$tablecard Per pol affectee is here $tablecard',
-          //   affectee
-          // );
+
           for (let aff of affectee) {
             if (
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onLoad'])
             ) {
-              // console.log(
-              //   'Logging the state of componentPolicy',
-              //   this.gridstackPolicy
-              // );
-              const tableField = structuredClone(
-                findObjectByKey(
-                  this.gridstackPolicy['body'],
-                  this.tableKeys[0].key,
-                ),
+              const tableField = findObjectByKey(
+                this.gridstackPolicy['body'],
+                this.tableKeys[0].key,
               );
-              tableField['1240']?.fValue?.find((rowValue: any) => {
-                // commonService.setApplyAffectee(aff);
-                if (this.gridstackPolicy != null && aff) {
-                  // setTimeout(() => {
-                  rowValue = applyAffectedv2(
-                    { field: aff },
-                    this.gridstackPolicy,
-                    this.commonService,
-                    false,
-                    true,
-                    rowValue,
-                  );
-                  tableField.fValue = tableField.fValue?.map((row: any) => {
-                    if (
-                      (row.idx !== undefined &&
-                        rowValue.idx !== undefined &&
-                        row.idx === rowValue.idx) ||
-                      (row.idx === undefined &&
-                        rowValue.idx === undefined &&
-                        row._id === rowValue._id)
-                    ) {
-                      row = rowValue;
-                    }
-                    return row;
-                  });
-                  // console.log('$tablecard $rowID ', tableField._id, rowValue);
 
-                  this.commonService.setTableCardAffectedChanges(
-                    structuredClone(tableField),
-                  );
-                  // }, 5000);
-                }
-              });
-              // if (!!genericPolicy) {
-              //   applyAffectedv2({ field: aff }, genericPolicy);
-              // }
+              console.log(structuredClone(this.gridstackPolicy), 'before pol');
+
+              // Loop over each row in fValue
+              tableField['1240']?.fValue?.forEach(
+                (rowValue: any, idx: number) => {
+                  let updatedRow = rowValue;
+
+                  // Apply all affectees sequentially for the same row
+                  for (let affInner of affectee) {
+                    if (this.gridstackPolicy != null && aff) {
+                      updatedRow = applyAffectedv2(
+                        { field: aff },
+                        this.gridstackPolicy,
+                        this.commonService,
+                        false,
+                        true,
+                        updatedRow,
+                      );
+                    }
+                  }
+
+                  // Update the row after all affectees have been applied
+                  tableField.fValue[idx] = updatedRow;
+                },
+              );
+
+              console.log(
+                '$tablecard updated tableField',
+                structuredClone(this.gridstackPolicy),
+                tableField,
+              );
+
+              this.commonService.setTableCardAffectedChanges(tableField);
             }
           }
         }
       }
     }
+
+    this.setTableIconDisabledState(this.isHardwareFormDisable);
   }
   //calls cta function
   ctaFunctionCaller(element: FieldInterface) {
@@ -4883,6 +5101,11 @@ export class TableCardComponent {
         this.gridstackPolicy['header']['00000003']['1240'].childs[key] =
           kebabChildMap[key];
       });
+      console.log(
+        'These are the elements for headers',
+        structuredClone(this.deleteRowsElement),
+        structuredClone(this.kebabMenuElement),
+      );
     }
     if (this.viewMap?.view?.header) {
       this.viewMap.view.header = this.gridstackPolicy['header'];
@@ -5055,6 +5278,12 @@ export class TableCardComponent {
           if (Object.keys(editModeToggleObject).length > 0) {
             this.editModeToggle(editModeToggleObject);
           }
+
+          console.log(
+            'Array of object fields is here ',
+            this.gridstackPolicy,
+            this.fields,
+          );
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -5869,7 +6098,7 @@ export class TableCardComponent {
         name: '',
         key: '',
         valueType: 3,
-        realTimeUpdate: false,
+        realTimeUpdate: true,
         'dbConfig.source': 'devices',
         'dbConfig.primaryKey': '_id',
         fType: 3,
@@ -5944,7 +6173,7 @@ export class TableCardComponent {
       }
     });
     this.gridstackPolicy['body'][tableField._id]['1240']['fValue'] =
-      this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
+      this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].slice(
         0,
         this.resourcePerPage,
       );
@@ -7252,6 +7481,11 @@ export class TableCardComponent {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
+                  console.log(
+                    '$tablecard in validation of boolean',
+                    typeof inputValue,
+                    inputValue,
+                  );
                   if (
                     inputValue.toLowerCase() !== 'true' &&
                     inputValue.toLowerCase() !== 'false'
@@ -7313,6 +7547,82 @@ export class TableCardComponent {
     }
   }
 
+  startTimer(type: string) {
+    this.clearTimeout();
+    this.hardwareTimeoutSubscription = timer(FORM_INPR_FIELD_TIMEOUT).subscribe(
+      () => {
+        console.log('Setting loader as false');
+
+        if (type === 'save') {
+          this.tableIconLoading = false;
+        } else {
+          this.tableCardLoading = false;
+          // console.log('HEREEEEEEEE');
+        }
+        console.log('$socket fetched error', this.gridstackPolicy);
+        this.commonService.setHardwareFormDisable(false);
+        if (!this.stopInprTimeout && this.fetchCalledFromThisInstance) {
+          this.fetchCalledFromThisInstance = false;
+
+          let keys = Object.keys(this.gridstackPolicy['body']);
+          if (keys.length > 0) {
+            let value = this.gridstackPolicy['body'][keys[0]].fValue;
+            let resultData =
+              this.updateDataFromBackend[
+                this.gridstackPolicy['body'][keys[0]].key
+              ];
+
+            // Convert array to map using idx as key
+            const map: { [key: number]: any } = resultData.reduce(
+              (acc: any, item: any) => {
+                acc[item.idx] = item; // Using idx as the key
+                return acc;
+              },
+              {},
+            );
+
+            value.forEach((val: any) => {
+              if (map[val.idx]) {
+                let valueKeys = Object.keys(map[val.idx]);
+                valueKeys.forEach((key: string) => {
+                  if (val[key] != undefined) {
+                    val[key] = map[val.idx][key];
+                  }
+                });
+              }
+            });
+
+            this.tablefValue = structuredClone(value);
+          }
+          if (!this.isFirstRead) {
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: 'Error',
+                message: 'No Response received.',
+              },
+            });
+          } else if (this.isFirstRead) {
+            this.isFirstRead = false;
+          }
+        }
+      },
+    );
+  }
+
+  clearTimeout() {
+    if (this.hardwareTimeoutSubscription) {
+      this.hardwareTimeoutSubscription.unsubscribe();
+      this.hardwareTimeoutSubscription = null;
+    }
+    console.log('Clear timeout calling ');
+    if (this.timeout1) clearTimeout(this.timeout1);
+    if (this.timeout2) clearTimeout(this.timeout2);
+  }
+
   //calls update API given fValue
   callUpdateAPI(fValue: any) {
     const userCredentials = this.commonService.getUserCredentials();
@@ -7361,54 +7671,100 @@ export class TableCardComponent {
         data['typeId'] = resourceType;
       }
     }
-    this.tableCardLoading = true;
+    if (
+      this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
+      !this.element.readSource
+    )
+      this.tableCardLoading = true;
+    this.isSaveClicked = true;
+    this.isFetchClicked = false;
+
+    if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
+      this.tableIconLoading = true;
+      this.isHardwareFormDisable = true;
+      // console.log('This is the inpr status received');
+      this.setTableIconDisabledState(true);
+    }
+
     this.backendService.updateAPI(data).subscribe(
       (result) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           let keys = Object.keys(this.gridstackPolicy['body']);
-
-          //re-assign values to tables
-          if (keys.length > 0) {
-            let value = this.gridstackPolicy['body'][keys[0]].fValue;
-            let resultData =
-              result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
-
-            // Convert array to map using idx as key
-            const map: { [key: number]: any } = resultData.reduce(
-              (acc: any, item: any) => {
-                acc[item.idx] = item; // Using idx as the key
-                return acc;
-              },
-              {},
-            );
-
-            value.forEach((val: any) => {
-              if (map[val.idx]) {
-                let valueKeys = Object.keys(map[val.idx]);
-                valueKeys.forEach((key: string) => {
-                  if (val[key] != undefined) {
-                    val[key] = map[val.idx][key];
-                  }
-                });
-              }
-            });
-
-            this.tablefValue = structuredClone(value);
+          if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
+            this.startTimer('save');
+            this.fetchCalledFromThisInstance = true;
           }
+          this.updateDataFromBackend = result.data[0].data;
+          if (
+            this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
+            !this.element.readSource
+          ) {
+            //re-assign values to tables
+            if (keys.length > 0) {
+              let value = this.gridstackPolicy['body'][keys[0]].fValue;
+              let resultData =
+                result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
 
-          this.tableCardLoading = false;
+              // Convert array to map using idx as key
+              const map: { [key: number]: any } = resultData.reduce(
+                (acc: any, item: any) => {
+                  acc[item.idx] = item; // Using idx as the key
+                  return acc;
+                },
+                {},
+              );
 
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Update',
-            ),
-          );
+              value.forEach((val: any) => {
+                if (map[val.idx]) {
+                  let valueKeys = Object.keys(map[val.idx]);
+                  valueKeys.forEach((key: string) => {
+                    if (val[key] != undefined) {
+                      val[key] = map[val.idx][key];
+                    }
+                  });
+                }
+              });
+
+              this.tablefValue = structuredClone(value);
+            }
+          }
+          if (
+            this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
+            !this.element.readSource
+          ) {
+            console.log('Setting loader as false');
+            // console.log('HEREEEEEEEE');
+            this.tableCardLoading = false;
+            this.tableIconLoading = false;
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Update',
+              ),
+            );
+          }
+          // this.tableCardLoading = false;
+
+          // this.snackBar.openFromComponent(
+          //   ToasterComponent,
+          //   showAPIStatus(
+          //     result.data || [{ isSuccess: true }],
+          //     result.message,
+          //     'Update'
+          //   )
+          // );
         } else {
+          // console.log('HEREEEEEEEE');
           this.tableCardLoading = false;
+          this.tableIconLoading = false;
+          this.isSaveClicked = false;
+          this.isHardwareFormDisable = false;
+          this.setTableIconDisabledState(false);
+          this.isFetchClicked = false;
+
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -7419,7 +7775,14 @@ export class TableCardComponent {
         }
       },
       (error: any) => {
+        // console.log('HEREEEEEEEE');
+        // console.log('This is the inpr status received');
+        this.isSaveClicked = false;
+        this.isHardwareFormDisable = false;
+        this.isFetchClicked = false;
         this.tableCardLoading = false;
+        this.tableIconLoading = false;
+        this.setTableIconDisabledState(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message),

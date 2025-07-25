@@ -907,6 +907,7 @@ export class MagicSeeMoreComponent {
   getFields() {
     this.isLoading = true;
     const userCredentials = this.commonService.getUserCredentials();
+    console.log('getExistingFields ', this.data.element);
     const dbConfigExpr =
       this.data &&
       this.data.element &&

@@ -114,9 +114,11 @@
     <div
       class="icon-field-overlay"
       [customToolTip]="
-        element?.edit?.isEditable
+        magicModeEnabled
           ? ''
-          : (element.disabled_tooltip ?? 'This is non-editable')
+          : element?.edit?.isEditable
+            ? ''
+            : (element.disabled_tooltip ?? 'This is non-editable')
       "
       [ngClass]="{
         disabled:

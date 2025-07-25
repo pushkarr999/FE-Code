@@ -2990,12 +2990,14 @@ export class ContainerComponent {
   selectItem(item: any, event: any): void {
     event.stopPropagation();
     if (this.magicModeEnabled && !this.inMagicModal) {
-      if (item !== undefined)
+      if (item !== undefined) {
+        console.log('Selecting item from container now', item);
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[4],
           gridKey: this.gridKey,
         });
+      }
     }
   }
   //tooltip for developer mode

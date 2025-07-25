@@ -992,23 +992,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           }
         });
 
-        // makeGridsterPolicy(
-        //   this.dashBoardViewMap.view.header,
-        //   dashboardsFields,
-        //   fieldViews,
-        //   data,
-        //   0,
-        //   0,
-        //   0,
-        //   this.commonService
-        // );
         Object.keys(this.dashBoardViewMap.view.header).forEach((headerKey) => {
-          console.log(
-            'Graphical component.ts dashboardViewMap ',
-            this.dashBoardViewMap.view.header,
-            ' headerKey ',
-            this.dashBoardViewMap.view.header[headerKey],
-          );
           if (this.dashBoardViewMap.view.header[headerKey].key === 'name') {
             this.nameField = this.dashBoardViewMap.view.header[headerKey];
             if (this.nameField != null && !this.isMagicModeEnabled) {
@@ -1045,12 +1029,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
         //construct viewMap of widgets according to data
         viewMapIds.forEach((widgetCardId: any, index: number) => {
-          let widgetCardField = this.widgetCardFields.filter(
-            (obj: any) => obj._id == widgetCardId,
-          )[0];
+          const widgetCardField = this.widgetCardFields.find(
+            (obj: any) => obj._id === widgetCardId,
+          );
+          if (!widgetCardField) return; // Skip if not found
           let widgetCardWidgetId = widgetCardField.value;
-
-          let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
           let widgetData = data[this.canvasKeys[0]].filter(
             (obj: any) => obj._id == widgetCardWidgetId,
           )[0];
@@ -1060,38 +1043,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             ...widgetData,
             fieldViews: fieldViews,
           };
-          console.log(
-            'widgetDatawidgetData ',
-            this.widgetDataPerId[widgetCardId],
-          );
-          this.commonService.setWidgetInformation(this.widgetDataPerId);
-
-          makeGridsterPolicy(
-            widgetCardViewMap.view.header,
-            structuredClone(widgetInsideFields),
-            structuredClone(fieldViews),
-            widgetData,
-            0,
-            0,
-            0,
-            this.commonService,
-            null,
-            null,
-            null,
-            'widgetHeader',
-          );
-
-          makeGridsterPolicy(
-            widgetCardViewMap.view.body,
-            widgetInsideFields,
-            fieldViews,
-            widgetData,
-            0,
-            0,
-            0,
-            this.commonService,
-          );
         });
+        this.commonService.setWidgetInformation(this.widgetDataPerId);
+        this.commonService.setFieldviewsData(structuredClone(fieldViews));
 
         if (!this.headerLoadedOnce) {
           makeHeaderPolicy(

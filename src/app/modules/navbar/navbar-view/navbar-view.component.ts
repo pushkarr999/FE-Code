@@ -238,6 +238,16 @@ export class NavbarViewComponent {
             0,
             this.commonService,
           );
+          // console.log('setting navbar policy createnav');
+          this.commonService.setNavbarPolicy(this.navbarPolicy);
+          // his.gridsterPolicy['body'],
+          //     this.fields,
+          //     this.fieldViews,
+          //     this.data,
+          //     0,
+          //     0,
+          //     0,
+          //     this.commonService
         }
 
         if (element.type == 'interchange') {

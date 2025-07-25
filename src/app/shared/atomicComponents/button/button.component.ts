@@ -9,7 +9,9 @@ import {
   ElementRef,
   SimpleChanges,
   OnDestroy,
+  forwardRef,
 } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
@@ -28,8 +30,15 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   selector: 'app-button',
   templateUrl: './button.component.html',
   styleUrls: ['./button.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => ButtonComponent),
+      multi: true,
+    },
+  ],
 })
-export class ButtonComponent implements OnDestroy {
+export class ButtonComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() insideAccordion: boolean = false;
   @Input() insideForm: boolean = false;
@@ -64,6 +73,32 @@ export class ButtonComponent implements OnDestroy {
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
   ) {}
+
+  private internalValue: any;
+  private onChange = (value: any) => {};
+  private onTouched = () => {};
+
+  writeValue(value: any): void {
+    this.internalValue = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  // You must call this when value changes from the template
+  onInputChange(value: any): void {
+    this.internalValue = value;
+    this.onChange(value);
+    this.onTouched();
+  }
+  // setDisabledState?(isDisabled: boolean): void {
+  //   throw new Error('Method not implemented.');
+  // }
 
   ngOnInit() {
     this.elementType = this.element?.['1240']?.elementType || -1;

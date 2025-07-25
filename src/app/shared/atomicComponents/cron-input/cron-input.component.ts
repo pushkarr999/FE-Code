@@ -479,6 +479,16 @@ export class CronInputComponent implements OnInit {
       return `Every last day of the month ${formatTime(hour, min)}`;
     }
 
+    if (
+      !isNaN(parseInt(min, 10)) &&
+      !isNaN(parseInt(hour, 10)) &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every day at ${formatTime(hour, min)}`;
+    }
+
     return `Unrecognized cron expression`;
   }
 

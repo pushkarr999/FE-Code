@@ -71,6 +71,7 @@ export class CommonService {
   refreshToken!: string;
   workflowToken!: string;
   authDetail!: any;
+  fieldViews!: any;
   orgList!: any[];
   loginToken!: string;
   loginTokenType!: string;
@@ -237,6 +238,8 @@ export class CommonService {
   isDetailViewModal!: boolean;
   dbInprStatus!: any;
 
+  loginGetTokenCalled: boolean = false;
+
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
       data: data,
@@ -277,6 +280,12 @@ export class CommonService {
   }
   getEditModeToggle() {
     return this.editModeToggle;
+  }
+  setFieldviewsData(fieldViews: any) {
+    this.fieldViews = fieldViews;
+  }
+  getFieldViewsData() {
+    return this.fieldViews;
   }
   setUpdateModalData(data: any) {
     this.modalUpdateData = data;
@@ -1355,6 +1364,8 @@ export class CommonService {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
     // }
+
+    console.log('settingbreadcrumb', breadcrumb, poppedItemArr);
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
     if (poppedItemArr) this.poppedItem = poppedItemArr;
@@ -1365,6 +1376,7 @@ export class CommonService {
     }
     // this.wholeBreadcrumb = [...this.wholeBreadcrumb, ...this.breadcrumb, ...this.poppedItem]
     for (let breadc of breadcrumb) {
+      // console.log('breadc', breadc,this.wholeBreadcrumb);
       const isExists = this.wholeBreadcrumb.find(
         (wBreadC) =>
           wBreadC.url === breadc.url &&
@@ -1630,6 +1642,8 @@ export class CommonService {
     return this.tableCardValueChanges.asObservable();
   }
   setTableCardAffectedChanges(row: any) {
+    // console.log('setTableCardAffectedChangescom',row, row?.fValue[0]?.$affected[0]?.key);
+    // this.tableCardAffectedChanges.next(row);
     this.tableCardAffectedChanges.next(row);
   }
 
@@ -1780,12 +1794,22 @@ export class CommonService {
     this.collectionIdsNotFound.add(id);
   }
 
-  removeNotFoundId(id: string) {
-    console.log('removeNotFoundId', id);
-    this.collectionIdsNotFound.delete(id);
+  clearNotFoundId() {
+    console.log('removeNotFoundId');
+    this.collectionIdsNotFound.clear();
   }
 
   getNotFoundIds() {
     return this.collectionIdsNotFound;
+  }
+
+  //to avoid 2 calls of getToken() on main login
+  setLoginGetTokenCalled(value: boolean) {
+    // console.log('calling get token from asd',value)
+    this.loginGetTokenCalled = value;
+  }
+
+  getLoginGetTokenCalled() {
+    return this.loginGetTokenCalled;
   }
 }

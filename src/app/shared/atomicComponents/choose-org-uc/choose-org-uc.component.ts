@@ -27,6 +27,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
   @Input() dialogRef!: any;
   @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
   // @Output() loader: EventEmitter<boolean> = new EventEmitter<boolean>();
+  orgId: string = '';
   orgList: Array<any> = [];
   filteredOrgList: Array<any> = [];
   searchOrgElement = {
@@ -73,9 +74,10 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       });
     }
 
+    const userCredentials = this.commonService.getUserCredentials();
+    this.orgId = userCredentials?.orgId || '';
     let orgs = this.commonService.getOrgList();
     if (this.isChangeOrgModal) {
-      const userCredentials = this.commonService.getUserCredentials();
       const data = {
         roles_id: userCredentials.roleId,
         users_id: userCredentials.userId,
@@ -188,6 +190,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           .forEach((el) => (el as HTMLElement).remove());
       });
     } else {
+      this.commonService.clearNotFoundId();
       this.getToken(token, type, org.orgs_id);
     }
   }

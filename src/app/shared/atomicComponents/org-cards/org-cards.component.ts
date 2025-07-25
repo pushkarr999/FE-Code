@@ -7,6 +7,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class OrgCardsComponent {
   @Input() elementList: any[] = [];
+  @Input() orgId!: string;
   @Output() emitClick: EventEmitter<any> = new EventEmitter<any>();
   iconBackgroundColorList: string[] = [
     '#FDE5E5',

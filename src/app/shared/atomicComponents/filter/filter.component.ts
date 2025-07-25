@@ -1315,9 +1315,9 @@ export class FilterComponent {
                 footer[button].key,
               );
               if (
-                footer[button].key == 'saveCurrentFilter' ||
-                footer[button].key == 'clearFilter' ||
-                footer[button].key == 'applyFilter'
+                footer[button].key.includes('saveCurrentFilter') ||
+                footer[button].key.includes('clearFilter') ||
+                footer[button].key.includes('applyFilter')
               ) {
                 footer[button].edit.isEditable = false;
               }

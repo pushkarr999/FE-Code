@@ -212,7 +212,7 @@ export class DropdownComponent
     ) {
       //stores the fValue
       if (
-        this.element.fValue.length > 0 &&
+        this.element?.fValue?.length > 0 &&
         typeof this.element.fValue[0] == 'object'
       ) {
         this.idFvalue = structuredClone(this.element.fValue).map(

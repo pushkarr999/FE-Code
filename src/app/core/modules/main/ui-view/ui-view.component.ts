@@ -66,13 +66,7 @@ export class UiViewComponent implements OnChanges {
 
     policyKeys.forEach((fieldId: string) => {
       let field: FieldInterface = this.gridsterPolicy[fieldId];
-      console.log(
-        '$UIVIEWCOMPONENT ',
-        field.key,
-        field,
-        collectionName,
-        fieldId,
-      );
+      console.log('$UIVIEWCOMPONENT ', field.key);
       if (field.key == 'textTitle' || field.key == 'name') {
         field.name = collectionName;
         field['1240'].name = collectionName;

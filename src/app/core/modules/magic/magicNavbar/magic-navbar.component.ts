@@ -3351,7 +3351,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.commonService.setMagicModeLoaderListener(false);
 
     this.toggleDisabledTabs(false);
-    this.selectTab(3, false);
+    this.selectTab(2, false);
   }
 
   getFirstModel(navBarBody: { [key: string]: FieldInterface }) {

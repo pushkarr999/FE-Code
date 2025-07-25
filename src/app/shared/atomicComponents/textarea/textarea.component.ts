@@ -317,7 +317,15 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     if (dom === '28-31' && month === '*' && dow === '*') {
       return `Every last day of the month ${formatTime(hour, min)}`;
     }
-
+    if (
+      !isNaN(parseInt(min, 10)) &&
+      !isNaN(parseInt(hour, 10)) &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every day at ${formatTime(hour, min)}`;
+    }
     return `Unrecognized cron expression`;
   }
   getOrdinal(n: string | number): string {

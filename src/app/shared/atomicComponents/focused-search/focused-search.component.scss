@@ -194,7 +194,7 @@
   background-color: var(--atomic-component-menu-background) !important;
   width: 98% !important;
   margin-left: 6px;
-  padding: 0 4px;
+  padding: 0 4px !important;
 }
 ::ng-deep .matFormClass .mat-mdc-form-field-focus-overlay {
   background-color: white !important;

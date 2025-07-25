@@ -11,6 +11,7 @@
     border-radius: 4px;
     display: flex;
     cursor: pointer;
+    text-align: center;
 
     .icon {
       width: 5rem;
@@ -27,5 +28,13 @@
       font-size: var(--H3);
       font-weight: 500;
     }
+  }
+  .authCardSelected {
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    margin-top: -1px;
+  }
+  .authCards:hover:not(.authCardSelected) {
+    background-color: #fafafa;
   }
 }

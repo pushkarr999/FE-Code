@@ -8,6 +8,7 @@ import {
   OnInit,
   SimpleChanges,
   ViewChild,
+  forwardRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -29,6 +30,13 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
   selector: 'app-readable-date-time',
   templateUrl: './readable-date-time.component.html',
   styleUrls: ['./readable-date-time.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => ReadableDateTimeComponent),
+      multi: true,
+    },
+  ],
 })
 export class ReadableDateTimeComponent
   implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor, OnDestroy

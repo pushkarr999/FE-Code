@@ -592,8 +592,9 @@ export class ListViewComponent implements OnInit {
 
     this.ctaSubscription = this.commonService
       .getCtaListener()
-      .pipe(debounceTime(300))
+      // .pipe(debounceTime(100)) //!WHY DO WE HAVE THIS DEBOUNCE? IT MESSES UP THE ADDRESOURCEMODAL OPENING TIME
       .subscribe((element: FieldInterface) => {
+        // console.log('list view loading, cta called');
         if (element.cta) {
           if (element.cta['click']?.type == 0) {
             this.ctaFunctionCaller(element);
@@ -879,7 +880,7 @@ export class ListViewComponent implements OnInit {
         }
       },
       (error) => {
-        console.log('!! error from read');
+        console.log('!! error from read', error, data);
         this.isListViewLoading = false;
         this.tableLoading = false;
         clearTimeout(this.timeoutId);
