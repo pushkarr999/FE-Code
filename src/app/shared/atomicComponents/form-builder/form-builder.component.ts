@@ -4132,7 +4132,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   this.updateDataFromBackend[field.key + ''];
               }
               
-              let value = addUnitsAndReturnValue(field);
+              let value = addUnitsAndReturnValue(structuredClone(field));
               if (
                 this.updateDataFromBackend[field.key + ''] != null &&
                 value != this.updateDataFromBackend[field.key + ''] &&
@@ -4148,12 +4148,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.element.key + '',
             this.updateDataFromBackend,
           );
-          // this.fieldsFormArray.value.forEach((field:any)=>{
-          //   const key=Object.keys(field);
-          //   field = {
-          //     [key[0]]: this.updateDataFromBackend[key[0]]
-          //   };
-          // })
+          
           this.fieldsFormArray.controls.forEach((value: any, index: number) => {
             const key = Object.keys(value.controls)[0];
             console.log('updateDataFromBackend ', key,updatedUnits);
