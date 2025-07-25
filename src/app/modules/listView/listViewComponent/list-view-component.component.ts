@@ -120,6 +120,7 @@ export class ListViewComponent implements OnInit {
   groupResourceCount: any;
   tableLoading = false;
   applyAffecteeSubscription!: Subscription;
+  tableCardValueChangesSubscription!:Subscription;
   selectedNavbarField: any;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   isNavigateData = false;
@@ -226,7 +227,7 @@ export class ListViewComponent implements OnInit {
       this.location.path(),
     );
 
-    this.commonService.getTableCardValueChanges().subscribe((row: any) => {
+    this.tableCardValueChangesSubscription = this.commonService.getTableCardValueChanges().subscribe((row: any) => {
       console.log('$socket receiveed in list');
       this.applyAffecteeInTable();
     });
@@ -655,6 +656,9 @@ export class ListViewComponent implements OnInit {
       gridKey: '',
     });
 
+    if(this.tableCardValueChangesSubscription){
+      this.tableCardValueChangesSubscription.unsubscribe();
+    }
     this.updateDataInPolicySubscription &&
       this.updateDataInPolicySubscription.unsubscribe();
     this.activatedRouteSubscription &&

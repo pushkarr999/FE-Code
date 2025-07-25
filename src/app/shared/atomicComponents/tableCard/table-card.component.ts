@@ -6892,7 +6892,7 @@ export class TableCardComponent {
               value[key] != '--' &&
               value[key] != undefined &&
               value[key] != null &&
-              key != 'check'
+              key != 'check' && key != '$affected'
             ) {
               insertObj[key] = value[key];
             }

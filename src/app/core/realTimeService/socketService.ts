@@ -98,20 +98,21 @@ export class SocketService {
 
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
-        console.log('RECIVED SOCKET:', message);
+        console.log('RECIVED SOCKET:', message.data?.data);
 
-        if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
+        if (isNotPresent(message.data?.data) || message.data?.data._id !== connectedRoom) {
           return;
         } else {
-          const dataKey = Object.keys(message.data);
+          const dataKey = Object.keys(message.data?.data);
           const tableKeys = Object.keys(tableData);
           const ignoreKeys = ['_id', 'inpr'];
           const shouldRun = dataKey.some(
             (item) => tableKeys.includes(item) && !ignoreKeys.includes(item),
           );
+          console.log("Should Run?",shouldRun);
           if (shouldRun) {
             dataKey.forEach((key) => {
-              tableData[key] = message.data[key];
+              tableData[key] = message.data?.data[key];
             });
 
             Object.values(columnData).forEach((col: any) => {
@@ -126,7 +127,10 @@ export class SocketService {
             if (isPresent(columnData)) {
               columnData = structuredClone(columnData);
             }
+            console.log("Updated Data",columnData,tableData);
+            
             commonService?.setTableCardValueChanges({});
+            commonService?.setTableValueChanges(tableData)
           }
         }
       });

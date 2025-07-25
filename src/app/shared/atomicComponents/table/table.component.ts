@@ -91,6 +91,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   columnReordering = false;
   tableSelected = false;
   selectedSubscription!: Subscription;
+  tableCardValueChangesSubscription!:Subscription;
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   autoResizeSubscription!: Subscription;
@@ -1334,6 +1335,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         });
     }
 
+    
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -1955,6 +1957,25 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         });
     }
+
+    if(!this.isInsideTableCard){
+      this.tableCardValueChangesSubscription = this.commonService.getTableValueChanges().subscribe((row: any) => {
+        // let fValue = this.element.fValue;
+        // let value = row;
+        // console.log('$socket receiveed in table',row,value,fValue);
+        // if (typeof value === 'object' && value.hasOwnProperty('_id')) {
+        //   const index = fValue.findIndex((rowV:any) => rowV._id === value._id);
+        //   if(index != -1){
+        //     fValue[index] = row; 
+        //     this.element.fValue = fValue;
+        //     this.columnData = fValue;
+        //     this.fullData = fValue;
+        //     this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+        //   }
+        // }
+        
+      });
+    }
     // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
     //   this.setGridsterOptions();
     //   this.initializeGridStack();
@@ -1974,6 +1995,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
         );
       });
     }
+
+    if(this.tableCardValueChangesSubscription){
+      this.tableCardValueChangesSubscription.unsubscribe();
+    }
+
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
     if (this.tableDataLoader) this.tableDataLoader.unsubscribe();
