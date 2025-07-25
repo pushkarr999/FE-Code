@@ -149,9 +149,6 @@ export class MainComponent {
 
   ngOnInit() {
     console.log('main component init', window.location.host);
-
-    // this.callGetToken()
-
     // this.gridInitSubscription =
     this.commonService
       .getGridInitialized()
@@ -2401,4 +2398,5 @@ export class MainComponent {
       }
     );
   }
+  
 }

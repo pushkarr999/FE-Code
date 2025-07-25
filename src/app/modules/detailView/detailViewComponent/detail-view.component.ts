@@ -6336,7 +6336,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         'THESE ARE THE VALUES FROM FORM',
         formValues.oldValue,
         formValues.newValue,
-        differingValue
+        structuredClone(differingValue)
       );
 
       //THIS IS HARDCODE FIX TEMPRRARY

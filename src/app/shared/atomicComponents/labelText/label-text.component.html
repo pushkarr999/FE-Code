@@ -3,7 +3,7 @@ label: visibility != 0, -->
 <div
   class="labelContainer"
   [customStyle]="item"
-  *ngIf="item['1240']?.isVisible"
+  *ngIf="item['1240']?.isVisible || isMagicModeEnabled"
 >
   <div
     class="labelAndIcon"

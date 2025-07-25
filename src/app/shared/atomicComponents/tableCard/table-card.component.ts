@@ -3601,6 +3601,7 @@ export class TableCardComponent {
     this.getTableCardValueChangesSubscription = this.commonService
       .getTableCardValueChanges()
       .subscribe((data: any) => {
+        console.log('$tablecard $getTableCardValueChanges ', data);
         if (data && data.type && data.type == 'tableChange') {
           // this.gridstackPolicy['body']['00126324']['childs'][
           //   '00129578'
@@ -4182,22 +4183,24 @@ export class TableCardComponent {
           this.element.fValue = [];
         }
 
+        const fValue = Array.isArray(this.element?.fValue) ? this.element.fValue : [];
+
         if (newFieldFormat[tableKey.key]['query'] == '') {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.localKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.localKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and ${
             this.element.relation?.localKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         }
@@ -4208,22 +4211,26 @@ export class TableCardComponent {
           this.element.fValue = [];
         }
 
+        const fValue = Array.isArray(this.element?.fValue) ? this.element.fValue : [];
+
+
         if (newFieldFormat[tableKey.key]['query'] == '') {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.queryKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
-        } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
+        } else if (newFieldFormat[tableKey.key]['query'] == undefined ) {
+          // if()x`
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.queryKey
-          } in [${this.element.fValue.map((item: any) => {
+          } in [${fValue?.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and ${
             this.element.relation?.queryKey
-          } [${this.element.fValue.map((item: any) => {
+          } [${fValue.map((item: any) => {
             return `'${item?._id}'`;
           })}]`;
         }
@@ -4234,10 +4241,13 @@ export class TableCardComponent {
           this.element.fValue = [];
         }
 
+        const fValue = Array.isArray(this.element?.fValue) ? this.element.fValue : [];
+
+
         if (newFieldFormat[tableKey.key]['query'] == '') {
           newFieldFormat[tableKey.key]['query'] = `_id eq '${
             this.resourceId
-          }' and ${this.element.key}.idx in [${this.element.fValue.map(
+          }' and ${this.element.key}.idx in [${fValue.map(
             (item: any) => {
               return `${item.idx}`;
             }
@@ -4245,7 +4255,7 @@ export class TableCardComponent {
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
           newFieldFormat[tableKey.key]['query'] = `_id eq '${
             this.resourceId
-          }' and ${this.element.key}.idx in [${this.element.fValue.map(
+          }' and ${this.element.key}.idx in [${fValue.map(
             (item: any) => {
               return `${item.idx}`;
             }
@@ -4253,7 +4263,7 @@ export class TableCardComponent {
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and _id eq '${
             this.resourceId
-          }' and ${this.element.key}.idx in [${this.element.fValue.map(
+          }' and ${this.element.key}.idx in [${fValue.map(
             (item: any) => {
               return `${item.idx}`;
             }
@@ -4562,98 +4572,154 @@ export class TableCardComponent {
     for (let table in this.gridstackPolicy['body']) {
       // console.log('$tablecard perPOl ', table);
 
+      // for (let pol in this.gridstackPolicy['body'][table].childs) {
+      //   const perPol = this.gridstackPolicy['body'][table].childs[pol];
+      //   // console.log('$tablecard perPOl ', perPol);
+      //   if (
+      //     (!!perPol.affectee && perPol.affectee.length != 0) ||
+      //     (!!perPol['1240'] &&
+      //       !!perPol['1240'].affectee &&
+      //       perPol['1240'].affectee.length != 0)
+      //   ) {
+      //     const affectee = perPol.affectee;
+      //     // console.log(
+      //     //   '$tablecard Per pol affectee is here $tablecard',
+      //     //   affectee
+      //     // );
+      //     for (let aff of affectee) {
+      //       if (
+      //         !!aff.action &&
+      //         aff.action.includes(AFFECTED_ACTION['onLoad'])
+      //       ) {
+      //         // console.log(
+      //         //   'Logging the state of componentPolicy',
+      //         //   this.gridstackPolicy
+      //         // );
+      //         const tableField = 
+      //           findObjectByKey(
+      //             this.gridstackPolicy['body'],
+      //             this.tableKeys[0].key
+      //           )
+              
+      //           console.log(structuredClone(this.gridstackPolicy),'bforepol')
+
+      //         tableField['1240']?.fValue?.find((rowValue: any) => {
+      //           // commonService.setApplyAffectee(aff);
+      //           if (this.gridstackPolicy != null && aff) {
+      //             // setTimeout(() => {
+      //             rowValue = applyAffectedv2(
+      //               { field: aff },
+      //               this.gridstackPolicy,
+      //               this.commonService,
+      //               false,
+      //               true,
+      //               rowValue
+      //             );
+      //             console.log(
+      //               '$tablecard rowValue policy bforepol',
+      //               structuredClone(this.gridstackPolicy),
+      //               // this.gridstackPolicy,
+      //               tableField, 
+      //               rowValue,
+      //               aff
+      //             );
+      //             tableField.fValue = tableField.fValue?.map((row: any) => {
+      //               console.log(
+      //                 '$tablecard rowValue ',
+      //                 rowValue,
+      //                 row.idx,
+      //                 rowValue.idx
+      //               );
+
+      //               if (
+      //                 (row.idx !== undefined &&
+      //                   rowValue.idx !== undefined &&
+      //                   row.idx === rowValue.idx) ||
+      //                 (row.idx === undefined &&
+      //                   rowValue.idx === undefined &&
+      //                   row._id === rowValue._id)
+      //               ) {
+      //                 // console.log('$tablecard rowValue ', rowValue,row.idx,rowValue.idx);
+      //                 // console.log('$tablecard row ', row);
+      //                 row = rowValue;
+      //               }
+      //               return row;
+      //             });
+      //             console.log(
+      //               '$tablecard $rowID ',
+      //               tableField,
+      //               rowValue,
+      //               this.gridstackPolicy,
+      //               // structuredClone(tableField),
+      //               // structuredClone(
+      //                 tableField?.fValue?.[0]?.$affected?.[0]?.key
+      //               // )
+      //             );
+
+      //             this.commonService.setTableCardAffectedChanges(
+      //               tableField
+      //             );
+      //             // }, 5000);
+      //           }
+      //         });
+      //         // if (!!genericPolicy) {
+      //         //   applyAffectedv2({ field: aff }, genericPolicy);
+      //         // }
+      //       }
+      //     }
+      //   }
+      // }
+
       for (let pol in this.gridstackPolicy['body'][table].childs) {
         const perPol = this.gridstackPolicy['body'][table].childs[pol];
-        // console.log('$tablecard perPOl ', perPol);
+
         if (
           (!!perPol.affectee && perPol.affectee.length != 0) ||
-          (!!perPol['1240'] &&
-            !!perPol['1240'].affectee &&
-            perPol['1240'].affectee.length != 0)
+          (!!perPol['1240'] && !!perPol['1240'].affectee && perPol['1240'].affectee.length != 0)
         ) {
           const affectee = perPol.affectee;
-          // console.log(
-          //   '$tablecard Per pol affectee is here $tablecard',
-          //   affectee
-          // );
+
           for (let aff of affectee) {
-            if (
-              !!aff.action &&
-              aff.action.includes(AFFECTED_ACTION['onLoad'])
-            ) {
-              // console.log(
-              //   'Logging the state of componentPolicy',
-              //   this.gridstackPolicy
-              // );
-              const tableField = structuredClone(
-                findObjectByKey(
-                  this.gridstackPolicy['body'],
-                  this.tableKeys[0].key
-                )
-              );
-              tableField['1240']?.fValue?.find((rowValue: any) => {
-                // commonService.setApplyAffectee(aff);
-                if (this.gridstackPolicy != null && aff) {
-                  // setTimeout(() => {
-                  rowValue = applyAffectedv2(
-                    { field: aff },
-                    this.gridstackPolicy,
-                    this.commonService,
-                    false,
-                    true,
-                    rowValue
-                  );
-                  console.log(
-                    '$tablecard rowValue policy',
-                    structuredClone(this.gridstackPolicy),
-                    rowValue,
-                    aff
-                  );
-                  tableField.fValue = tableField.fValue?.map((row: any) => {
-                    console.log(
-                      '$tablecard rowValue ',
-                      rowValue,
-                      row.idx,
-                      rowValue.idx
+            if (!!aff.action && aff.action.includes(AFFECTED_ACTION['onLoad'])) {
+              const tableField = findObjectByKey(this.gridstackPolicy['body'], this.tableKeys[0].key);
+
+              console.log(structuredClone(this.gridstackPolicy), 'before pol');
+
+              // Loop over each row in fValue
+              tableField['1240']?.fValue?.forEach((rowValue: any, idx: number) => {
+                let updatedRow = rowValue;
+
+                // Apply all affectees sequentially for the same row
+                for (let affInner of affectee) {
+                  if (this.gridstackPolicy != null && aff) {
+                    updatedRow = applyAffectedv2(
+                      { field: aff },
+                      this.gridstackPolicy,
+                      this.commonService,
+                      false,
+                      true,
+                      updatedRow
                     );
-
-                    if (
-                      (row.idx !== undefined &&
-                        rowValue.idx !== undefined &&
-                        row.idx === rowValue.idx) ||
-                      (row.idx === undefined &&
-                        rowValue.idx === undefined &&
-                        row._id === rowValue._id)
-                    ) {
-                      // console.log('$tablecard rowValue ', rowValue,row.idx,rowValue.idx);
-                      // console.log('$tablecard row ', row);
-                      row = rowValue;
-                    }
-                    return row;
-                  });
-                  console.log(
-                    '$tablecard $rowID ',
-                    tableField._id,
-                    rowValue,
-                    structuredClone(tableField),
-                    structuredClone(
-                      tableField?.fValue?.[0]?.$affected?.[0]?.key
-                    )
-                  );
-
-                  this.commonService.setTableCardAffectedChanges(
-                    structuredClone(tableField)
-                  );
-                  // }, 5000);
+                  }
                 }
+
+                // Update the row after all affectees have been applied
+                tableField.fValue[idx] = updatedRow;
               });
-              // if (!!genericPolicy) {
-              //   applyAffectedv2({ field: aff }, genericPolicy);
-              // }
-            }
-          }
-        }
+
+          console.log(
+            '$tablecard updated tableField',
+            structuredClone(this.gridstackPolicy),
+            tableField
+          );
+
+        this.commonService.setTableCardAffectedChanges(tableField);
       }
+    }
+  }
+}
+
+
     }
   }
   //calls cta function
@@ -5938,7 +6004,7 @@ export class TableCardComponent {
       this.gridstackPolicy['body'],
       this.tableKeys[0].key
     );
-    console.log('$tableField ', tableField);
+    console.log('$tableField ', structuredClone(tableField));
     // this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].push(newRow);
     this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
       0,
@@ -5975,7 +6041,7 @@ export class TableCardComponent {
       }
     });
     this.gridstackPolicy['body'][tableField._id]['1240']['fValue'] =
-      this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
+      this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].slice(
         0,
         this.resourcePerPage
       );

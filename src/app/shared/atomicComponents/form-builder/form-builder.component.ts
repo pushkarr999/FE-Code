@@ -1655,6 +1655,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.fieldsFormArray.push(tempFormGroup);
       // }
     });
+
+    console.log('logging fieldsFormArray', this.fieldsFormArray.value,this.element);
+
     this.commonService.setGlobalFormOldValue(
       this.element.key + '',
       mergeArrayOfObjects(structuredClone(this.fieldsFormArray.value))
@@ -2816,6 +2819,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   addFormGroup(item: any) {
+    console.log('logging fieldsFormArrayasd',item,!item.edit.isEditable,item.valueType)
     //> returns formGroup object to be added to the form.
     let returnGroup: any;
     // item = item['1240'];
@@ -2842,6 +2846,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [this.integerValidator]
           ),
         });
+          console.log('logging fieldsFormArray yesss',returnGroup)
         break;
       case 2:
         //console.log('Form group for float value', item.fValue);
@@ -2908,6 +2913,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [this.shortTextValidator]
           ),
         });
+        console.log('logging fieldsFormArray yesss',returnGroup)
         break;
       default:
         // //console.log(

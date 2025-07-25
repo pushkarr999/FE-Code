@@ -3405,9 +3405,9 @@ export function getPartialEditValue(
   if (update) {
     for (let key in formFields) {
       // Check if the key exists in the second object
+      // console.log('checking for key', key, formFields[key], validationValue[key]);
       if (validationValue?.hasOwnProperty(key)) {
         // If the values for the matching key are different, store in the third object
-
         if (
           typeof validationValue[key] == 'object' &&
           Array.isArray(validationValue[key])
@@ -4298,7 +4298,7 @@ export function getNewValuesForDifferingKeys(
             update,
             {}
           );
-          // console.log('$DIFFERIFFF ', key, oldObj[key], newObj[key]);
+          console.log('$DIFFERIFFFss ', key, oldObj[key], newObj[key], returnValue);
 
           differingKeys = { ...differingKeys, ...returnValue };
         } else if (oldObj[key] !== newObj[key]) {
@@ -6062,7 +6062,7 @@ export function applyAffectedv2(
   checkPolicy?: boolean,
   rowValue?: any
 ) {
-  console.log('getApplyAffectee ', data);
+  // console.log('getApplyAffectee ', data,structuredClone(policy), structuredClone(rowValue));
   const aff = data.field;
   const commonservice = new CommonService();
 
@@ -6240,13 +6240,16 @@ export function applyAffectedv2(
                   }
                   return false;
                 });
+
+                // console.log('rowIndex is ', rowIndex, ' for ', fieldDef.key);
+
                 if (rowIndex != -1) {
                   rowValue['$affected'][rowIndex] = {
                     ...unflattenExprR,
                     key: fieldDef.key,
                   };
                 } else {
-              console.log('plseasehelppush', structuredClone(rowValue));
+              // console.log('plseasehelppush', structuredClone(rowValue));
 
                   rowValue['$affected'].push({
                     ...unflattenExprR,
@@ -6292,7 +6295,7 @@ export function applyAffectedv2(
     // }
   }
   if (isPresent(rowValue)) {
-    // console.log('plseasehelpafterfinal',rowValue)
+    console.log('plseasehelpafterfinal',rowValue)
     return rowValue;
   }
 }

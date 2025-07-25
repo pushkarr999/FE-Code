@@ -196,7 +196,7 @@
                   *ngFor="let row of dataSource?.data; let j = index"
                   class="tableRow bgColors"
                   [ngClass]="{
-                    hoveredRow: !magicModeEnabled && hoveredRowIndex === j,
+                    hoveredRow: !magicModeEnabled && hoveredRowIndex === j && !isChildHovered,
                     clickedRow:
                       (clickedRowIndex === j ||
                         clickedCheckBoxes.includes(j)) &&
@@ -381,6 +381,8 @@
                           "
                         >
                           <app-button
+                            (mouseenter)="isChildHovered = true"
+                            (mouseleave)="isChildHovered = false"
                             [element]="column.value"
                             [resourceId]="row['_id']"
                             [insideTableCard]="isInsideTableCard"

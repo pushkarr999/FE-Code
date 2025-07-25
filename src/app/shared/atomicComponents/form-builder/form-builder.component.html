@@ -311,11 +311,13 @@
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
               [inMagicModal]="inMagicModal"
+              [formControlName]="item.key"
             ></app-object-to-text>
             <!-- [element]="item"
             [magicModeEnabled]="magicModeEnabled"
             [formControlName]="item.key" -->
             <app-chips
+            [formControlName]="item.key"
               *ngIf="
                 item['1240'].key &&
                 item['1240'].valRepresentation &&
@@ -577,6 +579,7 @@
             ></app-radio-button>
 
             <app-label-text
+            [formControlName]="item.key"
               *ngIf="
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
@@ -600,6 +603,7 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'READABLE_DATE_TIME'
               "
+              [formControlName]="item.key"
               [item]="item"
               [format]="item['1240'].unixFormat"
             ></app-readable-date-time>
@@ -614,6 +618,7 @@
               "
               [element]="item"
               [inMagicModal]="inMagicModal"
+              [formControlName]="item.key"
             ></app-icon>
             <app-font-awesome-icon
               *ngIf="
@@ -626,6 +631,7 @@
               "
               [element]="item"
               [inMagicModal]="inMagicModal"
+              [formControlName]="item.key"
             ></app-font-awesome-icon>
 
             <app-button
@@ -649,6 +655,7 @@
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
               [inMagicModal]="inMagicModal"
+              [formControlName]="item.key"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&

@@ -48,6 +48,8 @@ export class NavbarComponent {
       });
   }
 
+   isDarkMode = false;
+
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
 
@@ -114,6 +116,12 @@ export class NavbarComponent {
   @Input() magicMode: boolean = false;
   ngOnInit() {
     console.log('RESIZE NAVBARinit', this.navBarPolicy, this.policy);
+
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    this.isDarkMode = savedTheme === 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
 
     if (
       this.router.url.includes('magic=true') &&
@@ -371,4 +379,14 @@ export class NavbarComponent {
     //   if(policy[elementKey]['1240']?.isVisible == true)
     // console.log('finalsorted Policy after', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
   }
+
+
+
+  toggleTheme() {
+    this.isDarkMode = !this.isDarkMode;
+    const theme = this.isDarkMode ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }
+
 }

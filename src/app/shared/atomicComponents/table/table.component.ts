@@ -161,6 +161,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     idx: undefined,
     _id: undefined,
   };
+  isChildHovered: boolean = false;
   //!EXP
 
   constructor(

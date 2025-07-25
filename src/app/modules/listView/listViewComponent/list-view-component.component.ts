@@ -592,7 +592,7 @@ export class ListViewComponent implements OnInit {
 
     this.ctaSubscription = this.commonService
       .getCtaListener()
-      .pipe(debounceTime(300))
+      // .pipe(debounceTime(300))
       .subscribe((element: FieldInterface) => {
         if (element.cta) {
           if (element.cta['click']?.type == 0) {
