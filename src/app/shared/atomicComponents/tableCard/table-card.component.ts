@@ -3586,6 +3586,7 @@ export class TableCardComponent {
   collection!: any;
   socketDataSubscription!: Subscription;
   FORM_READ_SOURCE = FORM_READ_SOURCE;
+  isFirstRead: boolean = false;
 
   constructor(
     private commonService: CommonService,
@@ -3828,6 +3829,7 @@ export class TableCardComponent {
             this.clearTimeout();
             this.commonService.setHardwareFormDisable(false);
             this.stopInprTimeout = false;
+            this.isFirstRead = false;
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -3870,6 +3872,7 @@ export class TableCardComponent {
           // }
           // }
         } else if (socketData.inpr == 1) {
+          // console.log('This is the inpr status received');
           this.commonService.setHardwareFormDisable(true);
           this.isHardwareFormDisable = true;
           this.setTableIconDisabledState(true);
@@ -3947,6 +3950,7 @@ export class TableCardComponent {
       if (inprStatus == 1) {
         this.commonService.setHardwareFormDisable(true);
         this.isHardwareFormDisable = true;
+        // console.log('This is the inpr status received');
         this.setTableIconDisabledState(true);
         if (this.timeout2) clearTimeout(this.timeout2);
         this.timeout2 = setTimeout(() => {
@@ -4064,6 +4068,7 @@ export class TableCardComponent {
       this.originalFValue = structuredClone(this.element.fValue);
 
       if (this.checkIfhasRelationSourceAccess()) {
+        this.isFirstRead = true;
         this.callReadApi();
       }
     }
@@ -4242,6 +4247,7 @@ export class TableCardComponent {
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.isHardwareFormDisable = true;
           // this.tableCardLoading = true;
+          // console.log('This is the inpr status received');
           this.setTableIconDisabledState(true);
         } else if (
           this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
@@ -4514,20 +4520,11 @@ export class TableCardComponent {
     }
 
     console.log('This is the data API CALL', data);
-    console.log('HEREEEEE true');
-    if (
-      this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
-      !this.element.readSource
-    ) {
-      this.tableCardLoading = true;
-    } else if (
-      this.element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
-      (this.element?.fValue?.length == 0 || this.element?.fValue == null)
-    ) {
-      this.tableCardLoading = true;
-    }
+    // console.log('HEREEEEEEEE');
+    this.tableCardLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
+        // this.isFirstRead = false;
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.startTimer('fetch');
           this.fetchCalledFromThisInstance = true;
@@ -4693,10 +4690,10 @@ export class TableCardComponent {
 
         addAffectee(this.commonService, this.gridstackPolicy);
         this.applyAffecteeInTable();
-        console.log('HEREEEEEEEE');
-        if (this.element.readSource == FORM_READ_SOURCE['HARDWARE']) {
-          this.tableCardLoading = false;
-        }
+        // console.log('HEREEEEEEEE');
+        // if (this.element.readSource == FORM_READ_SOURCE['HARDWARE']) {
+        this.tableCardLoading = false;
+        // }
 
         //this logic sets readVisulization as default valRepresentation on load
         let bodyKeys = Object.keys(this.gridstackPolicy['body']);
@@ -4758,7 +4755,7 @@ export class TableCardComponent {
         // });
       },
       (error: any) => {
-        console.log('HEREEEEEEEE');
+        // console.log('HEREEEEEEEE');
         this.tableCardLoading = false;
         console.log('$tablecard !! error from read', error);
       }
@@ -4939,7 +4936,7 @@ export class TableCardComponent {
     this.backendService.updateAPI(updateData).subscribe(
       (result) => {
         this.tableCardLoading = false;
-        console.log('HEREEEEEEEE');
+        // console.log('HEREEEEEEEE');
         console.log('$tablecard Update resource result ', result);
         if (result.data) {
           for (let d of result.data) {
@@ -4959,7 +4956,7 @@ export class TableCardComponent {
         );
       },
       (err) => {
-        console.log('HEREEEEEEEE');
+        // console.log('HEREEEEEEEE');
         this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -5314,10 +5311,10 @@ export class TableCardComponent {
               'Update'
             )
           );
-          console.log('HEREEEEEEEE');
+          // console.log('HEREEEEEEEE');
           this.tableCardLoading = false;
         } else {
-          console.log('HEREEEEEEEE');
+          // console.log('HEREEEEEEEE');
           this.tableCardLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -5326,7 +5323,7 @@ export class TableCardComponent {
         }
       },
       (error: any) => {
-        console.log('HEREEEEEEEE');
+        // console.log('HEREEEEEEEE');
         this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -5863,7 +5860,7 @@ export class TableCardComponent {
         // }
       },
       (err) => {
-        console.log('HEREEEEEEEE');
+        // console.log('HEREEEEEEEE');
         this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -5950,7 +5947,7 @@ export class TableCardComponent {
     this.tableCardLoading = true;
     this.backendService.updateAPI(data).subscribe(
       (result) => {
-        console.log('HEREEEEEEEE');
+        // console.log('HEREEEEEEEE');
         this.tableCardLoading = false;
         let apiResponse = returnAPIStatus(result.data);
 
@@ -6020,7 +6017,7 @@ export class TableCardComponent {
         }
       },
       (err) => {
-        console.log('HEREEEEEEEE');
+        // console.log('HEREEEEEEEE');
         this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -6066,7 +6063,7 @@ export class TableCardComponent {
       }
     });
     if (relationalField.length == 0) {
-      console.log('HEREEEEEEEE');
+      // console.log('HEREEEEEEEE');
       this.tableCardLoading = false;
       return;
     }
@@ -6240,7 +6237,7 @@ export class TableCardComponent {
     // this .m2mRows.push(newRo  w);
 
     setTimeout(() => {
-      console.log('HEREEEEEEEE');
+      // console.log('HEREEEEEEEE');
       this.tableCardLoading = false;
     });
   }
@@ -6630,7 +6627,7 @@ export class TableCardComponent {
                   )
                 );
               } else {
-                console.log('HEREEEEEEEE');
+                // console.log('HEREEEEEEEE');
                 this.tableCardLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
@@ -6643,7 +6640,7 @@ export class TableCardComponent {
               }
             },
             (err) => {
-              console.log('HEREEEEEEEE');
+              // console.log('HEREEEEEEEE');
               this.tableCardLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -6781,7 +6778,7 @@ export class TableCardComponent {
               }
             },
             (err) => {
-              console.log('HEREEEEEEEE');
+              // console.log('HEREEEEEEEE');
               this.tableCardLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -7077,7 +7074,7 @@ export class TableCardComponent {
                     )
                   );
                 } else {
-                  console.log('HEREEEEEEEE');
+                  // console.log('HEREEEEEEEE');
                   this.tableCardLoading = false;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
@@ -7090,7 +7087,7 @@ export class TableCardComponent {
                 }
               },
               (err) => {
-                console.log('HEREEEEEEEE');
+                // console.log('HEREEEEEEEE');
                 this.tableCardLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
@@ -7566,7 +7563,7 @@ export class TableCardComponent {
       this.callUpdateAPI(fValue);
     } else {
       // showAPIStatus()
-      console.log('HEREEEEEEEE');
+      // console.log('HEREEEEEEEE');
       this.tableCardLoading = false;
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 2000,
@@ -7590,7 +7587,7 @@ export class TableCardComponent {
           this.tableIconLoading = false;
         } else {
           this.tableCardLoading = false;
-          console.log('HEREEEEEEEE');
+          // console.log('HEREEEEEEEE');
         }
         console.log('$socket fetched error', this.gridstackPolicy);
         this.commonService.setHardwareFormDisable(false);
@@ -7627,17 +7624,20 @@ export class TableCardComponent {
 
             this.tablefValue = structuredClone(value);
           }
-
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: 'Error',
-              message: 'No Response received.',
-            },
-          });
+          if (!this.isFirstRead) {
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: 'Error',
+                message: 'No Response received.',
+              },
+            });
+          } else if (this.isFirstRead) {
+            this.isFirstRead = false;
+          }
         }
       }
     );
@@ -7712,6 +7712,7 @@ export class TableCardComponent {
     if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
       this.tableIconLoading = true;
       this.isHardwareFormDisable = true;
+      // console.log('This is the inpr status received');
       this.setTableIconDisabledState(true);
     }
 
@@ -7758,7 +7759,7 @@ export class TableCardComponent {
             !this.element.readSource
           ) {
             console.log('Setting loader as false');
-            console.log('HEREEEEEEEE');
+            // console.log('HEREEEEEEEE');
             this.tableCardLoading = false;
             this.tableIconLoading = false;
             this.snackBar.openFromComponent(
@@ -7781,7 +7782,7 @@ export class TableCardComponent {
           //   )
           // );
         } else {
-          console.log('HEREEEEEEEE');
+          // console.log('HEREEEEEEEE');
           this.tableCardLoading = false;
           this.tableIconLoading = false;
           this.isSaveClicked = false;
@@ -7796,13 +7797,14 @@ export class TableCardComponent {
         }
       },
       (error: any) => {
-        console.log('HEREEEEEEEE');
+        // console.log('HEREEEEEEEE');
+        // console.log('This is the inpr status received');
         this.isSaveClicked = false;
         this.isHardwareFormDisable = false;
-        this.setTableIconDisabledState(false);
         this.isFetchClicked = false;
         this.tableCardLoading = false;
         this.tableIconLoading = false;
+        this.setTableIconDisabledState(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message)
