@@ -86,19 +86,24 @@
         [attr.gs-h]="item['1240'].layout.rows"
         [attr.gs-id]="item.fieldviews_id"
         [attr.gs-min-w]="
-          calculateHeight(item._id, 'minCols') || item['1240'].layout.minCols
+          calculateHeight(item, 'minCols') || item['1240'].layout.minCols
         "
         [attr.gs-min-h]="
-          calculateHeight(item._id, 'minRows') || item['1240'].layout.minRows
+          calculateHeight(item, 'minRows') || item['1240'].layout.minRows
         "
         [attr.gs-max-w]="
-          calculateHeight(item._id, 'maxCols') || item['1240'].layout.maxCols
+          calculateHeight(item, 'maxCols') || item['1240'].layout.maxCols
         "
         [attr.gs-max-h]="
-          calculateHeight(item._id, 'maxRows') || item['1240'].layout.maxRows
+          calculateHeight(item, 'maxRows') || item['1240'].layout.maxRows
         "
         [id]="item._id"
-        *ngIf="item && item['1240']"
+        *ngIf="
+          item &&
+          item['1240'] &&
+          item['1240'].valRepresentation &&
+          item['1240'].valRepresentation == 35
+        "
       >
         <!-- [ngClass]="{cropping:this.editMode}" -->
         <div

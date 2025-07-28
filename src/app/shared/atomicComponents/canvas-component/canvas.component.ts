@@ -125,12 +125,13 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   fullScreenSubscription!: Subscription;
   editMode: boolean = true;
   exceededResizeLimit: boolean = false;
+  widgetTypeKey!: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
 
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -151,7 +152,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.disable();
           this.commonService.setCanvasState(
             this.toggleElement.key as string,
-            false,
+            false
           );
         }
       });
@@ -187,24 +188,30 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     if (obj != undefined) return Object.values(obj);
     else return [];
   }
-  calculateHeight(id: any, property: string) {
-    if (this.widgetPolicies) {
-      const matchedPolicy = this.widgetPolicies[`${id}`]['view']['body'];
-      let widgetTypeKey = null;
-      for (const key in matchedPolicy) {
-        if (matchedPolicy[key].fType === 109) {
-          widgetTypeKey = matchedPolicy[key]['key'];
-          break; // Exit loop once found
+  calculateHeight(item: any, property: string) {
+    if (item && item._id != undefined && this.widgetPolicies) {
+      if (this.widgetPolicies) {
+        const matchedPolicy =
+          this.widgetPolicies[`${item._id}`]['view']['body'];
+        let widgetTypeKey = null;
+        for (const key in matchedPolicy) {
+          if (matchedPolicy[key].fType === 109) {
+            widgetTypeKey = matchedPolicy[key]['key'];
+            break; // Exit loop once found
+          }
         }
+        this.widgetTypeKey = widgetTypeKey;
+        console.log(
+          'This is the key for this widgett:',
+          structuredClone(widgetTypeKey)
+          // DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+        );
+        return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey]
+          ? DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+          : 0;
       }
-      // console.log(
-      //   'This is the key for this widgett:',
-      //   widgetTypeKey,
-      //   DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
-      // );
-      return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey]
-        ? DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
-        : 0;
+    } else {
+      return item['1240']?.layout?.[property];
     }
   }
   private initializeGridStack(): void {
@@ -295,6 +302,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     });
     this.grid.on('resizestart', (event: any, elem) => {
       const node = (elem as any).gridstackNode;
+      console.log('this is the resize start event element', event, elem, node);
 
       // Clear all limit classes (same as your resize handler)
       elem.classList.remove(
@@ -305,7 +313,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit',
+        'min-width-max-height-hit'
       );
 
       const tolerance = 0.1;
@@ -348,7 +356,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit',
+        'min-width-max-height-hit'
       );
 
       const tolerance = 0.1;
@@ -395,7 +403,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit',
+        'min-width-max-height-hit'
       );
     });
     // let previousSizeMap = new Map<HTMLElement, { w: number, h: number }>();
@@ -528,7 +536,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -636,7 +644,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.editMode = toggleElement.fValue;
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue,
+      toggleElement.fValue
     );
   }
 
