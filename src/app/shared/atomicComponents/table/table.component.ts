@@ -1097,7 +1097,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.devicePixelRatio = window.devicePixelRatio;
     // this.element.fValue = [];
     this.hamburgerItems = structuredClone(this.columns) || {};
-    console.log('Hamburger columns ', structuredClone(this.columns));
+
     Object.keys(this.hamburgerItems).forEach((item: any) => {
       if (this.hamburgerItems[item].key == 'check') {
         this.checkKey = this.hamburgerItems[item].fieldviews_id || '';
@@ -1959,7 +1959,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     //   this.setGridsterOptions();
     //   this.initializeGridStack();
     // });
-    console.log('Init of table card component', this.element);
   }
 
   ngOnDestroy() {
@@ -3206,11 +3205,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 _id: this.columns[field_id].fieldviews_id,
               });
             }
-            console.log(
-              'This is the changed fieldview',
-              fieldViews,
-              this.columns[field_id],
-            );
           }
         }
       }
@@ -3729,14 +3723,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
   setProperty(event: any, index: number, idx?: number) {
     let fValue = this.element.fValue;
     let value = event.value;
-    console.log(
-      'Event on setProperty is here ',
-      event,
-      idx,
-      index,
-      structuredClone(fValue),
-      structuredClone(value),
-    );
     if (typeof event.value === 'object') {
       if (Array.isArray(event.value)) {
         // fValue = fValue.map(({key, _id, ...rest}: any) => key != undefined ? key : _id)

@@ -6067,7 +6067,7 @@ export class TableCardComponent {
       name: '',
       key: '',
       valueType: 2,
-      realTimeUpdate: false,
+      realTimeUpdate: true,
       'dbConfig.source': this.resourceId + '_pd',
       'dbConfig.primaryKey': 'id',
       fType: 2,
@@ -6083,7 +6083,7 @@ export class TableCardComponent {
         name: '',
         key: '',
         valueType: 3,
-        realTimeUpdate: false,
+        realTimeUpdate: true,
         'dbConfig.source': 'devices',
         'dbConfig.primaryKey': '_id',
         fType: 3,
@@ -7681,34 +7681,36 @@ export class TableCardComponent {
             this.fetchCalledFromThisInstance = true;
           }
           this.updateDataFromBackend = result.data[0].data;
+          if (this.element.readSource === FORM_READ_SOURCE['SOFTWARE']||!this.element.readSource) {
           //re-assign values to tables
-          // if (keys.length > 0) {
-          //   let value = this.gridstackPolicy['body'][keys[0]].fValue;
-          //   let resultData =
-          //     result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
+          if (keys.length > 0) {
+            let value = this.gridstackPolicy['body'][keys[0]].fValue;
+            let resultData =
+              result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
 
-          //   // Convert array to map using idx as key
-          //   const map: { [key: number]: any } = resultData.reduce(
-          //     (acc: any, item: any) => {
-          //       acc[item.idx] = item; // Using idx as the key
-          //       return acc;
-          //     },
-          //     {}
-          //   );
+            // Convert array to map using idx as key
+            const map: { [key: number]: any } = resultData.reduce(
+              (acc: any, item: any) => {
+                acc[item.idx] = item; // Using idx as the key
+                return acc;
+              },
+              {}
+            );
 
-          //   value.forEach((val: any) => {
-          //     if (map[val.idx]) {
-          //       let valueKeys = Object.keys(map[val.idx]);
-          //       valueKeys.forEach((key: string) => {
-          //         if (val[key] != undefined) {
-          //           val[key] = map[val.idx][key];
-          //         }
-          //       });
-          //     }
-          //   });
+            value.forEach((val: any) => {
+              if (map[val.idx]) {
+                let valueKeys = Object.keys(map[val.idx]);
+                valueKeys.forEach((key: string) => {
+                  if (val[key] != undefined) {
+                    val[key] = map[val.idx][key];
+                  }
+                });
+              }
+            });
 
-          //   this.tablefValue = structuredClone(value);
-          // }
+            this.tablefValue = structuredClone(value);
+          }
+          }
           if (
             this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
             !this.element.readSource

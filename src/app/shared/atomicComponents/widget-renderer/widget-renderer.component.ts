@@ -1905,12 +1905,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   value.showLabel1 == true ? 1 : 0;
                 this.widgetData = { ...this.widgetData };
               }
-              console.log(
-                'labelName1',
-                this.widgetData,
-                value,
-                structuredClone(this.widgetInformation),
-              );
+              console.log('labelName1', this.widgetData, value);
 
               if (
                 key === 'labelName1' &&
@@ -2549,11 +2544,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
       return `rgba(${r}, ${g}, ${b}, ${a})`;
     }
-    console.log(
-      'Value for setting card color',
-      themeObject,
-      this.widgetData?.series?.data[0].value,
-    );
     if (value && this.widgetData && this.widgetData.series) {
       this.widgetData.series.data[0].color = getThresholdColor(
         this.widgetData?.series?.data[0].oldValue

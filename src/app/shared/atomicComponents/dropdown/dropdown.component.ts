@@ -346,13 +346,7 @@ export class DropdownComponent
       this.element.fType == 7
     ) {
       this.idNameMap = {};
-      console.log(
-        'These are the valueOptions noww in dropdownn',
-        this.element.valueOptions,
-        this.idNameMap,
-        this.idNameMapFromTable,
-        this.rowId,
-      );
+
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
         this.element.valueOptions?.forEach((item: any) => {
           if (
@@ -895,12 +889,6 @@ export class DropdownComponent
             (result: any) => {
               //storing total count of items from read result
               this.totalCount = result?.result?.data?.paginator;
-              console.log(
-                'checkingseemore',
-                this.totalCount,
-                this.dropdownValue,
-                this.element.fType != 7,
-              );
               if (this.element.fType != 7) {
                 if (this.totalCount != null && this.dropdownValue?.length > 0) {
                   this.showSeeMore =
@@ -1073,10 +1061,7 @@ export class DropdownComponent
         ) {
           // this.apiInput.fields['listTable']['query'] +=
           //   `and _id ne '${this.element.fValue['key']}'`;
-          console.log(
-            'This is the fvalue for dropdown to be sent in getParams',
-            this.element.fValue['_id'],
-          );
+
           if (this.keyToMap == '_id')
             filter = `_id nin ['${
               this.element.fValue['_id']
@@ -1096,10 +1081,7 @@ export class DropdownComponent
         ) {
           // this.apiInput.fields['listTable']['query'] +=
           //   `and _id ne '${this.element.fValue['key']}'`;
-          console.log(
-            'This is the fvalue for dropdown to be sent in getParams',
-            this.element.fValue,
-          );
+
           if (this.keyToMap == '_id')
             filter = `_id nin ['${this.element.fValue}'] `;
           else if (this.keyToMap == 'key')
@@ -1115,10 +1097,7 @@ export class DropdownComponent
           //   this.apiInput.fields['listTable']['query'] +=
           //     ` and _id ne '${item._id}'`;
           // });
-          console.log(
-            'This is the fvalue for dropdown to be sent in getParams',
-            this.element.fValue,
-          );
+
           if (this.keyToMap == '_id') {
             filter = `_id nin [${this.element.fValue.map((item: any) => {
               return `'${item?._id || item?.key || item}'`;
@@ -1220,12 +1199,6 @@ export class DropdownComponent
           oldFormValue =
             formValue['oldValue'].commonfilters.resExpr1 || undefined;
         }
-        // else if (formValue['oldValue'].filtersform123) {
-        //   newFormValue =
-        //     formValue['newValue'].filtersform123.filters || undefined;
-        //   oldFormValue =
-        //     formValue['oldValue'].filtersform123.filters || undefined;
-        // }
         console.log('THIS IS LOG', formValue, oldFormValue, newFormValue);
         if (
           formValue['newValue'].commonfilters?.hasOwnProperty('resExpr1')
@@ -1752,12 +1725,7 @@ export class DropdownComponent
         }
       }
     }
-    console.log(
-      'Value before emit is here ',
-      tempValOp,
-      this.idNameMap,
-      this.element.fValue,
-    );
+    console.log('Value before emit is here ', tempValOp);
     this.valueChange.emit({ value: tempValOp, key: this.element.key });
     this.commonService.setTableCardValueChanges({
       type: 'tableChange',
@@ -1891,13 +1859,6 @@ export class DropdownComponent
 
   //The writeValue() method updates the value of the custom form control and calls the onChange() callback function.
   writeValue(input: any) {
-    console.log(
-      'valueoptionsss',
-      structuredClone(input),
-      structuredClone(this.element.fValue),
-      this.element.name,
-      this.element,
-    );
     this.element.fValue = input;
     this.fvalueCopy = structuredClone(input);
 
@@ -1955,7 +1916,6 @@ export class DropdownComponent
 
     //if dropdown in multi-select
     if (input != null && typeof input === 'object') {
-      console.log('testingValop', structuredClone(input), this.element.name);
       if (!this.isDropdownLoaded) {
         if (this.element.fType != 8 && this.element.fType == 7) {
           // this.element.valueOptions = [{ ...input, _id: input.key }];
@@ -2193,7 +2153,6 @@ export class DropdownComponent
       dbConfig: this.element.dbConfig?.source,
       queryKey: this.element.relation?.queryKey || 'key',
     };
-    console.log('This is the data being passed to the seemore component', data);
     if (!this.magicModeEnabled || this.inMagicModal) {
       // element['collection'] = this.collection;
       const openDialog = this.dialog.open(SeeMoreModalComponent, {

@@ -170,12 +170,7 @@ export class IconComponent implements OnDestroy {
       this.element.edit?.isEditable
     ) {
       this.isMenuOpen = !this.isMenuOpen;
-      console.log(
-        'In callCta of icon component',
-        this.isMenuOpen,
-        element,
-        this.element,
-      );
+      console.log('In callCta of icon component', this.isMenuOpen);
       if (this.resourceId) element.resourceId = this.resourceId;
       this.commonService.callCta(element);
     }

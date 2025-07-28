@@ -1156,7 +1156,6 @@ export const makeHeaderPolicy = (
       '$FIVLWIS ',
       key?.includes('save') && key !== 'saveDashboard',
       key,
-      field,
     );
     if (key?.includes('paginator')) {
       field.itemCount = resourceCount;
@@ -1435,7 +1434,6 @@ export const makeGridsterPolicy = (
             roleId,
             fields[fieldIndex].access?.view?.includes(roleId),
             fields[fieldIndex].access_view,
-            canEdit,
           );
 
           // if(fields[fieldIndex].accessControl)
@@ -1717,13 +1715,11 @@ export const makeGridsterPolicy = (
             policy[element].tempfValue = structuredClone(
               data[policy[element].key + ''],
             );
-          console.log('dropdownfix', structuredClone(policy[element]));
           policy[element].fValue = parseTypeSelectionAndM2MField(
             policy[element],
             data,
             type == 'group',
           );
-          console.log('dropdownfix after', structuredClone(policy[element]));
           // if(policy[element]?.key !== undefined && policy[element]?.key == 'developerToggle' && policy[element]?.['dbConfig']?.source == 'navbars') {
           //   let developer = commonService?.getDeveloperMode()
           //     fields[fieldIndex].fValue= developer
@@ -1933,7 +1929,6 @@ export function addUnits(field: FieldInterface) {
       field.fValue = value;
     }
   }
-  console.log('$USE UNIT final value else', value);
 }
 
 export function addUnitsAndReturnValue(field: FieldInterface): any {
@@ -2307,28 +2302,11 @@ export const addAffectee = (
           const headerPath = getFullPath(policy.header, referenceField);
           if (headerPath && perPol.affectee instanceof Set) {
             perPol.affectee.add({
-              // ref_id: /^\d+$/.test(headerPath)
-              //   ? `header.${headerPath}`
-              //   : `header.${Math.floor(
-              //       10000000 + Math.random() * 90000000
-              //     ).toString()}`,
               ref_id: `header.${headerPath}`,
               action: action,
             });
-            console.log(
-              'This is the generic header path',
-              !Number.isNaN(parseInt(headerPath)),
-              headerPath,
-              policy.header,
-              referenceField,
-            );
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
-                // ref_id: /^\d+$/.test(headerPath)
-                //   ? `header.${headerPath}`
-                //   : `header.${Math.floor(
-                //       10000000 + Math.random() * 90000000
-                //     ).toString()}`,
                 ref_id: `header.${headerPath}`,
                 action: action,
               });
@@ -2366,28 +2344,13 @@ export const addAffectee = (
             genericPolicy.header,
             referenceField,
           );
-          console.log(
-            'This is the generic header path',
-            parseInt(headerPathGeneric),
-            headerPathGeneric,
-          );
           if (headerPathGeneric && perPol.affectee instanceof Set) {
             perPol.affectee.add({
-              // ref_id: /^\d+$/.test(headerPathGeneric)
-              //   ? `header.${headerPathGeneric}`
-              //   : `header.${Math.floor(
-              //       10000000 + Math.random() * 90000000
-              //     ).toString()}`,
               ref_id: `header.${headerPathGeneric}`,
               action: action,
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
-                // ref_id: /^\d+$/.test(headerPathGeneric)
-                //   ? `header.${headerPathGeneric}`
-                //   : `header.${Math.floor(
-                //       10000000 + Math.random() * 90000000
-                //     ).toString()}`,
                 ref_id: `header.${headerPathGeneric}`,
                 action: action,
               });
@@ -2508,15 +2471,6 @@ export const addAffectee = (
       const perPol = policy[pol];
       const currentPath = path ? `${path}.${pol}` : pol;
       if (perPol.fieldviews_id === referenceField.fieldviews_id) {
-        console.log(
-          'in getfullpathh',
-          perPol,
-          'ss',
-          currentPath,
-          pol,
-          referenceField,
-          policy,
-        );
         return currentPath;
       }
 
@@ -3412,7 +3366,6 @@ export function getPartialEditValue(
   if (update) {
     for (let key in formFields) {
       // Check if the key exists in the second object
-      // console.log('checking for key', key, formFields[key], validationValue[key]);
       if (validationValue?.hasOwnProperty(key)) {
         // If the values for the matching key are different, store in the third object
 
@@ -4746,8 +4699,6 @@ export function parseTypeSelectionAndM2MField(
           const data = value[element.key as string];
           element.valueOptions = data;
           const values = data?.map((item: any) => item[keyOrId]);
-
-          console.log('checking dropdown valuesss', values, element.key);
           return values;
         default:
           return value[element.key as string] != undefined
@@ -6070,7 +6021,6 @@ export function applyAffectedv2(
   checkPolicy?: boolean,
   rowValue?: any,
 ) {
-  // console.log('getApplyAffectee ', data,structuredClone(policy), structuredClone(rowValue));
   const aff = data.field;
   const commonservice = new CommonService();
 
@@ -6100,13 +6050,6 @@ export function applyAffectedv2(
         ) {
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['header']);
         }
-        // console.log(
-        //   'This is the fielddef for header',
-        //   fieldDef,
-        //   aff,
-        //   genericPolicy,
-        //   gridsterPolicy
-        // );
 
         // if (
         //   fieldDef == undefined &&
@@ -6240,7 +6183,6 @@ export function applyAffectedv2(
               !checkReturnKeyAreValid(exprReturn)
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
-              console.log('plseasehelp', structuredClone(rowValue));
               if (isPresent(rowValue['$affected'])) {
                 let rowIndex = rowValue['$affected'].findIndex((aff: any) => {
                   if (aff.key == fieldDef.key) {
@@ -6264,7 +6206,6 @@ export function applyAffectedv2(
                   ...rowValue,
                   $affected: [{ ...unflattenExprR, key: fieldDef.key }],
                 };
-                // console.log('plseasehelpafter', rowValue);
               }
               console.log('affected ', rowValue);
             } else if (
@@ -6298,7 +6239,6 @@ export function applyAffectedv2(
     // }
   }
   if (isPresent(rowValue)) {
-    // console.log('plseasehelpafterfinal',rowValue)
     return rowValue;
   }
 }

@@ -163,11 +163,6 @@ export class TableGroupByComponent {
     ) {
       //also update selectedtree
       this.selectedTree = selected.selectedTree;
-      console.log(
-        'getselectaedGroups before',
-        selected.selectedTree,
-        Object.keys(selected.selectedTree).length > 0,
-      );
       this.getSelectedGroups(this.dataSource, selected.selectedTree);
     }
   }
@@ -1362,8 +1357,6 @@ export class TableGroupByComponent {
   //to load the data using data source and selected structure
   getSelectedGroups(data: any[], selected: any) {
     this.isGroupbyLoading = true;
-
-    console.log('inside getselectedGroups', data, selected);
 
     for (const index in selected) {
       const i = +index;

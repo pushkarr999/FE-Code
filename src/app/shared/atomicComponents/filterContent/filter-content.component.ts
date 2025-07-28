@@ -349,8 +349,6 @@ export class FilterContentComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('changesinfilter', changes);
-
     this.viewMap = this.completeViewMap?.view;
 
     if (Object.keys(this.filterPolicy['body']).length > 0) {
@@ -1272,7 +1270,6 @@ export class FilterContentComponent implements OnChanges {
   }
 
   buttonClicked(element: any, event: any) {
-    console.log('Button clicked calledd', element, event);
     let appliedFilter: any;
     if (this.commonService.getFilter()) {
       appliedFilter =
@@ -1393,7 +1390,6 @@ export class FilterContentComponent implements OnChanges {
         });
 
         saveDialog.afterClosed().subscribe((result: any) => {
-          console.log('Saving search', result);
           if (!!result && result.action === 'save') {
             this.filterChips.forEach((chip: any, i: number) => {
               if (i % 2 == 0) {
@@ -1431,7 +1427,6 @@ export class FilterContentComponent implements OnChanges {
 
             let y;
             let body = this.filterPolicy['body'];
-            console.log('This is teh filterpolicy', this.filterPolicy);
             for (const key in body) {
               if (body[key].key?.includes('saved')) {
                 this.saveKeyInViewMap = key;
@@ -1777,17 +1772,6 @@ export class FilterContentComponent implements OnChanges {
     fieldView: FieldInterface,
     action: string = 'create',
   ) {
-    console.log(
-      'Calling insertingviewmap',
-      obj,
-      field,
-      fieldView,
-      action,
-      !!this.saveKeyInViewMap &&
-        this.viewMap.body[this.saveKeyInViewMap].childs,
-      this.viewMap.body,
-      this.saveKeyInViewMap,
-    );
     let id: string = field._id || '';
     let savedChilds!: { [key: string]: viewMapHelperInterface };
     if (

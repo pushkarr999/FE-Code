@@ -2785,15 +2785,7 @@ export class NavbarBuilderComponent {
     multiObj?: any,
   ) {
     let id: string = field._id || '';
-    console.log(
-      'MUTLIONJ ',
-      obj,
-      field,
-      fieldView,
-      action,
-      multiObj,
-      this.gridKey,
-    );
+    console.log('MUTLIONJ ', multiObj, this.gridKey);
     if (id !== '' && isNotPresent(multiObj)) {
       if (this.gridKey == 'header') {
         this.viewMap.header[id] = obj;

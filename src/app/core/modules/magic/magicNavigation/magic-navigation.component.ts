@@ -572,7 +572,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     this.selectView(this.activeViewIndex, url);
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
-    console.log('populateNavigationType ', navBar);
     if (typeof navBar == 'object' && Object.keys(navBar).length > 0) {
       const Keys = Object.keys(navBar);
       const navbarFieldsData = this.commonService?.getNavbarFieldsData();
@@ -623,7 +622,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       this.navigationType['valueOptions'],
       'key',
     );
-    console.log('finalValueOpts', this.navigationType.valueOptions);
   }
 
   getWorkflowList() {

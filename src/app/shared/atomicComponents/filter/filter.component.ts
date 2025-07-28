@@ -614,13 +614,7 @@ export class FilterComponent {
     // this.commonService.setDataForChip(options);
   }
   ngOnInit() {
-    console.log(
-      'on init of filter',
-      this.route.url,
-      this.chips,
-      this.element,
-      this.filter,
-    );
+    console.log('on init of filter', this.route.url, this.chips, this.element);
     // this.commonService.setChipsForFilter=([])
     this.tempChips = this.commonService.getChipsForFilter();
     if (this.tempChips && this.tempChips.length > 0) {

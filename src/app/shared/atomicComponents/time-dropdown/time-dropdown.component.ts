@@ -295,11 +295,7 @@ export class TimeDropdownComponent
         this.toggleFullScreen(value);
       });
     if (Array.isArray(this.element.fValue) && this.element.fValue[0] == 0) {
-      console.log(
-        'Custom date range picker',
-        this.selected,
-        this.element.fValue,
-      );
+      console.log('Custom date range picker', this.selected);
       this.fValueCalculated = this.convertUnixToDates(this.element.fValue);
       const startDate = dayjs.unix(this.element.fValue[1]);
       const endDate = dayjs.unix(this.element.fValue[2]);

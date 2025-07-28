@@ -616,11 +616,7 @@ export class MagicDropdownComponent implements OnChanges {
         (valOp) =>
           valOp[this.idOrKey as keyof typeof valOp] == this.element.fValue,
       );
-      console.log(
-        'Selected element see more magic dropdown ',
-        selectedElement,
-        this.element,
-      );
+      console.log('Selected element see more magic dropdown ', selectedElement);
     } else if (
       Array.isArray(this.element.fValue) &&
       typeof this.element.fType === 'object'

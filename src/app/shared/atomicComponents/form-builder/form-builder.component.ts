@@ -772,14 +772,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
-        console.log(
-          'elementkey in formbuilderr',
-          elementKey,
-          this.gridsterPolicy,
-          this.gridsterPolicy[elementKey.key] !== undefined,
-          elementKey.gridKey == this.gridKey,
-          preSelectedElement.key !== elementKey.key,
-        );
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[1] &&
@@ -787,7 +779,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           elementKey.gridKey == this.gridKey &&
           this.gridsterPolicy[elementKey.key] !== undefined
         ) {
-          console.log('Inside first if elementkey in formbuilderr');
+          //console.log('Inside first if');
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
             action: 'edit',
@@ -2793,15 +2785,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   selectItem(item: any, event?: any): void {
     // function called when clicked on element in magic mode.
-    console.log('selectItem', item, event);
     if (event != undefined) event.stopPropagation();
     if (this.magicModeEnabled && !this.inMagicModal) {
-      if (item !== undefined) console.log('selectItemss', item);
-      this.commonService.setSelectedElement({
-        key: item,
-        grid: GRID_TYPES[1],
-        gridKey: this.gridKey,
-      });
+      if (item !== undefined)
+        this.commonService.setSelectedElement({
+          key: item,
+          grid: GRID_TYPES[1],
+          gridKey: this.gridKey,
+        });
     }
   }
 
@@ -3948,7 +3939,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             console.log(
               'This is the parsedValue in form builder on refresh',
               parsedValues,
-              structuredClone(this.gridsterPolicy[gridKey]),
             );
             // this.gridsterPolicy[gridKey].valueOptions = parsedValues.valueOptions
 
@@ -3977,12 +3967,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.commonService,
           );
 
-          console.log(
-            'This is the parsedValue in form builder on refresh after',
-
-            structuredClone(this.gridsterPolicy),
-          );
-
           this.updateDataFromBackend = result.result.data;
 
           const transformedData: Record<string, any> = {};
@@ -4001,7 +3985,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           console.log(
             'RESULT DATA RECEIVED',
             structuredClone(result.result.data),
-            structuredClone(this.gridsterPolicy),
           );
 
           Object.keys(result.result.data || {}).forEach((dkey) => {
@@ -4009,22 +3992,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             for (let gPolicy in this.gridsterPolicy) {
               if (this.gridsterPolicy[gPolicy].key === dkey) {
                 value = this.gridsterPolicy[gPolicy].fValue;
-                console.log(
-                  'valuefvalue',
-                  structuredClone(value),
-                  this.gridsterPolicy[gPolicy],
-                );
               }
             }
-            console.log(
-              'DROPDOWN VALUE CHANGED',
-              value,
-              structuredClone(value),
-              dkey,
-              result.result.data[dkey],
-              structuredClone(this.gridsterPolicy),
-            );
-
             this.dropDownSelectionChanged(
               { value: value != null ? value : result.result.data[dkey] },
               dkey,
@@ -4109,12 +4078,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   // Handler for selection change event
   dropDownSelectionChanged(event: any, key: string) {
     // Update the FormArray value if needed
-
     this.fieldsFormArray.controls.forEach((ctrl: any) => {
       const controlByKey = ctrl.controls[key];
       if (!!controlByKey) {
-        console.log('DROPDOWN VALUE CHANGED', controlByKey, event.value);
-
         controlByKey.setValue(event.value);
       }
     });

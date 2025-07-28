@@ -635,9 +635,6 @@ export class AddRecourceModalComponent {
           ToasterComponent,
           showAPIStatus([{ isSuccess: true }], result.body.message, 'Import'),
         );
-
-        console.log('RESULT AFTER IMPORT', result);
-
         this.singleSelectedID = result.body.data[0]._id;
         this.singleSelectedElement['_id'] = result.body.data[0]._id;
         if (this.data.openInModal && this.singleSelectedElement) {
@@ -689,7 +686,6 @@ export class AddRecourceModalComponent {
   }
 
   onChecked(element: any) {
-    // console.log('This is the element', element, this.data);
     //different expected behaviours for relational modal, existing modal and others
     if (
       (!this.isRelationalModal && !this.isAddExistingModal) ||

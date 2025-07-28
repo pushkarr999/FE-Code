@@ -37,13 +37,6 @@ export class CodeEditorComponent implements AfterViewInit {
     // this.inputValue = '{height:"2rem", width: "2rem",}'
     this.type = this.data.aceType;
     if (typeof this.inputValue == 'string') {
-      console.log(
-        '$codeEditor ',
-        structuredClone(this.inputValue),
-        typeof this.inputValue,
-        this.inputValue.includes('\n'),
-      );
-
       this.inputValue = JSON.parse(this.inputValue);
     }
     if (this.type == 'json') {
@@ -51,13 +44,6 @@ export class CodeEditorComponent implements AfterViewInit {
     } else {
       this.inputValue = this.convertObjectToCssString(this.inputValue);
     }
-    console.log(
-      '$codeEditor ',
-      this.element,
-      this.inMagicModal,
-      this.inputValue,
-      this.type,
-    );
     // this.inputValue = JSON.stringify(this.inputValue, null, 3);
   }
   convertObjectToCssString(cssObject: { [key: string]: string }): string {

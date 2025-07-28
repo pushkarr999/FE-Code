@@ -1303,7 +1303,6 @@ export class MainComponent {
               console.log(
                 'queryParams firstElement ',
                 this.firstElement,
-                queryParam,
                 urlView,
               );
 
@@ -1493,11 +1492,6 @@ export class MainComponent {
         navBarBody[nbody]['1240'].layout
       ) {
         let currentChild = structuredClone(navBarBody[nbody]['1240']);
-        console.log(
-          'curent childs',
-          navBarBody[nbody] as any,
-          (navBarBody[nbody] as any)['expandInNav'],
-        );
         currentChild = {
           ...currentChild,
           expanded: (navBarBody[nbody] as any)['expandInNav'],
@@ -1596,7 +1590,6 @@ export class MainComponent {
           Object.keys(currentChild['childs']).length > 0
         ) {
           this.firstAccordion = navBarBody[nbody];
-          // console.log("SOS", this.firstAccordion, currentChild)
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
               currentChild['childs'][a]?.['1240']?.layout?.y -
@@ -1609,7 +1602,6 @@ export class MainComponent {
                 y: currentChild.layout?.y + 1,
               };
             } else {
-              // console.log('soss',currentChild['childs'][sortedChildY[i]]['1240'],currentChild['childs'][sortedChildY[i]],i)
               const previousLayout =
                 currentChild['childs']?.[sortedChildY[i - 1]]?.['1240']?.layout;
               if (currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout)

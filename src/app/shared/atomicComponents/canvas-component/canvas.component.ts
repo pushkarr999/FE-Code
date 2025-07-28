@@ -188,7 +188,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     else return [];
   }
   calculateHeight(id: any, property: string) {
-    // console.log('calculatingheight'/)
     if (this.widgetPolicies) {
       const matchedPolicy = this.widgetPolicies[`${id}`]['view']['body'];
       let widgetTypeKey = null;
@@ -198,7 +197,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           break; // Exit loop once found
         }
       }
-      // console.log('calculatingheight', id, widgetTypeKey);
       // console.log(
       //   'This is the key for this widgett:',
       //   widgetTypeKey,
@@ -285,7 +283,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       // el.style.cursor = 'move';
       const element = document.getElementById(el.id);
       this.renderer.setStyle(element, 'cursor', `grabbing !important`);
-      console.log('elementtttt in canvas ', element, event, el);
     });
     this.grid.on('dragstop', (event, el) => {
       // el.style.cursor = '';

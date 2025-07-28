@@ -168,24 +168,11 @@ export class DateTimePickerComponent
           this.element.fValue.includes(':'))
       ) {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
-        console.log(
-          'This is the fvalue before passing to formaStrDateandTime',
-          this.element.fValue,
-          this.dateTimeInput,
-        );
       } else {
         dateIntermediate = this.epochToUtc(this.element.fValue);
         this.dateTimeInput = this.utcToLocal(structuredClone(dateIntermediate));
       }
 
-      console.log(
-        'time element set',
-        this.timeElement,
-        this.element.key,
-        'asdasd',
-        this.formattedDateTime,
-        this.dateTimeInput,
-      );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
 
       let date = this.formattedDateTime;
@@ -317,11 +304,6 @@ export class DateTimePickerComponent
     ) {
       if (typeof this.element.fValue === 'string') {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
-        console.log(
-          'This is the fvalue before passing to formaStrDateandTime',
-          this.element.fValue,
-          this.dateTimeInput,
-        );
       } else {
         this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
       }
@@ -542,7 +524,6 @@ export class DateTimePickerComponent
 
   //frontend to ui (utc to local)
   utcToLocal(utcDateString: string): Date {
-    console.log('We are in this function', utcDateString);
     const utcDate = new Date(utcDateString);
     const localTime = new Date(utcDate.getTime());
     return localTime;

@@ -1309,8 +1309,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 });
                 this.data['paramVal'] = [];
 
-                console.log('dasdsad', element);
-
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -1420,8 +1418,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   //------------------------------------------------
 
                   if (matchingType12.dbConfig?.collectionType) {
-                    console.log('adadas', matchingType12);
-
                     //for resource type
                     fieldDType.edit.isEditable = true;
                     fieldFilters.edit.isEditable = true;
@@ -4773,10 +4769,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
   publishAsset(field: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
-    console.log(
-      'These are the old and new form values in detail view',
-      structuredClone(formValue),
-    );
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
       formValue.newValue,
@@ -6643,7 +6635,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
   globalSubmit(element: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
-    console.log('These are the global form values', structuredClone(formValue));
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
       formValue.newValue,
@@ -7386,7 +7377,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.breadcrumb.push(crumb);
       }
     }
-    console.log('settingb');
     this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
 
