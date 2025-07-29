@@ -1121,12 +1121,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }, FORM_INPR_FIELD_TIMEOUT);
       }
     }
-    this.gridsterPolicy = this.updateGridsterPolicyWithFormValues(
-      structuredClone(formValue),
-      structuredClone(newValue),
-      this.element,
-      this.gridsterPolicy
-    );
+    setTimeout(() => {
+      this.gridsterPolicy = this.updateGridsterPolicyWithFormValues(
+        structuredClone(formValue),
+        structuredClone(newValue),
+        this.element,
+        this.gridsterPolicy
+      );
+    }, 500);
   }
   closeMenu() {
     this.menuTrigger.closeMenu(); // This will close the mat-menu programmatically
@@ -1228,14 +1230,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       ...globalFormValue[formKey],
       ...newFormValue[formKey],
     };
-    console.log(
-      'Updated in gridsterrrr',
-      structuredClone(gridsterPolicy),
-      structuredClone(formValues),
-      structuredClone(globalFormValue),
-      structuredClone(newFormValue),
-      formElement
-    );
+
     // 2. Update each policy
     Object.keys(gridsterPolicy).forEach((policyId) => {
       const policy = gridsterPolicy[policyId];

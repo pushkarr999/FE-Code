@@ -201,11 +201,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           }
         }
         this.widgetTypeKey = widgetTypeKey;
-        console.log(
-          'This is the key for this widgett:',
-          structuredClone(widgetTypeKey)
-          // DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
-        );
+        // console.log(
+        //   'This is the key for this widgett:',
+        //   structuredClone(widgetTypeKey)
+        //   // DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+        // );
         return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey]
           ? DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
           : 0;
