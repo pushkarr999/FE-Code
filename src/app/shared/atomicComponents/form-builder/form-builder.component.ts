@@ -299,20 +299,52 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.formType = this.element.formType;
     this.resourceId = this.commonService.getResourceID();
     this.disabled = this.resourceId == 'addRecord' ? true : false;
+    let formValue = this.commonService.getGlobalFormValue().oldValue;
+    let newValue = this.commonService.getGlobalFormValue().newValue;
+    // this.gridsterPolicy =
+    // console.log(
+    //   'Update Policy functionnn',
+    //   this.updateGridsterPolicyWithFormValues(
+    //     formValue,
+    //     this.element,
+    //     this.gridsterPolicy
+    //   )
+    // );
+
+    // console.log(
+    //   'These are the globalformvalues on form init',
+    //   formValue,
+    //   this.gridsterPolicy,
+    //   this.element
+    // );
 
     if (!this.componentInit) this.componentInit = true;
 
     this.socketDataSubscription = this.socketService
       .getEmitDataListener()
       .subscribe((socketData: any) => {
-        console.log('Received data from sockett', socketData);
+        // console.log(
+        //   'Received data from sockett',
+        //   socketData,
+        //   this.fieldKeysArray
+        // );
+        // Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
+        //   this.fieldKeysArray[this.gridsterPolicy[gridKey].key + ''] = 1;
+        // });
+
         if (isNotPresent(socketData.data)) return;
         let hasMatch;
         if (socketData != undefined && this.fieldKeysArray != undefined) {
           hasMatch = Object.keys(this.fieldKeysArray).some(
-            (key) => key in socketData.data,
+            (key) => key in socketData.data && key != '_id',
           );
         }
+
+        if (hasMatch == undefined) {
+          hasMatch = false;
+        }
+        console.log('FIELDKEYS ARRAY', hasMatch, this.fieldKeysArray);
+
         const socketDataKeys = Object.keys(socketData.data);
         this.oldValue.forEach((value: any) => {
           const key = Object.keys(value)[0];
@@ -325,16 +357,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let policyArray = Object.values(this.gridsterPolicy);
         this.fieldsFormArray.controls.forEach((value: any, index: number) => {
           const key = Object.keys(value.controls)[0];
-          console.log(
-            'Get hardware form disable here key of fields in device ',
-            key,
-            ' socket data keys ',
-            socketDataKeys,
-          );
+          // console.log(
+          //   'Get hardware form disable here key of fields in device ',
+          //   key,
+          //   ' socket data keys ',
+          //   socketDataKeys
+          // );
           if (socketDataKeys.includes(key)) {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
-            // console.log("THIS IS THE SOCKET DATA",structuredClone(socketData));
             const dataOnkey = socketData.data[key];
             if (
               dataOnkey &&
@@ -376,17 +407,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               // value.controls[key].setValue(dataOnkey.time);
             } else if (dataOnkey.value != null) {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
-              console.log(
-                'Get hardware form disable here THIS IS THE VALUE NOW',
-                structuredClone(policy),
-                ' socket data ',
-                dataOnkey,
-              );
 
               if (policy['1240'] && policy['1240'].valRepresentation != 58) {
                 value.controls[key].setValue(dataOnkey);
               } else {
                 value.controls[key].setValue(policy.fValue);
+              }
+            } else if (typeof dataOnkey != 'object') {
+              if (key != '_id') {
+                let policy: any = policyArray.find(
+                  (obj: any) => obj.key === key,
+                );
+                if (policy['1240'] && policy['1240'].valRepresentation != 58) {
+                  value.controls[key].setValue(dataOnkey);
+                } else {
+                  value.controls[key].setValue(policy.fValue);
+                }
               }
             }
 
@@ -397,10 +433,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.isLoading = false;
 
         // if (this.hardwareTimeoutSubscription) {
-        console.log(
-          'Get hardware form disable here $socket fetched successfully',
-          socketData,
-        );
         if (socketData.inpr == 0) {
           this.isBodyLoading = false;
           this.clearTimeout();
@@ -472,9 +504,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               this.fetchCalledFromThisInstance = false;
             }
           }, FORM_INPR_FIELD_TIMEOUT);
-        }
-        if (isValueUpdated) {
-          // this.fieldsFormArray.patchValue(newValue);
         }
       });
 
@@ -1085,6 +1114,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }, FORM_INPR_FIELD_TIMEOUT);
       }
     }
+    setTimeout(() => {
+      // console.log(
+      //   'Triggering controls update gridsterpolicy',
+      //   this.element.name
+      // );
+      this.gridsterPolicy = this.updateGridsterPolicyWithFormValues(
+        structuredClone(formValue),
+        structuredClone(newValue),
+        this.element,
+        this.gridsterPolicy,
+      );
+    }, 100);
   }
   closeMenu() {
     this.menuTrigger.closeMenu(); // This will close the mat-menu programmatically
@@ -1173,6 +1214,50 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
   }
 
+  updateGridsterPolicyWithFormValues(
+    globalFormValue: any,
+    newFormValue: any,
+    formElement: any,
+    gridsterPolicy: any,
+  ) {
+    const formKey = formElement.key; // "datatimestamp"
+
+    // 1. Get combined form values (new overrides old)
+    const formValues = {
+      ...globalFormValue[formKey],
+      ...newFormValue[formKey],
+    };
+    // 2. Update each policy
+    Object.keys(gridsterPolicy).forEach((policyId) => {
+      const policy = gridsterPolicy[policyId];
+
+      // 2a. Check if policy has direct key and fValue
+      if (policy.key && policy.fValue !== undefined) {
+        const formValue = formValues[policy.key];
+
+        // 2b. Update if value exists and is different
+        if (
+          formValue !== undefined &&
+          formValue !== policy.fValue &&
+          policy['1240'] &&
+          (policy['1240'].valRepresentation !== 60 ||
+            (policy['1240'].valRepresentation === 60 &&
+              typeof formValue == 'object'))
+        ) {
+          policy.fValue = formValue;
+        } else if (
+          formValue !== undefined &&
+          formValue !== policy.fValue &&
+          policy['1240'] &&
+          policy['1240'].valRepresentation === 60 &&
+          typeof formValue == 'string'
+        ) {
+          policy.fValue = { value: formValue };
+        }
+      }
+    });
+    return gridsterPolicy;
+  }
   onMouseOver(event: MouseEvent, target: HTMLElement) {
     this.onMouseOverToggle = true;
   }
@@ -1247,7 +1332,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
 
-        let policyKeys = Object.keys(this.gridsterPolicy);
         this.rowOptions = {
           animate: false,
           handle: '.drag',
@@ -1683,6 +1767,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('FORM RAW VALUIE ', structuredClone(value), this.oldValue);
 
         let formValue = this.commonService.getGlobalFormValue().oldValue;
+
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = formValue[this.element.key];
         const returnValue = structuredClone(newValue);
@@ -3759,6 +3844,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.isSaveClicked = true;
     this.isFetchClicked = false;
     // this.updateDataFromBackend = {};
+    this.fieldKeysArray = updateData.data[0];
+
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
@@ -4123,18 +4210,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let updatedUnits: any = {};
           this.getObjectValues(this.gridsterPolicy).forEach(
             (field: FieldInterface) => {
-              if (isPresent(this.updateDataFromBackend[field.key + ''])) {
+              if (
+                isPresent(this.updateDataFromBackend[field.key + '']) &&
+                this.updateDataFromBackend[field.key + ''] != null
+              ) {
                 field.fValue = this.updateDataFromBackend[field.key + ''];
                 field['1240'].fValue =
                   this.updateDataFromBackend[field.key + ''];
               }
-              let value = addUnitsAndReturnValue(field);
 
+              let value = addUnitsAndReturnValue(structuredClone(field));
               if (
+                this.updateDataFromBackend[field.key + ''] != null &&
                 value != this.updateDataFromBackend[field.key + ''] &&
                 isPresent(this.updateDataFromBackend[field.key + ''])
               ) {
-                console.log('updateDataFromBackend ');
                 field.fValue = value;
                 field['1240'].fValue = value;
                 updatedUnits[field.key + ''] = value;
@@ -4145,16 +4235,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.element.key + '',
             this.updateDataFromBackend,
           );
-          // this.fieldsFormArray.value.forEach((field:any)=>{
-          //   const key=Object.keys(field);
-          //   field = {
-          //     [key[0]]: this.updateDataFromBackend[key[0]]
-          //   };
-          // })
+
           this.fieldsFormArray.controls.forEach((value: any, index: number) => {
             const key = Object.keys(value.controls)[0];
-            console.log('updateDataFromBackend ', key);
-            if (isPresent(this.updateDataFromBackend[key + ''])) {
+            console.log('updateDataFromBackend ', key, updatedUnits);
+            if (
+              isPresent(this.updateDataFromBackend[key + '']) &&
+              this.updateDataFromBackend[key + ''] != null
+            ) {
               if (updatedUnits.hasOwnProperty(key)) {
                 value.controls[key].setValue(updatedUnits[key]);
               } else {
@@ -4171,7 +4259,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             data: {
               isError: true,
               title: 'Error',
-              message: 'No Response received.',
+              message: 'No Response received',
             },
           });
         }

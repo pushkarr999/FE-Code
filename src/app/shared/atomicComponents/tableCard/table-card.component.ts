@@ -194,7 +194,7 @@ export class TableCardComponent {
       theme: {
         'font-weight': '500 !important',
         'line-height': '20.8px !important',
-        color: '#212529 !important',
+        color: 'var(--global-value-color) !important',
         'margin-right': '1.5rem !important',
         'margin-left': '1.5rem !important',
         'margin-top': '16px !important',
@@ -3990,9 +3990,13 @@ export class TableCardComponent {
       this.toggleButtonElement.edit.isEditable = !state;
       this.toggleButtonElement['1240'].edit.isEditable = !state;
       this.saveButtonElement.edit.isEditable =
-        !state && this.toggleButtonElement.fValue;
+        !state &&
+        this.toggleButtonElement.fValue &&
+        this.toggleButtonElement.edit.isEditable;
       this.saveButtonElement['1240'].edit.isEditable =
-        !state && this.toggleButtonElement.fValue;
+        !state &&
+        this.toggleButtonElement.fValue &&
+        this.toggleButtonElement.edit.isEditable;
       this.kebabMenuElement.edit.isEditable = !state;
       this.kebabMenuElement['1240'].edit.isEditable = !state;
     } else if (state) {
@@ -4003,9 +4007,13 @@ export class TableCardComponent {
       this.toggleButtonElement.edit.isEditable = !state;
       this.toggleButtonElement['1240'].edit.isEditable = !state;
       this.saveButtonElement.edit.isEditable =
-        !state && this.toggleButtonElement.fValue;
+        !state &&
+        this.toggleButtonElement.fValue &&
+        this.toggleButtonElement.edit.isEditable;
       this.saveButtonElement['1240'].edit.isEditable =
-        !state && this.toggleButtonElement.fValue;
+        !state &&
+        this.toggleButtonElement.fValue &&
+        this.toggleButtonElement.edit.isEditable;
       this.kebabMenuElement.edit.isEditable = !state;
       this.kebabMenuElement['1240'].edit.isEditable = !state;
     }
@@ -4180,6 +4188,7 @@ export class TableCardComponent {
           limit,
           sort,
         };
+
         this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
       }
     }
@@ -4248,6 +4257,7 @@ export class TableCardComponent {
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.isHardwareFormDisable = true;
           // this.tableCardLoading = true;
+          // this.tableIconLoading=true
           // console.log('This is the inpr status received');
           this.setTableIconDisabledState(true);
         } else if (
@@ -4501,8 +4511,10 @@ export class TableCardComponent {
         this.element.relation?.source || this.element.dbConfig?.source,
       showHidden: false,
     };
-
-    let readSource = this.element.readSource;
+    // console.log('Is first readdd', this.isFirstRead);
+    let readSource = this.isFirstRead
+      ? this.viewMap.readSource
+      : this.element.readSource;
     if (readSource == 1) {
       data['conditionSource'] = 'getSource eq 1';
     } else if (readSource == 0) {
@@ -4532,6 +4544,7 @@ export class TableCardComponent {
     this.tableCardLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
+        this.isFirstRead = false;
         // this.isFirstRead = false;
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.startTimer('fetch');
@@ -4835,6 +4848,8 @@ export class TableCardComponent {
         }
       }
     }
+
+    this.setTableIconDisabledState(this.isHardwareFormDisable);
   }
   //calls cta function
   ctaFunctionCaller(element: FieldInterface) {
@@ -5816,6 +5831,8 @@ export class TableCardComponent {
         if (isPresent(tableField)) {
           this.gridstackPolicy['body'][tableField._id]['1240']['fValue'] =
             this.m2mRows;
+          this.gridstackPolicy['body'][tableField._id]['fValue'] = this.m2mRows;
+          // console.log('updatedminrows',this.m2mRows,this.m2mIds,this.gridstackPolicy['body'][tableField._id])
         }
         // if (this.element.key == 'configs') {
         setTimeout(() => {
@@ -5824,6 +5841,7 @@ export class TableCardComponent {
         // } else {
         // this.createRelationalFieldforM2M(result.data);
         // }
+        this.applyAffecteeInTable();
       },
       (err) => {
         this.tableCardLoading = false;
@@ -6074,7 +6092,7 @@ export class TableCardComponent {
       typeId: [this.resourceId],
       'dbConfig.dbType': 1,
       // 'ParentId': 'abcd',
-      'edit.isEditable': true,
+      'edit.isEditable': false,
       'read.getSource': 2,
       'create.canStore': true,
     };
@@ -6877,7 +6895,8 @@ export class TableCardComponent {
               value[key] != '--' &&
               value[key] != undefined &&
               value[key] != null &&
-              key != 'check'
+              key != 'check' &&
+              key != '$affected'
             ) {
               insertObj[key] = value[key];
             }
@@ -7681,35 +7700,38 @@ export class TableCardComponent {
             this.fetchCalledFromThisInstance = true;
           }
           this.updateDataFromBackend = result.data[0].data;
-          if (this.element.readSource === FORM_READ_SOURCE['SOFTWARE']||!this.element.readSource) {
-          //re-assign values to tables
-          if (keys.length > 0) {
-            let value = this.gridstackPolicy['body'][keys[0]].fValue;
-            let resultData =
-              result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
+          if (
+            this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
+            !this.element.readSource
+          ) {
+            //re-assign values to tables
+            if (keys.length > 0) {
+              let value = this.gridstackPolicy['body'][keys[0]].fValue;
+              let resultData =
+                result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
 
-            // Convert array to map using idx as key
-            const map: { [key: number]: any } = resultData.reduce(
-              (acc: any, item: any) => {
-                acc[item.idx] = item; // Using idx as the key
-                return acc;
-              },
-              {}
-            );
+              // Convert array to map using idx as key
+              const map: { [key: number]: any } = resultData.reduce(
+                (acc: any, item: any) => {
+                  acc[item.idx] = item; // Using idx as the key
+                  return acc;
+                },
+                {},
+              );
 
-            value.forEach((val: any) => {
-              if (map[val.idx]) {
-                let valueKeys = Object.keys(map[val.idx]);
-                valueKeys.forEach((key: string) => {
-                  if (val[key] != undefined) {
-                    val[key] = map[val.idx][key];
-                  }
-                });
-              }
-            });
+              value.forEach((val: any) => {
+                if (map[val.idx]) {
+                  let valueKeys = Object.keys(map[val.idx]);
+                  valueKeys.forEach((key: string) => {
+                    if (val[key] != undefined) {
+                      val[key] = map[val.idx][key];
+                    }
+                  });
+                }
+              });
 
-            this.tablefValue = structuredClone(value);
-          }
+              this.tablefValue = structuredClone(value);
+            }
           }
           if (
             this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||

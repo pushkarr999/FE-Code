@@ -91,6 +91,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   columnReordering = false;
   tableSelected = false;
   selectedSubscription!: Subscription;
+  tableCardValueChangesSubscription!: Subscription;
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   autoResizeSubscription!: Subscription;
@@ -1141,6 +1142,43 @@ export class TableComponent implements OnChanges, AfterViewInit {
           //       )
           //   )
           // );
+          // newData.forEach((newItem: any) => {
+          //   const matchIndex = this.dataSource.data.findIndex(
+          //     (item) => item.idx === newItem.idx
+          //   );
+
+          //   if (matchIndex !== -1) {
+          //     console.log(
+          //       'changesinnewitem',
+          //       this.dataSource.data[matchIndex],
+          //       newItem
+          //     );
+          //     // If a match is found, update the existing item
+          //     this.dataSource.data[matchIndex] = {
+          //       ...this.dataSource.data[matchIndex],
+          //       ...newItem,
+          //       check: this.dataSource.data[matchIndex].check,
+          //     };
+          //     console.log(
+          //       'changesinnewitem2',
+          //       this.dataSource.data[matchIndex]
+          //     );
+          //   } else if (
+          //     matchIndex === -1 &&
+          //     !Object.values(matchAoo as Record<string, any>)[0].includes(
+          //       newItem.idx
+          //     ) &&
+          //     this.dataSource.data.length < (this.viewMap?.lmt ?? 50)
+          //   ) {
+          //     // console.log("Can append data now");
+          //     // Append the new item while ensuring the limit is not exceeded
+          //     // if (this.dataSource.data.length < (this.viewMap?.lmt ?? 50)) {
+          //     //   this.dataSource.data.push(newItem);
+          //     //   this.dataAppenededInTable = true;
+          //     // }
+          //   }
+          // });
+
           newData.forEach((newItem: any) => {
             const matchIndex = this.dataSource.data.findIndex(
               (item) => item.idx === newItem.idx,
@@ -1149,11 +1187,19 @@ export class TableComponent implements OnChanges, AfterViewInit {
             if (matchIndex !== -1) {
               // If a match is found, update the existing item
 
-              this.dataSource.data[matchIndex] = {
-                ...this.dataSource.data[matchIndex],
-                ...newItem,
-                check: this.dataSource.data[matchIndex].check,
-              };
+              const existingItem = this.dataSource.data[matchIndex];
+              console.log('tablecardsapp', newItem, existingItem);
+              // Safely update properties in-place, but avoid spreading the entire object
+              Object.keys(newItem).forEach((key) => {
+                if (
+                  (existingItem[key] !== '--' && newItem[key] !== null) ||
+                  (key !== 'check' && newItem[key] !== null)
+                ) {
+                  console.log('updatedData', existingItem[key], newItem[key]);
+                  existingItem[key] = newItem[key];
+                } else {
+                }
+              });
             } else if (
               matchIndex === -1 &&
               !Object.values(matchAoo as Record<string, any>)[0].includes(
@@ -1170,6 +1216,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               }
             }
           });
+
           if (this.dataSource.data.length > 0) {
             this.emptyTable = false;
           }
@@ -1955,6 +2002,37 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         });
     }
+
+    if (!this.isInsideTableCard) {
+      this.tableCardValueChangesSubscription = this.commonService
+        .getTableValueChanges()
+        .subscribe((row: any) => {
+          let fValue = this.element.fValue;
+          let value = row;
+          if (typeof value === 'object' && value.hasOwnProperty('_id')) {
+            const index = fValue.findIndex(
+              (rowV: any) => rowV._id === value._id,
+            );
+            // console.log(
+            //   '$socket receiveed in table',
+            //   this.dataSource,
+            //   structuredClone(this.element.fValue),
+            //   row,
+            //   fValue,
+            //   index
+            // );
+            if (index != -1) {
+              fValue[index] = row;
+              this.element.fValue = fValue;
+              this.columnData = fValue;
+              this.fullData = fValue;
+              this.dataSource = new MatTableDataSource<any>(
+                this.element.fValue,
+              );
+            }
+          }
+        });
+    }
     // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
     //   this.setGridsterOptions();
     //   this.initializeGridStack();
@@ -1974,6 +2052,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
         );
       });
     }
+
+    if (this.tableCardValueChangesSubscription) {
+      this.tableCardValueChangesSubscription.unsubscribe();
+    }
+
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
     if (this.tableDataLoader) this.tableDataLoader.unsubscribe();

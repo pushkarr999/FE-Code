@@ -15,7 +15,6 @@ import {
   takeUntil,
   timer,
 } from 'rxjs';
-
 const backendUrl = environment.backendUrl;
 @Injectable({
   providedIn: 'root',
@@ -26,12 +25,10 @@ export class BackendService {
     private commonService: CommonService,
   ) {}
   periodicSignals: any = [];
-
   readResourceType(data: any): Observable<any> {
     // console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
-
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);
@@ -43,7 +40,6 @@ export class BackendService {
     // console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
-
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);

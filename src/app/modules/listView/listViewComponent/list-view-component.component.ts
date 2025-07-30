@@ -120,6 +120,7 @@ export class ListViewComponent implements OnInit {
   groupResourceCount: any;
   tableLoading = false;
   applyAffecteeSubscription!: Subscription;
+  tableCardValueChangesSubscription!: Subscription;
   selectedNavbarField: any;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   isNavigateData = false;
@@ -226,10 +227,12 @@ export class ListViewComponent implements OnInit {
       this.location.path(),
     );
 
-    this.commonService.getTableCardValueChanges().subscribe((row: any) => {
-      console.log('$socket receiveed in list');
-      this.applyAffecteeInTable();
-    });
+    this.tableCardValueChangesSubscription = this.commonService
+      .getTableCardValueChanges()
+      .subscribe((row: any) => {
+        // console.log('$socket receiveed in list');
+        this.applyAffecteeInTable();
+      });
 
     if (
       this.location.path().includes('magic=true') &&
@@ -655,6 +658,9 @@ export class ListViewComponent implements OnInit {
       gridKey: '',
     });
 
+    if (this.tableCardValueChangesSubscription) {
+      this.tableCardValueChangesSubscription.unsubscribe();
+    }
     this.updateDataInPolicySubscription &&
       this.updateDataInPolicySubscription.unsubscribe();
     this.activatedRouteSubscription &&
@@ -1254,16 +1260,16 @@ export class ListViewComponent implements OnInit {
     );
   }
   applyAffecteeInTable() {
-    console.log('$tablecard applyAffecteeInTable', this.gridsterPolicy['body']);
+    // console.log('$tablecard applyAffecteeInTable', this.gridsterPolicy['body']);
     for (let table in this.gridsterPolicy['body']) {
-      console.log('$tablecard perPOl ', table);
+      // console.log('$tablecard perPOl ', table);
 
       for (let pol in this.gridsterPolicy['body'][table].childs) {
         if (this.gridsterPolicy['body'][table].childs) {
           const perPol = (this.gridsterPolicy['body'][table].childs as any)[
             pol
           ];
-          console.log('$tablecard perPOl ', perPol);
+          // console.log('$tablecard perPOl ', perPol);
           if (
             (!!perPol.affectee && perPol.affectee.length != 0) ||
             (!!perPol['1240'] &&
@@ -1271,20 +1277,20 @@ export class ListViewComponent implements OnInit {
               perPol['1240'].affectee.length != 0)
           ) {
             const affectee: any = perPol.affectee;
-            console.log(
-              '$tablecard Per pol affectee is here $tablecard',
-              affectee,
-            );
+            // console.log(
+            //   '$tablecard Per pol affectee is here $tablecard',
+            //   affectee
+            // );
             for (let aff of affectee) {
               if (
                 !!aff.action &&
                 aff.action.includes(AFFECTED_ACTION['onLoad'])
               ) {
-                console.log(
-                  'Logging the state of componentPolicy listview',
-                  this.gridsterPolicy,
-                  aff,
-                );
+                // console.log(
+                //   'Logging the state of componentPolicy listview',
+                //   this.gridsterPolicy,
+                //   aff
+                // );
                 const tableField = structuredClone(
                   findObjectByKey(
                     this.gridsterPolicy['body'],
@@ -1312,18 +1318,18 @@ export class ListViewComponent implements OnInit {
                           rowValue.idx === undefined &&
                           row._id === rowValue._id)
                       ) {
-                        console.log(
-                          '$changing row due to affected ',
-                          row,
-                          rowValue,
-                          row.idx == rowValue.idx,
-                          row._id == rowValue._id,
-                        );
+                        // console.log(
+                        //   '$changing row due to affected ',
+                        //   row,
+                        //   rowValue,
+                        //   row.idx == rowValue.idx,
+                        //   row._id == rowValue._id
+                        // );
                         row = rowValue;
                       }
                       return row;
                     });
-                    console.log('$tablecard $rowID ', tableField._id, rowValue);
+                    // console.log('$tablecard $rowID ', tableField._id, rowValue);
 
                     this.commonService.setTableCardAffectedChanges(tableField);
                     // }, 5000);

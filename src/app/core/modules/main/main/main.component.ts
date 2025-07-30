@@ -2393,12 +2393,6 @@ export class MainComponent {
           };
           this.commonService.setUserCredentials(data);
         }
-
-        // this.router
-        //   .navigateByUrl('/loader', { skipLocationChange: true })
-        //   .then(() => {
-        //     this.router.navigateByUrl('/main');
-        //   });
       },
       (error: any) => {
         // this.isLoading = false;

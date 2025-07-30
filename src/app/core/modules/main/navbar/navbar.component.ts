@@ -117,6 +117,10 @@ export class NavbarComponent {
   ngOnInit() {
     console.log('RESIZE NAVBARinit', this.navBarPolicy, this.policy);
 
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    this.isDarkMode = savedTheme === 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
@@ -372,5 +376,14 @@ export class NavbarComponent {
     // for (const elementKey of sortedKeys)
     //   if(policy[elementKey]['1240']?.isVisible == true)
     // console.log('finalsorted Policy after', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
+  }
+
+  toggleTheme() {
+    this.isDarkMode = !this.isDarkMode;
+    const theme = this.isDarkMode ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    // document.body.classList.toggle('dark-mode', this.isDarkMode);
+    // document.body.classList.toggle('light-mode', !this.isDarkMode);
+    localStorage.setItem('theme', theme);
   }
 }

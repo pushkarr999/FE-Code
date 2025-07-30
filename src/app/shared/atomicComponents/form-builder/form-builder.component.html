@@ -4,7 +4,9 @@
   [customStyle]="element"
   [ngStyle]="{
     'background-color':
-      isMagic && !inMagicModal && !element['1240'].isVisible ? '' : '#fff',
+      isMagic && !inMagicModal && !element['1240'].isVisible
+        ? ''
+        : 'var(--form-background-color)',
     'padding-bottom': numberOfChilds == 0 && !magicModeEnabled ? '4px' : null,
     'align-items': !(
       element !== undefined &&
@@ -326,6 +328,7 @@
                   item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHIP'
               "
+              [isForm]="true"
               [element]="item"
             ></app-chips>
 

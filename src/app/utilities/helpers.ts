@@ -1335,13 +1335,49 @@ export const makeGridsterPolicy = (
   parent: any = null,
   parentGridKey?: string,
 ) => {
+  const errors:any = []
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
     });
+
+    if (fieldIndex === -1) {
+      console.error(
+        `EAZYIOTERROR: Field not found for policy key: ${policy[element].key}, fields_id: ${element} , fieldViews_id: ${policy[element].fieldviews_id}`,
+      );
+      errors.push({
+        message: `Missing field for key: ${policy[element].key}, id: ${policy[element].fieldviews_id}`,
+        type: 'Field Not Found',
+      });
+    }
+
     const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
       return fieldView._id == policy[element].fieldviews_id;
     });
+
+    if (fieldViewIndex === -1) {
+      console.error(
+        `EAZYIOTERROR: FieldView not found for id: ${policy[element].fieldviews_id}`,
+        fieldViews,
+        policy,
+      );
+      errors.push({
+        message: `Missing fieldView for id: ${policy[element].fieldviews_id}`,
+        type: 'FieldView Not Found',
+      });
+    }
+
+    if (fieldIndex !== -1 && element != fields[fieldIndex]._id) {
+      console.error(`EAZYIOTERROR: Mismatch of _id in viewmap and read response;\n
+        in Viewmap: ${element}\n
+        in Read Response: ${fields[fieldIndex]._id}`);
+      errors.push({
+        message: `Mismatch of _id in viewmap and read response;\n
+        in Viewmap: ${element}\n
+        in Read Response: ${fields[fieldIndex]._id}`,
+        type: 'Field id Mismatch in Viewmap',
+      });
+    }
 
     if (fieldViewIndex != -1 && fieldIndex != -1) {
       if (fieldViews[fieldViewIndex].view?.['fieldviews_id']) {
@@ -1863,17 +1899,29 @@ export const makeGridsterPolicy = (
   }
   // if (parentGridKey == 'genericBody') console.log('makingpolicysa', policy);
 
+  // if (errors.length > 0) {
+  // console.error("EAZYIOTERROR: Gridster policy build completed with Errors:", errors);
+  // const uniqueTypes = new Set(errors.map((item:any) => item.type));
+  //   if(commonService?.snackBar)
+  //     commonService.snackBar.openFromComponent(ToasterComponent, {
+  //       duration: 5000,
+  //       horizontalPosition: 'start',
+  //       verticalPosition: 'bottom',
+  //       data: {
+  //         isError: true,
+  //         title: 'Error',
+  //         message: Array.from(uniqueTypes).join(', ')
+
+  //       },
+  //     });
+
+  // }
+
   return policy;
 };
 export function addUnits(field: FieldInterface) {
-  console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
 
-  // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
-  //   if(value.value == null){
-  //     value.value = ''
-  //   }
-  // }
   if (
     isPresent((field as any)?.unit?.condition?.expr) &&
     typeof (field as any)?.unit?.condition?.expr === 'string' &&
@@ -1902,7 +1950,8 @@ export function addUnits(field: FieldInterface) {
   }
 
   // console.log('$USE UNIT', structuredClone(value));
-  if (typeof field.fValue == 'object') {
+  if (typeof field.fValue == 'object' && field.fValue != null) {
+    
     field.fValue = {};
     if (value != undefined && value != null) {
       // console.log('$USE UNIT', structuredClone(value));
@@ -1920,11 +1969,12 @@ export function addUnits(field: FieldInterface) {
       field.fValue = {};
       field.fValue['value'] = value;
     }
-  } else {
+  } else if (field.fValue != null) {
     if (field['1240']?.valRepresentation == 60) {
-      field.fValue = {
-        value: value,
-      };
+      if (value != null)
+        field.fValue = {
+          value: value,
+        };
     } else {
       field.fValue = value;
     }
@@ -1932,7 +1982,7 @@ export function addUnits(field: FieldInterface) {
 }
 
 export function addUnitsAndReturnValue(field: FieldInterface): any {
-  console.log('$USE UNIT', field, (field as any)?.unit);
+  // console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
 
   // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
@@ -5401,7 +5451,6 @@ export function changeDataInPolicy(
           fValueTransformBasedOnValRepresentation[
             field['1240'].valRepresentation
           ];
-        console.log('$USE UNIT', (field as any)?.unit);
         if (transformObject.useUnits) {
           addUnits(field);
         }

@@ -125,6 +125,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   fullScreenSubscription!: Subscription;
   editMode: boolean = true;
   exceededResizeLimit: boolean = false;
+  widgetTypeKey!: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -134,7 +135,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
-
+    this.widgetPolicy = this.commonService.getLayoutMapping();
     this.ctaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -187,26 +188,35 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     if (obj != undefined) return Object.values(obj);
     else return [];
   }
-  calculateHeight(id: any, property: string) {
-    if (this.widgetPolicies) {
-      const matchedPolicy = this.widgetPolicies[`${id}`]['view']['body'];
-      let widgetTypeKey = null;
-      for (const key in matchedPolicy) {
-        if (matchedPolicy[key].fType === 109) {
-          widgetTypeKey = matchedPolicy[key]['key'];
-          break; // Exit loop once found
+
+  widgetPolicy: any = {};
+  calculateHeight(item: any, property: string) {
+    if (item && item._id != undefined && this.widgetPolicies) {
+      if (this.widgetPolicies) {
+        const matchedPolicy =
+          this.widgetPolicies[`${item._id}`]['view']['body'];
+        let widgetTypeKey = null;
+        for (const key in matchedPolicy) {
+          if (matchedPolicy[key].fType === 109) {
+            widgetTypeKey = matchedPolicy[key]['key'];
+            break; // Exit loop once found
+          }
         }
+        this.widgetTypeKey = widgetTypeKey;
+        // console.log(
+        //   'This is the key for this widgett:',
+        //   structuredClone(widgetTypeKey)
+        //   // DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+        // );
+        return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey]
+          ? DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+          : 0;
       }
-      // console.log(
-      //   'This is the key for this widgett:',
-      //   widgetTypeKey,
-      //   DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
-      // );
-      return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey]
-        ? DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
-        : 0;
+    } else {
+      return item['1240']?.layout?.[property];
     }
   }
+
   private initializeGridStack(): void {
     console.log('initializeGridStack in canvas ');
     if (this.element.key !== undefined) {

@@ -120,7 +120,8 @@
     --table-header-color
   ); /* Change the background color of the table header */
   height: 32px; /* Set the height of the header row */
-  color: white; /* Set header text color */
+  // color: white; /* Set header text color   */
+  color: var(--global-value-color);
   font-size: var(--H3) !important;
   font-weight: bold;
   border: none !important;

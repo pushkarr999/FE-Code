@@ -8,7 +8,7 @@
   height: 2.5rem;
   // width: 48rem;
   // background: #eaf1f8;
-  background: #fff;
+  background: var(--modal-header-color);
   font-family: Poppins;
   font-size: var(--H2);
   font-weight: 500;
@@ -87,7 +87,7 @@
     --table-header-color
   ); /* Change the background color of the table header */
   height: 32px; /* Set the height of the header row */
-  color: white; /* Set header text color */
+  // color: white; /* Set header text color */
   font-size: var(--H3) !important;
   font-weight: bold;
   border: none !important;
@@ -229,7 +229,7 @@ th.mat-header-cell mat-checkbox {
   width: -moz-available; /* WebKit-based browsers will ignore this. */
 
   width: fill-available;
-  background: var(--modal-header-color);
+  background: var(--modal-footer-color);
   padding-right: 1.5rem;
 }
 

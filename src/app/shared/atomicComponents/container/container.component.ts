@@ -2177,6 +2177,7 @@ export class ContainerComponent {
       //construct viewMap
       let viewMap: any = {
         viewType: 1,
+        readSource: 0,
         view: {
           header: {},
           body: {},

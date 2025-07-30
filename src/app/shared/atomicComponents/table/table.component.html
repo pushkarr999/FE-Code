@@ -138,8 +138,12 @@
                     gridKey === 'fullScreen' || gridKey === 'widget',
                 }"
                 [ngStyle]="{
-                  'border-right': isInsideTableCard ? '1px solid #E9ECEF' : '',
-                  'border-bottom': isInsideTableCard ? '1px solid #E9ECEF' : '',
+                  'border-right': isInsideTableCard
+                    ? '1px solid var(--table-divider-color)'
+                    : '',
+                  'border-bottom': isInsideTableCard
+                    ? '1px solid var(--table-divider-color)'
+                    : '',
                 }"
               >
                 <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
@@ -210,10 +214,10 @@
                   [ngStyle]="{
                     cursor: magicModeEnabled ? 'default' : 'pointer',
                     'border-right': isInsideTableCard
-                      ? '1px solid #E9ECEF'
+                      ? '1px solid var(--table-divider-color)'
                       : '',
                     'border-bottom': isInsideTableCard
-                      ? '1px solid #E9ECEF'
+                      ? '1px solid var(--table-divider-color)'
                       : '',
                   }"
                   (mouseover)="hoveredRowIndex = j"

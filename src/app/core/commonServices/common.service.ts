@@ -1,6 +1,7 @@
 import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { EChartsOption } from 'echarts';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
@@ -74,6 +75,7 @@ export class CommonService {
   fieldViews!: any;
   orgList!: any[];
   loginToken!: string;
+  layoutMapping!: any;
   loginTokenType!: string;
   rememberMe!: boolean;
   widgetPolicies: any = {};
@@ -212,6 +214,7 @@ export class CommonService {
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
   private tableCardValueChanges = new Subject<any>();
+  private tableValueChanges = new Subject<any>();
   private tableCardAffectedChanges = new BehaviorSubject<any>({});
   private reCalulateContainer = new Subject();
   private reCalculateNavbar = new Subject();
@@ -240,6 +243,8 @@ export class CommonService {
 
   loginGetTokenCalled: boolean = false;
 
+  constructor(public snackBar?: MatSnackBar) {}
+
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
       data: data,
@@ -262,7 +267,12 @@ export class CommonService {
   getPreviewOpenedStatus() {
     return this.previewStatus;
   }
-
+  setLayoutMapping(layoutMapping: any) {
+    this.layoutMapping = layoutMapping;
+  }
+  getLayoutMapping() {
+    return this.layoutMapping;
+  }
   setMagicModalDbConfigSource(source: string) {
     this.magicModalDbConfigSource = source;
   }
@@ -1641,6 +1651,15 @@ export class CommonService {
   getTableCardValueChanges() {
     return this.tableCardValueChanges.asObservable();
   }
+
+  setTableValueChanges(row: any) {
+    this.tableValueChanges.next(row);
+  }
+
+  getTableValueChanges() {
+    return this.tableValueChanges.asObservable();
+  }
+
   setTableCardAffectedChanges(row: any) {
     // console.log('setTableCardAffectedChangescom',row, row?.fValue[0]?.$affected[0]?.key);
     // this.tableCardAffectedChanges.next(row);

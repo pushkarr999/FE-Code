@@ -31,6 +31,7 @@ import {
   LOADER_FALLBACK_TIMEOUT,
   VIEW_URL_ENUM,
   REV_TYPE_ENUM,
+  DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE,
 } from 'src/app/utilities/constants/constants';
 import {
   getFieldViewsOfCanvas,
@@ -171,6 +172,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     }
   };
   toggleButtonElement: any;
+  layoutMapping!: Record<string, any>;
 
   constructor(
     private commonService: CommonService,
@@ -865,6 +867,42 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       },
     );
   }
+  getWidgetDimensionsMap(
+    dashboardViewmap: any,
+    widgetViewmaps: any,
+  ): Record<string, any> {
+    const result: Record<string, any> = {};
+
+    // 1. Get the canvas object
+    const canvas: any = Object.values(dashboardViewmap).find(
+      (item: any) => item.key === 'canvas',
+    );
+
+    if (!canvas || !canvas.childs) return result;
+
+    // 2. Iterate through each child
+    Object.entries(canvas.childs).forEach(
+      ([childKey, child]: [string, any]) => {
+        const viewMapId = child.viewMapId;
+
+        // 3. Find the corresponding widget viewmap
+        const widgetViewmap = widgetViewmaps[viewMapId];
+        if (!widgetViewmap || !widgetViewmap.view?.body) return;
+        let defaultDimensions = DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE;
+        // 4. Find the first body element that matches our default dimensions
+        const bodyElement: any = Object.values(widgetViewmap.view.body).find(
+          (item: any) => defaultDimensions[item.key],
+        );
+
+        if (bodyElement) {
+          // 5. Map to the default dimensions
+          result[childKey] = { ...defaultDimensions[bodyElement.key] };
+        }
+      },
+    );
+
+    return result;
+  }
   processViewmaps(viewMap: any, type: string) {
     let fieldViews: any = [];
     let projection = {};
@@ -897,7 +935,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         projection = { ...projection, _id: 1 };
         this.canvasKeys = canvasKeys;
         fieldViews.push(...fieldViewIDs);
-        console.log('These are the canvas keys', canvasKeys);
+
         if (this.widgetDataFetched.length == 0) {
           if (type != 'add') this.dashBoardViewMap = structuredClone(viewMap);
           else {
@@ -913,6 +951,19 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
       // this.getViewData(query, projection, fieldviews_id, isGeneric);
     });
+
+    const widgetCollectionField =
+      this.commonService
+        .getNavbarFieldsData()
+        .find((item: any) => item.key === 'dashboards') || {};
+    let dashboardViewmap = viewMap.find(
+      (item: any) => item.source === widgetCollectionField?._id,
+    );
+    this.layoutMapping = this.getWidgetDimensionsMap(
+      this.dashBoardViewMap.view.body,
+      structuredClone(this.widgetsViewMap),
+    );
+    this.commonService.setLayoutMapping(this.layoutMapping);
 
     const userCredentials = this.commonService.getUserCredentials();
     fieldViews = fieldViews.filter((_id: string) => _id != '');
