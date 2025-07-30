@@ -408,12 +408,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               // value.controls[key].setValue(dataOnkey.time);
             } else if (dataOnkey.value != null) {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
-              console.log(
-                'Get hardware form disable here THIS IS THE VALUE NOW',
-                structuredClone(policy),
-                ' socket data ',
-                dataOnkey
-              );
 
               if (policy['1240'] && policy['1240'].valRepresentation != 58) {
                 value.controls[key].setValue(dataOnkey);
@@ -614,6 +608,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     );
     // this.gridsterPolicy=ele
+    //console.log('Triggering controls update', this.element.name);
     this.addControls();
     this.setGridStackOptions();
     this.subscription = this.commonService
@@ -1121,14 +1116,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }, FORM_INPR_FIELD_TIMEOUT);
       }
     }
-    // setTimeout(() => {
-    //   this.gridsterPolicy = this.updateGridsterPolicyWithFormValues(
-    //     structuredClone(formValue),
-    //     structuredClone(newValue),
-    //     this.element,
-    //     this.gridsterPolicy
-    //   );
-    // }, 500);
+    setTimeout(() => {
+      // console.log(
+      //   'Triggering controls update gridsterpolicy',
+      //   this.element.name
+      // );
+      this.gridsterPolicy = this.updateGridsterPolicyWithFormValues(
+        structuredClone(formValue),
+        structuredClone(newValue),
+        this.element,
+        this.gridsterPolicy
+      );
+    }, 100);
   }
   closeMenu() {
     this.menuTrigger.closeMenu(); // This will close the mat-menu programmatically
@@ -1195,6 +1194,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.initializeGridStack();
       }, 150);
     }
+    console.log('Triggering controls update', this.element.name);
     this.addControls();
   }
 
@@ -1230,7 +1230,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       ...globalFormValue[formKey],
       ...newFormValue[formKey],
     };
-
     // 2. Update each policy
     Object.keys(gridsterPolicy).forEach((policyId) => {
       const policy = gridsterPolicy[policyId];
@@ -1240,12 +1239,26 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const formValue = formValues[policy.key];
 
         // 2b. Update if value exists and is different
-        if (formValue !== undefined && formValue !== policy.fValue) {
+        if (
+          formValue !== undefined &&
+          formValue !== policy.fValue &&
+          policy['1240'] &&
+          (policy['1240'].valRepresentation !== 60 ||
+            (policy['1240'].valRepresentation === 60 &&
+              typeof formValue == 'object'))
+        ) {
           policy.fValue = formValue;
+        } else if (
+          formValue !== undefined &&
+          formValue !== policy.fValue &&
+          policy['1240'] &&
+          policy['1240'].valRepresentation === 60 &&
+          typeof formValue == 'string'
+        ) {
+          policy.fValue = { value: formValue };
         }
       }
     });
-
     return gridsterPolicy;
   }
   onMouseOver(event: MouseEvent, target: HTMLElement) {
@@ -1844,6 +1857,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
 
         this.isUpdating = true;
+        //console.log('Triggering controls update', this.element.name);
         this.updateFormControls();
         this.isUpdating = false;
       }

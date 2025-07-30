@@ -1867,14 +1867,8 @@ export const makeGridsterPolicy = (
   return policy;
 };
 export function addUnits(field: FieldInterface) {
-  console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
 
-  // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
-  //   if(value.value == null){
-  //     value.value = ''
-  //   }
-  // }
   if (
     isPresent((field as any)?.unit?.condition?.expr) &&
     typeof (field as any)?.unit?.condition?.expr === 'string' &&
@@ -1903,7 +1897,14 @@ export function addUnits(field: FieldInterface) {
   }
 
   // console.log('$USE UNIT', structuredClone(value));
-  if (typeof field.fValue == 'object') {
+  if (typeof field.fValue == 'object' && field.fValue != null) {
+    console.log(
+      '$USE UNITS',
+      structuredClone(field),
+      field.key,
+      field.fValue,
+      structuredClone(value)
+    );
     field.fValue = {};
     if (value != undefined && value != null) {
       // console.log('$USE UNIT', structuredClone(value));
@@ -1921,11 +1922,12 @@ export function addUnits(field: FieldInterface) {
       field.fValue = {};
       field.fValue['value'] = value;
     }
-  } else {
+  } else if (field.fValue != null) {
     if (field['1240']?.valRepresentation == 60) {
-      field.fValue = {
-        value: value,
-      };
+      if (value != null)
+        field.fValue = {
+          value: value,
+        };
     } else {
       field.fValue = value;
     }
@@ -5402,7 +5404,6 @@ export function changeDataInPolicy(
           fValueTransformBasedOnValRepresentation[
             field['1240'].valRepresentation
           ];
-        // console.log('$USE UNIT', (field as any)?.unit);
         if (transformObject.useUnits) {
           addUnits(field);
         }

@@ -63,7 +63,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
 
   constructor(
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
@@ -73,7 +73,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       this.hardcodeAffectedSubscription.unsubscribe;
   }
   ngOnInit() {
-    // console.log('element in textbox', this.element, this.element.help);
+    console.log('element in textbox', this.element, this.element.help);
     //if this is a table textbox then deep copy the reference of row
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
@@ -149,6 +149,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       if (this.tableInput == '--') {
         this.element.fValue = null;
       } else {
+        console.log('changes in textbox', change, this.rowId, this.element);
         this.element.fValue = structuredClone(this.tableInput);
       }
     }
@@ -178,8 +179,8 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       ToasterComponent,
       showAPIStatus(
         [{ isSuccess: true }],
-        element.name + ' copied to clipboard!!',
-      ),
+        element.name + ' copied to clipboard!!'
+      )
     );
   }
 

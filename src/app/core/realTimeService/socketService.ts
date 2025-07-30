@@ -95,51 +95,106 @@ export class SocketService {
     this.socket.on('reconnect', () => {
       console.log('$Socket got reconnected here ');
     });
+    // if (Object.keys(tableData).length > 0) {
+    //   this.socket.on('commonServiceEmitter', (message) => {
+    //     // console.log('RECIVED SOCKET:', message.data?.data, fValue);
 
+    //     if (
+    //       isNotPresent(message.data?.data) ||
+    //       message.data?.data._id !== connectedRoom
+    //     ) {
+    //       return;
+    //     } else {
+    //       const dataKey = Object.keys(message.data?.data);
+    //       const tableKeys = Object.keys(tableData);
+    //       const ignoreKeys = ['_id', 'inpr'];
+    //       const shouldRun = dataKey.some(
+    //         (item) => tableKeys.includes(item) && !ignoreKeys.includes(item)
+    //       );
+    //       // console.log('Should Run?', shouldRun, dataKey, tableKeys);
+    //       if (shouldRun) {
+    //         dataKey.forEach((key) => {
+    //           tableData[key] = message.data?.data[key];
+    //         });
+
+    //         Object.values(columnData).forEach((col: any) => {
+    //           const valueReturn: any = parseTypeSelectionAndM2MField(
+    //             col,
+    //             tableData,
+    //             true
+    //           );
+    //           fValue[col.key as string] = valueReturn;
+    //         });
+
+    //         if (isPresent(columnData)) {
+    //           columnData = structuredClone(columnData);
+    //         }
+
+    //         commonService?.setTableCardValueChanges({});
+    //         // console.log('Updated Data', columnData, tableData, fValue);
+    //         commonService?.setTableValueChanges(tableData);
+    //       }
+    //     }
+    //   });
+    // }
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
-        console.log('RECIVED SOCKET:', message.data?.data, fValue);
-
-        if (
-          isNotPresent(message.data?.data) ||
-          message.data?.data._id !== connectedRoom
-        ) {
+        // Fast rejection first
+        if (!message.data?.data || message.data.data._id !== connectedRoom)
           return;
-        } else {
-          const dataKey = Object.keys(message.data?.data);
-          const tableKeys = Object.keys(tableData);
-          const ignoreKeys = ['_id', 'inpr'];
-          const shouldRun = dataKey.some(
-            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item)
-          );
-          console.log('Should Run?', shouldRun, dataKey, tableKeys);
-          if (shouldRun) {
-            dataKey.forEach((key) => {
-              tableData[key] = message.data?.data[key];
-            });
 
-            Object.values(columnData).forEach((col: any) => {
-              const valueReturn: any = parseTypeSelectionAndM2MField(
-                col,
-                tableData,
-                true
-              );
-              fValue[col.key as string] = valueReturn;
-            });
+        const messageData = message.data.data; // Cache reference
+        const messageKeys = Object.keys(messageData);
+        const tableKeys = Object.keys(tableData);
+        const ignoreKeys: any = { _id: 1, inpr: 1 }; // Object for O(1) lookups
 
-            if (isPresent(columnData)) {
-              columnData = structuredClone(columnData);
-            }
-
-            commonService?.setTableCardValueChanges({});
-            console.log('Updated Data', columnData, tableData, fValue);
-            commonService?.setTableValueChanges(tableData);
+        // Optimized check for relevant keys
+        let shouldRun = false;
+        for (let i = 0; i < messageKeys.length; i++) {
+          const key = messageKeys[i];
+          if (!ignoreKeys[key] && tableKeys.includes(key)) {
+            shouldRun = true;
+            break; // Exit early if any relevant key found
           }
+        }
+
+        if (shouldRun) {
+          // Direct assignment without extra loops
+          for (const key in messageData) {
+            if (!ignoreKeys[key] && tableData.hasOwnProperty(key)) {
+              tableData[key] = messageData[key];
+            }
+          }
+
+          // Optimized column processing
+          const columnValues = Object.values(columnData);
+          const fValueUpdates: Record<string, any> = {};
+
+          for (let i = 0; i < columnValues.length; i++) {
+            const col = columnValues[i] as any;
+            fValueUpdates[col.key] = parseTypeSelectionAndM2MField(
+              col,
+              tableData,
+              true
+            );
+          }
+
+          // Single assignment to fValue
+          Object.assign(fValue, fValueUpdates);
+
+          // Avoid cloning unless absolutely necessary
+          if (isPresent(columnData)) {
+            columnData = { ...columnData }; // Shallow clone only
+          }
+
+          // Group service calls
+          commonService?.setTableCardValueChanges({});
+          commonService?.setTableValueChanges(tableData);
         }
       });
     } else {
       this.socket.on('commonServiceEmitter', (message) => {
-        console.log('RECIVED SOCKET:', message);
+        // console.log('RECIVED SOCKET:', message);
         if (isNotPresent(message.data) || isNotPresent(message.data.data)) {
           return;
         } else {

@@ -52,9 +52,23 @@ export class ChipsComponent
   private onTouched = () => {};
 
   writeValue(value: any): void {
-    console.log('CHipssss');
-
     this.internalValue = value;
+
+    if (this.isForm && this.element.valueOptions) {
+      const foundOption = this.element.valueOptions.find(
+        (vop) => vop.key === value
+      );
+      if (foundOption) {
+        this.element.fValue = foundOption.label;
+      }
+    }
+    this.element = structuredClone(this.element);
+    // console.log(
+    //   'CHipssss',
+    //   structuredClone(value),
+    //   structuredClone(this.element),
+    //   this.isForm
+    // );
   }
 
   registerOnChange(fn: any): void {
@@ -139,9 +153,25 @@ export class ChipsComponent
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('CHipssss', changes, this.element.fValue);
     if (this.tableInput != undefined) {
-      this.element.fValue = this.tableInput;
+      if (this.element.valueOptions) {
+        const foundOption = this.element.valueOptions.find(
+          (vop) => vop.key === this.tableInput
+        );
+        // console.log(
+        //   'CHipssss',
+        //   changes,
+        //   this.tableInput,
+        //   this.element,
+        //   foundOption
+        // );
+        if (foundOption) {
+          this.element.fValue = foundOption.label;
+          this.chips = [];
+          this.chips.push(foundOption.label + '');
+          // this.element = structuredClone(this.element);
+        }
+      } else this.element.fValue = this.tableInput;
     }
   }
 
