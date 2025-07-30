@@ -135,7 +135,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
-
+    this.widgetPolicy = this.commonService.getLayoutMapping();
     this.ctaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -188,6 +188,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     if (obj != undefined) return Object.values(obj);
     else return [];
   }
+
+  widgetPolicy: any = {};
   calculateHeight(item: any, property: string) {
     if (item && item._id != undefined && this.widgetPolicies) {
       if (this.widgetPolicies) {
@@ -214,6 +216,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       return item['1240']?.layout?.[property];
     }
   }
+
   private initializeGridStack(): void {
     console.log('initializeGridStack in canvas ');
     if (this.element.key !== undefined) {

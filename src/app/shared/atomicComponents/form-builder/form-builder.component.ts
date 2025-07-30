@@ -1121,14 +1121,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }, FORM_INPR_FIELD_TIMEOUT);
       }
     }
-    setTimeout(() => {
-      this.gridsterPolicy = this.updateGridsterPolicyWithFormValues(
-        structuredClone(formValue),
-        structuredClone(newValue),
-        this.element,
-        this.gridsterPolicy
-      );
-    }, 500);
+    // setTimeout(() => {
+    //   this.gridsterPolicy = this.updateGridsterPolicyWithFormValues(
+    //     structuredClone(formValue),
+    //     structuredClone(newValue),
+    //     this.element,
+    //     this.gridsterPolicy
+    //   );
+    // }, 500);
   }
   closeMenu() {
     this.menuTrigger.closeMenu(); // This will close the mat-menu programmatically
@@ -1322,7 +1322,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
 
-        let policyKeys = Object.keys(this.gridsterPolicy);
         this.rowOptions = {
           animate: false,
           handle: '.drag',

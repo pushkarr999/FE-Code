@@ -38,7 +38,7 @@ export class SocketService {
     tableData: any = {},
     fValue: any = {},
     columnData: any = {},
-    realTimeUpdate: any = true,
+    realTimeUpdate: any = true
   ): any {
     // console.log(
     //   '$Socket CONNECTING  ',
@@ -98,18 +98,21 @@ export class SocketService {
 
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
-        console.log('RECIVED SOCKET:', message.data?.data);
+        console.log('RECIVED SOCKET:', message.data?.data, fValue);
 
-        if (isNotPresent(message.data?.data) || message.data?.data._id !== connectedRoom) {
+        if (
+          isNotPresent(message.data?.data) ||
+          message.data?.data._id !== connectedRoom
+        ) {
           return;
         } else {
           const dataKey = Object.keys(message.data?.data);
           const tableKeys = Object.keys(tableData);
           const ignoreKeys = ['_id', 'inpr'];
           const shouldRun = dataKey.some(
-            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item),
+            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item)
           );
-          console.log("Should Run?",shouldRun);
+          console.log('Should Run?', shouldRun, dataKey, tableKeys);
           if (shouldRun) {
             dataKey.forEach((key) => {
               tableData[key] = message.data?.data[key];
@@ -119,7 +122,7 @@ export class SocketService {
               const valueReturn: any = parseTypeSelectionAndM2MField(
                 col,
                 tableData,
-                true,
+                true
               );
               fValue[col.key as string] = valueReturn;
             });
@@ -127,10 +130,10 @@ export class SocketService {
             if (isPresent(columnData)) {
               columnData = structuredClone(columnData);
             }
-            console.log("Updated Data",columnData,tableData);
-            
+
             commonService?.setTableCardValueChanges({});
-            commonService?.setTableValueChanges(tableData)
+            console.log('Updated Data', columnData, tableData, fValue);
+            commonService?.setTableValueChanges(tableData);
           }
         }
       });
@@ -147,19 +150,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data.data,
-                commonService,
+                commonService
               );
           }
           if (typeSpecificPolicy) {
@@ -167,20 +170,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data.data,
-                commonService,
+                commonService
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data.data,
-                commonService,
+                commonService
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data.data,
-                commonService,
+                commonService
               );
 
             // makeGridsterPolicy(
