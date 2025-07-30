@@ -117,28 +117,95 @@
 
 
 
-.theme-toggle{
-  top: 1.25rem;
-  justify-self: flex-end;
+// .theme-toggle{
+//   // top: 1.25rem;
+//   // justify-self: flex-end;
+//   display: flex;
+//   // align-self: center;
+//   // position: absolute;
+//   // right: 1rem;
+//   border: none;
+//   background: transparent;
+// }
+
+
+.iconContainer {
+  top: 0.75rem;
+  right: 1rem;
+  
+  z-index: 100;
+
   display: flex;
   align-self: center;
   position: absolute;
-  right: 1rem;
-  border: none;
-  background: transparent;
-  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  // background-color: var(--navbar-icon-bg-color);
+}
+.iconContainer:hover {
+  background-color: var(--table-row-hover);
+}
+.iconContainer:active {
+  background-color: var(--table-row-active);
 }
 
 
-// .iconContainer {
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-//   width: 2.5rem;
-//   height: 2.5rem;
-//   border-radius: 50%;
-//   // background-color: var(--navbar-icon-bg-color);
-// }
-// .iconContainer:hover {
-//   background-color: var(--navbar-icon-hover-bg-color);
-// }
+.theme-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background: transparent;
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+
+.theme-toggle .icon {
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%) translateX(0);
+  // transition: transform 0.3s ease, opacity 0.3s ease;
+  // transition : transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.4s cubic-bezier(1, 0.39, 0.58, 1.44), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+.theme-toggle .sun-icon {
+  left: 0.5rem;
+  border-radius: 50%;
+}
+
+.theme-toggle .moon-icon {
+  border-radius: 50%;
+  left: 0.5rem;
+}
+
+/* Hide sun when in dark mode (slide left + fade out) */
+.theme-toggle.dark .sun-icon {
+  transform: translateY(-50%) translateX(-100%);
+  opacity: 0;
+}
+
+/* Show moon when in dark mode (slide in + fade in) */
+.theme-toggle.dark .moon-icon {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+}
+
+/* Hide moon when in light mode */
+.theme-toggle:not(.dark) .moon-icon {
+  transform: translateY(-50%) translateX(100%);
+  opacity: 0;
+}

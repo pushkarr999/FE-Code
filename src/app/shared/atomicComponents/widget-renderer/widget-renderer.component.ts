@@ -2996,6 +2996,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     // read=structuredClone(read);
     if (this.isCard) {
+      // console.log('makingpolicy',structuredClone(this.widgetInformation))
       makeGridsterPolicy(
         this.element.header,
         structuredClone(read.body.result.fields),

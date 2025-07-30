@@ -1337,13 +1337,39 @@ export const makeGridsterPolicy = (
   parent: any = null,
   parentGridKey?: string
 ) => {
+  // console.log('makingpolicy',structuredClone(fieldViews))
+  const errors: any = [];
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
     });
+
+    if (fieldIndex === -1) {
+      console.error(`EAZYIOTERROR: Field not found for policy key: ${policy[element].key}, fields_id: ${element} , fieldViews_id: ${policy[element].fieldviews_id}`);
+      errors.push({message:`Missing field for key: ${policy[element].key}, id: ${policy[element].fieldviews_id}`, type:'Field Not Found'});
+    }
+
+
     const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
       return fieldView._id == policy[element].fieldviews_id;
     });
+
+
+    if (fieldViewIndex === -1) {
+      console.error(`EAZYIOTERROR: FieldView not found for id: ${policy[element].fieldviews_id}`,fieldViews,policy);
+      errors.push({message:`Missing fieldView for id: ${policy[element].fieldviews_id}`,type:'FieldView Not Found'});
+    }
+
+
+    if(fieldIndex !== -1 && element != fields[fieldIndex]._id){
+      console.error(`EAZYIOTERROR: Mismatch of _id in viewmap and read response;\n
+        in Viewmap: ${element}\n
+        in Read Response: ${fields[fieldIndex]._id}`)
+      errors.push({message:`Mismatch of _id in viewmap and read response;\n
+        in Viewmap: ${element}\n
+        in Read Response: ${fields[fieldIndex]._id}`,type:'Field id Mismatch in Viewmap'});
+    }
+
 
     if (fieldViewIndex != -1 && fieldIndex != -1) {
       if (fieldViews[fieldViewIndex].view?.['fieldviews_id']) {
@@ -1859,6 +1885,27 @@ export const makeGridsterPolicy = (
     }
   }
   // if (parentGridKey == 'genericBody') console.log('makingpolicysa', policy);
+
+    // if (errors.length > 0) {
+    // console.error("EAZYIOTERROR: Gridster policy build completed with Errors:", errors);
+    // const uniqueTypes = new Set(errors.map((item:any) => item.type));
+    //   if(commonService?.snackBar)
+    //     commonService.snackBar.openFromComponent(ToasterComponent, {
+    //       duration: 5000,
+    //       horizontalPosition: 'start',
+    //       verticalPosition: 'bottom',
+    //       data: {
+    //         isError: true,
+    //         title: 'Error',
+    //         message: Array.from(uniqueTypes).join(', ')
+
+    //       },
+    //     });
+
+
+    // }
+
+
 
   return policy;
 };
@@ -6062,7 +6109,7 @@ export function applyAffectedv2(
   checkPolicy?: boolean,
   rowValue?: any
 ) {
-  // console.log('getApplyAffectee ', data,structuredClone(policy), structuredClone(rowValue));
+  console.log('getApplyAffectee ', data,structuredClone(policy), structuredClone(rowValue));
   const aff = data.field;
   const commonservice = new CommonService();
 

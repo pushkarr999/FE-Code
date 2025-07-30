@@ -182,7 +182,7 @@ export class TableCardComponent {
       theme: {
         'font-weight': '500 !important',
         'line-height': '20.8px !important',
-        color: '#212529 !important',
+        color: 'var(--global-value-color) !important',
         'margin-right': '1.5rem !important',
         'margin-left': '1.5rem !important',
         'margin-top': '16px !important',
@@ -5688,6 +5688,7 @@ export class TableCardComponent {
           console.log('CREATE FIELD ', index, eachField, this.m2mRows);
           if (index != -1 && eachField.status < 400) {
             this.m2mRows[index]['_id'] = eachField.data._id;
+            console.log('updatedminrowsff',this.m2mRows,this.m2mIds,structuredClone(this.gridstackPolicy))
           }
         });
 
@@ -5697,9 +5698,15 @@ export class TableCardComponent {
         );
         console.log('$tablecard $tableField ', tableField);
         if (isPresent(tableField)) {
+          // console.log('updatedminrowsbefore',this.m2mRows,this.m2mIds,structuredClone(this.gridstackPolicy['body'][tableField._id]))
           this.gridstackPolicy['body'][tableField._id]['1240']['fValue'] =
             this.m2mRows;
-        }
+          this.gridstackPolicy['body'][tableField._id]['fValue'] =
+            this.m2mRows;
+          // console.log('updatedminrows',this.m2mRows,this.m2mIds,this.gridstackPolicy['body'][tableField._id])
+          }
+          
+          // console.log('updatedminrowsg',this.m2mRows,this.m2mIds,this.gridstackPolicy['body'][tableField._id])
         // if (this.element.key == 'configs') {
         setTimeout(() => {
           this.updateResource();
@@ -5707,6 +5714,7 @@ export class TableCardComponent {
         // } else {
         // this.createRelationalFieldforM2M(result.data);
         // }
+        this.applyAffecteeInTable()
       },
       (err) => {
         this.tableCardLoading = false;

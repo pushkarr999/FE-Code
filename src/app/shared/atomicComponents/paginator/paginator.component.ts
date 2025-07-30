@@ -102,6 +102,12 @@ export class PaginatorComponent implements AfterViewInit {
 
   goPreviousPage(event: MouseEvent, shouldNotNavigate: boolean) {
     event.stopPropagation();
+
+    if (this.startItemNo === this.endItemNo) {
+    console.log('Navigation blocked: Already at the first page.');
+    return;
+    }
+
     if (!shouldNotNavigate) {
       if (
         typeof this.element.page_type == 'string' &&

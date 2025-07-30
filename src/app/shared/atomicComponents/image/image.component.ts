@@ -11,6 +11,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class ImageComponent {
   @Input() element!: any;
+  isDarkMode: boolean = false;
 
   constructor(
     private commonService: CommonService,
@@ -20,6 +21,11 @@ export class ImageComponent {
 
   ngOnInit() {
     // this.download({});
+    if(localStorage.getItem('theme') == 'dark'){
+      this.isDarkMode = true;
+    }
+    
+
   }
   download(file: any) {
     let fileData: any = {

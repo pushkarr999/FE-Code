@@ -2819,7 +2819,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   addFormGroup(item: any) {
-    console.log('logging fieldsFormArrayasd',item,!item.edit.isEditable,item.valueType)
+    // console.log('logging fieldsFormArrayasd',item,!item.edit.isEditable,item.valueType)
     //> returns formGroup object to be added to the form.
     let returnGroup: any;
     // item = item['1240'];

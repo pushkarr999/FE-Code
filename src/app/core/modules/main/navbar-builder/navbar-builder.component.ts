@@ -215,7 +215,7 @@ export class NavbarBuilderComponent {
       .map((key) => ({ key, value: this.gridsterPolicy[key] })) // Convert object to array of key-value pairs
       .sort(
         (a, b) =>
-          a.value['1240']['layout']['y'] - b.value['1240']['layout']['y']
+          a?.value?.['1240']?.['layout']?.['y'] - b?.value?.['1240']?.['layout']?.['y']
       ); // Sort by 'y' value
 
     console.log('sortedGridsterPolicy', sortedGridsterPolicy,this.gridsterPolicy);
@@ -1129,7 +1129,7 @@ export class NavbarBuilderComponent {
       deltaY: number
     ) {
       for (let key in policy) {
-        if (policy[key]['1240'].layout.y > baseY) {
+        if (policy?.[key]?.['1240']?.layout?.y > baseY) {
           policy[key]['1240'].layout.y += deltaY;
         }
       }

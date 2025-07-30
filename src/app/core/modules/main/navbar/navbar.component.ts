@@ -386,6 +386,8 @@ export class NavbarComponent {
     this.isDarkMode = !this.isDarkMode;
     const theme = this.isDarkMode ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
+    // document.body.classList.toggle('dark-mode', this.isDarkMode);
+    // document.body.classList.toggle('light-mode', !this.isDarkMode);
     localStorage.setItem('theme', theme);
   }
 

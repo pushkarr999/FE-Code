@@ -130,16 +130,45 @@ export class AuthInterceptorService implements HttpInterceptor {
             return throwError(error);
           }
         } else if (error.status === UNAUTHORIZED) {
+          console.log('Unauthorized error occurred:', error, req, next);
           this.commonService.setMagicModeLoaderListener(false);
 
-          this.dialog.open(GenericDialogModalComponent, {
+          if(req?.body?.viewType == 0){
+            const dialogRef = this.dialog.open(GenericDialogModalComponent, {
             data: {
               title: 'Forbidden',
               description: `Sorry you don't have access to this resource.`,
-              buttonLabel: 'I understand',
+              buttonLabel: 'Sign in Again',
               buttonIcon: '',
             },
           });
+
+          dialogRef.afterClosed().subscribe(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+            this.router.navigate(['/login']);
+
+            const overlayElement =
+              this.overlayContainer.getContainerElement();
+            overlayElement
+              .querySelectorAll('.cdk-overlay-pane')
+              .forEach((el) => (el as HTMLElement).remove());
+            overlayElement
+              .querySelectorAll('.cdk-overlay-backdrop')
+              .forEach((el) => (el as HTMLElement).remove());
+          });
+          }
+          else{
+            this.dialog.open(GenericDialogModalComponent, {
+              data: {
+                title: 'Forbidden',
+                description: `Sorry you don't have access to this resource.`,
+                buttonLabel: 'I understand',
+                buttonIcon: '',
+              },
+            });
+          }
+
           return throwError(error);
         } else if (error.status === 404 && req?.body?.viewType == 0) {
           console.log('404 error occurred:', error, req, next);

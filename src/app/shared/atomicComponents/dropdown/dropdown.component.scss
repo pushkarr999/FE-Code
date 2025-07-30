@@ -269,6 +269,7 @@
 ::ng-deep:has(.dropdownContainer) {
   .mat-mdc-option .mdc-list-item__primary-text {
     font-family: "Poppins" !important;
+    color: var(--text-body-1-color) !important;
   }
 
   .mat-mdc-form-field-infix {
@@ -379,7 +380,7 @@
 
 .seeMore {
   font-size: var(--H3);
-  color: #326ee9;
+  color: var(--primary-color);
   height: 2rem;
   display: flex;
   width: 118px;
