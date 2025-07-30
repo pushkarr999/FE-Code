@@ -131,7 +131,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
 
-    private renderer: Renderer2
+    private renderer: Renderer2,
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -152,7 +152,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.disable();
           this.commonService.setCanvasState(
             this.toggleElement.key as string,
-            false
+            false,
           );
         }
       });
@@ -316,7 +316,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit'
+        'min-width-max-height-hit',
       );
 
       const tolerance = 0.1;
@@ -359,7 +359,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit'
+        'min-width-max-height-hit',
       );
 
       const tolerance = 0.1;
@@ -406,7 +406,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         'max-both-hit',
         'min-both-hit',
         'max-width-min-height-hit',
-        'min-width-max-height-hit'
+        'min-width-max-height-hit',
       );
     });
     // let previousSizeMap = new Map<HTMLElement, { w: number, h: number }>();
@@ -539,7 +539,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -647,7 +647,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.editMode = toggleElement.fValue;
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue
+      toggleElement.fValue,
     );
   }
 

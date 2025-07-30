@@ -56,7 +56,7 @@ export class ChipsComponent
 
     if (this.isForm && this.element.valueOptions) {
       const foundOption = this.element.valueOptions.find(
-        (vop) => vop.key === value
+        (vop) => vop.key === value,
       );
       if (foundOption) {
         this.element.fValue = foundOption.label;
@@ -156,7 +156,7 @@ export class ChipsComponent
     if (this.tableInput != undefined) {
       if (this.element.valueOptions) {
         const foundOption = this.element.valueOptions.find(
-          (vop) => vop.key === this.tableInput
+          (vop) => vop.key === this.tableInput,
         );
         // console.log(
         //   'CHipssss',

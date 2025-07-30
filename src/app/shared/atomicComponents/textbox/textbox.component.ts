@@ -63,7 +63,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
 
   constructor(
     private commonService: CommonService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
@@ -179,8 +179,8 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       ToasterComponent,
       showAPIStatus(
         [{ isSuccess: true }],
-        element.name + ' copied to clipboard!!'
-      )
+        element.name + ' copied to clipboard!!',
+      ),
     );
   }
 
