@@ -86,10 +86,18 @@
         [attr.gs-w]="item['1240'].layout.cols"
         [attr.gs-h]="item['1240'].layout.rows"
         [attr.gs-id]="item.fieldviews_id"
-        [attr.gs-min-w]="widgetPolicy[item._id].minCols"
-        [attr.gs-min-h]="widgetPolicy[item._id].minRows"
-        [attr.gs-max-w]="widgetPolicy[item._id].maxCols"
-        [attr.gs-max-h]="widgetPolicy[item._id].maxRows"
+        [attr.gs-min-w]="
+          widgetPolicy[item._id]?.minCols || item['1240'].layout.minCols
+        "
+        [attr.gs-min-h]="
+          widgetPolicy[item._id]?.minRows || item['1240'].layout.minRows
+        "
+        [attr.gs-max-w]="
+          widgetPolicy[item._id]?.maxCols || item['1240'].layout.maxCols
+        "
+        [attr.gs-max-h]="
+          widgetPolicy[item._id]?.maxRows || item['1240'].layout.maxRows
+        "
         [id]="item._id"
         *ngIf="
           item &&
@@ -98,9 +106,6 @@
           item['1240'].valRepresentation == 35
         "
       >
-        <!-- &&
-          widgetPolicies &&
-          widgetPolicies != undefined -->
         <!-- [ngClass]="{cropping:this.editMode}" -->
         <div
           class="grid-stack-content widgetBuilder border-radius-6px borderbirder"

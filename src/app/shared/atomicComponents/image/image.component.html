@@ -1,4 +1,12 @@
-<div *ngIf="element.fValue !== undefined" class="imageClass">
+<div
+  *ngIf="element.fValue !== undefined"
+  class="imageClass"
+  [ngClass]="
+    element.parentGridKey == 'navbarFooter' && isDarkMode
+      ? 'navBarFooterLogo'
+      : ''
+  "
+>
   <img
     *ngIf="element.url == undefined || element.url == null"
     [src]="'../../../../../assets/images/' + element.fValue"

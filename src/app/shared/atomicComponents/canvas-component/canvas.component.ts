@@ -305,7 +305,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     });
     this.grid.on('resizestart', (event: any, elem) => {
       const node = (elem as any).gridstackNode;
-      console.log('this is the resize start event element', event, elem, node);
 
       // Clear all limit classes (same as your resize handler)
       elem.classList.remove(

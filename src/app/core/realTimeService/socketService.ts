@@ -38,7 +38,7 @@ export class SocketService {
     tableData: any = {},
     fValue: any = {},
     columnData: any = {},
-    realTimeUpdate: any = true,
+    realTimeUpdate: any = true
   ): any {
     // console.log(
     //   '$Socket CONNECTING  ',
@@ -95,51 +95,11 @@ export class SocketService {
     this.socket.on('reconnect', () => {
       console.log('$Socket got reconnected here ');
     });
-    // if (Object.keys(tableData).length > 0) {
-    //   this.socket.on('commonServiceEmitter', (message) => {
-    //     // console.log('RECIVED SOCKET:', message.data?.data, fValue);
 
-    //     if (
-    //       isNotPresent(message.data?.data) ||
-    //       message.data?.data._id !== connectedRoom
-    //     ) {
-    //       return;
-    //     } else {
-    //       const dataKey = Object.keys(message.data?.data);
-    //       const tableKeys = Object.keys(tableData);
-    //       const ignoreKeys = ['_id', 'inpr'];
-    //       const shouldRun = dataKey.some(
-    //         (item) => tableKeys.includes(item) && !ignoreKeys.includes(item)
-    //       );
-    //       // console.log('Should Run?', shouldRun, dataKey, tableKeys);
-    //       if (shouldRun) {
-    //         dataKey.forEach((key) => {
-    //           tableData[key] = message.data?.data[key];
-    //         });
-
-    //         Object.values(columnData).forEach((col: any) => {
-    //           const valueReturn: any = parseTypeSelectionAndM2MField(
-    //             col,
-    //             tableData,
-    //             true
-    //           );
-    //           fValue[col.key as string] = valueReturn;
-    //         });
-
-    //         if (isPresent(columnData)) {
-    //           columnData = structuredClone(columnData);
-    //         }
-
-    //         commonService?.setTableCardValueChanges({});
-    //         // console.log('Updated Data', columnData, tableData, fValue);
-    //         commonService?.setTableValueChanges(tableData);
-    //       }
-    //     }
-    //   });
-    // }
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
         // Fast rejection first
+        // console.log('This is the socket data', message);
         if (!message.data?.data || message.data.data._id !== connectedRoom)
           return;
 
@@ -152,6 +112,7 @@ export class SocketService {
         let shouldRun = false;
         for (let i = 0; i < messageKeys.length; i++) {
           const key = messageKeys[i];
+
           if (!ignoreKeys[key] && tableKeys.includes(key)) {
             shouldRun = true;
             break; // Exit early if any relevant key found
@@ -175,7 +136,7 @@ export class SocketService {
             fValueUpdates[col.key] = parseTypeSelectionAndM2MField(
               col,
               tableData,
-              true,
+              true
             );
           }
 
@@ -194,6 +155,7 @@ export class SocketService {
       });
     } else {
       this.socket.on('commonServiceEmitter', (message) => {
+        // console.log('This is the socket data', message);
         // console.log('RECIVED SOCKET:', message);
         if (isNotPresent(message.data) || isNotPresent(message.data.data)) {
           return;
@@ -205,19 +167,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data.data,
-                commonService,
+                commonService
               );
           }
           if (typeSpecificPolicy) {
@@ -225,20 +187,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data.data,
-                commonService,
+                commonService
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data.data,
-                commonService,
+                commonService
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data.data,
-                commonService,
+                commonService
               );
 
             // makeGridsterPolicy(

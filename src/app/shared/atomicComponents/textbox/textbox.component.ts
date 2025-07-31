@@ -40,6 +40,9 @@ import { Subscription } from 'rxjs';
   ],
 })
 export class TextboxComponent implements ControlValueAccessor, OnDestroy {
+  toggleHideVisibility() {
+    this.hide = !this.hide;
+  }
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() tableInput!: any;
@@ -63,7 +66,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
 
   constructor(
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
@@ -73,7 +76,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       this.hardcodeAffectedSubscription.unsubscribe;
   }
   ngOnInit() {
-    console.log('element in textbox', this.element, this.element.help);
+    // console.log('element in textbox', this.element, this.element.help);
     //if this is a table textbox then deep copy the reference of row
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
@@ -124,6 +127,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
+          // console.log('INPUT CHANGES', this.rowId);
           if (table._id == this.tableId) {
             table.fValue?.forEach((row: any) => {
               if (
@@ -145,17 +149,18 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   }
 
   ngOnChanges(change: SimpleChanges) {
+    // console.log('INPUT CHANGES', this.rowId);
     if (change['tableInput'] != undefined) {
       if (this.tableInput == '--') {
         this.element.fValue = null;
       } else {
-        console.log('changes in textbox', change, this.rowId, this.element);
         this.element.fValue = structuredClone(this.tableInput);
       }
     }
   }
 
   inputChanges(event: any) {
+    // console.log('INPUT CHANGES', this.rowId);
     this.valueChange.emit({ value: event.target.value, key: this.element.key });
     this.valueChanged(event?.target?.value);
     this.input.emit(event);
@@ -179,8 +184,8 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       ToasterComponent,
       showAPIStatus(
         [{ isSuccess: true }],
-        element.name + ' copied to clipboard!!',
-      ),
+        element.name + ' copied to clipboard!!'
+      )
     );
   }
 
@@ -189,6 +194,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   // }
 
   valueChanged(value: any): void {
+    // console.log('INPUT CHANGES', this.rowId);
     // console.log('textbox changed ', value, this.element);
     if (
       (this.element.valueType == 2 || this.element.valueType == 1) &&
@@ -219,12 +225,15 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   }
 
   writeValue(input: any) {
+    // console.log('INPUT CHANGES', this.rowId);
+
     this.element.fValue = input;
   }
 
   onChange = (input: any) => {};
 
   registerOnChange(onChange: any) {
+    // console.log('INPUT CHANGES', this.rowId);
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}

@@ -1,6 +1,7 @@
 import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { EChartsOption } from 'echarts';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
@@ -241,6 +242,8 @@ export class CommonService {
   dbInprStatus!: any;
 
   loginGetTokenCalled: boolean = false;
+
+  constructor(public snackBar?: MatSnackBar) {}
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {

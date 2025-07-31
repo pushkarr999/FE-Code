@@ -129,7 +129,7 @@ export class SeeMoreModalComponent {
         'border-radius': '4px !important',
         'font-family': 'Poppins',
         stroke: '#fff !important',
-        color: '#fff !important',
+        color: 'var(--global-header-background) !important',
         background: 'var(--primary-color) !important',
       },
       // name: 'Select',

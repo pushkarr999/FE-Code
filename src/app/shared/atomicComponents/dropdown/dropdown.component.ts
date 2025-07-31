@@ -1859,7 +1859,6 @@ export class DropdownComponent
 
   //The writeValue() method updates the value of the custom form control and calls the onChange() callback function.
   writeValue(input: any) {
-    console.log('WRITING VALUE TO DROPDOWN', input);
     this.element.fValue = input;
     this.fvalueCopy = structuredClone(input);
 
@@ -2338,7 +2337,6 @@ export class DropdownComponent
 
   //used for some mat-icon??
   setValue(value: any) {
-    console.log('WRITING VALUE TO DROPDOWN');
     this.element.fValue = value;
     if (this.element.cta) {
       this.element['resourceId'] = this.resourceId;
