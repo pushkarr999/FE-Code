@@ -4,9 +4,6 @@
   overflow: hidden;
   width: 100%;
 }
-// .mainContainer:has(.android-device) {
-//   height: calc(100vh - env(safe-area-inset-top));
-// }
 
 .navBarContainer {
   width: 15.75rem;
@@ -81,30 +78,7 @@
 .app-header {
   display: none;
 }
-@media (max-width: 1000px) {
-  .verticalNavbarHamburger {
-    display: block;
-    position: absolute;
-    z-index: 3;
-    box-shadow: 0px 0px 4px 0px #00000014;
-    cursor: pointer;
-    left: 20px;
-    bottom: 20px;
-  }
-  .navBarContainer {
-    width: 0rem;
-  }
-  .bodyContainer {
-    width: 100%;
-  }
-  .app-header {
-    display: block;
-    img {
-      height: 3rem;
-      padding-left: 1.5rem;
-    }
-  }
-}
+
 .backdropClass {
   background-color: transparent;
 }
@@ -200,4 +174,47 @@
 
 .search-view-background {
   background: #6f7173;
+}
+
+@media (max-width: 1000px) {
+  .verticalNavbarHamburger {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    box-shadow: 0px 0px 4px 0px #00000014;
+    cursor: pointer;
+    left: 20px;
+    bottom: calc(20px + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  }
+  // .mainContainer,
+  @supports (margin-top: env(safe-area-inset-top)) {
+    .magicModeContainer {
+      height: calc(
+        100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+      );
+
+      margin-top: env(safe-area-inset-top);
+      margin-bottom: env(safe-area-inset-bottom);
+    }
+    .mobileNavbar {
+      height: calc(
+        100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+      );
+    }
+  }
+
+  .navBarContainer {
+    width: 0rem;
+  }
+  .bodyContainer {
+    width: 100%;
+  }
+
+  .app-header {
+    display: block;
+    img {
+      height: 3rem;
+      padding-left: 1.5rem;
+    }
+  }
 }

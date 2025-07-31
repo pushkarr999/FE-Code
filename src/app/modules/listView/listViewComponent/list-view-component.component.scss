@@ -20,7 +20,7 @@
   }
 
   .bodyListView {
-    height: calc(100% - 110px);
+    height: calc(100% - 110px - env(safe-area-inset-bottom));
     display: block;
     overflow-x: hidden;
     overflow-y: auto;

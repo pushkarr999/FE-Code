@@ -1,0 +1,8 @@
+{
+	"appId": "com.eazyiot.app",
+	"appName": "EazyIoT",
+	"webDir": "dist/frontend",
+	"ios": {
+		"contentInset": "always"
+	}
+}

@@ -1,5 +1,4 @@
 <!-- this is the main screen div -->
-
 <app-loader
   class="loader"
   *ngIf="isLoading == true || magicModeLoader == true"
@@ -64,7 +63,7 @@
         <mat-drawer-container class="sideNavContainer" [hasBackdrop]="true"
 
         >
-          <mat-drawer #drawer [mode]="'over'">
+          <mat-drawer #drawer [mode]="'over'" class="mobileNavbar">
             <app-navbar
               *ngIf="!magicModeEnabled"
               class="navbar"

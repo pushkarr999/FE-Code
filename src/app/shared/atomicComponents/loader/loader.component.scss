@@ -34,9 +34,11 @@
   }
 }
 .overlayContainer {
+  // top: 50%;
+  // left: 50%;
   position: absolute;
-  top: 50%;
-  left: 50%;
+  left: calc(50vw - 25px);
+  top: calc(50vh - 25px);
   transform: translate(-50%, -50%);
 }
 .overlayLoader {

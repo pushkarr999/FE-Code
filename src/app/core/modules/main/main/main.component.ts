@@ -156,6 +156,10 @@ export class MainComponent implements AfterViewInit {
           this.sideNavbar?.close();
         }
         if (evt.direction === 'Right') this.sideNavbar?.open();
+        if (evt.direction === 'Down') {
+          // this.onSwipeDown();
+          // alert('swipe down');
+        }
       },
       tap: () => console.log('Tapped'),
       rotate: (evt: any) => console.log('Rotated ' + evt.angle),
@@ -169,7 +173,8 @@ export class MainComponent implements AfterViewInit {
     //     console.log('Back gesture blocked on home');
     //   } else {
     //     // Navigate back in Angular routing
-    //     window.history.back();
+    //     // this.router.
+    //     // this.location.back();
     //   }
     // });
   }
@@ -1077,9 +1082,11 @@ export class MainComponent implements AfterViewInit {
       viewType: 0,
     };
     this.isLoading = true;
-
+    alert('calling getview');
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
+        alert('calling getview success');
+
         this.isLoading = false;
         this.viewMap = result.result.viewmaps[0].view;
         this.sourceCollection = result.result.viewmaps[0].source;
@@ -1107,6 +1114,8 @@ export class MainComponent implements AfterViewInit {
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
+        alert('calling getview error' + JSON.stringify(err));
+
         console.log('erorr ', err);
         this.isLoading = false;
 

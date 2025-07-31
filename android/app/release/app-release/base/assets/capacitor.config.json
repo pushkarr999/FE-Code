@@ -1,8 +1,8 @@
 {
-	"appId": "com.example.app",
-	"appName": "EazyIoT",
-	"webDir": "dist/frontend",
-	"ios": {
-		"contentInset": "always"
-	}
+  "appId": "com.eazyiot.app",
+  "appName": "EazyIoT",
+  "webDir": "dist/frontend",
+  "ios": {
+    "contentInset": "always"
+  }
 }

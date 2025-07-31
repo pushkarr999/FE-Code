@@ -3884,7 +3884,7 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
   let msg: any = {
     duration: 5000,
     horizontalPosition: 'start',
-    verticalPosition: 'bottom',
+    verticalPosition: 'top',
     data: {
       title: result,
       message: result,

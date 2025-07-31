@@ -49,10 +49,4 @@ div.mat-mdc-select-panel {
   .hideInVertical {
     display: none !important;
   }
-
-  @supports (padding-top: env(safe-area-inset-top)) {
-    // body.android-device {
-    //   padding-top: env(safe-area-inset-top);
-    // }
-  }
 }

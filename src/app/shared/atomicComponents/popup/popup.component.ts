@@ -28,6 +28,8 @@ import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { CdkDragEnd, CdkDragMove } from '@angular/cdk/drag-drop';
 
+declare var require: any;
+const AlloyFinger = require('alloyfinger');
 @Component({
   selector: 'app-popup',
   templateUrl: './popup.component.html',
@@ -457,6 +459,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
     // "\"{\\nfont-weight: 400;\\ncolor: #5B6885;\\ncursor: pointer;\\n}\""
   }
+  @ViewChild('popupBox', { static: true }) gestureBox!: ElementRef;
+
   ngAfterViewInit(): void {
     setTimeout(() => {
       const screenWidth = this.popupContainer?.nativeElement?.offsetWidth;
@@ -476,6 +480,22 @@ export class PopupComponent implements OnInit, AfterViewInit {
         '.mat-mdc-dialog-container'
       );
     }, 20);
+    setTimeout(() => {
+      console.log('gestureBOX ', this.gestureBox);
+      new AlloyFinger(this.gestureBox?.nativeElement, {
+        swipe: (evt: any) => {
+          // alert('swipe');
+          if (evt.direction === 'Down') {
+            // this.onSwipeDown();
+            // alert('swipe down');
+            this.dialogRef.close();
+          }
+        },
+        tap: () => console.log('Tapped'),
+        rotate: (evt: any) => console.log('Rotated ' + evt.angle),
+      });
+    }, 200);
+
     // if(this.popupContainer.nativeElement&& this.popupContainer.nativeElement.offsetWidth){
 
     //   }

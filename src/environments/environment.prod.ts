@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  backendUrl: 'https://uatapp.eazyiot.in/api/',
+  backendUrl: 'https://app.eazyiot.in/api/',
 };

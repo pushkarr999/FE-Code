@@ -8,6 +8,7 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
 import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { LocalNotifications } from '@capacitor/local-notifications';
 
 @Component({
   selector: 'app-login',
@@ -60,6 +61,25 @@ export class LoginComponent implements OnInit {
     // this.callLoginApi();
     localStorage.clear();
     sessionStorage.clear();
+
+    // this.sendNotif();
+  }
+  async sendNotif() {
+    const permission = await LocalNotifications.requestPermissions();
+    if (permission.display === 'granted') {
+      await LocalNotifications.schedule({
+        notifications: [
+          {
+            title: 'Reminder',
+            body: 'Check your task list!',
+            id: 1,
+            schedule: { at: new Date(Date.now() + 1000 * 5) },
+          },
+        ],
+      });
+    } else {
+      console.log('Notification permission not granted');
+    }
   }
   onValueChanged(event: any, element: FieldInterface) {
     // const regex = (event.target.value as string).match(EMAIL_PATTERN);

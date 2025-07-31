@@ -1,3 +1,5 @@
+//
+
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
@@ -42,7 +44,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'import', data, {
+    }>(backendUrl + 'v2/import', data, {
       headers,
       observe: 'response',
     });
@@ -54,7 +56,7 @@ export class BackendService {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);
-    return this.http.post(backendUrl + 'report', data, {
+    return this.http.post(backendUrl + 'v2/report', data, {
       headers,
       responseType: 'blob',
       observe: 'response',
@@ -82,7 +84,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'read', data, { headers });
+    }>(backendUrl + 'v4/read', data, { headers });
   }
   readv3(data: any): Observable<any> {
     console.log('readv4', data);
@@ -93,7 +95,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'read', data, { headers });
+    }>(backendUrl + 'v2/read', data, { headers });
   }
   getAccessTokenFromRefresh(data: any): Observable<any> {
     // console.log('GET TOKEN', data);
@@ -125,7 +127,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'getView', data, { headers });
+    }>(backendUrl + 'v2/getView', data, { headers });
   }
   createSchema(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -135,7 +137,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'createModel', data, { headers });
+    }>(backendUrl + 'v2/createModel', data, { headers });
   }
   write(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -145,7 +147,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'create', data, { headers });
+    }>(backendUrl + 'v2/create', data, { headers });
   }
   writeHarshit(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -175,7 +177,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'update', data, { headers });
+    }>(backendUrl + 'v4/update', data, { headers });
   }
   delete(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
@@ -185,7 +187,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'delete', data, { headers });
+    }>(backendUrl + 'v3/delete', data, { headers });
   }
   getToken(data: any): Observable<any> {
     // console.log('GET TOKEN', data);
@@ -249,7 +251,7 @@ export class BackendService {
     headers = headers.append('Authorization', 'Bearer ' + accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'auth/register', data, {
+    }>(backendUrl + 'auth/v3/register', data, {
       headers,
       observe: 'response',
     });
@@ -291,7 +293,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'readWidget', data, {
+    }>(backendUrl + 'v4/readWidget', data, {
       headers,
       observe: 'response',
     });

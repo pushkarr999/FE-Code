@@ -182,3 +182,18 @@
     transform: rotate(1turn);
   }
 }
+.headerPaginator {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 750px) {
+  .external {
+    flex-wrap: wrap;
+    flex-direction: column;
+    .headerPaginator {
+      display: flex;
+      align-items: center;
+    }
+  }
+}

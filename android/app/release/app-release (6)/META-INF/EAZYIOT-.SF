@@ -1,0 +1,2504 @@
+Signature-Version: 1.0
+Created-By: Signflinger
+SHA-256-Digest-Manifest: eQ41DdGEpdhNQ/NMYmABFV6ZPvxnxK92oQLx9tibE1I=
+
+Name: BUNDLE-METADATA/com.android.tools.build.gradle/app-metadata.prop
+ erties
+SHA-256-Digest: 2Tq2OV/RMxJicmwSq0lV7HMmkQzgowPiNS46gjclMLI=
+
+Name: BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.p
+ b
+SHA-256-Digest: xLGzFVEi45YYaflh51kbrY+aPCJo/jPc4LOmefFFhcI=
+
+Name: BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof
+SHA-256-Digest: fhT2x+ggw8s7jBbHTXNXbbt0Be9i1awo/7l7kc3GTDg=
+
+Name: BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm
+SHA-256-Digest: 9oQxCdLeFkvLQi1WkFzAOOdWsdyAQh7rkz3UflXGdpg=
+
+Name: BundleConfig.pb
+SHA-256-Digest: nMISgrXc93t1+vBRGGgM3GCgGDZOD/V9Feps+9kFjG8=
+
+Name: base/assets.pb
+SHA-256-Digest: tMS3sGQF2Xnqi3pRjCCQNudv4RO85zgjP6NyKhOA0Nc=
+
+Name: base/assets/capacitor.config.json
+SHA-256-Digest: d0vZKDAhaPU5EyrOOB/6v2DMXOWXllWoReIvEMa0s9M=
+
+Name: base/assets/capacitor.plugins.json
+SHA-256-Digest: jl1xOSfmeAQ+sIikSz3o97Z3qm4TLrLn/0I5H0Q64jE=
+
+Name: base/assets/native-bridge.js
+SHA-256-Digest: 7Ofo5CGZNYQyLEUOFNCFt6DuPQ+4Cx86yubsbyn4wd0=
+
+Name: base/assets/public/3rdpartylicenses.txt
+SHA-256-Digest: oGnbc7NlfQiOuDRa3hP2FzxlEKtpp6Hfi+VqxEZbgDA=
+
+Name: base/assets/public/437.8cf069c1ed233660.js
+SHA-256-Digest: 55u6HwrE0oZmy7fkkBPZh34nW4EutqZwT8B8D1dqnsc=
+
+Name: base/assets/public/46.a2c2e20e57ba005b.js
+SHA-256-Digest: WqBeuicMXceh7hIYvRz84NP93l44un82jsY0o1n/yvg=
+
+Name: base/assets/public/498.7844eaf8626a3b13.js
+SHA-256-Digest: Z1AqQSUpo7boKdp7A9xHSP/m35VL/EIV8Dzh1gC0CqY=
+
+Name: base/assets/public/627.6156fa6acc4202eb.js
+SHA-256-Digest: KJ6Y5d90eYZPt6viWPb35r8k8yBiP/aAG7Ykie5KzDQ=
+
+Name: base/assets/public/674.7b4b7bbf6e0b9538.js
+SHA-256-Digest: LCy0AdHdeyN/lhGwMI27V2qpURHSeCZt6ixEZXpOVtg=
+
+Name: base/assets/public/790.9b53394a322e6adb.js
+SHA-256-Digest: byV0SWeaSPGJ9N0rzezWpmDkF2Qaax/cFsQv5iq0NX8=
+
+Name: base/assets/public/826.3f1b7ec4945f6ac4.js
+SHA-256-Digest: lE6CHsI7SU+vmQZV5KIK5A6sfOtFMioTHUVU+cWxLNQ=
+
+Name: base/assets/public/834.eefa393af1bd929f.js
+SHA-256-Digest: yAvP6qXhr7WoVhuaPLqE5x+dflFW5q2AduiH36iH6LU=
+
+Name: base/assets/public/850.7d997cc765a3a136.js
+SHA-256-Digest: mia2JtDn3J0LxN4b6mXkPx8sJdz6Dt7x8f7EZEHCNw4=
+
+Name: base/assets/public/907.a6aeda7df3f53c6b.js
+SHA-256-Digest: n5LwHpzv0uwnXPnAltVX3GyBOKGEl2fSQrlY+yDjq70=
+
+Name: base/assets/public/937.a403cf779941af7f.js
+SHA-256-Digest: 09Ns0TtmddzJZvxYavcQFK64Lc5XScpd2qknPb812Iw=
+
+Name: base/assets/public/Vollkorn-VariableFont_wght.398731db2f34f7db.t
+ tf
+SHA-256-Digest: TnBnaiZVtWKCwjehz0Cg115EgPt+E8V5DclqA26wG8Y=
+
+Name: base/assets/public/assets/appIcons/logo.png
+SHA-256-Digest: /ovsuUYPv/NRf5fu0aYpKzhARgb0q1USD+FM+t0vF9A=
+
+Name: base/assets/public/assets/appIcons/splash.png
+SHA-256-Digest: cRDE6rsAm6mHZguQj724AQcTTq8ctMi0A7DXqyfCc5E=
+
+Name: base/assets/public/assets/icon-registry.service.ts
+SHA-256-Digest: scRWcdAD/CX5ONH3lu3B09UJxSJgRP63vxu7OElRhSY=
+
+Name: base/assets/public/assets/icons/apple-splash-1080-1920@3x.png
+SHA-256-Digest: 7tFLctoiFaHYG0r8jnRyedB6agNm/O/OPqhhhzc7MnQ=
+
+Name: base/assets/public/assets/icons/apple-splash-1125-2436@3x.png
+SHA-256-Digest: wQQ5weagjSWsMUxC5A8jeqTEYU25rMX9brjEDfdK34U=
+
+Name: base/assets/public/assets/icons/apple-splash-1170-2532@3x.png
+SHA-256-Digest: VWXhAD3q0Nrvp5U/sUbXEGazq8WKh4IbROhq86eb6NM=
+
+Name: base/assets/public/assets/icons/apple-splash-1242-2688@3x.png
+SHA-256-Digest: Q4hX+S0YsO60w1RyzGqeHfDcc02mAC/oyubQrSdf608=
+
+Name: base/assets/public/assets/icons/apple-splash-1284-2778@3x.png
+SHA-256-Digest: TsZ4Q77xl2sBmV395tZ4OQjL/Z2ohyChUY+hYkymuas=
+
+Name: base/assets/public/assets/icons/apple-splash-1536-2048@2x.png
+SHA-256-Digest: cKHPZQ0YB2ZWctqr4NG2P0hz8U4zst+IvMy+xCy8yYg=
+
+Name: base/assets/public/assets/icons/apple-splash-1620-2160@2x.png
+SHA-256-Digest: 64hyU2UQvA0p+T98WrFg8o7Iqjs4ahikzKNNTFr+Lw8=
+
+Name: base/assets/public/assets/icons/apple-splash-1668-2224@2x.png
+SHA-256-Digest: xVErqdUH3ZNLjoZVrjeed2Xgu+vpgP7nbrPLBn2Gc1E=
+
+Name: base/assets/public/assets/icons/apple-splash-1668-2388@2x.png
+SHA-256-Digest: dMylQxi5w8LWgi22tIEsmSNYt1crlJKhmHVBTdnSq70=
+
+Name: base/assets/public/assets/icons/apple-splash-2048-2732@2x.png
+SHA-256-Digest: hRJYyGw31y9XhhCdhCWw7kw3Ft1B0avUBZDnJ3KaKSM=
+
+Name: base/assets/public/assets/icons/apple-splash-640-1136@2x.png
+SHA-256-Digest: bQL09rd+LBXe2zQeZyNh11cpu126H6WfmMpVVYO7+3I=
+
+Name: base/assets/public/assets/icons/apple-splash-750-1334@2x.png
+SHA-256-Digest: EVtFI/QI7CTv4RDC45p1gDcbr3XGT5TzXI4k6ovkQ0Q=
+
+Name: base/assets/public/assets/icons/apple-splash-828-1792@2x.png
+SHA-256-Digest: mdYTh7Fx0cTUcjm0I65aGM9RnXfQiTmgwlJRhf3Wu28=
+
+Name: base/assets/public/assets/icons/icon-128.webp
+SHA-256-Digest: j2DLqD2r/aBAllIkIWv7psytq1Zl67CYVsM2eN4J338=
+
+Name: base/assets/public/assets/icons/icon-192.webp
+SHA-256-Digest: h3AWgiIPgJHFy4s+dozJb1R7aL7Q05icPSWaCVTt22k=
+
+Name: base/assets/public/assets/icons/icon-256.webp
+SHA-256-Digest: Fi4U0FhK+LNzXyuK0yT8jIdqYXGfgdFHieDBsI9pSXU=
+
+Name: base/assets/public/assets/icons/icon-48.webp
+SHA-256-Digest: gg04TcZ0zmteukYRayF9D/tjk491xa+dne0EP5SNl3Q=
+
+Name: base/assets/public/assets/icons/icon-512.webp
+SHA-256-Digest: /1LwDmiufifdVvbD4FNpaLdlIr/38SZrhUXwCvH8quc=
+
+Name: base/assets/public/assets/icons/icon-72.webp
+SHA-256-Digest: 2CZow7R/OX2wgjAUzwQ7zXhExt7wrC57hO1iTMb92fY=
+
+Name: base/assets/public/assets/icons/icon-96.webp
+SHA-256-Digest: KgQKHVxHB3PYZxsfVBx0qEd55uRXjII0+FRXkQsqK+I=
+
+Name: base/assets/public/assets/images/Action.svg
+SHA-256-Digest: 97AuNtg2Fy4tDouVQfrKrVWVJL+moUdo3Bmsn5xdCcw=
+
+Name: base/assets/public/assets/images/Date_new.svg
+SHA-256-Digest: rbahBa0aBiWGIxuLkASwNNdLroOj9SgZbNFh0oglxuY=
+
+Name: base/assets/public/assets/images/Dateandtime_new.svg
+SHA-256-Digest: xGeY0suyOzQ8vVPWEIXOwXKgOk/u+u2p5O6P5SpDFhA=
+
+Name: base/assets/public/assets/images/EZ Cube Final.png
+SHA-256-Digest: LG4KTOxMqSpa//zv6chH2zBR+I+WKVybGPxUhE6Nnho=
+
+Name: base/assets/public/assets/images/EZ Hexagon.png
+SHA-256-Digest: qN2Lsqo1P6ymtQly83rj1i+Hm+QyTMDy4f/1vk5VAa0=
+
+Name: base/assets/public/assets/images/EZCubeFinal.svg
+SHA-256-Digest: 4Zg3GO6Vm0PdybnNcKTWb05qxO8R5iNvWakPD1bA2+g=
+
+Name: base/assets/public/assets/images/EazyIotLogo.svg
+SHA-256-Digest: SIGs9tTpyN3oHLwcTPoxoIam71n1skxLHiLQfxfnKNs=
+
+Name: base/assets/public/assets/images/EazyIotLogoColor.svg
+SHA-256-Digest: SYF7zxcy4fx4eQaJqYnDzClBBEVHz0NXYw8JAkcaDGc=
+
+Name: base/assets/public/assets/images/EnergyParameters.svg
+SHA-256-Digest: 7zICE+fUuRnPgnWJ+v+86NCCUGUu7aJtPrcKlFhB84U=
+
+Name: base/assets/public/assets/images/Field viewTest.svg
+SHA-256-Digest: L30dvGymzTgjNACrkkyEmxKk5irtsNErZD5COFU3prk=
+
+Name: base/assets/public/assets/images/MapanIOTLogo (copy).jpg
+SHA-256-Digest: ZjR3fNH9OaO2M933YFLPJV7pl3j9c2ovu4w6ivksPOU=
+
+Name: base/assets/public/assets/images/MapanIOTLogo.jpg
+SHA-256-Digest: AUbLN2+EgMgpk2gdHFJg7rAbx198uAitgXpyqa1EXCA=
+
+Name: base/assets/public/assets/images/Matrix.svg
+SHA-256-Digest: xXbsy9n3GFnnT6+0megK28YDxKjB5MCqvK3StEpTrAs=
+
+Name: base/assets/public/assets/images/Multi_Select_new.svg
+SHA-256-Digest: N/LVuSSXzlve1ciUm/BxeBd00Qy3nlIsXJCF7xszSnU=
+
+Name: base/assets/public/assets/images/Next.svg
+SHA-256-Digest: CYxyi/JHH6h7ZgFo0DdEhW/z29lPKuthG/lazb/NIzA=
+
+Name: base/assets/public/assets/images/NoDeviceAdded.svg
+SHA-256-Digest: QoGuudV0/1iOKpbtjWOj7GSvVbIvM5tw4IuhJb9w0rM=
+
+Name: base/assets/public/assets/images/Notification.svg
+SHA-256-Digest: J2UDeyZ9M0UjWKqXJ1IkdWkaE1V75rTItMqHJzQZSwc=
+
+Name: base/assets/public/assets/images/O2M_new.svg
+SHA-256-Digest: rHMsHVrNwube/B9BA6KJeXdD2JzwQ5YtWbeDisiNgK8=
+
+Name: base/assets/public/assets/images/O2m.svg
+SHA-256-Digest: TQVzNMQbeH39Y4yYzUManOOqDClVJWpFcEDHAREMzdc=
+
+Name: base/assets/public/assets/images/PaginatorNext.svg
+SHA-256-Digest: sblX5JuU0o36QzPm5ENX5gCPRMQg0FaKQZ++F81SGHw=
+
+Name: base/assets/public/assets/images/PaginatorPrevious.svg
+SHA-256-Digest: +3HaVNIsMA75lCYde3FNN45uAjsFMD2goY0ahbfp4gA=
+
+Name: base/assets/public/assets/images/Previous.svg
+SHA-256-Digest: PYdDMvL8v04Tzs3Qvu/XatWf1NsIxvEIlutuAXHv34U=
+
+Name: base/assets/public/assets/images/R City Logo_Gold Flat Colour Fi
+ nal_210401-03.jpg
+SHA-256-Digest: AAEFEmrOH0gYm9Ce1CQ0AGiswqq2FXuSimnBrlVY1U0=
+
+Name: base/assets/public/assets/images/R City Logo_Gold Flat Colour Fi
+ nal_210401-04.jpg
+SHA-256-Digest: AhgzOyZz5Z86/PnBUSLZgburOpBnDHJT9tJB9ZAaGBE=
+
+Name: base/assets/public/assets/images/R City Logo_Gold Flat Colour Fi
+ nal_210401-06.jpg
+SHA-256-Digest: bigimFSPZlTw2mitsLOuoaUbHw2dufgG0CBEvnhptFk=
+
+Name: base/assets/public/assets/images/R City Logo_Gold Flat Colour Fi
+ nal_210401.pdf
+SHA-256-Digest: pn4S80VUNExc3v8sFYD/YbZudHwllKmvsuussym8QN4=
+
+Name: base/assets/public/assets/images/R_City_Logo.jpg
+SHA-256-Digest: kfp43tXKHHeeuwWm1CwpajIhyuWtfpp+YogNNfWvRxw=
+
+Name: base/assets/public/assets/images/Related_new.svg
+SHA-256-Digest: xu7jgNkKxqc3ypklp7d9jgL9FUaEjc01edAkoqUhyKk=
+
+Name: base/assets/public/assets/images/Report Type.svg
+SHA-256-Digest: JhEXAzqwmvQydK7ex0WxK6th/PJx6HMKLdhq5UT/q6M=
+
+Name: base/assets/public/assets/images/Reports.svg
+SHA-256-Digest: H9TViPbQ/Rr1/3i0ItsNaPHTV7RSYL3qG4yoFyxkLQY=
+
+Name: base/assets/public/assets/images/Roles.svg
+SHA-256-Digest: a8nG7/O1GXpdOueepsnzs0FPvVbLEgUCqgmTWysqwdg=
+
+Name: base/assets/public/assets/images/Rule.svg
+SHA-256-Digest: bwf0OznMrqsdToE6nXePfBR+Imuv8eIrs+VjTQI/ZZ4=
+
+Name: base/assets/public/assets/images/Select icon.svg
+SHA-256-Digest: IXF3rJ7P9vzuBNXM/PXElg5DUUxWmQylahJS6fYZlX0=
+
+Name: base/assets/public/assets/images/Selection_new.svg
+SHA-256-Digest: uKtO0eIIgC+v3OSsZNyBGv0pyzG6WwllFBVT9Ait15c=
+
+Name: base/assets/public/assets/images/Signup 16_9.png
+SHA-256-Digest: TL0Gr9jTyEDgE0pkMSoeal3Fn0jSANo++xJyGJnb/2M=
+
+Name: base/assets/public/assets/images/SignupBanner.png
+SHA-256-Digest: csbYhbU8DBfqMKv72DGAWEj9QPhqp7wi3oC9r67idH8=
+
+Name: base/assets/public/assets/images/String_new.svg
+SHA-256-Digest: H9D1V+IxsE+wJyhsqao9ghXORrSpw1vhVCQHM3dwUfg=
+
+Name: base/assets/public/assets/images/Time_new.svg
+SHA-256-Digest: cbJSJuXeApT0VUta7Cez7FlOPqwv4FQvE4N1FyoDCcE=
+
+Name: base/assets/public/assets/images/UT_Logo.svg
+SHA-256-Digest: 7WwU1+/G+0mUfCeEykQRF376T6ca5oRu3CeBwV3n/8k=
+
+Name: base/assets/public/assets/images/Users.svg
+SHA-256-Digest: /S1f4GVkjn8b1QxW8eW96Bnf8kZVSzEc6yyQgww4xR8=
+
+Name: base/assets/public/assets/images/ValOptionEdit.svg
+SHA-256-Digest: mNzCv/lcRPdi5zeMU+MhUIkhqlI4T2zGaiPwfgFmWNE=
+
+Name: base/assets/public/assets/images/Vollkorn/OFL.txt
+SHA-256-Digest: 151V2lk/rD64MZ18HKKV82OdkycRUUKbcnq0KW9iN3M=
+
+Name: base/assets/public/assets/images/Vollkorn/README.txt
+SHA-256-Digest: YKjAdyXFfqkDzod4XOlpXPOUV+vAKWgjNzcQjKRvMpM=
+
+Name: base/assets/public/assets/images/Vollkorn/Vollkorn-Italic-Variab
+ leFont_wght.ttf
+SHA-256-Digest: 7WylnmGyu4VmGMc8w2poILCrAOfcqyunMPykvMPZM+A=
+
+Name: base/assets/public/assets/images/Vollkorn/Vollkorn-VariableFont_
+ wght.ttf
+SHA-256-Digest: Cl3toTfWnwn7R3HY3lD8Ai+WaG+zRnYFFS571CEpIYk=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-Black.
+ ttf
+SHA-256-Digest: rCC3i4KIeGI54TCnNX6dTC5IyPnwqt2CKdskYdXSQ4k=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-BlackI
+ talic.ttf
+SHA-256-Digest: ilp5s67JQ7HcquqsYuZINcpQjSHldjic/EsFNnrPLnk=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-Bold.t
+ tf
+SHA-256-Digest: upUN40jOjpBvem7Sf9crtNNugWsnKbo/MWFdkJcmu/A=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-BoldIt
+ alic.ttf
+SHA-256-Digest: hZHHtPUzwiIPyc6z2DlXVR1tYnathC8bEJG7CLorXlo=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-ExtraB
+ old.ttf
+SHA-256-Digest: bqdud7pamsgy7KGvvk9dlXF7jd5+PVNDuEjiZxAAel0=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-ExtraB
+ oldItalic.ttf
+SHA-256-Digest: NfhVgdXo1E8U/sCTKS2DlJ1CJHFtc2MQv0usNhINXLA=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-Italic
+ .ttf
+SHA-256-Digest: WmeInKwwHJ032o0FKF0ybUiiStv+JyUtssAUEHJUrNE=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-Medium
+ .ttf
+SHA-256-Digest: SDNZfHIe+bzqhVd9E2vPEVDnsyIoVBcTUxmO9eHWfcQ=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-Medium
+ Italic.ttf
+SHA-256-Digest: uMH/kasPGied7cBPc0XEv3EUTZmg1IeGM2EnkZzh8VU=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-Regula
+ r.ttf
+SHA-256-Digest: 2Y6aj/ElazPg4EafuXVnierVeDnCfArZRmUtOJGJRrU=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-SemiBo
+ ld.ttf
+SHA-256-Digest: gSlzPPP2LPVF2gq7z6ckDFjlqvdFn/I1RDjzPKBHgeY=
+
+Name: base/assets/public/assets/images/Vollkorn/static/Vollkorn-SemiBo
+ ldItalic.ttf
+SHA-256-Digest: VDfThLmJFsRW4tlCsELYPaRTQttGp2wJ8mPTMQAHr+s=
+
+Name: base/assets/public/assets/images/accordion.svg
+SHA-256-Digest: pxq4cvWAizkUTevWXP8hCfRPZalBBRXPvHYddmqWjjI=
+
+Name: base/assets/public/assets/images/alert.svg
+SHA-256-Digest: ySb6zWxqnAcj4KxFdLrNQKSAvQlKgTw5DC78MzdfAOg=
+
+Name: base/assets/public/assets/images/animated_loader.svg
+SHA-256-Digest: PWUHBll7KQz13MTtrNbB7O0SOH7Q1izPTrR2D1GbuA0=
+
+Name: base/assets/public/assets/images/archive.svg
+SHA-256-Digest: jwmF7tyHGkVLA6TdYrimlQ8I8WKGpvAPKwABS4bm9+g=
+
+Name: base/assets/public/assets/images/archive_1.svg
+SHA-256-Digest: Wy0igeGfat35AqN+uELz07SIbzbTjWn9tbwYfJqKX4U=
+
+Name: base/assets/public/assets/images/atmDigitalTwin.svg
+SHA-256-Digest: j/FDFYaJFaCSKaO+6kxQnPXlLVysH/R05hmO12Sdc0c=
+
+Name: base/assets/public/assets/images/attach.svg
+SHA-256-Digest: /szkqAUxUTIfhkeJx/Ru4JexU/zK+sMIW7AVyfsdgCQ=
+
+Name: base/assets/public/assets/images/authBackArrow.svg
+SHA-256-Digest: XL61sUPjXt3VLwc27IYB464R35iQ9x3n4PhDDxsyCZg=
+
+Name: base/assets/public/assets/images/authBanner.png
+SHA-256-Digest: IZEorHZRVotKd6UF+HhGucPl2R/IaULMpQrAPIQVHW4=
+
+Name: base/assets/public/assets/images/authBanner.svg
+SHA-256-Digest: 3G+bIVyEsqo2M5KarhhWHo8EZg9svEhHnXKN7j9VkbQ=
+
+Name: base/assets/public/assets/images/authCross.svg
+SHA-256-Digest: h0Co8p8lfF2UsIox5IVe4uQ7oHhXLGhmA0FSzPSZrnI=
+
+Name: base/assets/public/assets/images/backArrow.svg
+SHA-256-Digest: TbMpuyzpZ/cg+3LQeZwccre+oLutEn6cprf3oOatK2I=
+
+Name: base/assets/public/assets/images/backButton.svg
+SHA-256-Digest: NW3zKFYORtyEZLqAl6ow6Ffcid6u9Puy31GJsABQohU=
+
+Name: base/assets/public/assets/images/boolean.svg
+SHA-256-Digest: QZ9hm8Wvl5SkB4qahGJkICr++yn8URmeHP5Hz61m3Rw=
+
+Name: base/assets/public/assets/images/bopralLogo.png
+SHA-256-Digest: z8emM1Sp3joSk5HkxRd1pi9qFcwIURcyQRvFWd4nt28=
+
+Name: base/assets/public/assets/images/buttonLoader.svg
+SHA-256-Digest: 1ZO0TXdGmJaiR5FbAWO2MfdPz+xjrGCpCEVt7qYPpPs=
+
+Name: base/assets/public/assets/images/calender.svg
+SHA-256-Digest: 8lnpTJluEBe7RVsXVyH88cU/QFYcAt3GzRrQnqlVtcE=
+
+Name: base/assets/public/assets/images/canvasViewB.svg
+SHA-256-Digest: dGQkX8iAYVqKY0X4M+QT6rRE6U0s4YAypMzaCB1VWZ4=
+
+Name: base/assets/public/assets/images/canvasViewblueB.svg
+SHA-256-Digest: hfT6dHenT5SVdPHTTZiv2gp4DhLuX8ZYj66eOoq7r18=
+
+Name: base/assets/public/assets/images/changePassword.svg
+SHA-256-Digest: R1XF4sULYx4eFfPxDvK9ZYkZ1D+oNa9kxaBN/XhlsGY=
+
+Name: base/assets/public/assets/images/check_icon.svg
+SHA-256-Digest: lkvaHgqTseW7kBAQBV2PbOKG/Xu3+So0w5daDMiwZhk=
+
+Name: base/assets/public/assets/images/chevronLeft.svg
+SHA-256-Digest: Ej7/tfwbW0R+Fe3G/AmXCmVdN4q7ff5AgP0g992+4qc=
+
+Name: base/assets/public/assets/images/chevronRight.svg
+SHA-256-Digest: IJw7C/x0NGCsHIu7tTSRQcdj3Y8U+89Yl/akWRNsqKM=
+
+Name: base/assets/public/assets/images/childExpressionAdd.svg
+SHA-256-Digest: Pt5I8i9ngIzVvLBsLLl4figUs6quidKnrfhbBNSdtpc=
+
+Name: base/assets/public/assets/images/childExpressionUC.svg
+SHA-256-Digest: ckEXFqNkq7JsSGDC1BOI9pZCgNteNl9+fnsZ0zpC3VM=
+
+Name: base/assets/public/assets/images/chipCross.svg
+SHA-256-Digest: CKBxQFGzsubMvUdb1k3quXlYP6WdPnA5qiKCqUVrzEQ=
+
+Name: base/assets/public/assets/images/circum_edit.svg
+SHA-256-Digest: hFLFMrbzpyXhURL42bUc1sr9iA1oSwlW+LctDQ+ReSc=
+
+Name: base/assets/public/assets/images/clearCross.svg
+SHA-256-Digest: v51gp3+U+zcDy1Lfb+goBypGL2ebuMaVzdZ3g86/YgA=
+
+Name: base/assets/public/assets/images/client.png
+SHA-256-Digest: sZdPIfxXDJwOT5iCyBf6hCzcMivIDBOyHfA7fIG3gb0=
+
+Name: base/assets/public/assets/images/computer.svg
+SHA-256-Digest: M+CvX464UrCmYZvN2OAwz6j6fn/2ghW+TJq0QBpkLLo=
+
+Name: base/assets/public/assets/images/container.svg
+SHA-256-Digest: aEGCtzSLawrplwpz8U+JqYbkJGlZhZ0Mr+CCurhRn9Y=
+
+Name: base/assets/public/assets/images/copy.svg
+SHA-256-Digest: kZBmb1b6hw03P6/V8Hkn9KU1piKbLLNmDiXZMqhMMZs=
+
+Name: base/assets/public/assets/images/cross2.svg
+SHA-256-Digest: zbFzGrC1wdoWr+2ZPlrDDHhj1mYefUSGvg3LSzYsxeY=
+
+Name: base/assets/public/assets/images/dashboard.svg
+SHA-256-Digest: uc3BiPx+/l61IqUUyfbo2SRiotsshCGh5iU2ba6demw=
+
+Name: base/assets/public/assets/images/dashboards.svg
+SHA-256-Digest: RYI0J6QSQkkHQic+TDnMYNwpwIacM8P/RVHYIROHh5Q=
+
+Name: base/assets/public/assets/images/dateAndTime.svg
+SHA-256-Digest: JDFHKqnGn5/i/W4VHuXMjaKTnDHsO1/TQJTlHWGLfSc=
+
+Name: base/assets/public/assets/images/datetime.svg
+SHA-256-Digest: V1d/g1OLa8C2d2iKuH/zjgoeRWIMs5wJH4uKkf2t1ww=
+
+Name: base/assets/public/assets/images/delete-black.svg
+SHA-256-Digest: x9DV1X1MoQClZjDYBPz/hBzRKjLDn+PxiyvXnJryvks=
+
+Name: base/assets/public/assets/images/delete.svg
+SHA-256-Digest: /muQRcMUfTmpdVQMjb3qXPjS40kc72ivbBkvIHkznDw=
+
+Name: base/assets/public/assets/images/delete_2.svg
+SHA-256-Digest: baOtmLs7eFi/GYpsDJxb7S5gCcgD97QJqlcOiuiKzu0=
+
+Name: base/assets/public/assets/images/design_move.svg
+SHA-256-Digest: MM1O3rxapcSLqBugd3AATJ7gOc+kWMhJj/Qk/eoCPTU=
+
+Name: base/assets/public/assets/images/detailViewB.svg
+SHA-256-Digest: gQeVCgH/B1lAuD5twE4ZqPQQXfzOQ4J9NCFw4CjEwSc=
+
+Name: base/assets/public/assets/images/detailViewblueB.svg
+SHA-256-Digest: kHrZ43ojFe9XpP0Wc32cBAOxqYkHUtl94yVpk/8X4ho=
+
+Name: base/assets/public/assets/images/detailview.svg
+SHA-256-Digest: Cg7TW/921Bm5s2zpzc6qdP29Sxm2K61q08FaW1MKEOg=
+
+Name: base/assets/public/assets/images/devValOptions.svg
+SHA-256-Digest: WSdqJ5zSCmL05cKXrW5Sq8xassR+Oecws7o/QTRLN08=
+
+Name: base/assets/public/assets/images/device.svg
+SHA-256-Digest: YuZ7nf2HkvxbAKbAIz6u6x5SyJFmoOtp6Htozpe1OwU=
+
+Name: base/assets/public/assets/images/devices.svg
+SHA-256-Digest: mpO2i27vSlPIIHPjjHMkMLRboyfcG8vmJyvrjiER6bk=
+
+Name: base/assets/public/assets/images/devicetype.svg
+SHA-256-Digest: +tQX/edaqLayG7sKegOl0exzOHolxcg7mViOp7nAojI=
+
+Name: base/assets/public/assets/images/devicetypes.svg
+SHA-256-Digest: rWXEFB597w0lin+ZkN01ivynZhCZQPaSqzX5QbZkvGk=
+
+Name: base/assets/public/assets/images/devloperMode.svg
+SHA-256-Digest: u4hEG2ZY6l3s6tGazz+brFTrC/zO+h3SXQSDTySo2xA=
+
+Name: base/assets/public/assets/images/digitalTwin.svg
+SHA-256-Digest: ldhffKv3iuygfk4KTo/USpNyNi+dkb+xVyeqX3Xa6tM=
+
+Name: base/assets/public/assets/images/digitalTwinNew.svg
+SHA-256-Digest: y16Vj3Hsl8OcWopPfSkk/6Wj2BH9h9NqFODqnYxplK0=
+
+Name: base/assets/public/assets/images/disabledFieldView.svg
+SHA-256-Digest: TllwpKH4AUc2kHg1m6edg3LYP36MPdFhsnTbxBJhk/s=
+
+Name: base/assets/public/assets/images/disabledFields.svg
+SHA-256-Digest: mNX0QDArLUjWqws5BErS5Kt4kfF8jRQs6ffc+WpJSsU=
+
+Name: base/assets/public/assets/images/disabledMagicAdd.svg
+SHA-256-Digest: 6Sl+0N8Vk+++7qDn/kdyV6sMf2xcPpGw07nP1GfSg2g=
+
+Name: base/assets/public/assets/images/disabledViewMap.svg
+SHA-256-Digest: 0YpeTg4TYkU6bJj5u/NQH/qMuUFk5VhXd0p+lSP/YYs=
+
+Name: base/assets/public/assets/images/down.svg
+SHA-256-Digest: amCEFJ/JnZFTq6hNHIoaby2NjYmmZK3RsswLH5DBOJw=
+
+Name: base/assets/public/assets/images/downArrow2.svg
+SHA-256-Digest: LCwKG0YFcOWLTmCJpPQqjRfEtBaduujv7G2hAEFuXv8=
+
+Name: base/assets/public/assets/images/download2.svg
+SHA-256-Digest: GB20rrCqgEamJAuKxNTGg8k65ykmLVHZAZBYYG+lhk4=
+
+Name: base/assets/public/assets/images/download3.svg
+SHA-256-Digest: JFS0DDKZdMAPU+1WWq7/DzIlWMKywEFJ5dAHg55EMYU=
+
+Name: base/assets/public/assets/images/download_button.svg
+SHA-256-Digest: pVGyWuusCN/xgoQFKXAoClyYL+bUYt1s8IjWfERe8lE=
+
+Name: base/assets/public/assets/images/dragItem.svg
+SHA-256-Digest: 1xJizrI6mPnwyFvRZg031mmf5dXV/VBFrpo9RrS2mSo=
+
+Name: base/assets/public/assets/images/eazyCubeLoading.svg
+SHA-256-Digest: S6L6FCY0S4umM7JkdoJIrQRauIgEP7kAUuJipfyp/fY=
+
+Name: base/assets/public/assets/images/edit_white.svg
+SHA-256-Digest: J62d/Ri+G96o5hKNwDuxJeoPiPUI22eTqUZnKoiPtg4=
+
+Name: base/assets/public/assets/images/emptyFieldState.svg
+SHA-256-Digest: bdvtlrRrP8HAYI+9pUFuys89d9VtlR7tbvCxzFGibc0=
+
+Name: base/assets/public/assets/images/ep_arrow-up.svg
+SHA-256-Digest: dffbiIfTM47GPvY0MX8gy7pJ0/SQw8rp4h3N2L6uheQ=
+
+Name: base/assets/public/assets/images/ep_back.svg
+SHA-256-Digest: nvZ43ebEPrP6p26BbmYYOSGHfcbIj/mLwe1UcA4fLRM=
+
+Name: base/assets/public/assets/images/error.svg
+SHA-256-Digest: e3hpLtraJ8zJfgpz3H5vO7A2tWIm8fE4RSf2Ro0M/ZA=
+
+Name: base/assets/public/assets/images/exit.svg
+SHA-256-Digest: OjhH2NfmM71vNdcUHEd3QG5uQ7Y+lx1Egha4sRjG0A0=
+
+Name: base/assets/public/assets/images/exitfullscreen.svg
+SHA-256-Digest: IpusKhgY/XBLdBj9XqLFDKyVrSog6EcRqQ9aMDF0zB8=
+
+Name: base/assets/public/assets/images/export.svg
+SHA-256-Digest: Kk3glrEYJypIRpc9rN8RUJ717xXhW8gBA30FY28ViT8=
+
+Name: base/assets/public/assets/images/expressionAdd.svg
+SHA-256-Digest: SjEi2VGWn4vX122ZWiR1ev3y4Ozw0M4kAKfna58FI3g=
+
+Name: base/assets/public/assets/images/favicon.svg
+SHA-256-Digest: TETViDh6bIT3yok7xymYpksTowABA0htYXmWTaCkZAA=
+
+Name: base/assets/public/assets/images/fetch.svg
+SHA-256-Digest: uyG5gqf/U9zSDO/wQ1rcBPwaN0TibU8k/SjJQxThtx8=
+
+Name: base/assets/public/assets/images/fieldView.svg
+SHA-256-Digest: Gpu8K2c/BWE35C1nTYgBss0p6CYGjF01NMnrjkomOYc=
+
+Name: base/assets/public/assets/images/fields.svg
+SHA-256-Digest: ko4sC0GqkLJraM6wmX5ONU1KWyyTL+bySguVfIEgl8A=
+
+Name: base/assets/public/assets/images/fieldsDefault.svg
+SHA-256-Digest: D2itOcZ9zIZJzsecLlnM3y7qANv4Z5c4bg5CqT1Xv4M=
+
+Name: base/assets/public/assets/images/fieldviews.svg
+SHA-256-Digest: CZ0m4QfoH/CxXxCk8GSs3mM3y3QN6/ZgChL663f1O0w=
+
+Name: base/assets/public/assets/images/fileIcon.svg
+SHA-256-Digest: ONSbhY5as6R8Wd+GmsPjBlqHQ1xJ7yyWeZ/fsS6Fo68=
+
+Name: base/assets/public/assets/images/filter.svg
+SHA-256-Digest: BX1+3E5/EWMvL2CnV2+e5c55fwshv4ldJnWhSKW/A6A=
+
+Name: base/assets/public/assets/images/filterHeader.svg
+SHA-256-Digest: /qiOAGotvhnMyQU4w/UwXITeeG0MhT7Ajv5e/e05qNM=
+
+Name: base/assets/public/assets/images/float.svg
+SHA-256-Digest: 3jaD4rtQ7gzghlMChDFAR1w+ROd9niDqYgqFRHmS5Yc=
+
+Name: base/assets/public/assets/images/flowView.svg
+SHA-256-Digest: 1Bl1W3r4/64883kD/11An4h/Bd0ibfGKeQXl9QBhFlc=
+
+Name: base/assets/public/assets/images/fluent_diamond-16-filled.svg
+SHA-256-Digest: 6WK3Fv5lVEpizlJrP3zk/3H4F0543fbztulcWp44m6A=
+
+Name: base/assets/public/assets/images/focus_search.svg
+SHA-256-Digest: twu6AD6OCKnXTkQSR1mHAkwq5Hiw9ahRO1kO5PE0/TY=
+
+Name: base/assets/public/assets/images/focus_search_disable.svg
+SHA-256-Digest: iQNZ3Bw8q5P0bUVEyHOj+7jdQqM6kK5ez/0g9oRDMwc=
+
+Name: base/assets/public/assets/images/forgotPassword.png
+SHA-256-Digest: aImELLnwsl306YVhG8mgkW/gsy7tjIi4gCR3ME1lsew=
+
+Name: base/assets/public/assets/images/form.svg
+SHA-256-Digest: IbJWc5moFUzBpIdiwNsc2DMbI8NTLVWkKaIK/GqCLs0=
+
+Name: base/assets/public/assets/images/frontArrow.svg
+SHA-256-Digest: ky2N7/BgNx8YSE8KAFEk8uVckpgOj5PNuKE1PVkUCjo=
+
+Name: base/assets/public/assets/images/frontArrowB.svg
+SHA-256-Digest: j9bLXvjVtpJ2uw3FA/UiVPBoNoFxolDTp61RH+w2V2w=
+
+Name: base/assets/public/assets/images/fullscreen.svg
+SHA-256-Digest: Jju/IiBPwH58z+IjlDHqBKUOjNTo1ArhwywQttYY6io=
+
+Name: base/assets/public/assets/images/fullscreenButton.svg
+SHA-256-Digest: GnfGN1E0mKNtKCZnMdtGhqFCVh0sBcqGyvPjEUWRbgk=
+
+Name: base/assets/public/assets/images/gradient.svg
+SHA-256-Digest: Qy8IJWqbSFPP2HAM72wyIN93kbkyedNY6tF/Np1yn3U=
+
+Name: base/assets/public/assets/images/graph.svg
+SHA-256-Digest: hXUu+zAsD9ohpNoWV4U8lITeenGZNUgfenwkL7CKtsc=
+
+Name: base/assets/public/assets/images/groupby.svg
+SHA-256-Digest: pBw4eG2otOO6rjC2v3h2dGY1KOAeJZvEpsTQ12RgEts=
+
+Name: base/assets/public/assets/images/hamburger.svg
+SHA-256-Digest: Fp4T1EbCxz4ULQRSQpM8z+e9ggsvWWFCifGG37ms5XE=
+
+Name: base/assets/public/assets/images/heading.svg
+SHA-256-Digest: K1XowNXkT7lgkB023diRkq82etAQUk1O1jKkj5B4bws=
+
+Name: base/assets/public/assets/images/hide.svg
+SHA-256-Digest: rfwE2X5GKFfCp53QkTplQfliDAfxytLfrMSC1XDnfgQ=
+
+Name: base/assets/public/assets/images/horizontalCard.svg
+SHA-256-Digest: 0XIKZusy85dUVFVANbhFmZz9vxHWbq0ft8N5v4FiOdI=
+
+Name: base/assets/public/assets/images/hw_fetch.svg
+SHA-256-Digest: 5u9sAMCJGdHer2XYRf9MPJhx3mhSIdIkPwJVzGuZZRQ=
+
+Name: base/assets/public/assets/images/hw_fetch_updated.svg
+SHA-256-Digest: 8LSTwBMgqPlhvfUTIOjD/uN8g/h/R80OrhPtAIwasQw=
+
+Name: base/assets/public/assets/images/hw_save.svg
+SHA-256-Digest: SVzCJsI6U8c4ayFd4nbBEgrZahu21xyaOdKrpnPLzKU=
+
+Name: base/assets/public/assets/images/hw_save_updated.svg
+SHA-256-Digest: 0w6xx8DenNBFRxefLP1/gTPvclbFugEzebwB0YvEo1I=
+
+Name: base/assets/public/assets/images/ic_round-rectangle.svg
+SHA-256-Digest: hSfGfU59Ju+y8FUA2+RJDvOMONSQuyLJtPU1yVUYfj8=
+
+Name: base/assets/public/assets/images/icon-caret-active-closed.svg
+SHA-256-Digest: ++rItsStiAGzI3tTgMYUD1/FxX5NhDevvqktTi7b3s0=
+
+Name: base/assets/public/assets/images/icon-caret-active-open.svg
+SHA-256-Digest: knHZbFOIDVy1uVjjG8QjxbnKgJIr2KoV2MPbY0+qHGo=
+
+Name: base/assets/public/assets/images/icon-caret-default.svg
+SHA-256-Digest: Urc9FNtCgNpf4W5s11n8pn6kjn9J3HoCN/81OBn7GCk=
+
+Name: base/assets/public/assets/images/icon-error.svg
+SHA-256-Digest: UKH6VE0W0zqT6LDiNVKPhQn34hr3Fgl6/Xvk0KM2Z38=
+
+Name: base/assets/public/assets/images/icon-information.svg
+SHA-256-Digest: Z9Uyhnss82LdcPQPMdr3Wr3hhrrvcjkho0NswFzHcMI=
+
+Name: base/assets/public/assets/images/icon-success.svg
+SHA-256-Digest: Ha8EVh3eTI9pi1k74yBgMMVaBzzay39CqlLZC1NoKus=
+
+Name: base/assets/public/assets/images/icon-warning.svg
+SHA-256-Digest: w/3MWUALXKQ5lx7ubMBAKp9mX+yJPX2UG6feaMA05Jc=
+
+Name: base/assets/public/assets/images/info.svg
+SHA-256-Digest: hf0mqJSUoZZTOePYJzv/831VC8rZwS1FGHiCKWMlDZM=
+
+Name: base/assets/public/assets/images/integer.svg
+SHA-256-Digest: oLy34NF0oqWkarqN/ukDHzubSAjjrQlX567qZ6CuQ04=
+
+Name: base/assets/public/assets/images/invite.png
+SHA-256-Digest: gGc0do5cVmsHTNnqWl1LXLyekqLmnKlV0Qqe2ER1h/E=
+
+Name: base/assets/public/assets/images/ion_add-outline.svg
+SHA-256-Digest: NqP/FKOUtFNvbSHtyh/J00NPFkMtiQTFhHAtao9JMKk=
+
+Name: base/assets/public/assets/images/jaslok.png
+SHA-256-Digest: SSpX0IkFNB90UvnR3x2iD1tdcQW938STuVcth0LdG6Y=
+
+Name: base/assets/public/assets/images/kebab.svg
+SHA-256-Digest: xJyzI2uxNvgj/0CkEqDpSAkNvuokM8/POwx4vLwNOwg=
+
+Name: base/assets/public/assets/images/link.svg
+SHA-256-Digest: i7ocZJgMMB8iWjSifVHAkVwvQHEzgaR1qlGXAdSnGAI=
+
+Name: base/assets/public/assets/images/listViewB.svg
+SHA-256-Digest: JPo6MEJkBuf3UuGrWM17aXVJagMi4KgFMJGtOZ4jMO8=
+
+Name: base/assets/public/assets/images/listViewFail.svg
+SHA-256-Digest: 213vS0XaD7zDdrrBM7FjuwT71HuCHKYgmnJ/3QwgTmE=
+
+Name: base/assets/public/assets/images/listViewblueB.svg
+SHA-256-Digest: r6+mENqbB0lecc6ElSSx4PhzpuZwikpZp4TIY2EYin4=
+
+Name: base/assets/public/assets/images/listview.svg
+SHA-256-Digest: aG2BTdurloPyIeVinUc/rzlBYeG9i1sTwc9ezXkx/0c=
+
+Name: base/assets/public/assets/images/loader.svg
+SHA-256-Digest: f6ZJXZ34+78AXv2AfQEkdUl/w6xl8443Y1AkrLk06pA=
+
+Name: base/assets/public/assets/images/logo.png
+SHA-256-Digest: 5Ke5WVfagLqx3zyVTaqhbRmo14RiQqdHf5ztYengx3c=
+
+Name: base/assets/public/assets/images/m21_new.svg
+SHA-256-Digest: Q/3nHbqwkjkKoTL8LwQbsnuZfMxctiFNA5E7O4MLhBg=
+
+Name: base/assets/public/assets/images/m2O.svg
+SHA-256-Digest: qmNeBy8kU1UMcvSZ3rlBUoL9uJpQXwpbR81ndo+wrV0=
+
+Name: base/assets/public/assets/images/m2m.svg
+SHA-256-Digest: KJ8kdZYNyajS5m6ADfU/nyZYsP4ERHIDXg6GwNJ/Shk=
+
+Name: base/assets/public/assets/images/m2m_new.svg
+SHA-256-Digest: /cgC4Pq9SgYlN4fXrPB8yI403png0C5kpvm9t4t31Jw=
+
+Name: base/assets/public/assets/images/magic.svg
+SHA-256-Digest: AyKeStDR6xkgqPha8zesNHTgnLlowBdDbWdoysXy0zM=
+
+Name: base/assets/public/assets/images/magicAdd.svg
+SHA-256-Digest: hEKnURCJ8DCzCoRdn/XzkmEoH69VQhkAcwS7T7esO7U=
+
+Name: base/assets/public/assets/images/magicDelete.svg
+SHA-256-Digest: uQ8vdLwWCUy/kkiHUHX4DuyBGQ4HqymOFEjQ2iIt6Ag=
+
+Name: base/assets/public/assets/images/magicFilter.svg
+SHA-256-Digest: YiPFgnYxj9RQrqP0/xMqfb9eE5gtny5G8Sl+L0LqMzQ=
+
+Name: base/assets/public/assets/images/magicLogo.svg
+SHA-256-Digest: J4l6h/gH9B95oRTYDSWDrVnsWmPtFjwZnmlH+LU1w5Y=
+
+Name: base/assets/public/assets/images/magicMenu.svg
+SHA-256-Digest: Trme3lEozZPPTOi7TmZ5nz/mCkEXmoHrzHNBxeY5FCA=
+
+Name: base/assets/public/assets/images/magicSave.svg
+SHA-256-Digest: NkOrYukW/1paj9D4j42eJTOAC1MHWDIOeKw2Hu7xbIc=
+
+Name: base/assets/public/assets/images/magicSearch.svg
+SHA-256-Digest: b80tlJ1P8GsTLHe0fJn8fpZKngBxJwyUzHSGJ7xMIW0=
+
+Name: base/assets/public/assets/images/many2many.svg
+SHA-256-Digest: EV0d9FB+2t6Ky1umUMrr09FJqr+fkr7UH+f7TPMZ+ys=
+
+Name: base/assets/public/assets/images/many2one.svg
+SHA-256-Digest: lAdJK6/ry/GEOl+ZIXSlY7iSZn76j7WsUKSAT9AaQL0=
+
+Name: base/assets/public/assets/images/material-symbols-light_circle.s
+ vg
+SHA-256-Digest: OrUzlsrrvcRfS0JToyIs3OQO2jPHQlzRqSMVk1ifUOc=
+
+Name: base/assets/public/assets/images/minusIcon.svg
+SHA-256-Digest: ZkMSHufOfKfXk62zTGBO20BL51r5z9mE93ggjAOr6fM=
+
+Name: base/assets/public/assets/images/mm-icon-add.svg
+SHA-256-Digest: tRmj+ffffUenKWRtDN6yjBDOUWuA9Iyt9ZJTFTXNi8w=
+
+Name: base/assets/public/assets/images/modalBack.svg
+SHA-256-Digest: CHe8cgMuxSGzC5EYH4o5nvJ92NDBBO6Ktfr/rx/1Kts=
+
+Name: base/assets/public/assets/images/modalcross.svg
+SHA-256-Digest: X25n2XxDITgT6leeFAVbqVWAOFGwAKcSpIB5EjBzxP0=
+
+Name: base/assets/public/assets/images/model.svg
+SHA-256-Digest: hzKy8vHntk4RQKP5GmYXwfX+s3gm+ya/2okTevLdYbI=
+
+Name: base/assets/public/assets/images/move.svg
+SHA-256-Digest: 8GbuCHX5agGQbnwgt5YNXpeBY2DSg0SgCGX/p+LmouA=
+
+Name: base/assets/public/assets/images/multiSelection.svg
+SHA-256-Digest: 0ZU5SWpmpLuRfQS9GMjYscM+vpj3FJrWOEzBLqoHO0w=
+
+Name: base/assets/public/assets/images/navbar.svg
+SHA-256-Digest: nSd8neCvmKakP5vWIfn056MIIuDNNeWxZEyVVKSniSY=
+
+Name: base/assets/public/assets/images/next_button.svg
+SHA-256-Digest: O1R83vIEuue6FCjxDp/mdNWywqU/QPUdgrXxipd8wCA=
+
+Name: base/assets/public/assets/images/noData.svg
+SHA-256-Digest: F1sCKQQeko2hND/cyRiKD/n2vRQJRuQ1dU+W0D0cnAU=
+
+Name: base/assets/public/assets/images/one2many.svg
+SHA-256-Digest: MI3O7YUdg7geSznCP60Sl0wMObGWntxH43S5XGDZehs=
+
+Name: base/assets/public/assets/images/onlineDot.svg
+SHA-256-Digest: cWVYU+wjB1psn70NzdILBEIxclrq4YkO1p2iyHuIjug=
+
+Name: base/assets/public/assets/images/orgs.svg
+SHA-256-Digest: S36u263dgG89B8sIv3SS+zT/OpUOc2vzhrT1M7pwlGU=
+
+Name: base/assets/public/assets/images/pageNotFound.svg
+SHA-256-Digest: LNRFE+jVqxQCWbjFBLovu9Jh5+R33dv0jDYhp11vb14=
+
+Name: base/assets/public/assets/images/plus.svg
+SHA-256-Digest: Cusgjt7LNlBTuoW8dbDObcRAm7S34iUpfdjXoR10zxw=
+
+Name: base/assets/public/assets/images/plusIcon.svg
+SHA-256-Digest: /0iReRNCzJN5Bc+nK2gb8zdz2BL1spHyi4LJHUytvVQ=
+
+Name: base/assets/public/assets/images/primarySave.svg
+SHA-256-Digest: eqk+4rctsCSWBQVpCjjBc8bgBowJelRgqboszJp2IlM=
+
+Name: base/assets/public/assets/images/publish.svg
+SHA-256-Digest: 9Gj3aAvBofScLI8z6F+pqhH1dyXVuxxVwptCwF9S+jc=
+
+Name: base/assets/public/assets/images/quill_hamburger.svg
+SHA-256-Digest: pM3GZ1OcVU+a/AGtaUhPmH3qFRmTri1pXF7RatPasR0=
+
+Name: base/assets/public/assets/images/rcity.png
+SHA-256-Digest: pYn+8ZTevyH9ClROFFIMrOW67Izpx8Cvd2JMdGNQnl4=
+
+Name: base/assets/public/assets/images/rcity.svg
+SHA-256-Digest: 7D7HJO5SV4KXq0W1fNKrW8zAk1hFvqoSKksd2/7zh1U=
+
+Name: base/assets/public/assets/images/refresh.svg
+SHA-256-Digest: C3OG2PJome10CgMIp5KriNvn2GtbCjI06gaupd+7jnc=
+
+Name: base/assets/public/assets/images/remove.svg
+SHA-256-Digest: hcQgszFqNZLvzI23Ea5tk18L+I9DT51PvocAmYx78rA=
+
+Name: base/assets/public/assets/images/removeWhite.svg
+SHA-256-Digest: NZoxcdgXXnWpnOTGThDJ6fm7c/GvARBCtp2u829UKGo=
+
+Name: base/assets/public/assets/images/remove_black.svg
+SHA-256-Digest: C2oX+hibG9g0Wp9+dUjoBkCF337dktz46iIcW1C8c7o=
+
+Name: base/assets/public/assets/images/report.svg
+SHA-256-Digest: 2wdrVQ8DUDBBMXo5D5W5CgdCLNOo29qCZl+xvFs9ct0=
+
+Name: base/assets/public/assets/images/rightArrow.svg
+SHA-256-Digest: I9RVUrpyvAcgQSsSDArOb4sUm6bRtVHcvvX0feUxPSg=
+
+Name: base/assets/public/assets/images/rightArrowRelated.svg
+SHA-256-Digest: g7tQGCxv9+OwTdqm4/zF+6tRc0r4EO8/RZJPJEjJeuw=
+
+Name: base/assets/public/assets/images/save.svg
+SHA-256-Digest: foBFiG/s27qeAlXJjdmswhVGSaCbb/45GABXV5QpWvE=
+
+Name: base/assets/public/assets/images/saveBlue.svg
+SHA-256-Digest: cXC2qeMPI0iBUkNG3K+mz2hhZBzEkstqSq5H5Xre72s=
+
+Name: base/assets/public/assets/images/saveSearch.svg
+SHA-256-Digest: uBADTZdEqb1VKUYcim8xVZMi49+xJQLlwrFsgMpa47k=
+
+Name: base/assets/public/assets/images/saved search.svg
+SHA-256-Digest: Rydf/u+oJeiYRpE4/9k3ABI/juDU1OAZ1a8QGH3SYMg=
+
+Name: base/assets/public/assets/images/saved_search.svg
+SHA-256-Digest: lNuyHx3kMtKY00yrY37tgNp0hsh3wHJecqaHKqI1kcQ=
+
+Name: base/assets/public/assets/images/search.svg
+SHA-256-Digest: W0IW8/+0CeIRmHA7eWCzyfCRA1FU+EUhjDTC+XUlUik=
+
+Name: base/assets/public/assets/images/searchBar.svg
+SHA-256-Digest: 3JulDelPdsI+C25pX2Tm/EgXUxOlwMdnhu7wTub3+jM=
+
+Name: base/assets/public/assets/images/searchbar_filter.svg
+SHA-256-Digest: 8t9Q8vMZEKZnNyJihcoTi8lhHX7XRJh9lOyBtJ2lwlw=
+
+Name: base/assets/public/assets/images/select-outlined.svg
+SHA-256-Digest: Eh1Klpq0hEQcp6Jx25oZ75clIVqOtz7d+AaaM43fatQ=
+
+Name: base/assets/public/assets/images/select.svg
+SHA-256-Digest: LBDNfT1QZKC/7uUK5pfISBg3kmy7XmYDCI4Cx7Wd850=
+
+Name: base/assets/public/assets/images/selectedFieldView.svg
+SHA-256-Digest: 3xZuNTBQF6j9qk4pT8OFVpwhbJHHlwqTus0xPuah1Gs=
+
+Name: base/assets/public/assets/images/selectedFields.svg
+SHA-256-Digest: K9291wsrhL9gOYbd5sb753hug4B7cOSj5u/Y//hXhTY=
+
+Name: base/assets/public/assets/images/selectedMagicAdd.svg
+SHA-256-Digest: wgmI+s50ijsi2t9xzI0SHllx1N69v4767nDZ0K/SfVI=
+
+Name: base/assets/public/assets/images/selectedViewMap.svg
+SHA-256-Digest: uyo+UAFN+u8WaHv4RSPxAnAntp5LrzPXTHqm9fFFrso=
+
+Name: base/assets/public/assets/images/selection.svg
+SHA-256-Digest: mIEAiLJDpJ0cyCIX1ZMZjfhu+hMNj9wP6mzDXH9mRvk=
+
+Name: base/assets/public/assets/images/setting.svg
+SHA-256-Digest: 2mhb7d7CUH0bB4ubNXvSXnOn7GTFSsLp3rQAPpbqhNA=
+
+Name: base/assets/public/assets/images/settings.svg
+SHA-256-Digest: k4LhQeB0DU2k4+fFufTV5zMO4tbvx8HxhlzfBCmiCxk=
+
+Name: base/assets/public/assets/images/show.svg
+SHA-256-Digest: RqwMdVsLKJhZ1YTnYRvgQpXeCXJsbYKVu5Vm3pYGTMo=
+
+Name: base/assets/public/assets/images/signIn.png
+SHA-256-Digest: MLyiMjXZaZ94uScdRFgDf0BCey2Pd17LaQmqklIJhNg=
+
+Name: base/assets/public/assets/images/signout.svg
+SHA-256-Digest: 8wCcvSAYzynSvqu3qkKOPOLVtlL3gmGKfzb2AVjwzFA=
+
+Name: base/assets/public/assets/images/signup.png
+SHA-256-Digest: JYQvGjZP/dYTpEj164ROtouCcIffByAfRKcRALQPyLw=
+
+Name: base/assets/public/assets/images/singleCard.svg
+SHA-256-Digest: WVZpwTOvDjr2WdBCOqrSBHyLNV+yPC4dPX2TqJarFvU=
+
+Name: base/assets/public/assets/images/smallLoader.svg
+SHA-256-Digest: NJ14CzjRkmGuVthccYaUBahjq6V2KwCWkniYlXWZGDE=
+
+Name: base/assets/public/assets/images/solidColor.svg
+SHA-256-Digest: JD9oTZIKbu8Mj+fzmROPgs6Ou3xpY/QK4Vn/pyZiSmE=
+
+Name: base/assets/public/assets/images/splash.png
+SHA-256-Digest: ydDLZwDspnH/N0wG+KgODGDAIo7thLRhgOrmbHGk+qU=
+
+Name: base/assets/public/assets/images/string.svg
+SHA-256-Digest: zIzPseB2d59zwEA+3iZPpD+NABWN2YEOCyz7DNOfNxI=
+
+Name: base/assets/public/assets/images/tab.svg
+SHA-256-Digest: 9SnidAauZ5HaOEBA+4MgFtOkN+/DmWMSNvefMFAbh7M=
+
+Name: base/assets/public/assets/images/table.svg
+SHA-256-Digest: tSVAuadaGdXxhXk64BDXjVEkrEth7N0wTU/8HowSTMI=
+
+Name: base/assets/public/assets/images/tabler_triangle-filled.svg
+SHA-256-Digest: nZCtDYzWgMZTwQF0ExVMamx0IHfMRkMojoUR7nT/c0o=
+
+Name: base/assets/public/assets/images/tdesign_move.svg
+SHA-256-Digest: Kozu2eV7JqYDrjoU+N7PiqfTNnpXf9lv72SfZkIhUg8=
+
+Name: base/assets/public/assets/images/tick.svg
+SHA-256-Digest: GANEwqr2EUqMZSXNfxi/BwZfxQVLXnKuWX1RHcYOyOo=
+
+Name: base/assets/public/assets/images/time.svg
+SHA-256-Digest: 2Vz6QLf+Cm/hpUxox0JTgo69A7v6laayyoMBmxUeJis=
+
+Name: base/assets/public/assets/images/ucSelectedAdd.svg
+SHA-256-Digest: lKfD4YWLKFl2PQAazkzfbUryiR7LzgeTznaRg3ckd80=
+
+Name: base/assets/public/assets/images/update.svg
+SHA-256-Digest: 9twlGGFO2dOee2+B2Kl3C2W4as+7TVqzHa6gZ95K9VI=
+
+Name: base/assets/public/assets/images/uploadButton.svg
+SHA-256-Digest: alxOagaPKp7TjT69Nc8ztkV57w7F6dx0X0hOHYqI+M0=
+
+Name: base/assets/public/assets/images/uploadIcon.svg
+SHA-256-Digest: 2+qkhZJALHdnRdMjUH4fH3R46nQzPvhebswuzBUsgqA=
+
+Name: base/assets/public/assets/images/userValOptions.svg
+SHA-256-Digest: cdU2AMLt0AY6Cp4gkLbTBaQQwecxiDzSBmtS77wYWUQ=
+
+Name: base/assets/public/assets/images/valOptionDelete.svg
+SHA-256-Digest: NwNLvtLzIxcPstBdopMJJyoYhutpR43f3fomcNWPlao=
+
+Name: base/assets/public/assets/images/verticalCard.svg
+SHA-256-Digest: OYObUE3XFqoVnqpIv2D3qr+RO5fLyTEx5ka9UJDWfRU=
+
+Name: base/assets/public/assets/images/viewMap.svg
+SHA-256-Digest: U9roebqocdWZ5LakRNU98RSPq3xpoayNf2PEHT+iDNc=
+
+Name: base/assets/public/assets/images/viewmaps.svg
+SHA-256-Digest: iK3b77OFEh9NfXpfUZVKlUy9iWO+dtCj4hCpzqrGuS4=
+
+Name: base/assets/public/assets/images/warn.svg
+SHA-256-Digest: 2H1IUY7I6i5xQdo7v2bmTYtnsG+f8kOpfPMwTXO1RzU=
+
+Name: base/assets/public/assets/images/widgets.svg
+SHA-256-Digest: v8h+mF8CbvWPt5zQFqA67SzsO0j56MfuPR1UTZU91AU=
+
+Name: base/assets/public/assets/images/widgettypes.svg
+SHA-256-Digest: wHLhqpogZyrj+TYgulJhudJPKdA4T6DDRA9Q20ZeOyQ=
+
+Name: base/assets/public/assets/images/workflow.svg
+SHA-256-Digest: XpXuUAth07mQdvx3pW0GzKBe/nqKgKLVjOEJM9FH95k=
+
+Name: base/assets/public/assets/images/workflows.svg
+SHA-256-Digest: MolQ4I83n/e9jJfdkRVTG+Hbzv3EGRrFKoSYRRWetrE=
+
+Name: base/assets/public/assets/styles/gridstack-extra.scss
+SHA-256-Digest: 9qqi+JPhceJMJ5YHWFJvIGl3tMOBy4W14Q3u9za9fe0=
+
+Name: base/assets/public/assets/styles/gridstack.scss
+SHA-256-Digest: dk7SMKDrOemGGRIobA64hrJNvwdsSyoWL6vCQJ3o+kk=
+
+Name: base/assets/public/cordova.js
+SHA-256-Digest: bsxk9is4welU5N97Dw54Z82y3rMJEdmRjH61H/Y7Mp4=
+
+Name: base/assets/public/cordova_plugins.js
+SHA-256-Digest: D8pZ9hyVmHTUxfPWRE4KJ/BjwLxXgouHMR93xchP488=
+
+Name: base/assets/public/fa-brands-400.86ee2658f0f3b5a5.woff2
+SHA-256-Digest: 74zXGs2QDx1tA/SraOZvXcoFzCVVEK0+3zkXFlT6wg0=
+
+Name: base/assets/public/fa-brands-400.8eaf0c8893de015e.ttf
+SHA-256-Digest: oQOpovC46cOJh0EWMC+nAfDcRBFRe2TWq8xWMtATuIQ=
+
+Name: base/assets/public/fa-regular-400.849b82e233cfe2f9.woff2
+SHA-256-Digest: U7ZrueuXQyIy9WOYT/7kK2eqAqi5VAZqrkXxIA+i1OE=
+
+Name: base/assets/public/fa-regular-400.bd1cf947e4932a4d.ttf
+SHA-256-Digest: edcqe1df41/dNCeRLzS3IIlrSSl1lemcdc00HhAyISY=
+
+Name: base/assets/public/fa-solid-900.7a5aa5abd625137f.ttf
+SHA-256-Digest: OYtf0quucokxLAfGevR2zxoMg6FJc5BGappAjPFXC6U=
+
+Name: base/assets/public/fa-solid-900.ee6983981ffcbb41.woff2
+SHA-256-Digest: uBy5LnAq6Y6fPmhQRnSXZBvPtFeqCQs8U/9Fknl9f74=
+
+Name: base/assets/public/fa-v4compatibility.59487ca3d8487240.woff2
+SHA-256-Digest: 1FBpcleLW+71jQR1+YcnxenGlaYHG48/BGMYJ+Wdy7s=
+
+Name: base/assets/public/fa-v4compatibility.c63df8a6c67912d1.ttf
+SHA-256-Digest: C9/34Myf4JvdLd75YGPpOJzlB1pOmIY7kHBbT6L87a0=
+
+Name: base/assets/public/favicon.ico
+SHA-256-Digest: zXieKsuumG2k38Z0h9ZyUUTtc0HZbOZNt0Yto6wCeqw=
+
+Name: base/assets/public/index.html
+SHA-256-Digest: MpM5IvgJmipP7n+VuyzHr0FBwoow/XG4TETSVeMch+s=
+
+Name: base/assets/public/main.359102c66f85cb37.js
+SHA-256-Digest: +YBe/c+cm27eOi+UjreCtSkCRUKM0niZI6OhDURjTPg=
+
+Name: base/assets/public/polyfills.4cb30b968c6ea108.js
+SHA-256-Digest: Elhzi8k6pWsDquQwTza/HCj900MdF4Ik05Nz/gU1Hhc=
+
+Name: base/assets/public/runtime.181bd11e56234e23.js
+SHA-256-Digest: JbXo83QlQNDwFFVzX/1whvwMok/aIIUrgv7q6EhAKDQ=
+
+Name: base/assets/public/styles.86c4c3ff1574a7f8.css
+SHA-256-Digest: Fh4FLnsQSjd8MKz/d32OGZEZS/ruH2qI5QI2CNXC/VI=
+
+Name: base/assets/public/tests/MMDetailDragDrop.spec.ts
+SHA-256-Digest: 2y1pS5Zb3bqa5ADkJsmIAC/iQlHwKtQvu54M8CbhowU=
+
+Name: base/assets/public/tests/MMListDragDrop.spec.ts
+SHA-256-Digest: Ub3FITtk1Tym5Vdf5npE6L5S1dj315JAjGV+jinkdbk=
+
+Name: base/assets/public/tests/MMNavDragDrop.spec.ts
+SHA-256-Digest: OKKnRQ0XKYI/ralF9m/EESgr7T72E/eeCLpOxC5QESs=
+
+Name: base/assets/public/tests/MMSearchDragDrop.spec.ts
+SHA-256-Digest: /5ujbu7cu/W6kz4J+AcgzLj9rZTaJuVci5Mpb3ERzWo=
+
+Name: base/assets/public/tests/test-5.spec.ts
+SHA-256-Digest: q6BeuorA5tFfCpfhSQqSzn0zCs46yw/4z0VzQIeQCx0=
+
+Name: base/dex/classes.dex
+SHA-256-Digest: CZvDkzF8kdIIc0+E6EFoL8WeKRUJGEUN8r/mhxJbzj4=
+
+Name: base/dex/classes2.dex
+SHA-256-Digest: 7okyS8EPAZPh/j2s1nJ9WS/SiA98CXemZNttwi+4OHo=
+
+Name: base/manifest/AndroidManifest.xml
+SHA-256-Digest: 5aaNhOG/x1knCll1oiXAlyM7r/zmLgaVs09Ue5eSxW8=
+
+Name: base/res/anim-v21/fragment_fast_out_extra_slow_in.xml
+SHA-256-Digest: jS4uyqNlbcrZhNtn8U31F2m/lpBVY3ruQE7hUwExG/U=
+
+Name: base/res/anim/abc_fade_in.xml
+SHA-256-Digest: GRpGjSI3kQ0eVlaK4x1Kmu5Tuw3VHxZXs9XBAYNKS9g=
+
+Name: base/res/anim/abc_fade_out.xml
+SHA-256-Digest: insedlGUNzBIgC9ps5rJEzlSYKsPMLjN57X+wDyDwds=
+
+Name: base/res/anim/abc_grow_fade_in_from_bottom.xml
+SHA-256-Digest: SaCL055su/drrFuIUJsvekESEV2ZIBXU3W8R18hbv0A=
+
+Name: base/res/anim/abc_popup_enter.xml
+SHA-256-Digest: DdhuG/llaj87D1QtWW31BpQznJWWp8Juk/cUe0K5uZY=
+
+Name: base/res/anim/abc_popup_exit.xml
+SHA-256-Digest: soGQOIkRBlSfJBkpdOtWS68PycANdy06PGkEoKc6IKE=
+
+Name: base/res/anim/abc_shrink_fade_out_from_bottom.xml
+SHA-256-Digest: MCGiZvoRy64vCZ204GW6phN6/VW1QdLRfBx/1/0d9D8=
+
+Name: base/res/anim/abc_slide_in_bottom.xml
+SHA-256-Digest: Uj/J82txcudWGx6Mpx36iYMunGsCqSanGAfqoZgkLLQ=
+
+Name: base/res/anim/abc_slide_in_top.xml
+SHA-256-Digest: Jer05itrKuwBlqA7odiNyA20SMQF35M8JECWLjS48Ac=
+
+Name: base/res/anim/abc_slide_out_bottom.xml
+SHA-256-Digest: cdLU9Xu3Y++pcO5al9Moz5dqWb8MXxPv02M/5QFxvBQ=
+
+Name: base/res/anim/abc_slide_out_top.xml
+SHA-256-Digest: 6tGxhbsYrx7FuQFAAdmHvdMbZ3KGbDTBNdQhh4FO5QY=
+
+Name: base/res/anim/abc_tooltip_enter.xml
+SHA-256-Digest: RamI/nwIt8om7tVl8a2N17Q7K/UkFGLDsQ49ySLZMgM=
+
+Name: base/res/anim/abc_tooltip_exit.xml
+SHA-256-Digest: egIW/Fnp79oWqoP/uB+03EWAxIwvJPjkD3Ch/yzB11I=
+
+Name: base/res/anim/btn_checkbox_to_checked_box_inner_merged_animation
+ .xml
+SHA-256-Digest: ok8nFF7UiWH5rAZn0cnkJGX3uSSWoJfC74aDl7r6eOM=
+
+Name: base/res/anim/btn_checkbox_to_checked_box_outer_merged_animation
+ .xml
+SHA-256-Digest: zbYGt2xcRZwmMs4RT8K0p8ie2T3/OdhAfyC3i/kMAlo=
+
+Name: base/res/anim/btn_checkbox_to_checked_icon_null_animation.xml
+SHA-256-Digest: iIjaynMV3FY3DiJOKl/yVsBVefvN7H6c1uuc3lhqPi4=
+
+Name: base/res/anim/btn_checkbox_to_unchecked_box_inner_merged_animati
+ on.xml
+SHA-256-Digest: Uj3H+HJRkXTU8HntX3VybXyW0HFOrBJ43M+ehvM0a/0=
+
+Name: base/res/anim/btn_checkbox_to_unchecked_check_path_merged_animat
+ ion.xml
+SHA-256-Digest: 3CZG6MAYs1KxJ8wL5YkdJHLnamskxak0OOX4aUOl5dc=
+
+Name: base/res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml
+SHA-256-Digest: nqGbnDVzoD2knEZ+wPT5S2gTyo64Nzc7PvrPX6TJQ9s=
+
+Name: base/res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml
+SHA-256-Digest: 37YOgUXOu9OUgZ8j6mgio0BUQKWbjcuXt6B34PzAOoA=
+
+Name: base/res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml
+SHA-256-Digest: VkjYSBHIPYTc1/LUCepiu5vQelEHKPwH6kF+rvkGz3Y=
+
+Name: base/res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xm
+ l
+SHA-256-Digest: 9EpL/gNWwx9+gqOaLuttZFUjxECDoFCNL9XyrNzbxx4=
+
+Name: base/res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml
+SHA-256-Digest: /bNO5Nh8cKELzz6I3iEB9BrQGiXGmTplcOUaX8ncoL4=
+
+Name: base/res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml
+SHA-256-Digest: vPqfdBXcIWn9eHyxuvcfgiEgahgyL6SGp6Zbe/d2XWM=
+
+Name: base/res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml
+SHA-256-Digest: 2FncxgbXj1hBmwU6PKnNaoTJTEzm4MR57Q6lUeOjPBk=
+
+Name: base/res/animator/fragment_close_enter.xml
+SHA-256-Digest: h/iyaea8fvQgx9A0plz7HINDEv3JoR0Pi5Jxc2lUNGc=
+
+Name: base/res/animator/fragment_close_exit.xml
+SHA-256-Digest: EVt2sgATd4sAg7rpx90kSTxb3WFSUeWCJuJ3yqUDR/A=
+
+Name: base/res/animator/fragment_fade_enter.xml
+SHA-256-Digest: qD/fGWbc/JybrTxOJfwlrJmAJERTBno7ABRUuRbTvwg=
+
+Name: base/res/animator/fragment_fade_exit.xml
+SHA-256-Digest: oWCQqJSXAPcXEUKs96i7OD0YG1FlYUGnw/taChYFNTI=
+
+Name: base/res/animator/fragment_open_enter.xml
+SHA-256-Digest: 3LgMXDyIgJXgW7+r9OfZZvLmUsbbnxfhsBzW4Wu5kJk=
+
+Name: base/res/animator/fragment_open_exit.xml
+SHA-256-Digest: aWI5xTVM+IelBxSZYvxGFGTA6T/MlSDtqiWy015WHOY=
+
+Name: base/res/color-v23/abc_btn_colored_borderless_text_material.xml
+SHA-256-Digest: 7l8VLs3MWpDRnTQwOMohjb1HaXqCtNQKxrEj9b2YJUI=
+
+Name: base/res/color-v23/abc_btn_colored_text_material.xml
+SHA-256-Digest: CpopcmZeMkvr7CwFlr2c+gkZFSeuv4vCgGwvLnC2J9U=
+
+Name: base/res/color-v23/abc_color_highlight_material.xml
+SHA-256-Digest: k4mE+skpVW9JICqh/YtV+yrC/DTLQhwnMKZ/yrbM3mQ=
+
+Name: base/res/color-v23/abc_tint_btn_checkable.xml
+SHA-256-Digest: mHLsQ3qZhBzbMVs+CHlgB1bKJZ3etRnalU7/FX0C31U=
+
+Name: base/res/color-v23/abc_tint_default.xml
+SHA-256-Digest: 4spQZ51AEJ4/77+g4MPOVHdr7xN7QEd9Zoy9IZefA3o=
+
+Name: base/res/color-v23/abc_tint_edittext.xml
+SHA-256-Digest: wtsLD/pJHJp3pROxTww9Ca8rDDD2/E+DQep613e+jas=
+
+Name: base/res/color-v23/abc_tint_seek_thumb.xml
+SHA-256-Digest: v3iR8hTKEmcew4103XbnBQrapOUrO3qaATBhY5gTEpk=
+
+Name: base/res/color-v23/abc_tint_spinner.xml
+SHA-256-Digest: TBWmuFs4E1dkC7m8mII8rTqxsWaUYOID7mV9UALAIsY=
+
+Name: base/res/color-v23/abc_tint_switch_track.xml
+SHA-256-Digest: iLCC+zkI40ZoWq2yh1vF8vwkgv92mkP90S4Uxclzhuk=
+
+Name: base/res/color/abc_background_cache_hint_selector_material_dark.
+ xml
+SHA-256-Digest: Hd46AEJ3g5jN8/h42ebdwNA3yw4UULryt5LEpmNWFio=
+
+Name: base/res/color/abc_background_cache_hint_selector_material_light
+ .xml
+SHA-256-Digest: qX5kVTN4PXvxCtUeoFWhOvA+6MnEXt2MhJBXMMAjBLU=
+
+Name: base/res/color/abc_hint_foreground_material_dark.xml
+SHA-256-Digest: Rqtz32zk3mXL2Lb/megB/7TEv0BmdzehdbKRALxnO44=
+
+Name: base/res/color/abc_hint_foreground_material_light.xml
+SHA-256-Digest: GTqVcBkOXZgduzA23sT07vDjex0O9z2cRuYPXdeAxis=
+
+Name: base/res/color/abc_primary_text_disable_only_material_dark.xml
+SHA-256-Digest: PCxuyuCyE7ivLO5MAf6j8XZdW6f0cXFdYJU7bW9wq0c=
+
+Name: base/res/color/abc_primary_text_disable_only_material_light.xml
+SHA-256-Digest: jCeHJS7nmoeKTqtwuKQRf00XJaLFkz8vHfF1ZUwVNSU=
+
+Name: base/res/color/abc_primary_text_material_dark.xml
+SHA-256-Digest: OwREMSKBzwRzk4ZFgMioAloCa9Vf/Q1jzwVNENu3MAo=
+
+Name: base/res/color/abc_primary_text_material_light.xml
+SHA-256-Digest: 85zYjn3ApOQNorwxDvfc8NvEva9fT5FvxEYT2FT6G34=
+
+Name: base/res/color/abc_search_url_text.xml
+SHA-256-Digest: gG3GY8WuMBoWpxJqr2t5pWDgD9230EN2mig9ecRCSwQ=
+
+Name: base/res/color/abc_secondary_text_material_dark.xml
+SHA-256-Digest: owtm2RJoyOxaCKB1awewfLAmelj0Muvu+gtlQI/HREY=
+
+Name: base/res/color/abc_secondary_text_material_light.xml
+SHA-256-Digest: fhVUuAto1m9iuKCfLU/oO+qiO7ZjdeAxUIa0Fyf02LI=
+
+Name: base/res/color/switch_thumb_material_dark.xml
+SHA-256-Digest: 9v+9dQUGpuIXea1l4O63P8bV89poLnUQgmEN+2rmIc8=
+
+Name: base/res/color/switch_thumb_material_light.xml
+SHA-256-Digest: b1beoHdseiwviphPvILDYILXOTtZSexqECa8+oXoOmo=
+
+Name: base/res/drawable-anydpi-v24/$ic_launcher_foreground__0.xml
+SHA-256-Digest: 8Cktopz5u88QGzf+K9jdk46ArZz05bicJgd/4UrIgII=
+
+Name: base/res/drawable-anydpi-v24/ic_launcher_foreground.xml
+SHA-256-Digest: 52TIkPLUG4SS2kaZeGKPSeGtZtyhnaqtrU+buU+Wfcw=
+
+Name: base/res/drawable-hdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png
+SHA-256-Digest: 9XRhSWQHEq1ohsHAdOZIEEjcCBdKZuVbXrBoxcoLFBw=
+
+Name: base/res/drawable-hdpi-v4/abc_btn_check_to_on_mtrl_000.png
+SHA-256-Digest: YwVreACBUTXmBof6UcW0RMLCUA1dNsZKIw2q2XWwdTk=
+
+Name: base/res/drawable-hdpi-v4/abc_btn_check_to_on_mtrl_015.png
+SHA-256-Digest: xQNxl2V46DPfVG6xA30GomL3kpaFOUDALc8nqqCNJ6A=
+
+Name: base/res/drawable-hdpi-v4/abc_btn_radio_to_on_mtrl_000.png
+SHA-256-Digest: 7OAjU4WGEJqSZoU5aLv9lzBOBHUA333bgbdPDrJp8AU=
+
+Name: base/res/drawable-hdpi-v4/abc_btn_radio_to_on_mtrl_015.png
+SHA-256-Digest: oAwmlYOayEX9bid0LL9tX5GFPZD+jHPIw/rDksFoygY=
+
+Name: base/res/drawable-hdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png
+SHA-256-Digest: /11bqp2xxVktuOMLv8TEuMeFzyHwYWk0FhlreTXrf4U=
+
+Name: base/res/drawable-hdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png
+SHA-256-Digest: kK9zpZByfvD0XytoBa2ASsTMO7AsGkxT9sEQ72j1isM=
+
+Name: base/res/drawable-hdpi-v4/abc_cab_background_top_mtrl_alpha.9.pn
+ g
+SHA-256-Digest: F/cuoyIhvGrPNzU8iBByy4WOczr59odvdbvbk12nLi4=
+
+Name: base/res/drawable-hdpi-v4/abc_ic_commit_search_api_mtrl_alpha.pn
+ g
+SHA-256-Digest: 4MEynwVvIkDWvvVB7tqymHD/+U4+TckiUQ2Jb00RSgY=
+
+Name: base/res/drawable-hdpi-v4/abc_list_divider_mtrl_alpha.9.png
+SHA-256-Digest: kKxJflQhuM4SfaTpfANQBQ49yIErqc1aApS+vEwLeM4=
+
+Name: base/res/drawable-hdpi-v4/abc_list_focused_holo.9.png
+SHA-256-Digest: W3cVFkTvQUITaN290a/8j4Lm0nuXF9yL7xOru3Bjqa4=
+
+Name: base/res/drawable-hdpi-v4/abc_list_longpressed_holo.9.png
+SHA-256-Digest: cxMNxzl+vXz3MKNLzfc3w3tsx2akafaLpRSj/dAb7rY=
+
+Name: base/res/drawable-hdpi-v4/abc_list_pressed_holo_dark.9.png
+SHA-256-Digest: KE6KkVkqQnxZSgGK/FdgacW8xGReonlL6cytTK5pxVc=
+
+Name: base/res/drawable-hdpi-v4/abc_list_pressed_holo_light.9.png
+SHA-256-Digest: ydbgeU9LlRotIBhdJSbeNtrS3+Jazk7YcYhnpiATWn4=
+
+Name: base/res/drawable-hdpi-v4/abc_list_selector_disabled_holo_dark.9
+ .png
+SHA-256-Digest: aHsGYIHJspNiipAHjkLL+bxV0yLgO8bomOxMMIDqW1U=
+
+Name: base/res/drawable-hdpi-v4/abc_list_selector_disabled_holo_light.
+ 9.png
+SHA-256-Digest: f+z8YoFL8gCGMozHOyXfTeCKKDAH1V5dFYvAGGctOAQ=
+
+Name: base/res/drawable-hdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png
+SHA-256-Digest: rUUsimooO79qKTkyJGWY3sm6P8cJ6aMQLbXIh4rua3k=
+
+Name: base/res/drawable-hdpi-v4/abc_popup_background_mtrl_mult.9.png
+SHA-256-Digest: 3UzO5HcfAhQuAvuPkldDOWiVuRfkEU/HejZj4CV3P7g=
+
+Name: base/res/drawable-hdpi-v4/abc_scrubber_control_off_mtrl_alpha.pn
+ g
+SHA-256-Digest: rGmterUtTcA3Eun2waItlQjMTcTXLl4qrbbvDTZauAM=
+
+Name: base/res/drawable-hdpi-v4/abc_scrubber_control_to_pressed_mtrl_0
+ 00.png
+SHA-256-Digest: JbtfdLda2EjF0ZNynbzfj77/aiz+ZXcXPUxz04Jr7q4=
+
+Name: base/res/drawable-hdpi-v4/abc_scrubber_control_to_pressed_mtrl_0
+ 05.png
+SHA-256-Digest: ZJmSQNeWEwk0AgdjvO1g8OAZGg9KXzB+L4wrEnHNTrs=
+
+Name: base/res/drawable-hdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png
+SHA-256-Digest: qJVDL6YWb/kQhPQM9PDxZFiZACNPhOSAnkpBEjkYlEs=
+
+Name: base/res/drawable-hdpi-v4/abc_scrubber_track_mtrl_alpha.9.png
+SHA-256-Digest: IQzmD46EfXpSE5nC7sEXuLoHAvSnOi5AbjJYR7s+Un8=
+
+Name: base/res/drawable-hdpi-v4/abc_spinner_mtrl_am_alpha.9.png
+SHA-256-Digest: QtOA65ydouWkuz4HPgNKD29CUP/+4PG8iZ4p7as4YF0=
+
+Name: base/res/drawable-hdpi-v4/abc_switch_track_mtrl_alpha.9.png
+SHA-256-Digest: /3aqsVIqmaOtzIW6fzGnWzX1F6oA5/zM7Fx5bqPablM=
+
+Name: base/res/drawable-hdpi-v4/abc_tab_indicator_mtrl_alpha.9.png
+SHA-256-Digest: ruqhYjbCvlYHnR+BT7t8D/D2naWneU1SEWaqwIl/gBs=
+
+Name: base/res/drawable-hdpi-v4/abc_text_select_handle_left_mtrl.png
+SHA-256-Digest: xVmLMp8ptkXlXR3CynuxNRMxVc+rFZompBcXoC5vt2I=
+
+Name: base/res/drawable-hdpi-v4/abc_text_select_handle_middle_mtrl.png
+SHA-256-Digest: djTxYU34SJdPl91uTy+OIjBjMxXDjMn/oxBrOAY83hY=
+
+Name: base/res/drawable-hdpi-v4/abc_text_select_handle_right_mtrl.png
+SHA-256-Digest: VQ2muLzmDl9CW3V4vbdJqn9hdpl5sDgK0ISjjZmDxuQ=
+
+Name: base/res/drawable-hdpi-v4/abc_textfield_activated_mtrl_alpha.9.p
+ ng
+SHA-256-Digest: 1B+tWvrZRcgZRTE1ao2nQac55o/SJ+qrEwvHkTRFPDg=
+
+Name: base/res/drawable-hdpi-v4/abc_textfield_default_mtrl_alpha.9.png
+SHA-256-Digest: eXuMcxsNBZaNGXauPPAsmdC1jZkCs+xSp09kAXW38CM=
+
+Name: base/res/drawable-hdpi-v4/abc_textfield_search_activated_mtrl_al
+ pha.9.png
+SHA-256-Digest: n2dnaEa76I+HQmJTTugl6fQZek/Hv7PRkcgcO/RyUFk=
+
+Name: base/res/drawable-hdpi-v4/abc_textfield_search_default_mtrl_alph
+ a.9.png
+SHA-256-Digest: 8xpnSO9mralCwEREhhFoYrmvNe22WUMPEhHiWgP8vTE=
+
+Name: base/res/drawable-hdpi-v4/notification_bg_low_normal.9.png
+SHA-256-Digest: Noakbtohs+Fi7A4XOofDI0GD6wC0MvnH+MMwjCXN6xM=
+
+Name: base/res/drawable-hdpi-v4/notification_bg_low_pressed.9.png
+SHA-256-Digest: 13/jLIZ+Gb9fGvWIPxMXIsJhgx0YqRvJInHgx4WuMPU=
+
+Name: base/res/drawable-hdpi-v4/notification_bg_normal.9.png
+SHA-256-Digest: bToSSQKQKeKHjojlLbFcE9XYE7sewTJBfg74R3+7iPg=
+
+Name: base/res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png
+SHA-256-Digest: mMf/V6VWjcYBtV5OMEk27watUKaAQIVqGRC6O5hxEkE=
+
+Name: base/res/drawable-hdpi-v4/notification_oversize_large_icon_bg.pn
+ g
+SHA-256-Digest: aUlB5NxArdjM4WPYg5fpay+L2TICnreaP1CnE7W2j3g=
+
+Name: base/res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png
+SHA-256-Digest: EGVQRZR/Q8qitLYjhpFFoJKjbU5CYgR89PFz/R2N98Y=
+
+Name: base/res/drawable-land-hdpi-v4/splash.png
+SHA-256-Digest: MdEE4lP9FyZZQCg0kuUTOq3ow6HNF4RsGWYQGPOCni4=
+
+Name: base/res/drawable-land-ldpi-v4/splash.png
+SHA-256-Digest: Vtq2Ta2/y55sJRvneM8decp+y6WmGeNdcCl+DN1v7Ng=
+
+Name: base/res/drawable-land-mdpi-v4/splash.png
+SHA-256-Digest: 829mMvW+Sot0IlAwae4quqwt6EaArPOtfcY9e7U4M34=
+
+Name: base/res/drawable-land-night-hdpi-v8/splash.png
+SHA-256-Digest: 1ry7eTGxPZzWd0cGkHuIfsRSlfspNhlDbYuDX9O57iU=
+
+Name: base/res/drawable-land-night-ldpi-v8/splash.png
+SHA-256-Digest: W/n/ytwPzeBXnpiCFjG8UdKzQpnS9trYb1RQhulODXw=
+
+Name: base/res/drawable-land-night-mdpi-v8/splash.png
+SHA-256-Digest: M1YZSm+We6fvLzuCBFR7VzK4NMK/Y5CeC/L6qI+cG5c=
+
+Name: base/res/drawable-land-night-xhdpi-v8/splash.png
+SHA-256-Digest: CCmVISXyBvvmt978uxUzgCNx7ybHd7ACPuw1ldFigiE=
+
+Name: base/res/drawable-land-night-xxhdpi-v8/splash.png
+SHA-256-Digest: SEv5L3y8GXXPznRey0TJy0O5X73AseNbDXCZS7z87P4=
+
+Name: base/res/drawable-land-night-xxxhdpi-v8/splash.png
+SHA-256-Digest: 5IrFAvj+N1DwO4FhpSdiz+ZYCVRGLF/9YLzi1VItnGQ=
+
+Name: base/res/drawable-land-xhdpi-v4/splash.png
+SHA-256-Digest: 01FAULusG19m0bC63amUUDcEkRLWa0HRaVqLlhPeu+M=
+
+Name: base/res/drawable-land-xxhdpi-v4/splash.png
+SHA-256-Digest: SfGtcMltFnXJIzybAGOqbv55Z7INlUFnx/iAwY+jsLw=
+
+Name: base/res/drawable-land-xxxhdpi-v4/splash.png
+SHA-256-Digest: 9U0dLOydW0MksMmfeIHeUOUxn3F2ZI77Zj2DkRblyK0=
+
+Name: base/res/drawable-ldrtl-hdpi-v17/abc_spinner_mtrl_am_alpha.9.png
+SHA-256-Digest: cvbAFBd8kW086pVSFUNfh73uT6Tzo7+Mpr58busxm+c=
+
+Name: base/res/drawable-ldrtl-mdpi-v17/abc_spinner_mtrl_am_alpha.9.png
+SHA-256-Digest: dF8ysWzmd46xsps22oBuHTpE2NFYQsrNPkTe8dBzCnI=
+
+Name: base/res/drawable-ldrtl-xhdpi-v17/abc_spinner_mtrl_am_alpha.9.pn
+ g
+SHA-256-Digest: cogd191K/if0QQN444i5jqOxtExlDT0EaPq1xCBT6yM=
+
+Name: base/res/drawable-ldrtl-xxhdpi-v17/abc_spinner_mtrl_am_alpha.9.p
+ ng
+SHA-256-Digest: 9Pr3h3UpA6o+uAl1q4RS2c1vsScfC04ZJbz0wvwQX+U=
+
+Name: base/res/drawable-ldrtl-xxxhdpi-v17/abc_spinner_mtrl_am_alpha.9.
+ png
+SHA-256-Digest: QplnZDrSXC3QDgE5NxWv33p+i4o2xPR5TJmKL1Os29E=
+
+Name: base/res/drawable-mdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png
+SHA-256-Digest: 5FrSQigULopN/aLTfKdOVY8lR+jivPDp28CNmJkSocg=
+
+Name: base/res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_000.png
+SHA-256-Digest: LgofroJORR14NAdAxqG3QTEJjnMc3K+9T+gz/SRr8K4=
+
+Name: base/res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_015.png
+SHA-256-Digest: 0ihmU0kaiEYtxbuWd6ZzH0P/4X02huQR2WvVWZ6jTWg=
+
+Name: base/res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_000.png
+SHA-256-Digest: FP3jmrMn4oXLEqBZEJBgo2qOP/PvASIgVAKdarbkcrs=
+
+Name: base/res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_015.png
+SHA-256-Digest: x5/gRfzU0ZYaAv/5xXZGnJ0MFm5XO1WCqs1JEc2E1E0=
+
+Name: base/res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png
+SHA-256-Digest: Ys614319Bc9CqoEhfHwHU+yS0c8slUQzHvwBjWjv9fY=
+
+Name: base/res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png
+SHA-256-Digest: 2JAQMesEF1A/pa++NsmZA4QcDday862VOTaEQjJR9jk=
+
+Name: base/res/drawable-mdpi-v4/abc_cab_background_top_mtrl_alpha.9.pn
+ g
+SHA-256-Digest: TGc9VPj0I50oKtE7WqzNRpKkcmUhqcm6uJGyZTyrajk=
+
+Name: base/res/drawable-mdpi-v4/abc_ic_commit_search_api_mtrl_alpha.pn
+ g
+SHA-256-Digest: FKoBjhjp6r6foeTAD+kjJZ+pjbspadhSMHLFOYpTmHI=
+
+Name: base/res/drawable-mdpi-v4/abc_list_divider_mtrl_alpha.9.png
+SHA-256-Digest: PO49/Fr5/juB3Qi//smRp0w1a5I9pgJEeZT+NuirSG8=
+
+Name: base/res/drawable-mdpi-v4/abc_list_focused_holo.9.png
+SHA-256-Digest: EtZw88qvTWn0ay7oPrKMA2em4OBeKiis1ZfWalAc7QI=
+
+Name: base/res/drawable-mdpi-v4/abc_list_longpressed_holo.9.png
+SHA-256-Digest: 8MUg4NzZIgu/Dt2A8m1dwH54H8tR73y6r7I9tb3VuKQ=
+
+Name: base/res/drawable-mdpi-v4/abc_list_pressed_holo_dark.9.png
+SHA-256-Digest: t+EG8NMrQE9Tg3nU+yri6XCGPMkxEt9pOfS8/KS5d1Y=
+
+Name: base/res/drawable-mdpi-v4/abc_list_pressed_holo_light.9.png
+SHA-256-Digest: fFaekEdPMQqjLETZRHL8ZshK85dlvUoXXnDTYK0mOdE=
+
+Name: base/res/drawable-mdpi-v4/abc_list_selector_disabled_holo_dark.9
+ .png
+SHA-256-Digest: 940RkD+c/5oxL61yAKd78ZlDG0to2KymBTi7NpYQ0Rs=
+
+Name: base/res/drawable-mdpi-v4/abc_list_selector_disabled_holo_light.
+ 9.png
+SHA-256-Digest: zj98PfG6OrrQWQgWkPgeY/riYPIXxu3OOcO3w0Rc8Ug=
+
+Name: base/res/drawable-mdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png
+SHA-256-Digest: cGIopDWGbcoqvRA3tL/oUqWG5EjZmiMMvAmByckDWz8=
+
+Name: base/res/drawable-mdpi-v4/abc_popup_background_mtrl_mult.9.png
+SHA-256-Digest: WyC8Uv72vE20c6IAznFjILVyIJHCKP7SreQKlve7XeY=
+
+Name: base/res/drawable-mdpi-v4/abc_scrubber_control_off_mtrl_alpha.pn
+ g
+SHA-256-Digest: yjtsAAupG+4zncPQbSnIYET+vgCwHUzUmnt6dPaKELs=
+
+Name: base/res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_0
+ 00.png
+SHA-256-Digest: 6RZMO7TkNLYhowzpMJY/vcKpd70JjGahpcoSa/GVBgk=
+
+Name: base/res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_0
+ 05.png
+SHA-256-Digest: Z4htQdDaYZVx0xPJ565/cWX40MNv4HOCR8+XVLCpFXc=
+
+Name: base/res/drawable-mdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png
+SHA-256-Digest: STBv6CIF4VyobWOAnSJX2KiCqulr9YIqxdLtFyHjl4Q=
+
+Name: base/res/drawable-mdpi-v4/abc_scrubber_track_mtrl_alpha.9.png
+SHA-256-Digest: hnKmm9X84uIrnDbU91c9PpH/X7E1NRD4eH6uk/wjYOk=
+
+Name: base/res/drawable-mdpi-v4/abc_spinner_mtrl_am_alpha.9.png
+SHA-256-Digest: 1bksgGr6dyOkYyZQHV293sUQoILZhzSvxgPplpqBjfo=
+
+Name: base/res/drawable-mdpi-v4/abc_switch_track_mtrl_alpha.9.png
+SHA-256-Digest: RAFvXMhMFJziBHHqRKpAm62sWN2E1/FRS0zTyLx2l74=
+
+Name: base/res/drawable-mdpi-v4/abc_tab_indicator_mtrl_alpha.9.png
+SHA-256-Digest: NBiYctICngodBWSOfBfPUA88vVQGF0h+Gr4g0a0gAvs=
+
+Name: base/res/drawable-mdpi-v4/abc_text_select_handle_left_mtrl.png
+SHA-256-Digest: tI/bP5kRnJ63ITCMGXamQZpUykXp8XzpQ289bRNE66M=
+
+Name: base/res/drawable-mdpi-v4/abc_text_select_handle_middle_mtrl.png
+SHA-256-Digest: QawMQ0ECBUfX+61vfVBZKnZb3fHFfTnmLAw8t75UErM=
+
+Name: base/res/drawable-mdpi-v4/abc_text_select_handle_right_mtrl.png
+SHA-256-Digest: dkSewxjHXYpp0WSkUTlC2XBiYZ68WgoG4vNlTIvZVng=
+
+Name: base/res/drawable-mdpi-v4/abc_textfield_activated_mtrl_alpha.9.p
+ ng
+SHA-256-Digest: giYNlcGw8uqmC7oEc5wqOo6H1PTOoIeIk6psUfKiVAg=
+
+Name: base/res/drawable-mdpi-v4/abc_textfield_default_mtrl_alpha.9.png
+SHA-256-Digest: W3Iez/TfPPRGfzdQ7yNOK2OsWjtRKSHoArzMHH9RCUc=
+
+Name: base/res/drawable-mdpi-v4/abc_textfield_search_activated_mtrl_al
+ pha.9.png
+SHA-256-Digest: qpToeNbd++7r+V2Vvsbym9Utf5/wSimCyCJvOtYif3w=
+
+Name: base/res/drawable-mdpi-v4/abc_textfield_search_default_mtrl_alph
+ a.9.png
+SHA-256-Digest: nyvqS0F6mSunQpJv+IiSLy50+Knb8moi8JKwToMfg6E=
+
+Name: base/res/drawable-mdpi-v4/notification_bg_low_normal.9.png
+SHA-256-Digest: xnUaV/sOuJboRB16eWDFD+RoGjsDlxSz/XXssw/jgd4=
+
+Name: base/res/drawable-mdpi-v4/notification_bg_low_pressed.9.png
+SHA-256-Digest: 7z0xhE/BU5+uyPoWKCq+QFgYdvOBoI1nJpTlWdV3XIs=
+
+Name: base/res/drawable-mdpi-v4/notification_bg_normal.9.png
+SHA-256-Digest: S0dqWAWwBezrlv+xrcLGbGGcV/rQRHXq8Bp/JaMEpwk=
+
+Name: base/res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png
+SHA-256-Digest: fF4BPMCZZROCLQSbJL548YqUQi+/EeAe+nMaNeAHMNI=
+
+Name: base/res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png
+SHA-256-Digest: RdwAT/zXVRLabcyk3wq2EjQoOqQpoDiRFEfHeG83RFM=
+
+Name: base/res/drawable-night-v8/splash.png
+SHA-256-Digest: SD1txaj0DPGFJ7Q4rajteOlAYy7xQXrIMqXkEo/ePDk=
+
+Name: base/res/drawable-port-hdpi-v4/splash.png
+SHA-256-Digest: O4Lec/rT/F9VSp0RjHPTdWjmxD0c64dPIiVfmCuXabM=
+
+Name: base/res/drawable-port-ldpi-v4/splash.png
+SHA-256-Digest: kk5NSYpafus3F06gawpXzM4yU5uB5iupoP5X+i1rAaA=
+
+Name: base/res/drawable-port-mdpi-v4/splash.png
+SHA-256-Digest: NM7CpD76oaD6e3YXY/7RbVd5P4dtCu1vyR2COImr0lk=
+
+Name: base/res/drawable-port-night-hdpi-v8/splash.png
+SHA-256-Digest: lMNugsmc38X29NvL0vjzQww5lq5CuQRObiTNXQwCSRM=
+
+Name: base/res/drawable-port-night-ldpi-v8/splash.png
+SHA-256-Digest: KVxGTITSpm+mVrgfB7V73R9FJFf1E3gytG5diUz4ok0=
+
+Name: base/res/drawable-port-night-mdpi-v8/splash.png
+SHA-256-Digest: OnhIdFRG8qWHnNjhJPmhys50XB7FlQMsjEtkk4XyVFU=
+
+Name: base/res/drawable-port-night-xhdpi-v8/splash.png
+SHA-256-Digest: oY5BDNjXlVuoX2IM0D6sgTcpNNvjIdmREEF/3fKZ/jA=
+
+Name: base/res/drawable-port-night-xxhdpi-v8/splash.png
+SHA-256-Digest: q+RBtiIu06VCUzyO86ZVu33sZIWyTPszlbXwjnwD/3w=
+
+Name: base/res/drawable-port-night-xxxhdpi-v8/splash.png
+SHA-256-Digest: GH5UhYjpX31K5wLbWA41WpdkRckej16OirB2wi0Kdnw=
+
+Name: base/res/drawable-port-xhdpi-v4/splash.png
+SHA-256-Digest: OeNRsZ/AbWe6qwIVdK+/r6Yt72SuK/dTYCtGc6PDMiY=
+
+Name: base/res/drawable-port-xxhdpi-v4/splash.png
+SHA-256-Digest: 9n8PFghYDexJeFLXcBidkF4autWn0cPSq2K4UDQqs5Q=
+
+Name: base/res/drawable-port-xxxhdpi-v4/splash.png
+SHA-256-Digest: luKCuXwoWOaPgIu2ixBi20yb6zZ1ApfX2LsC8c1mBcI=
+
+Name: base/res/drawable-v21/abc_action_bar_item_background_material.xm
+ l
+SHA-256-Digest: tQbLF73oUpUebFxRp8kM0XAUaW5wx9j9G5Igch/BPhw=
+
+Name: base/res/drawable-v21/abc_btn_colored_material.xml
+SHA-256-Digest: 1+lCRkURznw2PtSQcazKAe40YBO2DWMSAazteG9F1Qg=
+
+Name: base/res/drawable-v21/abc_dialog_material_background.xml
+SHA-256-Digest: 5dHhwmSYbPaCn/5wN5nNUSHbpelC7vKBQxbmZDw3g5o=
+
+Name: base/res/drawable-v21/abc_edit_text_material.xml
+SHA-256-Digest: Rb6U06mKzUuRPnNnF17OZsV8MmM2QPW7jRn03sFU3Bo=
+
+Name: base/res/drawable-v21/abc_list_divider_material.xml
+SHA-256-Digest: sBIsiERN74ZqVBBJeZzFJKg9gxRyuNZOzJW4yqQRpAQ=
+
+Name: base/res/drawable-v21/notification_action_background.xml
+SHA-256-Digest: gpnDv3A2UHDHCLq6ZCHo4XCR/xbscTn/1yQUX/CuiAY=
+
+Name: base/res/drawable-v23/abc_control_background_material.xml
+SHA-256-Digest: XqnybbKjqnmXDhOT12y/JvLydcdEjeygIENCvcU5T7I=
+
+Name: base/res/drawable-v23/compat_splash_screen.xml
+SHA-256-Digest: 0lI+AMc9SsBO1GvU0GZfDDH2iR6zZwxfjrqblYHDXcw=
+
+Name: base/res/drawable-v23/compat_splash_screen_no_icon_background.xm
+ l
+SHA-256-Digest: uFiegiCtW+TRkh/ac5v7IagCRJOWDCSP0Gv39/nek08=
+
+Name: base/res/drawable-watch-v20/abc_dialog_material_background.xml
+SHA-256-Digest: +GK9OhnU25KcSQVeEq8vsBmBc/AwcS1dj7v18kUeiW8=
+
+Name: base/res/drawable-xhdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png
+SHA-256-Digest: qlwFkOgifj1UaSM7/TN/OGyGBpeRrAuK78hReaiNtP8=
+
+Name: base/res/drawable-xhdpi-v4/abc_btn_check_to_on_mtrl_000.png
+SHA-256-Digest: vQJKEBhyx/qdNpgIOxdtMpj2k6RXCgpBbLKWWfNKRyk=
+
+Name: base/res/drawable-xhdpi-v4/abc_btn_check_to_on_mtrl_015.png
+SHA-256-Digest: ox6vaKARRhLVtT8ET3SkF0JmY8MK3tkE7YdTm0dRuzY=
+
+Name: base/res/drawable-xhdpi-v4/abc_btn_radio_to_on_mtrl_000.png
+SHA-256-Digest: kmy6bOAS1/KnFH2g5wo5Lb/xMdr7lX3iNXkVUcjmAXA=
+
+Name: base/res/drawable-xhdpi-v4/abc_btn_radio_to_on_mtrl_015.png
+SHA-256-Digest: nzaSbHP3MCIpZ5hP2BGSO8OlCPfQi8h2cmoGbTCBhuU=
+
+Name: base/res/drawable-xhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png
+SHA-256-Digest: kCyfDU4CSFWqyMbAF+/t3jlp1IZcsFX3jFdX/IqdzbM=
+
+Name: base/res/drawable-xhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png
+SHA-256-Digest: ZPTmmyEz28+HelDj+pyIMMS0G4lokFbXkJDVQlfFQps=
+
+Name: base/res/drawable-xhdpi-v4/abc_cab_background_top_mtrl_alpha.9.p
+ ng
+SHA-256-Digest: TncmcuSNSn7Gq9EqDGHp57pUoG/caT3Vh2XM+MUNrjs=
+
+Name: base/res/drawable-xhdpi-v4/abc_ic_commit_search_api_mtrl_alpha.p
+ ng
+SHA-256-Digest: 7S4wLefEwrrytvPBJRNEXzkapGUT/gqS/di0hFxQrPw=
+
+Name: base/res/drawable-xhdpi-v4/abc_list_divider_mtrl_alpha.9.png
+SHA-256-Digest: yEQGjtKlmf/LV3LdXqVg9BRKkHCYRFsxiK5XSP3jLiE=
+
+Name: base/res/drawable-xhdpi-v4/abc_list_focused_holo.9.png
+SHA-256-Digest: mg2RE4438cfKNp/kNjSo37s5ye1FXzh+BIksPI84uqo=
+
+Name: base/res/drawable-xhdpi-v4/abc_list_longpressed_holo.9.png
+SHA-256-Digest: Qz0qQwvFeA/TzwSNzXm6B/wxkKccQeiMXlcIliUwgBg=
+
+Name: base/res/drawable-xhdpi-v4/abc_list_pressed_holo_dark.9.png
+SHA-256-Digest: +p9q7GdlJfHU9P6bsZPKK5Qr2/UKMT9dPUFrDzq5Vnk=
+
+Name: base/res/drawable-xhdpi-v4/abc_list_pressed_holo_light.9.png
+SHA-256-Digest: C4HzILJchvCw5NG+p2LBppcggv2JZVw+lJXLefoZ+58=
+
+Name: base/res/drawable-xhdpi-v4/abc_list_selector_disabled_holo_dark.
+ 9.png
+SHA-256-Digest: PI0SZSDZ4uacXxc2+aU2joe7+0OAGlJWXRjJcQabJgg=
+
+Name: base/res/drawable-xhdpi-v4/abc_list_selector_disabled_holo_light
+ .9.png
+SHA-256-Digest: 1ZX+t//PW7CcAcyiNdEcLsDoeNIqmevTxL3DuFUXGdU=
+
+Name: base/res/drawable-xhdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.pn
+ g
+SHA-256-Digest: 8VCrrdh5uAv/Sigb6AYhhopLl3BP9mHeq+fxfVbuhV4=
+
+Name: base/res/drawable-xhdpi-v4/abc_popup_background_mtrl_mult.9.png
+SHA-256-Digest: 4Qikg+plSrYYL87zTHOulKbOBReYurlqslDvpA1QdSQ=
+
+Name: base/res/drawable-xhdpi-v4/abc_scrubber_control_off_mtrl_alpha.p
+ ng
+SHA-256-Digest: cPnmC1w+hWTyeA6UJyLrkygNCJ28zl/JNxcX8+fyUNs=
+
+Name: base/res/drawable-xhdpi-v4/abc_scrubber_control_to_pressed_mtrl_
+ 000.png
+SHA-256-Digest: 63YpltUFvBpbPDJS3AR5mUCGbkbVRmz1hJHEvZP75lY=
+
+Name: base/res/drawable-xhdpi-v4/abc_scrubber_control_to_pressed_mtrl_
+ 005.png
+SHA-256-Digest: 3a1Gjz+ZCGo651X3g8NEtc5tcJutGZC724FWi3ySM+o=
+
+Name: base/res/drawable-xhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png
+SHA-256-Digest: 2j5VhEd/JkWjN0waIy+VCUv3mglfCFjEOIF87x6e+qM=
+
+Name: base/res/drawable-xhdpi-v4/abc_scrubber_track_mtrl_alpha.9.png
+SHA-256-Digest: Rp3DmSIbTt7Bs8q6xKAykaOG27Gq3EnLyETCm9aNam8=
+
+Name: base/res/drawable-xhdpi-v4/abc_spinner_mtrl_am_alpha.9.png
+SHA-256-Digest: utxNGqsQXQsMSzds/86f9JeEWDKNVtI47sIzgDqLrLw=
+
+Name: base/res/drawable-xhdpi-v4/abc_switch_track_mtrl_alpha.9.png
+SHA-256-Digest: u5aDsNIyxh+2NVZ8WCv8IXvzetYMAKfopW/lMMcpfGs=
+
+Name: base/res/drawable-xhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png
+SHA-256-Digest: 9YmNduNDG4vWaZbc1RzdxTHe9QDbM2dKjFi9jRYlj0w=
+
+Name: base/res/drawable-xhdpi-v4/abc_text_select_handle_left_mtrl.png
+SHA-256-Digest: KtsJwzben7e5nR9TUPuPkul51t8d0srbypMPSZA/bjA=
+
+Name: base/res/drawable-xhdpi-v4/abc_text_select_handle_middle_mtrl.pn
+ g
+SHA-256-Digest: GNPEQt6R08qTRnk33rKNTdS/BXe1taoVDODshmlpr1k=
+
+Name: base/res/drawable-xhdpi-v4/abc_text_select_handle_right_mtrl.png
+SHA-256-Digest: eNPumXsHp1oajcWbHZmZP2mQYAZ2ziUQoBnoSKHduVc=
+
+Name: base/res/drawable-xhdpi-v4/abc_textfield_activated_mtrl_alpha.9.
+ png
+SHA-256-Digest: sCzWclNW783pNTRrJTnjorSLBE3Ro5/BcTqNP13HQ/A=
+
+Name: base/res/drawable-xhdpi-v4/abc_textfield_default_mtrl_alpha.9.pn
+ g
+SHA-256-Digest: 11G8YhemubaEZjXH1df4IljwYe58+nRc+tjnRpGzha8=
+
+Name: base/res/drawable-xhdpi-v4/abc_textfield_search_activated_mtrl_a
+ lpha.9.png
+SHA-256-Digest: XUC4hzgE4x7Z7mz3j79AtGuP/fc4HIB7mQCnEybNX1Q=
+
+Name: base/res/drawable-xhdpi-v4/abc_textfield_search_default_mtrl_alp
+ ha.9.png
+SHA-256-Digest: sHJnixj6KvevFY8NyD3uD1Soj27e3PSLa7h5XFRys1I=
+
+Name: base/res/drawable-xhdpi-v4/notification_bg_low_normal.9.png
+SHA-256-Digest: YOhtVUjFvz9gaxAYElLYnfwGdH83L2WnYyFJb9HOlCU=
+
+Name: base/res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png
+SHA-256-Digest: detjeNJHLBrLj4e8I6R+7kdkbPTPOfJcct0uZjwR/LM=
+
+Name: base/res/drawable-xhdpi-v4/notification_bg_normal.9.png
+SHA-256-Digest: zxer4yL/CjLId66s6K1ZhYRugW5adimdJESYKJrHIMU=
+
+Name: base/res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png
+SHA-256-Digest: QEM2ivMFnxme56jtnofMKTIvUk7WvYEih5grHrVvlxw=
+
+Name: base/res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png
+SHA-256-Digest: geqJcv4wO6ETHdNBUmQfAM4vLJGZhGIsWhxy90Vr2To=
+
+Name: base/res/drawable-xxhdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png
+SHA-256-Digest: LeZ+5SHYBbmhdosTCkWCT2d6MLgZuKxU+dw93JQ+cRo=
+
+Name: base/res/drawable-xxhdpi-v4/abc_btn_check_to_on_mtrl_000.png
+SHA-256-Digest: npxpTsGYSDTiN8DM10RuLbzkZ0GeVDOUz2SJb6ey+8s=
+
+Name: base/res/drawable-xxhdpi-v4/abc_btn_check_to_on_mtrl_015.png
+SHA-256-Digest: aweeOH6t77AY+35vpYm0XVSCl6qjQTyLv/tqdgd7Jnw=
+
+Name: base/res/drawable-xxhdpi-v4/abc_btn_radio_to_on_mtrl_000.png
+SHA-256-Digest: zKiZTSIr8FeNPbK6SKBrKEyOs4JcCKmDu2XiQ4yGAzE=
+
+Name: base/res/drawable-xxhdpi-v4/abc_btn_radio_to_on_mtrl_015.png
+SHA-256-Digest: ES7fG+e9SA8M97L5OjkWN2l+ggNcX4Z/S4qkk8RLfNI=
+
+Name: base/res/drawable-xxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.pn
+ g
+SHA-256-Digest: ce18i8SxiLcTLmn2Jc6z1DxZ3/1vuuYipjrV22iApxY=
+
+Name: base/res/drawable-xxhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.pn
+ g
+SHA-256-Digest: Dzojz6TMITOHZvjBKc4ki/ie5t4kt9VlvrkfixRCc9o=
+
+Name: base/res/drawable-xxhdpi-v4/abc_cab_background_top_mtrl_alpha.9.
+ png
+SHA-256-Digest: kmVQfkdmCJEWwUtVlD5sR9wuxlFmhSSjeCbGkeSuIB0=
+
+Name: base/res/drawable-xxhdpi-v4/abc_ic_commit_search_api_mtrl_alpha.
+ png
+SHA-256-Digest: WNddLhHq6oA4m7JX4qyqtf0S2aeD3CwJOtZ+8dptgsA=
+
+Name: base/res/drawable-xxhdpi-v4/abc_list_divider_mtrl_alpha.9.png
+SHA-256-Digest: nHtozS+JZcKKH3EYVjW8OIEYphzjl0uwUCt6fsXv+jk=
+
+Name: base/res/drawable-xxhdpi-v4/abc_list_focused_holo.9.png
+SHA-256-Digest: c1P46c8CDAQtDqmNwA/DNGDOGnvsLuGG5b6XovWAPr0=
+
+Name: base/res/drawable-xxhdpi-v4/abc_list_longpressed_holo.9.png
+SHA-256-Digest: E7//Zu6IqO/M8Nd+Lbgz76W2emrCkIT+euo4nRsRlz4=
+
+Name: base/res/drawable-xxhdpi-v4/abc_list_pressed_holo_dark.9.png
+SHA-256-Digest: TdizLp1peW7N5u5Gtw9IhTEFes2UfTpw6+F4Cv8SIFk=
+
+Name: base/res/drawable-xxhdpi-v4/abc_list_pressed_holo_light.9.png
+SHA-256-Digest: 7Dej9UBn7kMomcXlXfwliUdjTd1XbOfBSxF4Fcnf/zQ=
+
+Name: base/res/drawable-xxhdpi-v4/abc_list_selector_disabled_holo_dark
+ .9.png
+SHA-256-Digest: CtNsJOpleTk0VmEFJXKmaGkufeMjCLjFsRjUjXQ/Os8=
+
+Name: base/res/drawable-xxhdpi-v4/abc_list_selector_disabled_holo_ligh
+ t.9.png
+SHA-256-Digest: JDYpY290WUN32Nv9D2fcq1ezUdcmD8qs3hElod7keKk=
+
+Name: base/res/drawable-xxhdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.p
+ ng
+SHA-256-Digest: 9duU6MBd3VamMiCSPc+F/ztGt8sJfdtBLalBe1Ytrw4=
+
+Name: base/res/drawable-xxhdpi-v4/abc_popup_background_mtrl_mult.9.png
+SHA-256-Digest: X8zzH9foayXAA+nXDVQ8tYrZtWFgMtZDBSTaOpJrT1M=
+
+Name: base/res/drawable-xxhdpi-v4/abc_scrubber_control_off_mtrl_alpha.
+ png
+SHA-256-Digest: yUXooVoxpyGujxvhTgfBqdBM1iuZMGidx41p1k7k/Gs=
+
+Name: base/res/drawable-xxhdpi-v4/abc_scrubber_control_to_pressed_mtrl
+ _000.png
+SHA-256-Digest: yT0t9iMMaZsUY+TZPUJzbKXAp6w89SRjYAFK11Hvtws=
+
+Name: base/res/drawable-xxhdpi-v4/abc_scrubber_control_to_pressed_mtrl
+ _005.png
+SHA-256-Digest: GE5ae953d07U+Et2wxrDX3EYuj/OWWgwHAJAM9LReFM=
+
+Name: base/res/drawable-xxhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.pn
+ g
+SHA-256-Digest: OLlTT4TcWvzak5XWe7cnvepGpWHE0UW8ZW18yZv2PNE=
+
+Name: base/res/drawable-xxhdpi-v4/abc_scrubber_track_mtrl_alpha.9.png
+SHA-256-Digest: iUAJuBoAa2ztiUVKhyg0O8n2338QIZrEDg4lmI6AAH4=
+
+Name: base/res/drawable-xxhdpi-v4/abc_spinner_mtrl_am_alpha.9.png
+SHA-256-Digest: ZBL9Va8lRIZY9DlzN+aFM8rpsj+eLRnvbehWDJB9shA=
+
+Name: base/res/drawable-xxhdpi-v4/abc_switch_track_mtrl_alpha.9.png
+SHA-256-Digest: 1yS8JBZHEQXLMjEjQANR2YLBLU2nBvRvPNNWBKz6ExY=
+
+Name: base/res/drawable-xxhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png
+SHA-256-Digest: WhzGmx5v+3Tg36HzLMHH4vKgAtaFcUoDA0ANrBMuqtk=
+
+Name: base/res/drawable-xxhdpi-v4/abc_text_select_handle_left_mtrl.png
+SHA-256-Digest: E+dr4a4DgJbAZy6ziii/WoKgOBETvP/IFyBhLgCsh68=
+
+Name: base/res/drawable-xxhdpi-v4/abc_text_select_handle_middle_mtrl.p
+ ng
+SHA-256-Digest: UhkRqCz5eUcUaShrPCiT4uiknj3OdwzjEnnejqDnPc8=
+
+Name: base/res/drawable-xxhdpi-v4/abc_text_select_handle_right_mtrl.pn
+ g
+SHA-256-Digest: bEFRleqoOW/6gE/9TXSw00RUFicSBhil4OJIDHaYnOs=
+
+Name: base/res/drawable-xxhdpi-v4/abc_textfield_activated_mtrl_alpha.9
+ .png
+SHA-256-Digest: UsmHLF/fKlPhugbhZRu5CXxSRQzmLx+JAgpu8YxrpFo=
+
+Name: base/res/drawable-xxhdpi-v4/abc_textfield_default_mtrl_alpha.9.p
+ ng
+SHA-256-Digest: aDJ7kntDUffZNmg98YwJohabFn3CAlM+fgdtYGzj9SA=
+
+Name: base/res/drawable-xxhdpi-v4/abc_textfield_search_activated_mtrl_
+ alpha.9.png
+SHA-256-Digest: BnNxwIsRIly56v82eB6Add2aQG6FtE+VVenLqwGT0Cg=
+
+Name: base/res/drawable-xxhdpi-v4/abc_textfield_search_default_mtrl_al
+ pha.9.png
+SHA-256-Digest: iiJ/4QZx5XEV6epggwcvLLAQXToF7CFpqET1k/hlvYU=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_btn_check_to_on_mtrl_000.png
+SHA-256-Digest: 0588VWkkiLGf/uoONMyNLzoZCmqIZ333EdR35HjSi6M=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_btn_check_to_on_mtrl_015.png
+SHA-256-Digest: 8gqWo1PFtjUt6cY/tHz9l8hyAXr2NAzdpw7Y4J7fDew=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_btn_radio_to_on_mtrl_000.png
+SHA-256-Digest: 6Ea0zv14DzfEYme7vDzPh1fS1zZTP5XjEs2wQ5sSF7A=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_btn_radio_to_on_mtrl_015.png
+SHA-256-Digest: hQzQUzxkbZrgeEJeG/7p+cWihYrhL3i0rvLskHl00JQ=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.p
+ ng
+SHA-256-Digest: YpVgQuDUHKV8TsApjIoDrkmaIMNpnuJ0+onJOXGO6QU=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.p
+ ng
+SHA-256-Digest: EKoShcec7J0IcMdHZIgTGIkDTNClcX0McbDsvOYTbvg=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_scrubber_control_to_pressed_mtr
+ l_000.png
+SHA-256-Digest: f217DyIERrws8uKNaLhF6pXZRPB/6xYKvJTv+r6wckY=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_scrubber_control_to_pressed_mtr
+ l_005.png
+SHA-256-Digest: jYzt8DrjbdPFlEqozJI45SFwL0ogyLj7l5TxzFQ2UHI=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_spinner_mtrl_am_alpha.9.png
+SHA-256-Digest: NL1530ZraAXMpXfBCjVwq8sSIMzUut7DEMbgAH0q+Uc=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_switch_track_mtrl_alpha.9.png
+SHA-256-Digest: l8axMtuvwmTxYFYPNHZIFCurDKPRnfkUr8d+cC40wjg=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png
+SHA-256-Digest: r+UypWFVrLtl5qH3jNCvJZe6JPk3YIiGP6/otCmTFak=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_text_select_handle_left_mtrl.pn
+ g
+SHA-256-Digest: 9UJ3qMcatUcplqAiaZXx+UV9IMOSNHXZM1Gejm7bNKk=
+
+Name: base/res/drawable-xxxhdpi-v4/abc_text_select_handle_right_mtrl.p
+ ng
+SHA-256-Digest: E3C1JFtINsN+O/8cO/Q/es80K9l6rj+XsROrzsnkt5U=
+
+Name: base/res/drawable/abc_btn_borderless_material.xml
+SHA-256-Digest: /JO0KvIyGnV3NFxjHpj2dRfvuS7VJzEcju4o8SIMeBc=
+
+Name: base/res/drawable/abc_btn_check_material.xml
+SHA-256-Digest: sFuPwEz55KGB7J4QjuyNsY8zOHyVuKWVjR19rctsGjg=
+
+Name: base/res/drawable/abc_btn_check_material_anim.xml
+SHA-256-Digest: b7UzeIrY8tb6hjH2qY0+TgwWh9aDiNaN0pyAgPdV1YE=
+
+Name: base/res/drawable/abc_btn_default_mtrl_shape.xml
+SHA-256-Digest: hsv7hN78aj0Fa0tlma9egOd7UpbTQ/zst+1z976e2Qg=
+
+Name: base/res/drawable/abc_btn_radio_material.xml
+SHA-256-Digest: iK2W0Im/3PAPz8YDd3Rlb6kzdnmJlTpOqHD81JRQjBo=
+
+Name: base/res/drawable/abc_btn_radio_material_anim.xml
+SHA-256-Digest: Gv5/KUSqBHI2EgggPajgNdjUMxDDJptf2gsYhbXt9jk=
+
+Name: base/res/drawable/abc_cab_background_internal_bg.xml
+SHA-256-Digest: mxReM3uCCDt6EbTJxoo6LXqoKXJRwn82UPkfg+izgHs=
+
+Name: base/res/drawable/abc_cab_background_top_material.xml
+SHA-256-Digest: 6I5XfD3IG1CHXyVbqy89lEsJ86n3pO8ytmexSYc+Q0U=
+
+Name: base/res/drawable/abc_ic_ab_back_material.xml
+SHA-256-Digest: w8uY+x2KEvV0y4sD7qaJCL63FhZ3mRHI3TCCcmpTEvA=
+
+Name: base/res/drawable/abc_ic_arrow_drop_right_black_24dp.xml
+SHA-256-Digest: dw/W+4X49AhQkf1qdEtFiz4h2dvBtTIA/f32wB4gy/E=
+
+Name: base/res/drawable/abc_ic_clear_material.xml
+SHA-256-Digest: 4yM12JZEAVweKyh69A9Tpbz4pPZtqsE55WapouLQu/E=
+
+Name: base/res/drawable/abc_ic_go_search_api_material.xml
+SHA-256-Digest: Gr3y3NOdv7GPQqRgyJ7T1cRA/q9nwUIScb6Rmk5VpCs=
+
+Name: base/res/drawable/abc_ic_menu_copy_mtrl_am_alpha.xml
+SHA-256-Digest: zLBkaOw9zS/rnVzxiOqew5M02zgII+xiBGVynCybzDA=
+
+Name: base/res/drawable/abc_ic_menu_cut_mtrl_alpha.xml
+SHA-256-Digest: Z1E083rYQC8rqNbgpxodBw1+N5qxHfFxmPAo0JlmaNA=
+
+Name: base/res/drawable/abc_ic_menu_overflow_material.xml
+SHA-256-Digest: f8ZhxZYpgPz80drEq3dt5EARNDLdqIc2w17CEG2Iv1w=
+
+Name: base/res/drawable/abc_ic_menu_paste_mtrl_am_alpha.xml
+SHA-256-Digest: Hz32RVdPqao0TAtb9mPegxXaUlTsrO1/pW/bYhsCoZs=
+
+Name: base/res/drawable/abc_ic_menu_selectall_mtrl_alpha.xml
+SHA-256-Digest: 13TPt8MdUtQjz+eoC/1NN7kmwU+/c2aFYEFWsiVlVlM=
+
+Name: base/res/drawable/abc_ic_menu_share_mtrl_alpha.xml
+SHA-256-Digest: +cwOUJoxh/3tnVPdRUIQIxjm/IVu2rJxNfcDn/EKqv8=
+
+Name: base/res/drawable/abc_ic_search_api_material.xml
+SHA-256-Digest: 5BOzyixTfPFROZTft5A1rnmqYivuPzbDT+80q2ClfKw=
+
+Name: base/res/drawable/abc_ic_voice_search_api_material.xml
+SHA-256-Digest: 7y7C8wdebxo8hmwyjOFA2uIJEV9KEU1MLiXFj/LkHB0=
+
+Name: base/res/drawable/abc_item_background_holo_dark.xml
+SHA-256-Digest: NRJM6f9jvQ3Hg0xY6Dp5tMwPIZrNjuxAbgEm8ilGemE=
+
+Name: base/res/drawable/abc_item_background_holo_light.xml
+SHA-256-Digest: fkvpWsuBho1+uVwkEI5XzqSfbOMzsojklfCkdpf0DAU=
+
+Name: base/res/drawable/abc_list_selector_background_transition_holo_d
+ ark.xml
+SHA-256-Digest: 2MEz1ycoqUkg/gVwohzeexOKOzi/QEONftiT7qS9HHg=
+
+Name: base/res/drawable/abc_list_selector_background_transition_holo_l
+ ight.xml
+SHA-256-Digest: QJ8kKVTDva6LKdK1OlcZBmX0USL2HeTod/TdNsyKBtE=
+
+Name: base/res/drawable/abc_list_selector_holo_dark.xml
+SHA-256-Digest: op7g8h3+TgWfolBA3PeKo7asaM6yx3mSgco9hGkpDyY=
+
+Name: base/res/drawable/abc_list_selector_holo_light.xml
+SHA-256-Digest: kHhs08IZeU17HZ3eMOwAOLCbTQdjYeAI8jz5R4xwzFY=
+
+Name: base/res/drawable/abc_ratingbar_indicator_material.xml
+SHA-256-Digest: K/xgBaejRvQFAaJFL/O1YFwOUy4FWfHSviW65C+mXcM=
+
+Name: base/res/drawable/abc_ratingbar_material.xml
+SHA-256-Digest: XQ04+/TCqBjJ8hJXQl3j8UDL9JrUnuGfUrMfDvaaEZw=
+
+Name: base/res/drawable/abc_ratingbar_small_material.xml
+SHA-256-Digest: i43cLyxIuKzQWODks4l/XxPGWoyN/NMGqmJqW69Oo7U=
+
+Name: base/res/drawable/abc_seekbar_thumb_material.xml
+SHA-256-Digest: 320/I2eLG2/a9S0gBMrB0A+uLIeGgtZmIXDfUHGaxjc=
+
+Name: base/res/drawable/abc_seekbar_tick_mark_material.xml
+SHA-256-Digest: hjD1ouduRZi/+5HwhzBkcbmLPiJDD+EQg39fks63KfI=
+
+Name: base/res/drawable/abc_seekbar_track_material.xml
+SHA-256-Digest: rU+NvefnBVKNsAPzMB6yb3wWH9nL6nMG0BCdHkdDWG8=
+
+Name: base/res/drawable/abc_spinner_textfield_background_material.xml
+SHA-256-Digest: tJ7+yzeVefYhqVIzeY7q6OCGhbJTmX91iENaUg3QyH8=
+
+Name: base/res/drawable/abc_star_black_48dp.xml
+SHA-256-Digest: ufZ2c9IHXitkVLY5PoyZhSPDBv3WUTqlu3D3lXaZzt0=
+
+Name: base/res/drawable/abc_star_half_black_48dp.xml
+SHA-256-Digest: accc43AWSxZqC3n1iqD969G/lst8b3GE3NulbdTTqTA=
+
+Name: base/res/drawable/abc_switch_thumb_material.xml
+SHA-256-Digest: 8kxBBImkjIlrsG1h01VB8WnLVChysMP+fBJipJ1HVWY=
+
+Name: base/res/drawable/abc_tab_indicator_material.xml
+SHA-256-Digest: DQ5cd/6h39XBkjNgvfrxRzbpBRHc6I3OPD1nsPV3yLw=
+
+Name: base/res/drawable/abc_text_cursor_material.xml
+SHA-256-Digest: MSsjHYscdU9DLD+cZyxdcNr6rJElXOZFDPknfuCwS5g=
+
+Name: base/res/drawable/abc_textfield_search_material.xml
+SHA-256-Digest: JZll9KBXb7UHYvxEbSaYUloQrPT+uthmdxdAsHPuC24=
+
+Name: base/res/drawable/abc_vector_test.xml
+SHA-256-Digest: P92C8Udd/jEDtJYHUNNACI0GXh86oLm3CV3y9XKQK+8=
+
+Name: base/res/drawable/btn_checkbox_checked_mtrl.xml
+SHA-256-Digest: 3EURV1s1CwdbyRRfe+oHWeqKb2Z6PheOi0JAOZuoE94=
+
+Name: base/res/drawable/btn_checkbox_checked_to_unchecked_mtrl_animati
+ on.xml
+SHA-256-Digest: H+mTxuVo83JtR556KW6KXFdfesiv21kQAJTM8LeaT7I=
+
+Name: base/res/drawable/btn_checkbox_unchecked_mtrl.xml
+SHA-256-Digest: 6t1Osyh/k2YWmPZ9ahhb7ydO9bBCJXX3HS4dHXwHT44=
+
+Name: base/res/drawable/btn_checkbox_unchecked_to_checked_mtrl_animati
+ on.xml
+SHA-256-Digest: qnXgvTcSJsVVfGb9da42o4h1FxUHqOWVGBLVhs5rt1Q=
+
+Name: base/res/drawable/btn_radio_off_mtrl.xml
+SHA-256-Digest: dxWIafG8Tcmn2jMktdyWptjhDNgeeOZWfI+/C8Sa0ho=
+
+Name: base/res/drawable/btn_radio_off_to_on_mtrl_animation.xml
+SHA-256-Digest: 3YuigTFYfOpHL9j6c3/DNuGFKvtxWT29Hg/lybb8vO0=
+
+Name: base/res/drawable/btn_radio_on_mtrl.xml
+SHA-256-Digest: zj0uOWmjx71IJ4+viS8/gFKp0TjDzfj+mpT5gO99kG0=
+
+Name: base/res/drawable/btn_radio_on_to_off_mtrl_animation.xml
+SHA-256-Digest: bPg4MuWZvkoyapOLTfgW/x1yLJUW4QXo6EQ7zmppLkc=
+
+Name: base/res/drawable/ic_call_answer.xml
+SHA-256-Digest: x4Xm8ozbcJozqrvjuv2j7n/iBUcWbGPX0levBRwfpFc=
+
+Name: base/res/drawable/ic_call_answer_low.xml
+SHA-256-Digest: WgwKkVTFA5EvrX/XU9R4YPh1jPghzjBh99EZ6C237IE=
+
+Name: base/res/drawable/ic_call_answer_video.xml
+SHA-256-Digest: DPPf36kP9rJRzRiranpewsx2rLpFYDvqV1BHQA6vLh4=
+
+Name: base/res/drawable/ic_call_answer_video_low.xml
+SHA-256-Digest: 82+AqCoCstiORAY3xZaVgrfwKENUTi5eQ0kfYeD87GE=
+
+Name: base/res/drawable/ic_call_decline.xml
+SHA-256-Digest: BYaBOo4fBK7b5rCxVh0Ak62So8oPQaNMjG798j+7rP8=
+
+Name: base/res/drawable/ic_call_decline_low.xml
+SHA-256-Digest: HAv497qXcem+U+tAugXsBeaXFdLVP6dET5AZp6dB3hU=
+
+Name: base/res/drawable/ic_launcher_background.xml
+SHA-256-Digest: hbF8eTeYxdCHoViSccNEiaNUBMR6tp4fxIywXzR6E94=
+
+Name: base/res/drawable/ic_transparent.xml
+SHA-256-Digest: xw4CmRI3s+Pn3e+z6e1rGn5ZHRvBBZ1Sok60WCVqd6Q=
+
+Name: base/res/drawable/icon_background.xml
+SHA-256-Digest: e8nEeleXR5V7X78+W5CYkUJR0/SMONffIbIZ3++LQyM=
+
+Name: base/res/drawable/notification_bg.xml
+SHA-256-Digest: 3R6ft9+Rw0M5GwQhxT77V8cnbSXEsqKfLcSWd0uJKHw=
+
+Name: base/res/drawable/notification_bg_low.xml
+SHA-256-Digest: UqLmPjVGsnXiK15EwUW+yYUywIq9s6/NUOKz8Dv9R28=
+
+Name: base/res/drawable/notification_icon_background.xml
+SHA-256-Digest: KnIF/+ImJWSntFRNmeWywuyu73dlCV7DOLPwQBlQE4A=
+
+Name: base/res/drawable/notification_tile_bg.xml
+SHA-256-Digest: SEPJSC+AW4Xvhh+7mzcLgYD0xUy8mlr9C3045L5ERRc=
+
+Name: base/res/drawable/splash.png
+SHA-256-Digest: cHyb76H+orDfECQXT6ZiIgI90Lq4AAvRy9qoRgVe8To=
+
+Name: base/res/drawable/test_level_drawable.xml
+SHA-256-Digest: iNuSdsJ1PMt9fWSTHasrcE2A05DRA0ZOhNbkPC4gzRE=
+
+Name: base/res/drawable/tooltip_frame_dark.xml
+SHA-256-Digest: oP5MKc5zZLCVpxiFj4wbv7YQamxkMVtZ2ljca29gkQg=
+
+Name: base/res/drawable/tooltip_frame_light.xml
+SHA-256-Digest: peddDJy+qyMWI4U4/CtGNLdKb68kKY6Tdv+SaUNTOTM=
+
+Name: base/res/interpolator/btn_checkbox_checked_mtrl_animation_interp
+ olator_0.xml
+SHA-256-Digest: tKgjpLlbdaRiDJGPiISvWQB3y8Lnrgi0K0zwZUAVVC8=
+
+Name: base/res/interpolator/btn_checkbox_checked_mtrl_animation_interp
+ olator_1.xml
+SHA-256-Digest: InFwjSQzU2jpFsGdNMiMVXET9qjiiX2in4tC6VB42ww=
+
+Name: base/res/interpolator/btn_checkbox_unchecked_mtrl_animation_inte
+ rpolator_0.xml
+SHA-256-Digest: AW3W1y4N+kMTEZixsUhIds4DWQSk8Wemv2mjlitdDPY=
+
+Name: base/res/interpolator/btn_checkbox_unchecked_mtrl_animation_inte
+ rpolator_1.xml
+SHA-256-Digest: uQY9aT/C9aan2stVNEw8zzREBrZunK0NR6fvKeUgYMw=
+
+Name: base/res/interpolator/btn_radio_to_off_mtrl_animation_interpolat
+ or_0.xml
+SHA-256-Digest: 27BR1x04l4eqWfUikd6tLBx7eX9R51kYVeiXidOwP5E=
+
+Name: base/res/interpolator/btn_radio_to_on_mtrl_animation_interpolato
+ r_0.xml
+SHA-256-Digest: 8AaZ6eLvpezaMtDuwYg3ECd0VIPcuK2VUzFZGW5nbR0=
+
+Name: base/res/interpolator/fast_out_slow_in.xml
+SHA-256-Digest: azxkvR/xytQHVV+ReNqYNUwoCXQPsAYeStqBA61tuoA=
+
+Name: base/res/layout-v21/notification_action.xml
+SHA-256-Digest: FOYfEkMGqgVrlPLKS7a9u7KF+5SdEl7fOCteirgK9WM=
+
+Name: base/res/layout-v21/notification_action_tombstone.xml
+SHA-256-Digest: ewWNXfGgVm+xndD5E02Phvk6HxHbYAV2fXPjNwYbObM=
+
+Name: base/res/layout-v21/notification_template_custom_big.xml
+SHA-256-Digest: gjce5FzIbo7Y8uswAkHPi4gX25GZyv1gj1NZ/t5OW0I=
+
+Name: base/res/layout-v21/notification_template_icon_group.xml
+SHA-256-Digest: axfiBIfmbliGdFs1uvQf2tEcIdtSMd0fgGnGCvycxMg=
+
+Name: base/res/layout-v26/abc_screen_toolbar.xml
+SHA-256-Digest: p5Brn6yTDN4bfjiSaJ7Y9EMMJMpU+JbPRbYpoCI6zEs=
+
+Name: base/res/layout-watch-v20/abc_alert_dialog_button_bar_material.x
+ ml
+SHA-256-Digest: mRMFsqEo1VDE6vREqwvxgHJO0/kOx9ECyFMDlso2hWM=
+
+Name: base/res/layout-watch-v20/abc_alert_dialog_title_material.xml
+SHA-256-Digest: 0AIgD2F2M/7U7xYz30E4nSKPtLQ3crcXOiuJgrHUzKI=
+
+Name: base/res/layout/abc_action_bar_title_item.xml
+SHA-256-Digest: ZNOGaW+QD7q/NCj3R340ZRxmxLKmJ7qwu/xPXgaGSjg=
+
+Name: base/res/layout/abc_action_bar_up_container.xml
+SHA-256-Digest: oHv4MzPVxXNXFzQKoP20JoyQEWU1GUY+xKe5FxiR+98=
+
+Name: base/res/layout/abc_action_menu_item_layout.xml
+SHA-256-Digest: QtqgHcNe91H7WDm9zLuz2+Y2WaMnrQnFlZxX4akKU3I=
+
+Name: base/res/layout/abc_action_menu_layout.xml
+SHA-256-Digest: f2VIbuKucbXQ3FMBapMzrYC5rEUflxYLCB1iSu8olX0=
+
+Name: base/res/layout/abc_action_mode_bar.xml
+SHA-256-Digest: 66gI0Bbj0iQJtvp87kjN/C82hZigOCSn+Xq+GJpfyj4=
+
+Name: base/res/layout/abc_action_mode_close_item_material.xml
+SHA-256-Digest: 6TtjsV9zMDmkUOY7V/1D7uE7Q4ytXU4WHqvg6tE5aEU=
+
+Name: base/res/layout/abc_activity_chooser_view.xml
+SHA-256-Digest: RdRzc380FS7NHvS7n5b7nypsRI8/Caroos+/r69cygY=
+
+Name: base/res/layout/abc_activity_chooser_view_list_item.xml
+SHA-256-Digest: gMDu0aQOTvskLFIHjbCOFAPpf2fKwc8sCT+cd2WuzB4=
+
+Name: base/res/layout/abc_alert_dialog_button_bar_material.xml
+SHA-256-Digest: RtyiPdRRRG6Mtn8hg5rOQhvC72pfzvhUYeWSQUyfGe4=
+
+Name: base/res/layout/abc_alert_dialog_material.xml
+SHA-256-Digest: +sn0Ls09KzC2NpV0niVj97KRm+nvLdkvA9K3Lvw8qNM=
+
+Name: base/res/layout/abc_alert_dialog_title_material.xml
+SHA-256-Digest: oENGh3aRc9jQ+b5t95LozThFen5tzmqIVPh+qVBXQjk=
+
+Name: base/res/layout/abc_cascading_menu_item_layout.xml
+SHA-256-Digest: F4F8KGfS1mEEKpPxphamukmB80FkkC1DFl/WAAMdfbA=
+
+Name: base/res/layout/abc_dialog_title_material.xml
+SHA-256-Digest: G1DHq7/ERk4fiXx/n3cZFsNGgwZ+zKaT+uFQAhUjayk=
+
+Name: base/res/layout/abc_expanded_menu_layout.xml
+SHA-256-Digest: ygiaq1/taBKqkKLA0Vbt+IEzMcTUaxpUXbuQnf17FBM=
+
+Name: base/res/layout/abc_list_menu_item_checkbox.xml
+SHA-256-Digest: UWAyrRKBtN01cQpaingt3h/EOU/VxqDa5XIc+s/wpmg=
+
+Name: base/res/layout/abc_list_menu_item_icon.xml
+SHA-256-Digest: 3JVt8Rf/80kgmWhh4noNJ0kf5iNEshWVmPEDbl5g1Ec=
+
+Name: base/res/layout/abc_list_menu_item_layout.xml
+SHA-256-Digest: HPe+/GkV3/Oa+78RzLKD9VzdNRN71hF6N2nVD9c34pQ=
+
+Name: base/res/layout/abc_list_menu_item_radio.xml
+SHA-256-Digest: bF3lVjrkF0f1DhPUx5l3J8r2XN4YLkzaXPTeT2RALQY=
+
+Name: base/res/layout/abc_popup_menu_header_item_layout.xml
+SHA-256-Digest: c6bgvkkp+wC7vGWwKGVmhgdXgJe0k2BIHWnvlktyg9k=
+
+Name: base/res/layout/abc_popup_menu_item_layout.xml
+SHA-256-Digest: xzPuOjNtR8qzmgWcXrtyryQd9lvCjLLHqzI32EToqU8=
+
+Name: base/res/layout/abc_screen_content_include.xml
+SHA-256-Digest: gBA247W/eC9YBZHj4hl/KNB+KVa7CrzYWRLKD1mWN1U=
+
+Name: base/res/layout/abc_screen_simple.xml
+SHA-256-Digest: 7858Ctq2rnFy17QGuzJE63qfQ9Rlwb3Zl3cj7GaaGRE=
+
+Name: base/res/layout/abc_screen_simple_overlay_action_mode.xml
+SHA-256-Digest: sdnPePAJF7a32ESFtMdLYaNxN2gMJLqEPD/tzxSihoA=
+
+Name: base/res/layout/abc_screen_toolbar.xml
+SHA-256-Digest: W2pknsixeRPs1k5gYbs+J5WvM8M83OLjXnlaKrpW3X8=
+
+Name: base/res/layout/abc_search_dropdown_item_icons_2line.xml
+SHA-256-Digest: 7rY+FbBd5rnHi53QQuxxffgoU8DN7NisyVhzOKg2NYs=
+
+Name: base/res/layout/abc_search_view.xml
+SHA-256-Digest: hCjVIdxadXVMoeK5DOju1E3ltPjbJw1FR4oBxnytOxg=
+
+Name: base/res/layout/abc_select_dialog_material.xml
+SHA-256-Digest: 9R8ZPUCm5sAEUEbRnQ5q5Xth4owvZEcHZLsEdaafiWs=
+
+Name: base/res/layout/abc_tooltip.xml
+SHA-256-Digest: /alaPNpaj4F8xfBbSs213DTw1NBlpuToUlBu3yJY7M8=
+
+Name: base/res/layout/activity_main.xml
+SHA-256-Digest: eZQQxA8g6sAVooeIU0JrIZHTzsSccZpMh+JLh2hLoCs=
+
+Name: base/res/layout/bridge_layout_main.xml
+SHA-256-Digest: 5oLWc8GPWSjS92cN8ZGVO2mXRsoHqbKLA07MXECvOlg=
+
+Name: base/res/layout/capacitor_bridge_layout_main.xml
+SHA-256-Digest: fPEnjgDwFosrKtSSSivM8uEmf6lZhanuZpgvEfv4PPA=
+
+Name: base/res/layout/custom_dialog.xml
+SHA-256-Digest: XYzFDTZLV0k4gSGpUkZhiNaoJcqVzv4QPW7vFzfmQUk=
+
+Name: base/res/layout/ime_base_split_test_activity.xml
+SHA-256-Digest: scJVKA6tKQXs3W9XeBc99vburamCxsKTJPCGJH9G31g=
+
+Name: base/res/layout/ime_secondary_split_test_activity.xml
+SHA-256-Digest: 2/tZPFYN/nqtORHlU/DQWzfITln44upHaUo86xKhOMw=
+
+Name: base/res/layout/no_webview.xml
+SHA-256-Digest: ShK8UuZ2GkC4VIe9YNIgNrbjUwfqoEpF2yrPVZkh6w8=
+
+Name: base/res/layout/notification_template_part_chronometer.xml
+SHA-256-Digest: S3fG+ctcRlV/m14IDWazD7jvo2HWz9kJaJ8iBL9tswc=
+
+Name: base/res/layout/notification_template_part_time.xml
+SHA-256-Digest: D0tRXEKE4GiN0yULkNXO24ElaAUgmUlnKtpWUX6iWOQ=
+
+Name: base/res/layout/select_dialog_item_material.xml
+SHA-256-Digest: 3fY8jMXKgJRXPVMP/J9vaZLpRwfGlidEcS+spebaF0g=
+
+Name: base/res/layout/select_dialog_multichoice_material.xml
+SHA-256-Digest: wlzxsVbYG65BIuJLmxX9axWNtkGHB4Kd2Y4Ngzspxg0=
+
+Name: base/res/layout/select_dialog_singlechoice_material.xml
+SHA-256-Digest: q5gtVHGLLjyx7W61W3xjKkjtSIRb9jBpOGW4mYnBXyA=
+
+Name: base/res/layout/splash_screen_view.xml
+SHA-256-Digest: Kqjq6iwgWj55PWYlPesW1Z2fhdkP/YTxb+Oz9eaR3cQ=
+
+Name: base/res/layout/support_simple_spinner_dropdown_item.xml
+SHA-256-Digest: FNNFRQluuzBXJdlGAUsQhRJQOjmKGdAoCbQQgK0nwR0=
+
+Name: base/res/mipmap-anydpi-v26/ic_launcher.xml
+SHA-256-Digest: Vb2W8jB3eYRgMfjCwAc0iURkNUr5oAGQfOTFCceauuk=
+
+Name: base/res/mipmap-anydpi-v26/ic_launcher_round.xml
+SHA-256-Digest: xP5jVtBnQhxvCwY+TP+eLBBlVXIuELk40/aqyjeOR88=
+
+Name: base/res/mipmap-hdpi-v4/ic_launcher.png
+SHA-256-Digest: 88jGJgbJjNgchHZjXoGruZPDixzuQbtI5JtXQRj41/s=
+
+Name: base/res/mipmap-hdpi-v4/ic_launcher_background.png
+SHA-256-Digest: NeOQ9d29oKteQJoLjIMXd3BFnAgX5JdkOoaj1ynf9hA=
+
+Name: base/res/mipmap-hdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: He+JMA0DVBEnbS67E84WWUDZim4Q/jsyRy8v5nq+APA=
+
+Name: base/res/mipmap-hdpi-v4/ic_launcher_round.png
+SHA-256-Digest: d+749csIgu9wNwPvRNk5+gNMb9m/MAmL2iYVyyQcV20=
+
+Name: base/res/mipmap-ldpi-v4/ic_launcher.png
+SHA-256-Digest: IJpdX/yp9/lsbdv9vXl+qxsgk9jUBL2AS2GU9UCwU5o=
+
+Name: base/res/mipmap-ldpi-v4/ic_launcher_background.png
+SHA-256-Digest: NImLiI4CRXBHOF3PeHiEZOT7llroXvTpCvD+q6Wv3og=
+
+Name: base/res/mipmap-ldpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: wjzzJTA4DObYcXSpB2hj3wCQj1SjC692tKDc+LHv9a4=
+
+Name: base/res/mipmap-ldpi-v4/ic_launcher_round.png
+SHA-256-Digest: TrbXpetw3AuWFK06+PxcKWOXpHblAhILJub4qyGD/tE=
+
+Name: base/res/mipmap-mdpi-v4/ic_launcher.png
+SHA-256-Digest: vKen9HIQ3bhNs+betjGWFsuvqKck5PyT2YyqInut22c=
+
+Name: base/res/mipmap-mdpi-v4/ic_launcher_background.png
+SHA-256-Digest: +baPGX1m+GfL8/xXD2uekNLx7MUPPstkAY60D1Nv9yQ=
+
+Name: base/res/mipmap-mdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: ayTU+VSJrk6n7uQI4Gm7XVq9d/TZKiM58ZkZw3NDJLs=
+
+Name: base/res/mipmap-mdpi-v4/ic_launcher_round.png
+SHA-256-Digest: Y+P2l3v+e6yvlu9WQNJkCQcqTLi4RKShWNBpvwhe+qk=
+
+Name: base/res/mipmap-xhdpi-v4/ic_launcher.png
+SHA-256-Digest: MNw5fTWxkvATJXCuGpFJwDcQERetv8x4aLzDrXJhKk0=
+
+Name: base/res/mipmap-xhdpi-v4/ic_launcher_background.png
+SHA-256-Digest: MBsp+//MtDN9FEifCBKonI4vHKVJm9MpXdzIqjX2Lew=
+
+Name: base/res/mipmap-xhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: 7idbcR9Ljw3UP6z661X0ZicRBZXBeZIMjPGjBV2poNs=
+
+Name: base/res/mipmap-xhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: QJh7lQv4qxTTpIEUdRBIp9NcRzPp5uIzbSZyylHjSQs=
+
+Name: base/res/mipmap-xxhdpi-v4/ic_launcher.png
+SHA-256-Digest: mo8i7a8wp2RX34JHYW689L4XmmX1CamZ0WRB1ir/6dI=
+
+Name: base/res/mipmap-xxhdpi-v4/ic_launcher_background.png
+SHA-256-Digest: VNY7eaOWX/uJ97RVA3crDGK5p2ZtSwfNlc8+rLxsj5o=
+
+Name: base/res/mipmap-xxhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: DBI2K2VyOzUfmzuZtYBofjwz3kdxzOAarlP9Tt3DLb0=
+
+Name: base/res/mipmap-xxhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: TCZMUAGBKjpWVt/40rpHECuspQOkP0qHqcpQsZUN2GM=
+
+Name: base/res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: vDI6A3ibvh/J3t8xjSOdA4+MCOJTuY1TeVjVzrLOy9A=
+
+Name: base/res/mipmap-xxxhdpi-v4/ic_launcher_background.png
+SHA-256-Digest: mTm1gb1/ar9nbsNxKip17bWYt2fvx1fTTkgWoPeyXns=
+
+Name: base/res/mipmap-xxxhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: YQ9R2Vat5sUKqXiQR6igQSujcbW3VEVX3K+k0aukeGE=
+
+Name: base/res/mipmap-xxxhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: JpsbzbkzbzH6fFjHqqyNtomVGBw1vTV/egNYcX/wiSY=
+
+Name: base/res/xml/config.xml
+SHA-256-Digest: 6Vx6H2xY1eziVkN6kREXFp0MWqrBPtpEh64bGra4euw=
+
+Name: base/res/xml/file_paths.xml
+SHA-256-Digest: o4VLv6j2odhlgl1eiS0XNf+7WIk6nH7k4BuRa7fBjWc=
+
+Name: base/resources.pb
+SHA-256-Digest: TcfWIdneGca84sX2UGkSMl5dtW+0Ae0Ly5oceTvQYVs=
+
+Name: base/root/DebugProbesKt.bin
+SHA-256-Digest: WS53rQveHBXSLFRUnbqfmBTb0RtXSDxbRfUhktEKNwE=
+
+Name: base/root/META-INF/androidx.activity_activity.version
+SHA-256-Digest: XRY1xUrFN+Zrc1SfBNTwH+jjyhPa7FZARSspDb7xEAY=
+
+Name: base/root/META-INF/androidx.annotation_annotation-experimental.v
+ ersion
+SHA-256-Digest: iq8VZ2M7+jdzcKBM9CI62NgyQzOKQmqRArP6nBl+6JU=
+
+Name: base/root/META-INF/androidx.appcompat_appcompat-resources.versio
+ n
+SHA-256-Digest: WK0UAJ7FO2I4kH8jrGKWNQ8aacVXMM0tzZz49811sF8=
+
+Name: base/root/META-INF/androidx.appcompat_appcompat.version
+SHA-256-Digest: 3KwRB+iN9CbwFKLOPc4Yk/thN+nl3cp13ItlgsPWIyo=
+
+Name: base/root/META-INF/androidx.arch.core_core-runtime.version
+SHA-256-Digest: XNw+uBHL4V7/NrC/hyxRCFuV9zavAoyIwHQv8g7Xr20=
+
+Name: base/root/META-INF/androidx.coordinatorlayout_coordinatorlayout.
+ version
+SHA-256-Digest: nCJSvVTS351csLuagphjAp/XJ30t2UBhF4kUR/fryXs=
+
+Name: base/root/META-INF/androidx.core_core-ktx.version
+SHA-256-Digest: coNcWhx9P+u/Z6wSQ08Ygj9UgTRgC0uMe4SbHkRZr4o=
+
+Name: base/root/META-INF/androidx.core_core-splashscreen.version
+SHA-256-Digest: lxcAjUzSmdKBGbyL4thi+qn7Bm3IEdiYSBfeTyDAETg=
+
+Name: base/root/META-INF/androidx.core_core.version
+SHA-256-Digest: iQ75nMyQDTzs7e+sNXybar7mrfE+bhQ70/2clwY8F6I=
+
+Name: base/root/META-INF/androidx.cursoradapter_cursoradapter.version
+SHA-256-Digest: 6n+vb87ZSD7+UKeSS1B1FP2ycoVQFRjqb7gC61/XvF0=
+
+Name: base/root/META-INF/androidx.customview_customview.version
+SHA-256-Digest: rPhdf+FIj53FOKXLlsU5aVjDPH5qEVN2F2NmIhh10nk=
+
+Name: base/root/META-INF/androidx.drawerlayout_drawerlayout.version
+SHA-256-Digest: b2Plfo2tnjHxLWtrTqWgKwCxdjLi+JPlzfzADJBLED4=
+
+Name: base/root/META-INF/androidx.emoji2_emoji2-views-helper.version
+SHA-256-Digest: HLXiEKmbMsKBB7ruinYte2bznpeKSxK1lv5XHE6bN7E=
+
+Name: base/root/META-INF/androidx.emoji2_emoji2.version
+SHA-256-Digest: /GWW/00bQRiHMtXUpOLNOCNxn6H5kAl7N+7Dt6GT2X4=
+
+Name: base/root/META-INF/androidx.fragment_fragment.version
+SHA-256-Digest: uV7hHtEL1HwHEvBizFP0EMcBZrJQwDWzb10H04KpX80=
+
+Name: base/root/META-INF/androidx.interpolator_interpolator.version
+SHA-256-Digest: P+Cb+7Hfusye8adem3Iv8OhSjXYYyVgZFckjIzUa1lA=
+
+Name: base/root/META-INF/androidx.lifecycle_lifecycle-livedata-core.ve
+ rsion
+SHA-256-Digest: v88ejKKw46nSCp7tqMqSLADq0jcSJVySiyc9TQFgCgk=
+
+Name: base/root/META-INF/androidx.lifecycle_lifecycle-livedata.version
+SHA-256-Digest: 2q0rDzwF3LfI7Q+TQw1gelTTvrN/mOWwCwQ4LBiaGGk=
+
+Name: base/root/META-INF/androidx.lifecycle_lifecycle-process.version
+SHA-256-Digest: g5eWdEZlR28ND705LTPsWoZjrF82lvbO04WyAACHx+4=
+
+Name: base/root/META-INF/androidx.lifecycle_lifecycle-runtime.version
+SHA-256-Digest: x7Rm3fMfuCCkWpudzMx7txr4106/Y8PecMWo/sGE9ho=
+
+Name: base/root/META-INF/androidx.lifecycle_lifecycle-viewmodel-saveds
+ tate.version
+SHA-256-Digest: cPdM7R7P0tH8i8ZDhez2i7WU15CksQ8zT4O05Ffunck=
+
+Name: base/root/META-INF/androidx.lifecycle_lifecycle-viewmodel.versio
+ n
+SHA-256-Digest: zcgUouz5BwuXv4fi2vbfNu8KoGg/IDNLqzn1S/gsRJ0=
+
+Name: base/root/META-INF/androidx.loader_loader.version
+SHA-256-Digest: +I5qNWud+ihN8c7YvvcVT2Q0/VPft8nCYzkSglBSJFY=
+
+Name: base/root/META-INF/androidx.profileinstaller_profileinstaller.ve
+ rsion
+SHA-256-Digest: VUHHbzhvLdzgorOTOKqSQaZh2q9fgL4pjXcHLy4cXfw=
+
+Name: base/root/META-INF/androidx.savedstate_savedstate.version
+SHA-256-Digest: otHDLv3gA0NjuvWfhWgxgI3vChL5/O52rAJvEYvpiek=
+
+Name: base/root/META-INF/androidx.startup_startup-runtime.version
+SHA-256-Digest: aMapnSOt4bYsTDBcmi5XVTnI3oJrMZIQ16QPFbxRinE=
+
+Name: base/root/META-INF/androidx.tracing_tracing.version
+SHA-256-Digest: Xu0p8kbxRCzBS2MAjJnVeNk/awWb2H8L34G7vySpqJg=
+
+Name: base/root/META-INF/androidx.vectordrawable_vectordrawable-animat
+ ed.version
+SHA-256-Digest: w/7uqpxb9KE9K3qH1Q9yDPIf45oSb31DKULuTfpH1+w=
+
+Name: base/root/META-INF/androidx.vectordrawable_vectordrawable.versio
+ n
+SHA-256-Digest: VHoyVUGpuwp0LxwPipiVZswRyJ4X24l5mPC4Af/cyPo=
+
+Name: base/root/META-INF/androidx.versionedparcelable_versionedparcela
+ ble.version
+SHA-256-Digest: TYlfzNV/RcaUvIS4vix6YhRMYThxUKAFuEkU+wNqOb0=
+
+Name: base/root/META-INF/androidx.viewpager_viewpager.version
+SHA-256-Digest: Xf1LVDVgPlWX6deEx4trTMzDdH1rO6sp+W4ru50qM4M=
+
+Name: base/root/META-INF/androidx.webkit_webkit.version
+SHA-256-Digest: Q7B5YRxybgHjqdcJpVSLxoYJ/CbUFenfYlg/WNSKNdo=
+
+Name: base/root/META-INF/com/android/build/gradle/app-metadata.propert
+ ies
+SHA-256-Digest: OQWZhHISJrlcSZSfLvcIFI+hU3b/S9GSFa7nuGmkxkI=
+
+Name: base/root/META-INF/kotlinx_coroutines_android.version
+SHA-256-Digest: YRDSeb6GMZKETTbtfSNWzaR2hbmJX1VaS/MgK7Zr7Ho=
+
+Name: base/root/META-INF/kotlinx_coroutines_core.version
+SHA-256-Digest: 16I9GodAOhNYJYdlxFFhwAdeOm2Bqz8ewcbAvQnfydg=
+
+Name: base/root/META-INF/services/kotlinx.coroutines.CoroutineExceptio
+ nHandler
+SHA-256-Digest: gEIQQc4Bl+ATk1qvoDuPIijXG0R4QXYF+NaSlY6Eems=
+
+Name: base/root/META-INF/services/kotlinx.coroutines.internal.MainDisp
+ atcherFactory
+SHA-256-Digest: c2XawPIZW8/CQqOa3kePO9D32XjpIm5CTUsgetWsq0Q=
+
+Name: base/root/META-INF/version-control-info.textproto
+SHA-256-Digest: LIHtuTNR3CoycRviudU8sPo4Cu/JgZEN+GHtB8wIqsI=
+
+Name: base/root/kotlin/annotation/annotation.kotlin_builtins
+SHA-256-Digest: O0SaKe1E5KBwmjikTXz6xyt8TG6jk6hEwAZvmQ5UqNs=
+
+Name: base/root/kotlin/collections/collections.kotlin_builtins
+SHA-256-Digest: g4i+PINKY3SkDHZuRJXiRxeyLyV2OIZkYpX74G9FKDI=
+
+Name: base/root/kotlin/coroutines/coroutines.kotlin_builtins
+SHA-256-Digest: KNx1CeeGzLJFQCfQrG9DDucLd6yx0c8iA6D/fce+Q8Q=
+
+Name: base/root/kotlin/internal/internal.kotlin_builtins
+SHA-256-Digest: Aov7lyAWtbnXsnbuh+8O6fvGoemyUxT4TrQl8W/3vEs=
+
+Name: base/root/kotlin/kotlin.kotlin_builtins
+SHA-256-Digest: KClDuhFK76jVtup4dIz+uGi50tLBo1iZ9Xu7XQmt1Q0=
+
+Name: base/root/kotlin/ranges/ranges.kotlin_builtins
+SHA-256-Digest: lY/MddU4pTiN/8A+/zDqMub93wIVUvtm7Hv6N27hCo8=
+
+Name: base/root/kotlin/reflect/reflect.kotlin_builtins
+SHA-256-Digest: 52npPDjrO3+JVGyO9NX7+nCxGQonnRPF6ypmLfs/67o=
+
+Name: base/root/org/apache/cordova/allowlist/index.html
+SHA-256-Digest: egFcR4/cLoPBPHRqFzBiYP2r/ACAenfkBFZwtn9D6Ag=
+
+Name: base/root/org/apache/cordova/allowlist/index2.html
+SHA-256-Digest: QmFNsGuhWArQQ3B1yoSf78m5mcicAm6zbGaTTKGT1Og=
+
