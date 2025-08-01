@@ -296,10 +296,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
-    console.log(
-      'This is the form disable state on init',
-      this.commonService.getHardwareFormDisableState()
-    );
     if (this.element.readSource == FORM_READ_SOURCE['HARDWARE']) {
       this.isHardwareFormDisable =
         this.commonService.getHardwareFormDisableState();
