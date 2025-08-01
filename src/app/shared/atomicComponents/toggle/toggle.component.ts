@@ -84,7 +84,7 @@ export class ToggleComponent
     //!WHAT WAS THIS USED FOR
     //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string,
+      this.element.key as string
     );
     // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
@@ -179,10 +179,10 @@ export class ToggleComponent
 
                     if (isCaptionVisible) {
                       const trueOption = valueOptions.find(
-                        (option) => option.key == true,
+                        (option) => option.key == true
                       );
                       const falseOption = valueOptions.find(
-                        (option) => option.key == false,
+                        (option) => option.key == false
                       );
 
                       if (this.element.fValue) {
@@ -332,6 +332,27 @@ export class ToggleComponent
           ) {
             this.commonService.setApplyAffectee(aff);
           }
+        }
+      }
+    }
+
+    if (this.tableInput !== undefined) {
+      for (let aff of this.element?.affectee || []) {
+        if (
+          !!aff &&
+          !!aff.action &&
+          (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+        ) {
+          this.commonService.setTableCardValueChanges({
+            id: this.rowId,
+            type: 'affected',
+            aff: aff,
+            element: {
+              key: this.element.key,
+              // valueOptions: this.element.valueOptions,
+            },
+          });
+          // this.commonService.setApplyAffectee(aff);
         }
       }
     }

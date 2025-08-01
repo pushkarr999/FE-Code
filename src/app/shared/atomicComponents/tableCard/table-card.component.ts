@@ -3703,7 +3703,7 @@ export class TableCardComponent {
               }
               return row;
             });
-
+            console.log('tbalefield', tableField);
             commonService.setTableCardAffectedChanges(tableField);
             // }
           }
@@ -3848,7 +3848,6 @@ export class TableCardComponent {
             this.tableIconLoading = false;
             this.clearTimeout();
             this.commonService.setHardwareFormDisable(false);
-            // console.log('Hereeeeeeeeee');
             this.stopInprTimeout = false;
             this.isFirstRead = false;
             this.snackBar.openFromComponent(ToasterComponent, {
@@ -3864,12 +3863,30 @@ export class TableCardComponent {
               },
             });
             this.fetchCalledFromThisInstance = false;
+
+            //   for (let aff of this.element?.affectee || []) {
+            //   if (
+            //     !!aff &&
+            //     !!aff.action &&
+            //     (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+            //   ) {
+            //     this.commonService.setTableCardValueChanges({
+            //       // id: this.rowId,
+            //       type: 'affected',
+            //       aff: aff,
+            //       element: {
+            //         key: this.element.key,
+            //         // valueOptions: this.element.valueOptions,
+            //       },
+            //     });
+            //     // this.commonService.setApplyAffectee(aff);
+            //   }
+            // }
           } else if (
             !this.fetchCalledFromThisInstance &&
             !this.stopInprTimeout &&
             !hasMatch
           ) {
-            // console.log('Hereeeeeeeeee');
             this.commonService.setHardwareFormDisable(false);
             this.stopInprTimeout = false;
           }
@@ -3915,7 +3932,6 @@ export class TableCardComponent {
                   message: 'No Response receiveddd',
                 },
               });
-              // console.log('Hereeeeeeeeee');
               this.commonService.setHardwareFormDisable(false);
               this.fetchCalledFromThisInstance = false;
             }
@@ -3928,7 +3944,6 @@ export class TableCardComponent {
       .subscribe((data) => {
         if (data != undefined) {
           this.isHardwareFormDisable = data;
-          // console.log('hereeeeee');
           this.setTableIconDisabledState(data);
           // this.runFetchAffectedLogic()
         }
@@ -3989,7 +4004,6 @@ export class TableCardComponent {
                 message: 'No Response receivedd',
               },
             });
-            // console.log('Hereeeeeeeeee');
             this.commonService.setHardwareFormDisable(false);
             this.fetchCalledFromThisInstance = false;
           }
@@ -3998,11 +4012,6 @@ export class TableCardComponent {
     }
     console.log('Init of table card component');
   }
-
-  // ngOnChanges(changes: SimpleChanges) {
-  //   console.log('changes in tablecars', changes);
-  // }
-
   runFetchAffectedLogic() {
     throw new Error('Method not implemented.');
   }
@@ -6524,6 +6533,7 @@ export class TableCardComponent {
       bodyPolicy['1240'].editMode = element.fValue;
       columnKeys.forEach((columnKey: string) => {
         let columnPolicy = bodyPolicy.childs[columnKey];
+        console.log('checkingaffecteds', columnPolicy);
         if (columnPolicy.edit.isEditable && columnPolicy.key != 'check') {
           let readRepresentation = columnPolicy['1240'].readRepresentation || 0;
           let editRepresentation = columnPolicy['1240'].editRepresentation || 0;
@@ -6535,6 +6545,7 @@ export class TableCardComponent {
           } else {
             columnPolicy['1240'].valRepresentation = readRepresentation;
           }
+          console.log('checkingaffecteds', columnPolicy);
         }
 
         // console.log('columnPolicy', columnPolicy);
@@ -7163,7 +7174,7 @@ export class TableCardComponent {
       // console.log('$tablecard This is the row', row);
 
       for (let item in row) {
-        console.log('$tablecard This is the currKey', item, row, fValue);
+        // console.log('$tablecard This is the currKey', item);
 
         if (row[item] != undefined) {
           for (const policyKey in policy) {

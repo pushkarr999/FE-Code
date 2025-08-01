@@ -50,7 +50,7 @@
       magicModeEnabled && !isInsideTableCard
         ? 'listViewListMagic'
         : 'listViewListNormal',
-      isInsideTableCard ? '' : 'boxShadow'
+      isInsideTableCard ? '' : 'boxShadow',
     ]"
     [ngStyle]="{
       'overflow-y':
@@ -82,7 +82,7 @@
         [ngStyle]="{ width: magicModeEnabled ? '' : '0px' }"
       ></div>
       <ng-container
-        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
+        *ngFor="let column of columns | keyvalue: compareFn; let i = index"
       >
         <div
           class="grid-stack-item tableColumns"
@@ -766,7 +766,7 @@
     *ngIf="sfgData.sfg_type == 'list'"
   >
     <ng-container
-      *ngFor="let column of columns | keyvalue : compareFn; let i = index"
+      *ngFor="let column of columns | keyvalue: compareFn; let i = index"
     >
       <div
         *ngIf="column.value.key !== 'check'"
