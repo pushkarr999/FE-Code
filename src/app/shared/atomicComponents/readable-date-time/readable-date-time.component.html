@@ -130,7 +130,7 @@ label: visibility != 0, -->
     }"
     [customToolTip]="item.fValue && item.fValue.length > 25 ? item.fValue : ''"
   >
-    {{ item.fValue != undefined ? item.fValue : "--" }}
+    {{ item.fValue != undefined ? item.fValue : "" }}
   </label>
   <!-- [customToolTip]="
   showToolTip && item.name && item.name.length > 25

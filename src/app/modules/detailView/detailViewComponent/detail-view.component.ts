@@ -6146,12 +6146,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.activatedRoute.snapshot.queryParams,
       );
     }
-    console.log(
-      'makingPolicy',
-      this.genericGridsterPolicy,
-      structuredClone(this.genericdata),
-      this.genericFields,
-    );
+    
     this.genericGridsterPolicy['body'] = structuredClone(
       this.genericViewMap.body,
     ) as any;
@@ -6168,6 +6163,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       null,
       null,
       'genericBody',
+    );
+    console.log(
+      'makingPolicy',
+      structuredClone(this.genericGridsterPolicy),
+      structuredClone(this.genericdata),
+      this.genericdata,
+      this.genericFields,
     );
   }
 

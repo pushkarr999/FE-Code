@@ -135,6 +135,8 @@
         element.fType &&
         element.fType == 0,
     }"
-    >{{ element?.fValue?.value }}</label
+    >{{
+      isObject ? element?.fValue?.value.value : element?.fValue?.value
+    }}</label
   >
 </div>

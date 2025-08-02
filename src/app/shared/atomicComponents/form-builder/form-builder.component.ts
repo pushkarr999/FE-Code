@@ -1086,7 +1086,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         });
       });
-    console.log('Form Builder init', this.typeId);
+    console.log('Form Builder init', this.typeId,this.element);
     let inprStatus = this.commonService.getDbInprStatus();
     if (inprStatus != null) {
       if (inprStatus == 1) {

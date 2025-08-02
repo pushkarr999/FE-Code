@@ -4760,6 +4760,7 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation ==
       REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
     ) {
+      if(value[element.key as string] == undefined) {return null}
       if (element.fType == 18) {
         const formatedValue = formatTimeInDay(
           value[element.key as string],
