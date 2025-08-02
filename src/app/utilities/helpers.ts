@@ -1335,7 +1335,7 @@ export const makeGridsterPolicy = (
   parent: any = null,
   parentGridKey?: string,
 ) => {
-  const errors:any = []
+  let errors: any = [];
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -1899,23 +1899,25 @@ export const makeGridsterPolicy = (
   }
   // if (parentGridKey == 'genericBody') console.log('makingpolicysa', policy);
 
-  // if (errors.length > 0) {
-  // console.error("EAZYIOTERROR: Gridster policy build completed with Errors:", errors);
-  // const uniqueTypes = new Set(errors.map((item:any) => item.type));
-  //   if(commonService?.snackBar)
-  //     commonService.snackBar.openFromComponent(ToasterComponent, {
-  //       duration: 5000,
-  //       horizontalPosition: 'start',
-  //       verticalPosition: 'bottom',
-  //       data: {
-  //         isError: true,
-  //         title: 'Error',
-  //         message: Array.from(uniqueTypes).join(', ')
+  if (errors.length > 0) {
+    console.error(
+      'EAZYIOTERROR: Gridster policy build completed with Errors:',
+      errors,
+    );
+    // const uniqueTypes = new Set(errors.map((item:any) => item.type));
+    //   if(commonService?.snackBar)
+    //     commonService.snackBar.openFromComponent(ToasterComponent, {
+    //       duration: 5000,
+    //       horizontalPosition: 'start',
+    //       verticalPosition: 'bottom',
+    //       data: {
+    //         isError: true,
+    //         title: 'Error',
+    //         message: Array.from(uniqueTypes).join(', ')
 
-  //       },
-  //     });
-
-  // }
+    //       },
+    //     });
+  }
 
   return policy;
 };
@@ -1951,7 +1953,6 @@ export function addUnits(field: FieldInterface) {
 
   // console.log('$USE UNIT', structuredClone(value));
   if (typeof field.fValue == 'object' && field.fValue != null) {
-    
     field.fValue = {};
     if (value != undefined && value != null) {
       // console.log('$USE UNIT', structuredClone(value));
@@ -4759,11 +4760,6 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation ==
       REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
     ) {
-      // console.log(
-      //   '[CHANGE] THIS IS THE TOTAL ROWS NOW readable date time',
-      //   element,
-      //   value[element.key as string],
-      // );
       if (element.fType == 18) {
         const formatedValue = formatTimeInDay(
           value[element.key as string],
@@ -5421,19 +5417,16 @@ export function changeDataInPolicy(
     let field = obj[policyKey];
     if (dataKeys.includes(field.key)) {
       // obj[policyKey].fValue=data[obj[policyKey]key];
-      field.fValue = parseTypeSelectionAndM2MField(field, data);
+      let dataParsed = parseTypeSelectionAndM2MField(field, data);
+      field.fValue = dataParsed;
       // field.fValue =data[obj[policyKey].key];
       // addUnits(field)
       // data[field.key];
-      field['1240'].fValue = parseTypeSelectionAndM2MField(field, data);
+      field['1240'].fValue = dataParsed;
 
-      // if(field['1240'].valRepresentation == 58){
-      //   field.fValue = formatUnixTimestamp(
-      //     data[field.key as string],
-      //     field['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a',
-      //   );
-      //   console.log("PARSING THIS NOW",field, structuredClone(data));
-      // }
+      if (field['1240'].valRepresentation == 58) {
+        field['tempfValue'] = dataParsed;
+      }
 
       // setTimeout(() => {
       // }, 5000);

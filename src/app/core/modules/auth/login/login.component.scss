@@ -1,54 +1,150 @@
+.login-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+
+  .iot-bg-svg {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 0;
+  }
+
+  .iot-node {
+    fill: #3f426ebd;
+    opacity: 0.15;
+    animation: pulse 2s infinite alternate;
+  }
+  .iot-link {
+    stroke: #326ee9;
+    stroke-width: 2;
+    opacity: 0.08;
+    stroke-dasharray: 6 6;
+    animation: dashmove 4s linear infinite;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.15;
+    r: 8;
+  }
+  100% {
+    opacity: 0.3;
+    r: 12;
+  }
+}
+@keyframes dashmove {
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
 .loginContainer {
-  padding-inline: 3rem;
+  position: relative;
+  z-index: 1;
+  margin: 0vh auto 0 auto;
+  max-width: 370px;
+  // background: rgba(255, 255, 255, 0.95);
+  border-radius: 1.5rem;
+  // box-shadow: 0 8px 32px 0 rgba(50, 110, 233, 0.1);
+  padding: 0rem 2.5rem 3.5rem 2.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  .matError {
-    position: relative;
-    top: -40px;
-    margin-bottom: -40px;
-    font-size: var(--H3);
+  align-items: center;
+
+  .login-logo {
+    width: 70px;
+    margin-bottom: 1.2rem;
+    filter: drop-shadow(0 2px 8px #326ee950);
+  }
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  .login-title {
+    text-align: center;
+    font-family: Poppins, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 0.5rem;
+    .subtitle {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #326ee9;
+      margin-top: 0.2rem;
+      letter-spacing: 0.5px;
+      animation: fadein 2s;
+    }
+  }
+  @keyframes fadein {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .rememberAndForgot {
     display: flex;
     justify-content: space-between;
-    // margin-block: 1.25rem;
+    width: 100%;
     .remeberMe {
-      input[type="checkbox"] {
-        outline-color: #adb5bd;
-      }
       cursor: pointer;
     }
     .forgotPasswordLink {
-      //styleName: body-bold;
       font-family: Poppins;
       font-size: var(--H3);
       font-weight: 500;
-      line-height: 130%;
-      text-align: left;
       color: #326ee9;
       cursor: pointer;
+      transition: text-decoration 0.2s;
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
   .signInButton {
-    // margin-bottom: 1.25rem;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .signInWithLink {
+    width: 100%;
+    margin-top: 0.5rem;
+    animation: fadein 2.5s;
   }
   .signUpLink {
-    //styleName: body-bold;
     font-family: Poppins;
     font-size: var(--H3);
     font-weight: 500;
-    line-height: 15.6px;
-    text-align: left;
-    text-underline-position: from-font;
-    text-decoration-skip-ink: none;
     color: #326ee9;
     position: absolute;
-    bottom: 10%;
+    bottom: 1rem;
     left: 50%;
     transform: translateX(-50%);
     cursor: pointer;
     white-space: nowrap;
+    transition: text-decoration 0.2s;
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }

@@ -1142,64 +1142,41 @@ export class TableComponent implements OnChanges, AfterViewInit {
           //       )
           //   )
           // );
-          // newData.forEach((newItem: any) => {
-          //   const matchIndex = this.dataSource.data.findIndex(
-          //     (item) => item.idx === newItem.idx
-          //   );
-
-          //   if (matchIndex !== -1) {
-          //     console.log(
-          //       'changesinnewitem',
-          //       this.dataSource.data[matchIndex],
-          //       newItem
-          //     );
-          //     // If a match is found, update the existing item
-          //     this.dataSource.data[matchIndex] = {
-          //       ...this.dataSource.data[matchIndex],
-          //       ...newItem,
-          //       check: this.dataSource.data[matchIndex].check,
-          //     };
-          //     console.log(
-          //       'changesinnewitem2',
-          //       this.dataSource.data[matchIndex]
-          //     );
-          //   } else if (
-          //     matchIndex === -1 &&
-          //     !Object.values(matchAoo as Record<string, any>)[0].includes(
-          //       newItem.idx
-          //     ) &&
-          //     this.dataSource.data.length < (this.viewMap?.lmt ?? 50)
-          //   ) {
-          //     // console.log("Can append data now");
-          //     // Append the new item while ensuring the limit is not exceeded
-          //     // if (this.dataSource.data.length < (this.viewMap?.lmt ?? 50)) {
-          //     //   this.dataSource.data.push(newItem);
-          //     //   this.dataAppenededInTable = true;
-          //     // }
-          //   }
-          // });
-
           newData.forEach((newItem: any) => {
-            const matchIndex = this.dataSource.data.findIndex(
-              (item) => item.idx === newItem.idx,
+            const matchIndex = this.element.fValue.findIndex(
+              (item: any) => item.idx === newItem.idx,
             );
 
             if (matchIndex !== -1) {
               // If a match is found, update the existing item
-
-              const existingItem = this.dataSource.data[matchIndex];
-              console.log('tablecardsapp', newItem, existingItem);
-              // Safely update properties in-place, but avoid spreading the entire object
+              // this.dataSource.data[matchIndex] = {
+              //   ...this.dataSource.data[matchIndex],
+              //   ...newItem,
+              //   check: this.dataSource.data[matchIndex].check,
+              // };
               Object.keys(newItem).forEach((key) => {
                 if (
-                  (existingItem[key] !== '--' && newItem[key] !== null) ||
-                  (key !== 'check' && newItem[key] !== null)
+                  this.element.fValue[matchIndex].hasOwnProperty(key) &&
+                  key != 'check' &&
+                  key != '_id'
                 ) {
-                  console.log('updatedData', existingItem[key], newItem[key]);
-                  existingItem[key] = newItem[key];
-                } else {
+                  this.element.fValue[matchIndex][key] = structuredClone(
+                    newItem[key],
+                  );
                 }
+                // if (
+                //   (existingItem[key] !== '--' && newItem[key] !== null) ||
+                //   (key !== 'check' && newItem[key] !== null)
+                // ) {
+                //   console.log('updatedData', existingItem[key], newItem[key]);
+                //   existingItem[key] = newItem[key];
+                // } else {
+                // }
               });
+              console.log('THIS IS THE NEW ITEM', newItem);
+
+              // this.dataSource.data[0]['check'] = true;
+              // this.dataSource.data[12]['f_th'] = 24;
             } else if (
               matchIndex === -1 &&
               !Object.values(matchAoo as Record<string, any>)[0].includes(
@@ -1216,6 +1193,45 @@ export class TableComponent implements OnChanges, AfterViewInit {
               }
             }
           });
+
+          this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+          // newData.forEach((newItem: any) => {
+          //   const matchIndex = this.dataSource.data.findIndex(
+          //     (item) => item.idx === newItem.idx
+          //   );
+
+          //   if (matchIndex !== -1) {
+          //     // If a match is found, update the existing item
+          //     // Clone the existing item to avoid mutating references
+          //     const existingItem = { ...this.dataSource.data[matchIndex] }; // Create a shallow copy
+          //     console.log('tablecardsapp', newItem, existingItem);
+          //     // Safely update properties in-place, but avoid spreading the entire object
+          //     Object.keys(newItem).forEach((key) => {
+          //       if (
+          //         (existingItem[key] !== '--' && newItem[key] !== null) ||
+          //         (key !== 'check' && newItem[key] !== null)
+          //       ) {
+          //         console.log('updatedData', existingItem[key], newItem[key]);
+          //         existingItem[key] = newItem[key];
+          //       } else {
+          //       }
+          //     });
+          //   } else if (
+          //     matchIndex === -1 &&
+          //     !Object.values(matchAoo as Record<string, any>)[0].includes(
+          //       newItem.idx
+          //     ) &&
+          //     this.dataSource.data.length < (this.viewMap?.lmt ?? 50)
+          //   ) {
+          //     // console.log("Can append data now");
+
+          //     // Append the new item while ensuring the limit is not exceeded
+          //     if (this.dataSource.data.length < (this.viewMap?.lmt ?? 50)) {
+          //       this.dataSource.data.push(newItem);
+          //       this.dataAppenededInTable = true;
+          //     }
+          //   }
+          // });
 
           if (this.dataSource.data.length > 0) {
             this.emptyTable = false;

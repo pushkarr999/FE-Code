@@ -29,6 +29,21 @@
       {{ this.relatedCollectionName }}
       collection
     </div>
+    <div
+      style="
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        z-index: 1000;
+        background-color: var(--global-loader-background);
+      "
+      [ngStyle]="{
+        display: tableCardBodyLoading ? 'block' : 'none',
+        height: tableCardBodyLoading ? '100%' : '0',
+      }"
+    >
+      <div class="tableLoaderOverlay"></div>
+    </div>
     <div class="tableHeaderHC" *ngIf="!tableCardLoading && !noAcesss">
       <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
       <!-- <ng-container  *ngFor="let item of (gridstackPolicy['header'] | keyvalue)" class="newASD"> -->

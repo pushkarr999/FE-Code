@@ -1,23 +1,30 @@
 <div class="loginContainer">
-  <!-- <img src="src/assets/images/EazyIotLogo.svg" /> -->
+  <!-- <img
+    class="login-logo floating"
+    src="assets/images/EazyIotLogo.svg"
+    alt="EazyIoT Logo"
+  /> -->
+
+  <div class="login-title">
+    <span>Welcome to <b>EazyIoT</b></span>
+    <span class="subtitle">Connect. Control. Automate.</span>
+  </div>
 
   <app-auth-textbox
+    style="width: 100%"
     (fieldStatus)="gotStatus($event)"
     [element]="emailElement"
   ></app-auth-textbox>
-  <!-- <mat-error *ngIf="isEmailInvalid" class="matError">Invalid Email Format</mat-error> -->
   <app-auth-textbox
+    style="width: 100%"
     (fieldStatus)="gotStatus($event)"
     [element]="passwordElement"
   ></app-auth-textbox>
-  <!-- <mat-error *ngIf="passwordElement.fValue.length==0 && formSubmitted" class="matError">Password can’t be
-    empty.</mat-error> -->
   <div class="rememberAndForgot">
     <app-auth-checkbox
       class="remeberMe"
       [element]="rememberMeElement"
     ></app-auth-checkbox>
-
     <div class="forgotPasswordLink" (click)="navigate('/forgotPassword')">
       Forgot Password?
     </div>

@@ -30,11 +30,11 @@
     }
   }
   .authCardSelected {
-    background-color: #f0f0f0;
+    background-color: var(--org-card-selected);
     border: 1px solid #ddd;
     margin-top: -1px;
   }
   .authCards:hover:not(.authCardSelected) {
-    background-color: #fafafa;
+    background-color: var(--org-card-hover);
   }
 }

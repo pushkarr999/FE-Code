@@ -40,6 +40,9 @@ import { Subscription } from 'rxjs';
   ],
 })
 export class TextboxComponent implements ControlValueAccessor, OnDestroy {
+  toggleHideVisibility() {
+    this.hide = !this.hide;
+  }
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() tableInput!: any;
@@ -124,6 +127,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
+          // console.log('INPUT CHANGES', this.rowId);
           if (table._id == this.tableId) {
             table.fValue?.forEach((row: any) => {
               if (
@@ -145,6 +149,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   }
 
   ngOnChanges(change: SimpleChanges) {
+    // console.log('INPUT CHANGES', this.rowId);
     if (change['tableInput'] != undefined) {
       if (this.tableInput == '--') {
         this.element.fValue = null;
@@ -155,6 +160,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   }
 
   inputChanges(event: any) {
+    // console.log('INPUT CHANGES', this.rowId);
     this.valueChange.emit({ value: event.target.value, key: this.element.key });
     this.valueChanged(event?.target?.value);
     this.input.emit(event);
@@ -188,6 +194,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   // }
 
   valueChanged(value: any): void {
+    // console.log('INPUT CHANGES', this.rowId);
     // console.log('textbox changed ', value, this.element);
     if (
       (this.element.valueType == 2 || this.element.valueType == 1) &&
@@ -218,12 +225,15 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   }
 
   writeValue(input: any) {
+    // console.log('INPUT CHANGES', this.rowId);
+
     this.element.fValue = input;
   }
 
   onChange = (input: any) => {};
 
   registerOnChange(onChange: any) {
+    // console.log('INPUT CHANGES', this.rowId);
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}

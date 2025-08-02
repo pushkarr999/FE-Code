@@ -242,6 +242,7 @@ export class CommonService {
   dbInprStatus!: any;
 
   loginGetTokenCalled: boolean = false;
+  hardwareFormDisableState: boolean = false;
 
   constructor(public snackBar?: MatSnackBar) {}
 
@@ -1765,8 +1766,11 @@ export class CommonService {
 
   setHardwareFormDisable(value: boolean) {
     this.hardwareFormDisable.next(value);
+    this.hardwareFormDisableState = value;
   }
-
+  getHardwareFormDisableState() {
+    return this.hardwareFormDisableState;
+  }
   getHardwareFormDisable() {
     return this.hardwareFormDisable.asObservable();
   }

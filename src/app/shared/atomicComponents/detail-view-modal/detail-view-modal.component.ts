@@ -2036,7 +2036,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         fields: newFieldFormat,
-        fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+        fieldViews: fieldviews_id.filter(
+          (fv_id) => fv_id != null && fv_id != '',
+        ),
 
         conditionSource: 'getSource eq 0',
         collection: this.collection,

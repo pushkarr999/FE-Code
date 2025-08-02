@@ -336,6 +336,27 @@ export class ToggleComponent
       }
     }
 
+    if (this.tableInput !== undefined) {
+      for (let aff of this.element?.affectee || []) {
+        if (
+          !!aff &&
+          !!aff.action &&
+          (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+        ) {
+          this.commonService.setTableCardValueChanges({
+            id: this.rowId,
+            type: 'affected',
+            aff: aff,
+            element: {
+              key: this.element.key,
+              // valueOptions: this.element.valueOptions,
+            },
+          });
+          // this.commonService.setApplyAffectee(aff);
+        }
+      }
+    }
+
     if (this.element['1240']?.cta?.click?.detail?.url == 'developerToggle') {
       if (this.element.affectee) {
         for (let aff of this.element.affectee) {

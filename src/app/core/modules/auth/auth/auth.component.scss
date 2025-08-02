@@ -1,9 +1,66 @@
-.authContainer {
-  // width: 100vw;
-  height: 100vh;
-  display: flex;
+.auth-bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
 
+  .iot-bg-svg {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 0;
+  }
+  .iot-node {
+    fill: url(#nodeGlow);
+    opacity: 0.1; // even more subtle
+    animation: pulse 3s infinite alternate;
+  }
+  .iot-link {
+    stroke: #212529;
+    stroke-width: 2;
+    opacity: 0.04; // even more subtle
+    stroke-dasharray: 10 8;
+    animation: dashmove 8s linear infinite;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.15;
+    r: 8;
+  }
+  100% {
+    opacity: 0.3;
+    r: 12;
+  }
+}
+@keyframes dashmove {
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes device-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+.authContainer {
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(144deg, #326ee9 10.57%, #30d5c8 83.95%);
+  z-index: 1;
+  position: relative;
+
   .bannerContainer {
     // width: 75%;
     .bannerImg {
@@ -13,11 +70,17 @@
     }
   }
   .authCard {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 32px 0 rgba(50, 110, 233, 0.1);
+    padding: 2.5rem 2.5rem 2.5rem 2.5rem;
     // min-width: 500px;
-    background-color: white;
+    max-width: 400px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     position: relative;
-
-    border-radius: 16px 0px 0px 16px;
 
     .authBackArrow {
       cursor: pointer;
@@ -25,20 +88,38 @@
     }
 
     .backSpace {
-      height: 4.5rem;
+      height: 3.5rem;
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
     }
     .EazyIoTLogo {
       display: flex;
       justify-content: center;
       width: 100%;
-      // padding-top: 10%;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
+      img {
+        width: 256px;
+        filter: drop-shadow(0 2px 8px #326ee950);
+        // animation: float 3s ease-in-out infinite;
+      }
     }
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
   }
 }
 
 @media screen and (max-width: 600px) {
   .authContainer {
+    padding: 0;
     .bannerContainer {
       display: none;
       width: 0% !important;
@@ -48,8 +129,11 @@
       }
     }
     .authCard {
+      height: 100vh;
       border-radius: 0;
-      width: 100% !important;
+      min-width: 100vw;
+      max-width: 100vw;
+      padding: 1.2rem 0.5rem 1.2rem 0.5rem;
     }
   }
 }

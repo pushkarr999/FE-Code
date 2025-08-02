@@ -296,6 +296,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
+    if (this.element.readSource == FORM_READ_SOURCE['HARDWARE']) {
+      this.isHardwareFormDisable =
+        this.commonService.getHardwareFormDisableState();
+    }
     this.formType = this.element.formType;
     this.resourceId = this.commonService.getResourceID();
     this.disabled = this.resourceId == 'addRecord' ? true : false;
@@ -343,7 +347,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         if (hasMatch == undefined) {
           hasMatch = false;
         }
-        console.log('FIELDKEYS ARRAY', hasMatch, this.fieldKeysArray);
 
         const socketDataKeys = Object.keys(socketData.data);
         this.oldValue.forEach((value: any) => {
@@ -357,12 +360,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let policyArray = Object.values(this.gridsterPolicy);
         this.fieldsFormArray.controls.forEach((value: any, index: number) => {
           const key = Object.keys(value.controls)[0];
-          // console.log(
-          //   'Get hardware form disable here key of fields in device ',
-          //   key,
-          //   ' socket data keys ',
-          //   socketDataKeys
-          // );
+
           if (socketDataKeys.includes(key)) {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
@@ -418,6 +416,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 let policy: any = policyArray.find(
                   (obj: any) => obj.key === key,
                 );
+
                 if (policy['1240'] && policy['1240'].valRepresentation != 58) {
                   value.controls[key].setValue(dataOnkey);
                 } else {
@@ -1764,7 +1763,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
       if (this.isUpdating) return; // Prevent recursion
       if (this.element.key !== undefined) {
-        console.log('FORM RAW VALUIE ', structuredClone(value), this.oldValue);
+        // console.log('FORM RAW VALUIE ', structuredClone(value), this.oldValue);
 
         let formValue = this.commonService.getGlobalFormValue().oldValue;
 

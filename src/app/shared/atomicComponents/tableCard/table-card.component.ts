@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GridStackOptions } from 'gridstack';
 import { Subscription, filter, timer } from 'rxjs';
@@ -3587,6 +3587,7 @@ export class TableCardComponent {
   socketDataSubscription!: Subscription;
   FORM_READ_SOURCE = FORM_READ_SOURCE;
   isFirstRead: boolean = false;
+  tableCardBodyLoading!: boolean;
 
   constructor(
     private commonService: CommonService,
@@ -3824,6 +3825,25 @@ export class TableCardComponent {
         if (socketData.inpr == 0) {
           console.log('Received data from sockett table inpr0', socketData);
           if (
+            socketData &&
+            socketData.triggeredBy &&
+            socketData.triggeredBy == 'timeout'
+          ) {
+            this.clearTimeout();
+            this.commonService.setHardwareFormDisable(false);
+            this.stopInprTimeout = true;
+            this.tableIconLoading = false;
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: 'Error',
+                message: 'No Response received',
+              },
+            });
+          } else if (
             this.fetchCalledFromThisInstance &&
             !this.stopInprTimeout &&
             hasMatch
@@ -3846,6 +3866,25 @@ export class TableCardComponent {
               },
             });
             this.fetchCalledFromThisInstance = false;
+
+            //   for (let aff of this.element?.affectee || []) {
+            //   if (
+            //     !!aff &&
+            //     !!aff.action &&
+            //     (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+            //   ) {
+            //     this.commonService.setTableCardValueChanges({
+            //       // id: this.rowId,
+            //       type: 'affected',
+            //       aff: aff,
+            //       element: {
+            //         key: this.element.key,
+            //         // valueOptions: this.element.valueOptions,
+            //       },
+            //     });
+            //     // this.commonService.setApplyAffectee(aff);
+            //   }
+            // }
           } else if (
             !this.fetchCalledFromThisInstance &&
             !this.stopInprTimeout &&
@@ -4264,7 +4303,7 @@ export class TableCardComponent {
           this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
           !this.element.readSource
         ) {
-          console.log('HEREEEEE true');
+          // console.log('HEREEEEE true');
           this.tableCardLoading = true;
         }
         this.getViewData(
@@ -4544,12 +4583,33 @@ export class TableCardComponent {
     this.tableCardLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        this.isFirstRead = false;
         // this.isFirstRead = false;
-        if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
+        if (
+          this.element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+          !this.isFirstRead
+        ) {
           this.startTimer('fetch');
           this.fetchCalledFromThisInstance = true;
         }
+        if (
+          (this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
+            !this.element.readSource) &&
+          !this.isFirstRead
+        ) {
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              title: 'Success',
+              message: this.isSaveClicked
+                ? 'Configuration sync successfully'
+                : 'Data fetched successfully',
+            },
+          });
+        }
+        this.isFirstRead = false;
         this.updateDataFromBackend = result.result.data;
         for (let field of result.result.fields) {
           if (field.key.includes('textTitle')) {
@@ -4778,6 +4838,22 @@ export class TableCardComponent {
       (error: any) => {
         this.tableCardLoading = false;
         console.log('$tablecard !! error from read', error);
+        if (
+          (this.element.readSource === FORM_READ_SOURCE['SOFTWARE'] ||
+            !this.element.readSource) &&
+          !this.isFirstRead
+        ) {
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: 'Error',
+              message: error.error,
+            },
+          });
+        }
       },
     );
   }
@@ -6452,9 +6528,10 @@ export class TableCardComponent {
   }
   //this cta changes representation by edit mode toggle
   editModeToggle(element: FieldInterface) {
-    // this.tableCardBodyLoading = true;
+    this.tableCardBodyLoading = true;
     let bodyKeys = Object.keys(this.gridstackPolicy['body']);
-    console.log('EDIT MODE TOGGLE CALLED', structuredClone(element));
+    // console.log('EDIT MODE TOGGLE CALLED', structuredClone(element));
+
     if (bodyKeys.length > 0) {
       let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
       let columnKeys = Object.keys(bodyPolicy.childs);
@@ -6462,6 +6539,7 @@ export class TableCardComponent {
       bodyPolicy['1240'].editMode = element.fValue;
       columnKeys.forEach((columnKey: string) => {
         let columnPolicy = bodyPolicy.childs[columnKey];
+        console.log('checkingaffecteds', columnPolicy);
         if (columnPolicy.edit.isEditable && columnPolicy.key != 'check') {
           let readRepresentation = columnPolicy['1240'].readRepresentation || 0;
           let editRepresentation = columnPolicy['1240'].editRepresentation || 0;
@@ -6473,14 +6551,19 @@ export class TableCardComponent {
           } else {
             columnPolicy['1240'].valRepresentation = readRepresentation;
           }
+          console.log('checkingaffecteds', columnPolicy);
         }
 
         // console.log('columnPolicy', columnPolicy);
       });
+
+      this.gridstackPolicy['body'] = structuredClone(
+        this.gridstackPolicy['body'],
+      );
     }
-    // setTimeout(() => {
-    //   this.tableCardBodyLoading = false;
-    // }, 100);
+    setTimeout(() => {
+      this.tableCardBodyLoading = false;
+    }, 50);
   }
 
   //this calls update API in case of one to many
@@ -7117,7 +7200,7 @@ export class TableCardComponent {
                     ToasterComponent,
                     showAPIStatus(
                       [],
-                      `${policyItem?.name} cannot be empty`,
+                      `${policyItem?.name} cannot be empty at index: ${row?.idx}`,
                       'Update',
                     ),
                   );
@@ -7564,6 +7647,7 @@ export class TableCardComponent {
           // console.log('HEREEEEEEEE');
         }
         console.log('$socket fetched error', this.gridstackPolicy);
+        // console.log('Hereeeeeeeeee');
         this.commonService.setHardwareFormDisable(false);
         if (!this.stopInprTimeout && this.fetchCalledFromThisInstance) {
           this.fetchCalledFromThisInstance = false;

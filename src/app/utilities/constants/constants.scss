@@ -248,6 +248,8 @@
   ) !important; /* Change this to your desired color */
 
   --org-card-background: #ffffff; /* Dark background for organization cards */
+  --org-card-hover: #fafafa;
+  --org-card-selected: #f0f0f0;
 
   --groupBy-header-background: #ffffff; /* Dark background for group by cards */
 
@@ -501,6 +503,8 @@
   ) !important; /* Change this to your desired color */
 
   --org-card-background: #2b2f33; /* Dark background for organization cards */
+  --org-card-hover: #35393e;
+  --org-card-selected: #3f444a;
 
   --groupBy-header-background: #2b2f33; /* Dark background for group by cards */
 
