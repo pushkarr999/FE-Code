@@ -6,7 +6,7 @@ import {
   CanDeactivate,
   Router,
   RouterStateSnapshot,
-  UrlTree,
+  UrlTree
 } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CommonService } from '../../commonServices/common.service';
@@ -21,11 +21,11 @@ export class AuthGuard implements CanActivate, CanDeactivate<any> {
     private router: Router,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
   canActivate(
     route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot,
+    state: RouterStateSnapshot
   ):
     | boolean
     | UrlTree
@@ -46,7 +46,7 @@ export class AuthGuard implements CanActivate, CanDeactivate<any> {
       '/login',
       '/signInWithLink',
       '/forgotPassword',
-      '/signUp',
+      '/signUp'
     ];
 
     if (url == '/') {
@@ -173,7 +173,7 @@ export class AuthGuard implements CanActivate, CanDeactivate<any> {
       console.log('Calling the generic view dropdown');
       const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
         height: '10rem',
-        width: '25rem',
+        width: '25rem'
         // data: element,
       });
       unsavedDialog.afterClosed().subscribe((result: any) => {

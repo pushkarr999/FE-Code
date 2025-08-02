@@ -7,7 +7,8 @@
     [expanded]="
       magicModeEnabled
         ? false
-        : !magicModeEnabled && (itemLimitExceeded || numberOfChilds == 0)
+        : (!magicModeEnabled && (itemLimitExceeded || numberOfChilds == 0)) ||
+            (isFirstItem != undefined && !isFirstItem)
           ? false
           : true
     "
@@ -50,7 +51,7 @@
             color: element.selected
               ? 'var(--primary-color)'
               : 'var(--global-label-color)',
-            'font-weight': '500',
+            'font-weight': '500'
           }"
           [ngClass]="element.fValue ? 'expanded' : ''"
         >
@@ -116,7 +117,7 @@
                   (click)="selectItem(i.key, $event)"
                   [ngClass]="{
                     invisibleFieldGradient:
-                      magicModeEnabled && !i['1240'].isVisible,
+                      magicModeEnabled && !i['1240'].isVisible
                   }"
                 >
                   <app-button

@@ -8,6 +8,7 @@ import {
   OnInit,
   SimpleChanges,
   ViewChild,
+  forwardRef
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -20,7 +21,7 @@ import {
   formatUnixTimestamp,
   isNotPresent,
   isPresent,
-  updateJSON,
+  updateJSON
 } from 'src/app/utilities/helpers';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -29,6 +30,13 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
   selector: 'app-readable-date-time',
   templateUrl: './readable-date-time.component.html',
   styleUrls: ['./readable-date-time.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => ReadableDateTimeComponent),
+      multi: true
+    }
+  ]
 })
 export class ReadableDateTimeComponent
   implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor, OnDestroy
@@ -93,7 +101,7 @@ export class ReadableDateTimeComponent
       if (this.item.fType == 18) {
         const formatedValue = formatTimeInDay(
           this.tableInput || this.item.tempfValue,
-          this.format,
+          this.format
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
@@ -101,7 +109,7 @@ export class ReadableDateTimeComponent
       } else {
         const formatedValue = formatUnixTimestamp(
           this.tableInput || this.item.tempfValue,
-          this.format,
+          this.format
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
@@ -201,7 +209,7 @@ export class ReadableDateTimeComponent
 
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   registerOnChange(onChange: any) {
@@ -226,8 +234,8 @@ export class ReadableDateTimeComponent
       verticalPosition: 'top',
       data: {
         isSuccess: true,
-        title: name + ' copied to clipboard!!',
-      },
+        title: name + ' copied to clipboard!!'
+      }
     });
   }
 }

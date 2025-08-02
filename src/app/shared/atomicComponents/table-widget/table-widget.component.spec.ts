@@ -8,7 +8,7 @@ describe('TableWidgetComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TableWidgetComponent],
+      declarations: [TableWidgetComponent]
     });
     fixture = TestBed.createComponent(TableWidgetComponent);
     component = fixture.componentInstance;

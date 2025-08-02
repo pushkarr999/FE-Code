@@ -3,16 +3,16 @@ label: visibility != 0, -->
 <div
   class="labelContainer"
   [customStyle]="item"
-  *ngIf="item['1240']?.isVisible"
+  *ngIf="item['1240']?.isVisible || isMagicModeEnabled"
 >
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer' : '' }"
     [ngClass]="{
-      savedlabelIcon: item.key === 'saved',
+      savedlabelIcon: item.key?.includes('saved'),
       chipsWidthTo0:
-        item.key === 'filterChipsContainer' ||
-        item.key === 'groupByChipsContainer',
+        item.key?.includes('filterChipsContainer') ||
+        item.key?.includes('groupByChipsContainer')
     }"
     *ngIf="
       (item &&
@@ -38,10 +38,10 @@ label: visibility != 0, -->
         'disabled-label':
           item.edit && !item.edit.isEditable && item.fType && item.fType == 0,
 
-        savelabel: visibility === 0 && item.key === 'saved',
+        savelabel: visibility === 0 && item.key?.includes('saved'),
         chipsLabel:
-          item.key === 'filterChipsContainer' ||
-          item.key === 'groupByChipsContainer',
+          item.key?.includes('filterChipsContainer') ||
+          item.key?.includes('groupByChipsContainer')
       }"
       [ngStyle]="{ overflow: item.skipValidation ? 'visible' : 'hidden' }"
       *ngIf="
@@ -127,7 +127,7 @@ label: visibility != 0, -->
       value: visibility != 0,
       uiView: isUiView,
       'disabled-label':
-        item.edit && !item.edit.isEditable && item.fType && item.fType == 0,
+        item.edit && !item.edit.isEditable && item.fType && item.fType == 0
     }"
     style="cursor: pointer"
   >

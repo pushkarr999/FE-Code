@@ -25,7 +25,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     GridstackModule,
     MatMenuModule,
     MatSnackBarModule,
-    MatDialogModule,
+    MatDialogModule
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },
@@ -33,9 +33,9 @@ import { MatDialogModule } from '@angular/material/dialog';
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptorService,
-      multi: true,
-    },
+      multi: true
+    }
   ],
-  bootstrap: [AppComponent],
+  bootstrap: [AppComponent]
 })
 export class AppModule {}

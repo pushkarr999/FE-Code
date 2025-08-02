@@ -5,8 +5,8 @@ const config: CapacitorConfig = {
   appName: 'EazyIoT',
   webDir: 'dist/frontend',
   ios: {
-    contentInset: 'always',
-  },
+    contentInset: 'always'
+  }
 };
 
 export default config;

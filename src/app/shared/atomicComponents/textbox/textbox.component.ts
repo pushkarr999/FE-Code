@@ -7,7 +7,7 @@ import {
   SimpleChanges,
   ViewChild,
   ElementRef,
-  OnDestroy,
+  OnDestroy
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -18,12 +18,12 @@ import {
   VISIBILITY_ENUM,
   REV_VAL_REPRESENTATION,
   AFFECTED_ACTION,
-  HARDCODE_AFFECTED,
+  HARDCODE_AFFECTED
 } from 'src/app/utilities/constants/constants';
 import {
   isPresent,
   showAPIStatus,
-  updateJSON,
+  updateJSON
 } from 'src/app/utilities/helpers';
 import { Subscription } from 'rxjs';
 
@@ -35,9 +35,9 @@ import { Subscription } from 'rxjs';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: TextboxComponent,
-    },
-  ],
+      useExisting: TextboxComponent
+    }
+  ]
 })
 export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
@@ -100,7 +100,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
             this.onChange(value.value);
             this.valueChange.emit({
               value: value.value,
-              key: this.element.key,
+              key: this.element.key
             });
             // this.getModel = value.value;
             // if (typeof value.value == 'object') {
@@ -149,6 +149,9 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
           }
         });
     }
+  }
+  toggleHideVisibility() {
+    this.hide = !this.hide;
   }
 
   ngOnChanges(change: SimpleChanges) {
@@ -216,7 +219,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
 
           this.commonService.setTableCardValueChanges({
             id: this.rowId,
-            aff: aff,
+            aff: aff
           });
           // this.commonService.setApplyAffectee(aff);
         }

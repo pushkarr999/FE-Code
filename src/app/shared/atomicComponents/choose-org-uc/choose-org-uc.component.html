@@ -6,7 +6,11 @@
       [svgIcon]="'buttonLoader'"
     ></mat-icon>
   </div>
-  <div class="searchField" *ngIf="!isLoading" [ngClass]="isHorizantal?'horizontalSearch':''">
+  <div
+    class="searchField"
+    *ngIf="!isLoading"
+    [ngClass]="isHorizantal ? 'horizontalSearch' : ''"
+  >
     <div class="internalSearch">
       <app-textbox
         (input)="searchOrg()"
@@ -20,6 +24,7 @@
       (isLoading)="(isLoading)"
       *ngIf="filteredOrgList.length > 0"
       [elementList]="filteredOrgList"
+      [orgId]="orgId"
     ></app-org-cards>
   </div>
   <div class="noOrgUc" *ngIf="filteredOrgList.length == 0 && !isLoading">

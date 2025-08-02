@@ -6,7 +6,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-profile-icon',
   templateUrl: './profile-icon.component.html',
-  styleUrls: ['./profile-icon.component.scss'],
+  styleUrls: ['./profile-icon.component.scss']
 })
 export class ProfileIconComponent implements OnInit {
   constructor(private commonService: CommonService) {}

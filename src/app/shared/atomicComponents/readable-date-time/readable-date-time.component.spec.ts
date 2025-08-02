@@ -8,7 +8,7 @@ describe('ReadableDateTimeComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ReadableDateTimeComponent],
+      declarations: [ReadableDateTimeComponent]
     });
     fixture = TestBed.createComponent(ReadableDateTimeComponent);
     component = fixture.componentInstance;

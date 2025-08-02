@@ -5,11 +5,11 @@ import {
   Input,
   Output,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import {
   REV_VAL_REPRESENTATION,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -19,7 +19,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   arraysAreDifferent,
   returnAPIStatus,
-  showAPIStatus,
+  showAPIStatus
 } from 'src/app/utilities/helpers';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import iro from '@jaames/iro';
@@ -34,7 +34,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 @Component({
   selector: 'app-color-picker-menu',
   templateUrl: './color-picker-menu.component.html',
-  styleUrls: ['./color-picker-menu.component.scss'],
+  styleUrls: ['./color-picker-menu.component.scss']
 })
 export class ColorPickerMenuComponent {
   @Input() element!: any;
@@ -70,7 +70,7 @@ export class ColorPickerMenuComponent {
   activeTabIndex: number = 0;
 
   gradientStops = [
-    { position: 0, color: '#b0d0ff', opacity: 100 },
+    { position: 0, color: '#b0d0ff', opacity: 100 }
     // { position: 80, color: '#0000ff', opacity: 100 },
     // { position: 60, color: '#0000ff', opacity: 100 }
   ];
@@ -79,7 +79,7 @@ export class ColorPickerMenuComponent {
     private backendService: BackendService,
     private commonService: CommonService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
 
   addButtonPolicy: { [key: string]: any } = {
@@ -95,7 +95,7 @@ export class ColorPickerMenuComponent {
         '--button-active-color': '#E9ECEF',
         color: '#326EE9',
         'border-radius': '4px !important',
-        'margin-left': '8px',
+        'margin-left': '8px'
         // 'border': '1px solid #326EE9 !important',
       },
       isVisible: true,
@@ -104,8 +104,8 @@ export class ColorPickerMenuComponent {
       name: 'Add',
       visibility: 1,
       canEdit: false,
-      stroke: false,
-    },
+      stroke: false
+    }
   };
   selectButtonPolicy: { [key: string]: any } = {
     name: 'Select',
@@ -120,7 +120,7 @@ export class ColorPickerMenuComponent {
         color: '#326EE9',
         'border-radius': '4px !important',
         'padding-inline': '8px',
-        border: '1px solid #326EE9 !important',
+        border: '1px solid #326EE9 !important'
       },
       isVisible: true,
       valRepresentation: 2,
@@ -128,8 +128,8 @@ export class ColorPickerMenuComponent {
       name: 'Select',
       visibility: 1,
       canEdit: false,
-      stroke: false,
-    },
+      stroke: false
+    }
   };
   initializationCheckInterval: any;
   childElement: FieldInterface = {
@@ -140,7 +140,7 @@ export class ColorPickerMenuComponent {
     _id: '00057601',
     name: 'ColorPicker',
     valueType: 6,
-    valueOptions: [],
+    valueOptions: []
   };
 
   ngOnInit() {
@@ -156,15 +156,15 @@ export class ColorPickerMenuComponent {
           const items = Object.entries(this.element.fValue).map(
             ([threshold, color]) => {
               const [hexColor, opacity] = this.convertEightDigitHextoSix(
-                color as string,
+                color as string
               );
 
               return {
                 color: hexColor,
                 opacity,
-                position: +threshold,
+                position: +threshold
               };
-            },
+            }
           );
 
           this.gradientStops = items;
@@ -178,7 +178,7 @@ export class ColorPickerMenuComponent {
             return {
               color: hex,
               opacity,
-              position: i,
+              position: i
             };
           });
 
@@ -227,7 +227,7 @@ export class ColorPickerMenuComponent {
         !this.element.fValue.startsWith('linear-gradient')
       ) {
         let [color, opacity] = this.convertEightDigitHextoSix(
-          this.element.fValue,
+          this.element.fValue
         );
         // console.log('colorChangedget',color,opacity,this.colorPicker.color,this.colorPickerContainer,this.element.fValue)
         this.colorPickerColor = color;
@@ -272,7 +272,7 @@ export class ColorPickerMenuComponent {
       !this.element.fValue.startsWith('linear-gradient')
     ) {
       let [color, opacity] = this.convertEightDigitHextoSix(
-        this.element.fValue,
+        this.element.fValue
       );
       console.log(
         'colorChangedget',
@@ -280,7 +280,7 @@ export class ColorPickerMenuComponent {
         opacity,
         this.colorPicker.color,
         this.colorPickerContainer,
-        this.element.fValue,
+        this.element.fValue
       );
       this.colorPickerColor = color;
       this.colorPickerOpacity = opacity.toString();
@@ -314,7 +314,7 @@ export class ColorPickerMenuComponent {
       this.isGradient = true;
       this.gradientStops = [];
       this.gradientStops = this.convertInputToGradientStops(
-        this.element.fValue,
+        this.element.fValue
       );
       this.updateGradient();
     } else {
@@ -350,8 +350,8 @@ export class ColorPickerMenuComponent {
             component: iro.ui.Box,
             options: {
               boxHeight: 100,
-              padding: 0,
-            },
+              padding: 0
+            }
           },
           {
             component: iro.ui.Slider,
@@ -360,8 +360,8 @@ export class ColorPickerMenuComponent {
               sliderType: 'hue',
               handleRadius: 7,
               handleColor: '#fff',
-              sliderSize: 12,
-            },
+              sliderSize: 12
+            }
           },
           {
             component: iro.ui.Slider,
@@ -370,17 +370,17 @@ export class ColorPickerMenuComponent {
               sliderType: 'alpha',
               handleRadius: 7,
               handleColor: '#fff',
-              sliderSize: 12,
-            },
-          },
-        ],
-      },
+              sliderSize: 12
+            }
+          }
+        ]
+      }
     );
 
     // Listen for color changes
     this.colorPicker.on('color:change', (color: any) => {
       this.colorPickerOpacity = Math.floor(
-        (color?.alpha ?? 0) * 100,
+        (color?.alpha ?? 0) * 100
       ).toString();
       this.colorPickerColor = color.hexString;
       // console.log("Selected color:", color.hexString,color.alpha,Math.round(color?.alpha * 100).toString(),color);
@@ -390,7 +390,7 @@ export class ColorPickerMenuComponent {
       if (this.isChild == true)
         this.commonService.setColorObject(
           this.colorPickerColor,
-          this.colorPickerOpacity,
+          this.colorPickerOpacity
         );
 
       // console.log("Selected color:", color.hexString,color.alpha);
@@ -400,7 +400,7 @@ export class ColorPickerMenuComponent {
     console.log(
       'iro initialization complete',
       this.element.fValue,
-      this.colorPicker.color,
+      this.colorPicker.color
     );
   }
 
@@ -409,13 +409,13 @@ export class ColorPickerMenuComponent {
       this.gradientColor = `linear-gradient(to right, ${this.gradientStops
         .map(
           (stop) =>
-            `${this.convertHexOpacity(stop.color, stop.opacity)} ${stop.position}%`,
+            `${this.convertHexOpacity(stop.color, stop.opacity)} ${stop.position}%`
         )
         .join(', ')})`;
     } else {
       this.gradientColor = this.convertHexOpacity(
         this.gradientStops[0].color,
-        this.gradientStops[0].opacity,
+        this.gradientStops[0].opacity
       );
     }
   }
@@ -433,7 +433,7 @@ export class ColorPickerMenuComponent {
         this.gradientStops.push({
           position: 0,
           color: '#ffffff',
-          opacity: 100,
+          opacity: 100
         });
       } else if (this.selectedStopIndex !== undefined) {
         let newPosition: any;
@@ -441,25 +441,25 @@ export class ColorPickerMenuComponent {
           const selectedStop = this.gradientStops[this.selectedStopIndex];
           const nextStop = this.gradientStops[this.selectedStopIndex + 1];
           newPosition = Math.round(
-            (selectedStop.position + nextStop.position) / 2,
+            (selectedStop.position + nextStop.position) / 2
           );
           this.selectedStopIndex++;
         } else {
           const selectedStop = this.gradientStops[this.selectedStopIndex];
           const previousStop = this.gradientStops[this.selectedStopIndex - 1];
           newPosition = Math.round(
-            (selectedStop.position + previousStop.position) / 2,
+            (selectedStop.position + previousStop.position) / 2
           );
         }
 
         let newColorObj = this.getGradientColor(
           this.gradientStops,
-          newPosition,
+          newPosition
         );
         this.gradientStops.push({
           position: newPosition,
           color: newColorObj.color,
-          opacity: 100,
+          opacity: 100
         });
       } else {
         const lastStop = this.gradientStops[this.gradientStops.length - 1];
@@ -467,16 +467,16 @@ export class ColorPickerMenuComponent {
           this.gradientStops[this.gradientStops.length - 2];
         // const newPosition = lastStop ? Math.min(lastStop.position + 10, 100) : 50;
         const newPosition = Math.round(
-          (lastStop.position + secondLastStop.position) / 2,
+          (lastStop.position + secondLastStop.position) / 2
         );
         let newColorObj = this.getGradientColor(
           this.gradientStops,
-          newPosition,
+          newPosition
         );
         this.gradientStops.push({
           position: newPosition,
           color: newColorObj.color,
-          opacity: 100,
+          opacity: 100
         });
       }
       console.log('selasd', this.selectedStopIndex);
@@ -490,8 +490,8 @@ export class ColorPickerMenuComponent {
         data: {
           isError: true,
           title: `Stop Limit Exceeded`,
-          message: `Cannot Add more than 8 Stops`,
-        },
+          message: `Cannot Add more than 8 Stops`
+        }
       });
     }
   }
@@ -531,8 +531,8 @@ export class ColorPickerMenuComponent {
       const newPosition = Math.floor(
         Math.max(
           0,
-          Math.min(100, ((e.clientX - barRect.left) / barRect.width) * 100),
-        ),
+          Math.min(100, ((e.clientX - barRect.left) / barRect.width) * 100)
+        )
       );
       this.gradientStops[index].position = newPosition;
 
@@ -593,7 +593,7 @@ export class ColorPickerMenuComponent {
     const saveDialog = this.dialog.open(SaveFilterModalComponent, {
       height: '10rem',
       width: '27rem',
-      data: { header: 'Save Theme as' },
+      data: { header: 'Save Theme as' }
     });
 
     saveDialog.afterClosed().subscribe((result: any) => {
@@ -621,7 +621,7 @@ export class ColorPickerMenuComponent {
   deleteFromLibrary(key: string, event: Event): void {
     event.stopPropagation();
     this.element.valueOptions = this.element.valueOptions.filter(
-      (value: any) => value.key != key,
+      (value: any) => value.key != key
     );
     //updating child value options
     this.childElement.valueOptions = this.element.valueOptions;
@@ -632,7 +632,7 @@ export class ColorPickerMenuComponent {
   updateValueOptions() {
     let updatedFiled = {
       valueOptions: this.element.valueOptions,
-      _id: this.element._id,
+      _id: this.element._id
     };
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -642,7 +642,7 @@ export class ColorPickerMenuComponent {
       roles_id: userCredentials.roleId,
       data: [updatedFiled],
       collection: 'fields',
-      action: 1,
+      action: 1
     };
 
     this.commonService.setMagicModeLoaderListener(true);
@@ -659,16 +659,16 @@ export class ColorPickerMenuComponent {
             data: {
               isSuccess: true,
               title: `Success`,
-              message: `Color Added to Library`,
-            },
+              message: `Color Added to Library`
+            }
           });
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
               [],
-              fieldResult.data[apiResponse.failedIndex || 0].message,
-            ),
+              fieldResult.data[apiResponse.failedIndex || 0].message
+            )
           );
           this.commonService.setMagicModeLoaderListener(false);
         }
@@ -678,9 +678,9 @@ export class ColorPickerMenuComponent {
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
 
@@ -693,7 +693,7 @@ export class ColorPickerMenuComponent {
       console.log('Gradients', opacity, this.colorPickerOpacity);
     this.element.fValue = this.convertHexOpacity(
       hexString,
-      +this.colorPickerOpacity,
+      +this.colorPickerOpacity
     );
 
     if (this.isGradient)
@@ -704,7 +704,7 @@ export class ColorPickerMenuComponent {
     console.log(
       'selectColorButton',
       this.childMenuTrigger,
-      this.child?.childMenuTrigger,
+      this.child?.childMenuTrigger
     );
 
     this.triggerClose();
@@ -737,8 +737,8 @@ export class ColorPickerMenuComponent {
         {
           color: input,
           opacity: 100,
-          position: 100,
-        },
+          position: 100
+        }
       ];
     }
 
@@ -750,8 +750,8 @@ export class ColorPickerMenuComponent {
         {
           color: color,
           opacity: alpha,
-          position: 100,
-        },
+          position: 100
+        }
       ];
     }
 
@@ -802,7 +802,7 @@ export class ColorPickerMenuComponent {
           stops.push({
             color: colorHex,
             opacity: alpha,
-            position: positionValue,
+            position: positionValue
           });
         }
       });
@@ -839,7 +839,7 @@ export class ColorPickerMenuComponent {
     if (this.colorPickerColor.length > 6) {
       let eightDigitHex = this.convertHexOpacity(
         this.colorPickerColor,
-        +this.colorPickerOpacity,
+        +this.colorPickerOpacity
       );
       this.colorPicker.color.hexString = eightDigitHex;
     }
@@ -903,7 +903,7 @@ export class ColorPickerMenuComponent {
 
     [start, end] = [
       ...gradient.filter((g: any) => g.position <= position).slice(-1),
-      gradient.find((g: any) => g.position > position) || end, // Ensure `end` is never undefined
+      gradient.find((g: any) => g.position > position) || end // Ensure `end` is never undefined
     ];
 
     let t = (position - start.position) / (end.position - start.position);
@@ -911,10 +911,10 @@ export class ColorPickerMenuComponent {
       position,
       color: this.rgbToHexColor(
         this.hexToRgbColor(start.color).map((c, i) =>
-          this.lerp(c, this.hexToRgbColor(end.color)[i], t),
-        ),
+          this.lerp(c, this.hexToRgbColor(end.color)[i], t)
+        )
       ),
-      opacity: this.lerp(start.opacity, end.opacity, t),
+      opacity: this.lerp(start.opacity, end.opacity, t)
     };
   };
 
@@ -924,11 +924,11 @@ export class ColorPickerMenuComponent {
       this.showChild,
       this.child,
       this.child?.colorPickerColor,
-      this.colorPickerOpacity,
+      this.colorPickerOpacity
     );
     this.childElement.fValue = this.convertHexOpacity(
       this.gradientStops[stopIndex].color,
-      this.gradientStops[stopIndex].opacity,
+      this.gradientStops[stopIndex].opacity
     );
     this.currentStopIndex = stopIndex;
     this.showChild = true;
@@ -947,7 +947,7 @@ export class ColorPickerMenuComponent {
 
     //to set correct position of second menu
     const overlays: any = Array.from(
-      document.querySelectorAll('.cdk-overlay-backdrop.secondmenu'),
+      document.querySelectorAll('.cdk-overlay-backdrop.secondmenu')
     );
     if (overlays.length > 0) {
       let dynamicElement = overlays[0]?.nextSibling?.['children']?.[0];
@@ -1010,7 +1010,7 @@ export class ColorPickerMenuComponent {
     console.log(
       'selectColorButton',
       this.childMenuTrigger,
-      this.child?.childMenuTrigger,
+      this.child?.childMenuTrigger
     );
 
     this.closeMenuOut.emit();
@@ -1030,14 +1030,14 @@ export class ColorPickerMenuComponent {
           this.gradientStops.push({
             position: 1,
             color: '#b0d0ff',
-            opacity: 100,
+            opacity: 100
           });
         } else {
           this.gradientStops.push({
             position:
               this.gradientStops[this.gradientStops.length - 1].position + 1,
             color: '#b0d0ff', //c6c6c6
-            opacity: 100,
+            opacity: 100
           });
         }
       } else if (
@@ -1047,7 +1047,7 @@ export class ColorPickerMenuComponent {
         this.gradientStops.push({
           position: this.gradientStops.length,
           color: '#b0d0ff',
-          opacity: 100,
+          opacity: 100
         });
       }
 
@@ -1062,8 +1062,8 @@ export class ColorPickerMenuComponent {
         data: {
           isError: true,
           title: `Stop Limit Exceeded`,
-          message: `Cannot Add more than 8 Stops`,
-        },
+          message: `Cannot Add more than 8 Stops`
+        }
       });
     }
   }

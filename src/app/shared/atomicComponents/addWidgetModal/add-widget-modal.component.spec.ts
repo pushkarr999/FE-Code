@@ -8,7 +8,7 @@ describe('AddWidgetModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AddWidgetModalComponent],
+      declarations: [AddWidgetModalComponent]
     });
     fixture = TestBed.createComponent(AddWidgetModalComponent);
     component = fixture.componentInstance;

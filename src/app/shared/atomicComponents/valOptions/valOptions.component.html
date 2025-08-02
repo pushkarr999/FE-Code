@@ -16,8 +16,8 @@
             'background-color': 'transparent',
             '--magic-button-hover-color': '#0000001F',
             '--magic-button-click-color': '#0000003D',
-            '--magic-button-disabled-color': '#636363',
-          },
+            '--magic-button-disabled-color': '#636363'
+          }
         }"
       ></app-magic-button>
       <span *ngIf="valueType != 0" [ngClass]="'uc-popup-title'">{{
@@ -52,7 +52,7 @@
               '--button-background-color': '#EAF1F8',
               '--button-hover-color': '#DEE2E6',
               '--button-click-color': '#CED4DA',
-              '--button-disabled-color': '#636363',
+              '--button-disabled-color': '#636363'
             },
             valRepresentation: 2,
             fIcon: 'modalcross',
@@ -60,8 +60,8 @@
             visibility: 1,
             edit: { isEditable: true },
             stroke: false,
-            elementType: 11,
-          },
+            elementType: 11
+          }
         }"
       ></app-button>
     </div>
@@ -73,7 +73,7 @@
     class="ucPopupBody"
     [ngClass]="{
       editing: editMode,
-      devMode: devMode,
+      devMode: devMode
     }"
     (cdkDropListDropped)="drop($event)"
     #dropList="cdkDropList"
@@ -83,7 +83,7 @@
       <div
         [ngClass]="{
           editing: oneLabel.edit && editCount == 1,
-          devMode: devMode,
+          devMode: devMode
         }"
         class="popupLabels"
         *ngIf="labels.length > 0"
@@ -133,8 +133,8 @@
                   'background-color': 'transparent',
                   '--magic-button-hover-color': '#D5DAE3',
                   '--magic-button-click-color': '#C4CAD6',
-                  '--magic-button-disabled-color': '#636363',
-                },
+                  '--magic-button-disabled-color': '#636363'
+                }
               }"
             ></app-magic-button>
             <app-magic-button
@@ -150,8 +150,8 @@
                   'background-color': 'transparent',
                   '--magic-button-hover-color': '#D5DAE3',
                   '--magic-button-click-color': '#C4CAD6',
-                  '--magic-button-disabled-color': '#636363',
-                },
+                  '--magic-button-disabled-color': '#636363'
+                }
               }"
             ></app-magic-button>
             <!-- <mat-icon
@@ -175,8 +175,8 @@
                   '--magic-button-hover-color': '#D5DAE3',
                   '--magic-button-click-color': '#C4CAD6',
                   '--magic-button-disabled-color': '#636363',
-                  stroke: '#6C757D',
-                },
+                  stroke: '#6C757D'
+                }
               }"
             ></app-magic-button>
 
@@ -200,8 +200,8 @@
                   'background-color': 'transparent',
                   '--magic-button-hover-color': '#D5DAE3',
                   '--magic-button-click-color': '#C4CAD6',
-                  '--magic-button-disabled-color': '#636363',
-                },
+                  '--magic-button-disabled-color': '#636363'
+                }
               }"
             ></app-magic-button>
           </div>
@@ -227,7 +227,7 @@
                     placeholder: 'Enter Label',
                     fValue: oneLabel.label,
                     edit: { isEditable: true },
-                    visibility: 3,
+                    visibility: 3
                   }"
                 ></app-magic-textbox>
               </div>
@@ -253,7 +253,7 @@
                     placeholder: 'Enter Key',
                     fValue: oneLabel.key,
                     edit: { isEditable: valueType == 0 ? false : true },
-                    visibility: 3,
+                    visibility: 3
                   }"
                   [smallTextbox]="true"
                 ></app-magic-textbox>
@@ -274,8 +274,8 @@
                     '--magic-button-hover-color': '#0000001F',
                     '--magic-button-click-color': '#0000003D',
                     '--magic-button-disabled-color': '#636363',
-                    stroke: '#354669',
-                  },
+                    stroke: '#354669'
+                  }
                 }"
               ></app-magic-button>
               <app-magic-button
@@ -291,8 +291,8 @@
                     'background-color': 'transparent',
                     '--magic-button-hover-color': '#0000001F',
                     '--magic-button-click-color': '#0000003D',
-                    '--magic-button-disabled-color': '#636363',
-                  },
+                    '--magic-button-disabled-color': '#636363'
+                  }
                 }"
               ></app-magic-button>
             </div>
@@ -308,7 +308,7 @@
       [ngClass]="{
         invalid: isInvalidInput,
         invalidInput: invalidLabel,
-        devMode: devMode,
+        devMode: devMode
       }"
     >
       <!-- drag icons for create-->
@@ -345,8 +345,8 @@
                 '--magic-button-hover-color': '#D5DAE3',
                 '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
-                stroke: '#354669',
-              },
+                stroke: '#354669'
+              }
             }"
           ></app-magic-button>
           <!-- <mat-icon
@@ -367,8 +367,8 @@
                 'background-color': 'transparent',
                 '--magic-button-hover-color': '#D5DAE3',
                 '--magic-button-click-color': '#C4CAD6',
-                '--magic-button-disabled-color': '#636363',
-              },
+                '--magic-button-disabled-color': '#636363'
+              }
             }"
           ></app-magic-button>
         </div>
@@ -427,8 +427,8 @@
                   '--magic-button-hover-color': '#0000001F',
                   '--magic-button-click-color': '#0000003D',
                   '--magic-button-disabled-color': '#636363',
-                  stroke: '#354669',
-                },
+                  stroke: '#354669'
+                }
               }"
             ></app-magic-button>
             <app-magic-button
@@ -444,8 +444,8 @@
                   'background-color': 'transparent',
                   '--magic-button-hover-color': '#0000001F',
                   '--magic-button-click-color': '#0000003D',
-                  '--magic-button-disabled-color': '#636363',
-                },
+                  '--magic-button-disabled-color': '#636363'
+                }
               }"
             ></app-magic-button>
           </div>
@@ -507,8 +507,8 @@
             '--magic-button-hover-color': '#F8F9FA',
             '--magic-button-click-color': '#E9ECEF',
             '--magic-button-disabled-color': '#ffffff',
-            stroke: '#326ee9 ',
-          },
+            stroke: '#326ee9 '
+          }
         }"
       ></app-magic-button>
     </div>

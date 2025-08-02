@@ -8,7 +8,7 @@ describe('FileUploaderComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FileUploaderComponent],
+      declarations: [FileUploaderComponent]
     });
     fixture = TestBed.createComponent(FileUploaderComponent);
     component = fixture.componentInstance;

@@ -7,7 +7,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-image',
   templateUrl: './image.component.html',
-  styleUrls: ['./image.component.scss'],
+  styleUrls: ['./image.component.scss']
 })
 export class ImageComponent {
   @Input() element!: any;
@@ -15,7 +15,7 @@ export class ImageComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private http: HttpClient,
+    private http: HttpClient
   ) {}
 
   ngOnInit() {
@@ -24,7 +24,7 @@ export class ImageComponent {
   download(file: any) {
     let fileData: any = {
       name: 'NMIA Logo.png',
-      key: 'uploads/00000039/c1adbd72-82da-479c-b248-367439814b22-nmia-logo.png',
+      key: 'uploads/00000039/c1adbd72-82da-479c-b248-367439814b22-nmia-logo.png'
     };
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -33,7 +33,7 @@ export class ImageComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       action: 1,
-      data: [fileData],
+      data: [fileData]
     };
     console.log('final data', payload);
 
@@ -42,13 +42,13 @@ export class ImageComponent {
         this.http
           .get(result.result[0].url, {
             observe: 'response', // Make sure to observe the full response including headers
-            responseType: 'blob', // Ensure the response is of type blob (file content)
+            responseType: 'blob' // Ensure the response is of type blob (file content)
           })
           .subscribe((response: any) => {
             console.log('result', response);
             // Extract the Content-Disposition header
             const contentDisposition = response.headers.get(
-              'Content-Disposition',
+              'Content-Disposition'
             );
 
             let filename = result.result[0].name; // Fallback to the name from your result if the header isn't present
@@ -69,7 +69,7 @@ export class ImageComponent {
       },
       (error) => {
         console.log('error downloading', error);
-      },
+      }
     );
   }
 }

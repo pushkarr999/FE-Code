@@ -32,7 +32,7 @@
       [ngClass]="{
         'disabled-label':
           (element.edit && !element.edit.isEditable) ||
-          (magicModeEnabled && !inMagicModal),
+          (magicModeEnabled && !inMagicModal)
       }"
       >{{ element.name }}</label
     >
@@ -83,14 +83,16 @@
   <div
     class="form-field-overlay"
     [customToolTip]="
-      hasAccess() && element?.edit?.isEditable
+      magicModeEnabled
         ? ''
-        : element.disabled_tooltip ?? 'This is non-editable'
+        : hasAccess() && element?.edit?.isEditable
+          ? ''
+          : (element.disabled_tooltip ?? 'This is non-editable')
     "
     [ngClass]="{
       disabled:
         (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal),
+        (magicModeEnabled && !inMagicModal)
     }"
   >
     <mat-form-field

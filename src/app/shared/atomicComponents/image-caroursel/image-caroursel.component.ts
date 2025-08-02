@@ -3,7 +3,7 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   Input,
   ViewChild,
-  ElementRef,
+  ElementRef
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { CommonModule } from '@angular/common';
@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./image-caroursel.component.scss'],
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [CommonModule],
+  imports: [CommonModule]
 })
 export class ImageCarourselComponent {
   @Input() element: any;

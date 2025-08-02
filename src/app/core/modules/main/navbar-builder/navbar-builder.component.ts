@@ -10,7 +10,7 @@ import {
   returnAPIStatus,
   findObjectWithValRepresentation,
   getObjectKeys,
-  isPresent,
+  isPresent
 } from './../../../../utilities/helpers';
 import {
   Component,
@@ -21,7 +21,7 @@ import {
   Renderer2,
   RendererStyleFlags2,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import {
   ALLOWED_PLACEHOLDER,
@@ -37,11 +37,11 @@ import {
   REV_VAL_REPRESENTATION,
   UI_BUILDER_FIELDS,
   VAL_REPRESENTATION,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import {
   EnumInterface,
-  IFilter,
+  IFilter
 } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { GridsterConfig, GridsterComponent } from 'angular-gridster2';
@@ -58,7 +58,7 @@ import {
   GridItemHTMLElement,
   GridStack,
   GridStackNode,
-  GridStackOptions,
+  GridStackOptions
 } from 'gridstack';
 import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -69,7 +69,7 @@ import { NewFieldModalComponent } from 'src/app/shared/atomicComponents/new-fiel
 @Component({
   selector: 'app-navbar-builder',
   templateUrl: './navbar-builder.component.html',
-  styleUrls: ['./navbar-builder.component.scss'],
+  styleUrls: ['./navbar-builder.component.scss']
 })
 export class NavbarBuilderComponent {
   /**
@@ -182,6 +182,8 @@ export class NavbarBuilderComponent {
   createdField: any;
   createdFieldView: any;
   firstVisibleItem!: any;
+  firstVisibleItemIndex!: any;
+  firstNavListButton!: any;
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -194,7 +196,7 @@ export class NavbarBuilderComponent {
 
   field: FieldInterface = {
     key: 'key1',
-    name: 'label1',
+    name: 'label1'
   };
 
   breadcrumb!: BreadcrumbInterface[];
@@ -213,18 +215,52 @@ export class NavbarBuilderComponent {
       .map((key) => ({ key, value: this.gridsterPolicy[key] })) // Convert object to array of key-value pairs
       .sort(
         (a, b) =>
-          a.value['1240']['layout']['y'] - b.value['1240']['layout']['y']
+          a?.value?.['1240']['layout']['y'] - b?.value?.['1240']['layout']['y']
       ); // Sort by 'y' value
 
     console.log('sortedGridsterPolicy', sortedGridsterPolicy);
     this.sortedGridsterPolicy = sortedGridsterPolicy;
 
-    this.firstVisibleItem = sortedGridsterPolicy.find(
+    const firstVisibleIndex = sortedGridsterPolicy.findIndex(
       (item: any) => item.value['1240']?.isVisible === true
     );
-  }
 
-  ngOnInit(): void {
+    this.firstVisibleItemIndex = firstVisibleIndex;
+    this.firstVisibleItem =
+      firstVisibleIndex !== -1 ? sortedGridsterPolicy[firstVisibleIndex] : null;
+
+    // let item
+    if (
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON'
+    ) {
+      this.firstNavListButton = this.firstVisibleItemIndex;
+    } else if (
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'HEADING' &&
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex + 1]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON'
+    ) {
+      this.firstNavListButton = this.firstVisibleItemIndex + 1;
+    }
+    // this.isFirstItemNavListButton = true;
+
+    console.log(
+      'firstitemnavlist',
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON',
+      sortedGridsterPolicy[this.firstVisibleItemIndex]
+    );
+  }
+  ngOnInit() {
     // this.sortGridsterPolicy();
     console.log('gridster policy in uibuilder init', this.gridsterPolicy);
 
@@ -299,7 +335,7 @@ export class NavbarBuilderComponent {
           x: currentX,
           y: currentY,
           w: 12,
-          h: currentH - 1,
+          h: currentH - 1
         };
         // this.gridsterPolicy[accordion]['1240'].layout.rows=changedKeys[accordion].h
         // // this.gridsterPolicy[accordion]['1240'].layout.h=changedKeys[accordion].h
@@ -317,7 +353,7 @@ export class NavbarBuilderComponent {
               x,
               y: y - 1,
               h,
-              w: 12,
+              w: 12
             };
           }
         });
@@ -338,7 +374,7 @@ export class NavbarBuilderComponent {
           x: currentX,
           y: currentY,
           w: 12,
-          h: currentH + 1,
+          h: currentH + 1
         };
         gridKeys.forEach((key: string) => {
           if (
@@ -354,7 +390,7 @@ export class NavbarBuilderComponent {
                 x,
                 y: y + 1,
                 h,
-                w: 12,
+                w: 12
               };
             }
           }
@@ -516,7 +552,7 @@ export class NavbarBuilderComponent {
           // Store the handlers to remove them later
           this.eventHandlers.set(element, {
             mouseover: mouseOverHandler,
-            mouseleave: mouseLeaveHandler,
+            mouseleave: mouseLeaveHandler
           });
         }
 
@@ -583,14 +619,14 @@ export class NavbarBuilderComponent {
         styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
 
         // Create a <style> element and append it to the grid.el
-        if (this.grid) this.renderer.appendChild(this.grid.el, styleElement);
+        if (this.grid) this.renderer.appendChild(this?.grid?.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
 
         this.previousStateOfGrid = this.grid?.getGridItems().map((item) => ({
           x: item.getAttribute('gs-x'),
           y: item.getAttribute('gs-y'),
-          el: item,
+          el: item
         }));
       });
 
@@ -629,7 +665,7 @@ export class NavbarBuilderComponent {
                   //   ['_id', 'in', [element.fieldviews_id]],
                   //   // more array can be added
                   // ],
-                  resourceIds: [element.fieldviews_id],
+                  resourceIds: [element.fieldviews_id]
                 };
               } else if (fieldType == 'field') {
                 data = {
@@ -641,7 +677,7 @@ export class NavbarBuilderComponent {
                   //   ['_id', 'in', [element._id]],
                   //   // more array can be added
                   // ],
-                  resourceIds: [element._id],
+                  resourceIds: [element._id]
                 };
               }
               this.commonService.setMagicModeLoaderListener(true);
@@ -683,7 +719,7 @@ export class NavbarBuilderComponent {
                       this.commonService.getUserCredentials();
                     let data = {
                       _id: this.viewMapId.substring(0, 8),
-                      view: this.viewMap,
+                      view: this.viewMap
                     };
                     const viewMapToBeUpdated = {
                       orgs_id: userCredentials.orgId,
@@ -692,7 +728,7 @@ export class NavbarBuilderComponent {
                       roles_id: userCredentials.roleId,
                       data: [data],
                       action: 1,
-                      collection: 'viewmaps',
+                      collection: 'viewmaps'
                       // "viewMapId": "00000001",
                       // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
                     };
@@ -717,8 +753,8 @@ export class NavbarBuilderComponent {
                               type: 'delete',
                               data: {
                                 viewMap: this.updatedViewMap,
-                                fieldViews: [],
-                              },
+                                fieldViews: []
+                              }
                             });
                             this.isChangeEvent = false;
                           } else {
@@ -818,7 +854,7 @@ export class NavbarBuilderComponent {
             field: this.gridsterPolicy[elementKey.key],
             parentGrid: 'ui',
             action: 'edit',
-            type: 3, //? 1 because we have to hide fields tab
+            type: 3 //? 1 because we have to hide fields tab
           }); // > SELECTED_ELEM  ENT_TYPE_ENUM for reference
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
@@ -886,13 +922,13 @@ export class NavbarBuilderComponent {
           );
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
-            action: 'deselect',
+            action: 'deselect'
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
-              gridKey: '',
+              gridKey: ''
             });
           }, 100);
           if (element !== undefined && element !== null) {
@@ -915,7 +951,7 @@ export class NavbarBuilderComponent {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
-              gridKey: '',
+              gridKey: ''
             });
           }, 100);
           if (element !== undefined && element !== null) {
@@ -950,8 +986,8 @@ export class NavbarBuilderComponent {
     acceptWidgets: true,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
     // resizable: {
     //   handles: 'e, se, s, sw, w',
     // },
@@ -974,7 +1010,7 @@ export class NavbarBuilderComponent {
           field: this.gridsterPolicy[selectedElement.key],
           action: 'edit',
           parentGrid: selectedElement?.grid,
-          type: 3, //? 1 because we have to hide fields tab
+          type: 3 //? 1 because we have to hide fields tab
         }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
         this.commonService.setSelectedElementKey(selectedElement);
 
@@ -1040,8 +1076,8 @@ export class NavbarBuilderComponent {
 
               draggable: {
                 handle: '.drag',
-                scroll: true,
-              },
+                scroll: true
+              }
               // resizable: {
               //   handles: 'e, se, s, sw, w',
               // },
@@ -1061,7 +1097,7 @@ export class NavbarBuilderComponent {
           h: item.getAttribute('gs-h'),
           id: item.getAttribute('gs-id'),
           w: parseInt(item.getAttribute('gs-w') || '1'),
-          el: item,
+          el: item
         };
         if (gridItem.id) acc[gridItem.id] = gridItem;
         return acc;
@@ -1160,7 +1196,7 @@ export class NavbarBuilderComponent {
   gridstackBlockEventListeners() {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
-      this.grid.setStatic(true);
+      this.grid?.setStatic(true);
       this.grid.opts.disableDrag = true;
       this.listeningGridEvents = false;
     }
@@ -1299,7 +1335,7 @@ export class NavbarBuilderComponent {
               x: 0,
               y: newWidget.y,
               cols: 12,
-              rows: 1,
+              rows: 1
             };
 
             // return;
@@ -1309,7 +1345,7 @@ export class NavbarBuilderComponent {
             this.updateFieldView(fieldView, fieldVIewId);
             let viewMapObj: any = {
               key: fieldKey,
-              fieldviews_id: fieldVIewId,
+              fieldviews_id: fieldVIewId
             };
             removeFromViewMap(this.viewMap['body'], fieldVIewId);
             removeFromViewMap(this.gridsterPolicy, fieldVIewId);
@@ -1403,7 +1439,7 @@ export class NavbarBuilderComponent {
           y: parseInt(item.getAttribute('gs-y') || '1'),
           w: parseInt(item.getAttribute('gs-w') || '1'),
           h: parseInt(item.getAttribute('gs-h') || '1'),
-          id: item.querySelector('.grid-stack-content')?.id.substring(0, 8),
+          id: item.querySelector('.grid-stack-content')?.id.substring(0, 8)
         };
         setTimeout(() => {
           this.isChangeEvent = false;
@@ -1432,7 +1468,7 @@ export class NavbarBuilderComponent {
       }
       item = {
         data: data,
-        action: 'create',
+        action: 'create'
       };
     } else if (dropId == 'newFields') {
       if (inputId != '15') {
@@ -1443,7 +1479,7 @@ export class NavbarBuilderComponent {
         }
         item = {
           data: data,
-          action: 'create',
+          action: 'create'
         };
       } else {
         data = structuredClone(NEW_FIELDS_DATA[inputId][0]);
@@ -1454,7 +1490,7 @@ export class NavbarBuilderComponent {
           x: newWidget.x,
           y: newWidget.y,
           cols: newWidget.w,
-          rows: newWidget.h,
+          rows: newWidget.h
         };
         data['gridKey'] = this.gridKey;
 
@@ -1470,7 +1506,7 @@ export class NavbarBuilderComponent {
           autoFocus: false,
           position: isVertical ? { bottom: '0' } : undefined,
           panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
-          data: { ...data, presentIds: getObjectKeys(this.gridsterPolicy) },
+          data: { ...data, presentIds: getObjectKeys(this.gridsterPolicy) }
         });
       }
     }
@@ -1498,7 +1534,7 @@ export class NavbarBuilderComponent {
       x: newWidget.x,
       y: newWidget.y,
       cols: newWidget.w,
-      rows: newWidget.h,
+      rows: newWidget.h
     };
     if (
       this.gridKey == 'navBarBody' &&
@@ -1512,12 +1548,12 @@ export class NavbarBuilderComponent {
           defaultView: 1,
           valRepresentation: 3,
           visible: {
-            isVisible: true,
+            isVisible: true
           },
           isVisible: true,
           layout: {
             rows: 1,
-            cols: 1,
+            cols: 1
           },
           fIcon: 'devices',
           theme: {
@@ -1526,9 +1562,9 @@ export class NavbarBuilderComponent {
             'align-items': 'center !important',
             'justify-content': 'flex-start !important',
             'padding-left': '0.5rem',
-            gap: '0.5rem',
-          },
-        },
+            gap: '0.5rem'
+          }
+        }
       };
       let key = previousWidget.el?.getAttribute('key') as string;
       let id = previousWidget.el?.getAttribute('field_id') as string;
@@ -1567,9 +1603,9 @@ export class NavbarBuilderComponent {
         width: '320px',
         data: {
           id: inputId,
-          item: item,
+          item: item
           // view:view
-        },
+        }
       });
 
       openDialog.afterClosed().subscribe((result) => {
@@ -1592,7 +1628,7 @@ export class NavbarBuilderComponent {
     const userCredentials = this.commonService.getUserCredentials();
     let viewData = {
       _id: id,
-      view: { ...data },
+      view: { ...data }
     };
     this.droppedFieldView = viewData.view;
     const fieldViewData = {
@@ -1602,7 +1638,7 @@ export class NavbarBuilderComponent {
       roles_id: userCredentials.roleId,
       data: [viewData],
       action: 1,
-      collection: 'fieldviews',
+      collection: 'fieldviews'
       // "viewMapId": "00000001",
       // query: [['_id', 'in', [id]]],
     };
@@ -1646,7 +1682,7 @@ export class NavbarBuilderComponent {
         h: parseInt(item.getAttribute('gs-h') || '1'),
         id: item.querySelector('.grid-stack-content')?.id.substring(0, 8),
         w: parseInt(item.getAttribute('gs-w') || '1'),
-        el: item,
+        el: item
       };
       if (gridItem.id) acc[gridItem.id] = gridItem;
       return acc;
@@ -1656,7 +1692,7 @@ export class NavbarBuilderComponent {
     let droppedElementLayout = {
       x: -1,
       y: -1,
-      rows: -1,
+      rows: -1
     };
 
     console.log(
@@ -1716,7 +1752,7 @@ export class NavbarBuilderComponent {
           x: 0,
           y: 0,
           w: 1,
-          h: firstElementLayout.h,
+          h: firstElementLayout.h
         };
 
         allGridItems[objectKeys[0]].x = 0;
@@ -1841,7 +1877,7 @@ export class NavbarBuilderComponent {
           if (this.gridsterPolicy[key].fieldviews_id != undefined) {
             viewData.push({
               _id: this.gridsterPolicy[key].fieldviews_id,
-              view: { ...fieldViews },
+              view: { ...fieldViews }
             });
           }
         }
@@ -1856,7 +1892,7 @@ export class NavbarBuilderComponent {
           roles_id: userCredentials.roleId,
           data: viewData,
           action: 1,
-          collection: 'fieldviews',
+          collection: 'fieldviews'
           // "viewMapId": "00000001",
           // query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
         };
@@ -1875,8 +1911,8 @@ export class NavbarBuilderComponent {
                 this.commonService.setUpdateDataInPolicyListener({
                   type: 'reorder',
                   data: {
-                    update: fieldViewResult.data,
-                  },
+                    update: fieldViewResult.data
+                  }
                 });
                 this.commonService.setMagicModeLoaderListener(false);
               }
@@ -1888,8 +1924,8 @@ export class NavbarBuilderComponent {
                     viewMap: this.updatedViewMap,
                     fieldViews: this.createdFieldView || [],
                     field: this.createdField || [],
-                    update: fieldViewResult.data || [],
-                  },
+                    update: fieldViewResult.data || []
+                  }
                 });
                 this.commonService.setMagicModeLoaderListener(false);
               }
@@ -1902,8 +1938,8 @@ export class NavbarBuilderComponent {
                     viewMap: this.updatedViewMap,
                     fieldViews: this.createdFieldView,
                     field: this.createdField,
-                    update: fieldViewResult.data,
-                  },
+                    update: fieldViewResult.data
+                  }
                 });
                 this.commonService.setMagicModeLoaderListener(false);
               }
@@ -1914,8 +1950,8 @@ export class NavbarBuilderComponent {
                   type: 'delete',
                   data: {
                     viewMap: this.updatedViewMap,
-                    fieldViews: fieldViewResult.data,
-                  },
+                    fieldViews: fieldViewResult.data
+                  }
                 });
               }
               this.snackBar.openFromComponent(
@@ -2000,8 +2036,8 @@ export class NavbarBuilderComponent {
                 : false,
             draggable: {
               handle: '.drag',
-              scroll: true,
-            },
+              scroll: true
+            }
             // resizable: {
             //   handles: 'e, se, s, sw, w',
             // },
@@ -2187,7 +2223,7 @@ export class NavbarBuilderComponent {
           this.commonService.setSelectedElement({
             key: item,
             grid: GRID_TYPES[0],
-            gridKey: this.gridKey,
+            gridKey: this.gridKey
           });
       }
     }
@@ -2243,7 +2279,7 @@ export class NavbarBuilderComponent {
       )
     ) {
       droppedElement['1240'] = {
-        layout: {},
+        layout: {}
       };
       droppedElement['1240']['layout'].x = itemComponent.x;
       droppedElement['1240']['layout'].y = itemComponent.y;
@@ -2266,7 +2302,7 @@ export class NavbarBuilderComponent {
     const dialogRef = this.dialog.open(NavBarModalComponent, {
       height: '620px',
       width: '320px',
-      data: { dropId },
+      data: { dropId }
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
@@ -2285,7 +2321,7 @@ export class NavbarBuilderComponent {
             key: result.key,
             dbType: dbTypeVar,
             collectionType: typeVar,
-            primaryKey: result.foreignKey,
+            primaryKey: result.foreignKey
             // viewMapId: this.viewMapId.substring(0, 8),
           };
           // this.commonService.setMagicModeLoaderListener(true);
@@ -2296,7 +2332,7 @@ export class NavbarBuilderComponent {
             roles_id: userCredentials.roleId,
             name: result.name,
             key: result.key,
-            source: result.source,
+            source: result.source
           };
         }
         this.commonService.setMagicModeLoaderListener(true);
@@ -2326,7 +2362,7 @@ export class NavbarBuilderComponent {
       data: [fields],
       viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
-      action: 1,
+      action: 1
     };
     console.log('Create fields API called');
 
@@ -2369,20 +2405,27 @@ export class NavbarBuilderComponent {
       (result: any) => {
         console.log('!! response from write', result);
 
+        this.callGetToken();
+
         //in case of type 12 set navbar field
         let navbarFields = this.commonService.getNavbarFields();
         result.result.modal.forEach((field: any) => {
           navbarFields[field.key] = field._id;
         });
+        //also updating navbar fields data in common service
+        let navbarFieldData = this.commonService.getNavbarFieldsData();
 
         // this.createdField = result.result.modal;
         this.createdField = [];
         for (let field of result.result.modal) {
           this.createdField.push({
-            data: field,
+            data: field
           });
+          //also updating navbar field data
+          navbarFieldData.push(field);
         }
         this.commonService.setNavbarFields(navbarFields);
+        this.commonService.setNavbarFieldsData(navbarFieldData);
         //-----------------------------------------
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -2398,7 +2441,7 @@ export class NavbarBuilderComponent {
               this.commonService.setSelectedElement({
                 key: result.result.modal._id,
                 grid: GRID_TYPES[0],
-                gridKey: this.gridKey,
+                gridKey: this.gridKey
               });
             }, 4000);
         }
@@ -2468,9 +2511,9 @@ export class NavbarBuilderComponent {
           layout: structuredClone(item['1240'].layout),
           theme: {
             // 'font-size': '12px !important',
-            'font-weight': '400',
+            'font-weight': '400'
           },
-          isVisible: true,
+          isVisible: true
         },
         cta: {
           click: {
@@ -2482,13 +2525,13 @@ export class NavbarBuilderComponent {
                 params: {
                   collection: {
                     key: field.data?.relation?.source,
-                    _id: field.data._id,
-                  },
-                },
-              },
-            },
-          },
-        },
+                    _id: field.data._id
+                  }
+                }
+              }
+            }
+          }
+        }
       };
       console.log('$EXISTING FIELVIEW ', view, field.data);
       view[1240].layout.y += 1;
@@ -2496,7 +2539,7 @@ export class NavbarBuilderComponent {
       fieldViews.push({
         name: field.data.name,
         fields_id: field.data._id,
-        view: view,
+        view: view
       });
     });
     //! CAN BE OPTIMIZED
@@ -2541,7 +2584,7 @@ export class NavbarBuilderComponent {
       roles_id: userCredentials.roleId,
       data: fieldViews,
       action: 1,
-      collection: 'fieldviews',
+      collection: 'fieldviews'
     };
 
     this.droppedFieldView = {};
@@ -2554,11 +2597,11 @@ export class NavbarBuilderComponent {
           let fieldviews_id = result.data[0].data._id;
           let viewMapObj: any = {
             key: fieldKey,
-            fieldviews_id: result.data[0].data._id,
+            fieldviews_id: result.data[0].data._id
           };
 
           let fieldObj = {
-            _id: fieldId,
+            _id: fieldId
           };
 
           this.droppedElement = {
@@ -2566,7 +2609,7 @@ export class NavbarBuilderComponent {
             y: result.data[0].data.view['1240'].layout.y,
             w: result.data[0].data.view['1240'].layout.cols,
             h: result.data[0].data.view['1240'].layout.rows,
-            id: result.data[0].data.fields_id,
+            id: result.data[0].data.fields_id
           };
           this.createdFieldView = result.data;
           this.insertInViewMap(
@@ -2576,7 +2619,7 @@ export class NavbarBuilderComponent {
             null,
             {
               fields: this.createdField,
-              fieldviews: this.createdFieldView,
+              fieldviews: this.createdFieldView
             }
           );
           this.snackBar.openFromComponent(
@@ -2627,10 +2670,10 @@ export class NavbarBuilderComponent {
         {
           name: fieldId,
           fields_id: fieldId,
-          view: fieldViews,
-        },
+          view: fieldViews
+        }
       ],
-      collection: 'fieldviews',
+      collection: 'fieldviews'
     };
 
     if (field.fType == 12) {
@@ -2644,12 +2687,12 @@ export class NavbarBuilderComponent {
               view: 'list',
               data: {
                 params: {
-                  collection: { _id: field._id, key: field.key },
-                },
-              },
-            },
-          },
-        },
+                  collection: { _id: field._id, key: field.key }
+                }
+              }
+            }
+          }
+        }
       };
     } else if (field.fType == 21 && existingdata) {
       let widgetField = this.commonService.getNavbarFields();
@@ -2669,12 +2712,12 @@ export class NavbarBuilderComponent {
               view: 'list',
               data: {
                 params: {
-                  collection: { _id: id, key: existingdata.source },
-                },
-              },
-            },
-          },
-        },
+                  collection: { _id: id, key: existingdata.source }
+                }
+              }
+            }
+          }
+        }
       };
     }
 
@@ -2684,7 +2727,7 @@ export class NavbarBuilderComponent {
         if (apiResponse.success) {
           let viewMapObj: any = {
             key: fieldKey,
-            fieldviews_id: result.data[0].data._id,
+            fieldviews_id: result.data[0].data._id
           };
           this.createdFieldView = result.data;
           //Use by shubham while adding navbar model
@@ -2693,7 +2736,7 @@ export class NavbarBuilderComponent {
             y: result.data[0].data.view['1240'].layout.y,
             w: result.data[0].data.view['1240'].layout.cols,
             h: result.data[0].data.view['1240'].layout.rows,
-            id: result.data[0].data.fields_id,
+            id: result.data[0].data.fields_id
           };
           this.insertInViewMap(viewMapObj, field, result.data[0].data);
           // this.insertInViewMapTemp(
@@ -2743,15 +2786,7 @@ export class NavbarBuilderComponent {
     multiObj?: any
   ) {
     let id: string = field._id || '';
-    console.log(
-      'MUTLIONJ ',
-      obj,
-      field,
-      fieldView,
-      action,
-      multiObj,
-      this.gridKey
-    );
+    console.log('MUTLIONJ ', multiObj, this.gridKey);
     if (id !== '' && isNotPresent(multiObj)) {
       if (this.gridKey == 'header') {
         this.viewMap.header[id] = obj;
@@ -2780,7 +2815,7 @@ export class NavbarBuilderComponent {
           });
           const viewMapObj = {
             key: field.data.key,
-            fieldviews_id: fV.data._id,
+            fieldviews_id: fV.data._id
           };
           console.log('MUTLIONJ ', fV, field, viewMapObj);
           this.viewMap.body[field.data._id] = viewMapObj as any;
@@ -2797,11 +2832,11 @@ export class NavbarBuilderComponent {
       data: [
         {
           view: structuredClone(this.viewMap),
-          _id: this.viewMapId.substring(0, 8),
-        },
+          _id: this.viewMapId.substring(0, 8)
+        }
       ],
       action: 1,
-      collection: 'viewmaps',
+      collection: 'viewmaps'
       // "viewMapId": "00000001",
       // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
@@ -2815,7 +2850,7 @@ export class NavbarBuilderComponent {
           this.commonService.setSelectedElementKey({
             key: id,
             grid: GRID_TYPES[0],
-            gridKey: this.gridKey,
+            gridKey: this.gridKey
           });
           if (this.uiFieldChangeDueToReorder) {
             this.uiFieldChangeDueToReorder = false;
@@ -2823,8 +2858,8 @@ export class NavbarBuilderComponent {
               type: 'reorder',
               data: {
                 viewMap: this.updatedViewMap,
-                update: [],
-              },
+                update: []
+              }
             });
             this.commonService.setMagicModeLoaderListener(false);
           }
@@ -2839,8 +2874,8 @@ export class NavbarBuilderComponent {
                 viewMap: this.updatedViewMap,
                 fieldViews: this.createdFieldView || [],
                 field: this.createdField || [],
-                update: [],
-              },
+                update: []
+              }
             });
             this.commonService.setMagicModeLoaderListener(false);
           }
@@ -2889,7 +2924,7 @@ export class NavbarBuilderComponent {
     let newField = {
       ...field,
       ...fieldView.view,
-      fieldviews_id: fieldView._id,
+      fieldviews_id: fieldView._id
     };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
@@ -2904,12 +2939,12 @@ export class NavbarBuilderComponent {
     const handleSelectField = {
       ...structuredClone(newField),
       ...newField['1240'],
-      relation: { source: obj?.key },
+      relation: { source: obj?.key }
     };
     this.commonService.handleSelect({
       field: handleSelectField,
       action: action ? action : 'create',
-      type: 3, //? 1 because we have to hide fields tab
+      type: 3 //? 1 because we have to hide fields tab
     }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
   }
 
@@ -2942,7 +2977,7 @@ export class NavbarBuilderComponent {
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
           viewData.push({
             _id: this.gridsterPolicy[key].fieldviews_id,
-            view: { ...fieldViews },
+            view: { ...fieldViews }
           });
         }
       }
@@ -2957,7 +2992,7 @@ export class NavbarBuilderComponent {
         roles_id: userCredentials.roleId,
         data: viewData,
         action: 1,
-        collection: 'fieldviews',
+        collection: 'fieldviews'
         // "viewMapId": "00000001",
       };
 
@@ -3029,7 +3064,7 @@ export class NavbarBuilderComponent {
         key: data.key,
         _id: data._id,
         field_id: data._id,
-        'relation.source': data?.['relation.source']?.['key'],
+        'relation.source': data?.['relation.source']?.['key']
       };
       console.log('data in relation source', data, item);
       // let fields: any = {};
@@ -3065,7 +3100,7 @@ export class NavbarBuilderComponent {
       for (let field of fields) {
         if (keys.includes(field.key))
           this.createdField.push({
-            data: field,
+            data: field
           });
       }
       this.onEmptyCell(item, layout, '15', 'existingField');
@@ -3084,5 +3119,108 @@ export class NavbarBuilderComponent {
   // //emit event
   onButtonClick(event: Event) {
     this.eventEmitter.emit(event);
+  }
+
+  callGetToken() {
+    //calling gettoken
+    const rememberMe = this.commonService.getRememberMe();
+
+    console.log('rememberMe before calling', rememberMe);
+
+    let tokens: any = this.commonService.getToken();
+    let accessToken: any = tokens.accessToken;
+    // let refreshToken: any = tokens.refreshToken;
+
+    const userCredentials: any = this.commonService.getUserCredentials();
+
+    if (rememberMe) {
+      // const rememberMe = this.commonService.getRememberMe();
+      const sessionToken = sessionStorage.getItem('refreshToken');
+      const localToken = localStorage.getItem('refreshToken');
+      let finalToken: string = '';
+
+      if (rememberMe) {
+        // Use the token from localStorage
+        finalToken = localToken ?? '';
+      } else if (sessionToken) {
+        // Use the token from sessionStorage
+        finalToken = sessionToken;
+      }
+      // Fallback: finalToken = an empty string
+      else {
+        finalToken = '';
+      }
+      this.getToken(finalToken, 'refreshToken', userCredentials.orgId);
+    } else {
+      // getTokenForModal(): string {
+      this.getToken(accessToken, 'accessToken', userCredentials.orgId);
+    }
+  }
+
+  getToken(token: string, type: string, orgs_id: string) {
+    const tokenData = {
+      token: token,
+      type: type,
+      orgs_id: orgs_id
+      // departments_id: departments_id,
+    };
+
+    // this.isLoading = true;
+    // this.backendService.getToken(tokenData).subscribe(
+    //   (getTokenResult: any) => {
+    //     // this.isLoading = false;
+    //     this.commonService.setOrgList([]);
+    //     const accessToken = getTokenResult.headers.get('access-token');
+    //     const refreshToken = getTokenResult.headers.get('refresh-token');
+    //     const workflowToken = getTokenResult.headers.get('workflow-token');
+    //     this.commonService.setToken(accessToken, refreshToken);
+    //     this.commonService.setWorkflowToken(workflowToken);
+
+    //     if (
+    //       getTokenResult.body.result &&
+    //       getTokenResult.body.result.orgs?.length > 0
+    //     ) {
+    //       const orgId = getTokenResult.body.result.orgs[0].orgs_id;
+    //       const userId = getTokenResult.body.result._id;
+    //       const roleId = getTokenResult.body.result.orgs[0].roles_id;
+    //       const emailId = getTokenResult.body.result.email;
+    //       const orgName = getTokenResult.body.result.orgs[0].orgs_name;
+    //       const userName = getTokenResult.body.result.name;
+
+    //       const hasDeveloperModeAccess =
+    //         getTokenResult.body.result.developermode;
+    //       const hasWorkflowAccess =
+    //         getTokenResult.body.result.hasWorkflowAccess;
+    //       const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+    //       const rolelevel =
+    //         getTokenResult.body.result.roleDoc.rolelevel !== undefined
+    //           ? getTokenResult.body.result.roleDoc.rolelevel
+    //           : 10;
+
+    //       this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
+    //       this.commonService.setWorkflowAccess(hasWorkflowAccess);
+    //       this.commonService.setMagicModeAccess(hasMagicModeAccess);
+    //       this.commonService.setRoleLevel(rolelevel);
+
+    //       const data = {
+    //         orgId: orgId,
+    //         userId: userId,
+    //         roleId: roleId,
+    //         emailId: emailId,
+    //         orgName: orgName,
+    //         userName: userName,
+    //       };
+    //       this.commonService.setUserCredentials(data);
+    //     }
+    //   },
+    //   (error: any) => {
+    //     // this.isLoading = false;
+
+    //     this.snackBar.openFromComponent(
+    //       ToasterComponent,
+    //       showAPIStatus([], error.error.message, 'chooseOrg'),
+    //     );
+    //   },
+    // );
   }
 }

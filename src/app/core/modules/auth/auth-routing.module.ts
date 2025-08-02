@@ -20,59 +20,59 @@ const routes: Routes = [
       {
         path: 'login',
         canActivate: [AuthGuard],
-        component: LoginComponent,
+        component: LoginComponent
       },
       {
         path: 'signInWithLink',
         canActivate: [AuthGuard],
-        component: SignInWithLinkComponent,
+        component: SignInWithLinkComponent
       },
       {
         path: 'signUp',
-        component: SignupComponent,
+        component: SignupComponent
       },
       {
         path: 'register',
         canActivate: [AuthGuard],
-        component: RegisterComponent,
+        component: RegisterComponent
       },
       {
         path: 'changePassword',
         component: ChangePasswordComponent,
-        canActivate: [AuthGuard],
+        canActivate: [AuthGuard]
       },
 
       {
         path: 'forgotPassword',
         canActivate: [AuthGuard],
-        component: ForgotPasswordComponent,
+        component: ForgotPasswordComponent
       },
       {
         path: 'verify',
         canActivate: [AuthGuard],
-        component: VerifyComponent,
+        component: VerifyComponent
       },
       {
         path: 'verifyMail',
         canActivate: [AuthGuard],
-        component: VerifyComponent,
+        component: VerifyComponent
       },
       {
         path: 'onboarding',
         canActivate: [AuthGuard],
-        component: OnboardingComponent,
-      },
-    ],
+        component: OnboardingComponent
+      }
+    ]
   },
   {
     path: 'chooseOrg',
     canActivate: [AuthGuard],
-    component: ChooseOrgComponent,
-  },
+    component: ChooseOrgComponent
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class AuthRoutingModule {}

@@ -8,7 +8,7 @@ import {
   OnChanges,
   SimpleChanges,
   ElementRef,
-  NgZone,
+  NgZone
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
@@ -21,8 +21,7 @@ import {
   KEYS_WITH_BINDING_ON_KEY,
   REV_VALUETYPE_ENUM,
   AFFECTED_ACTION,
-  HARDCODE_AFFECTED,
-  CONTAINER_BREAKPOINT,
+  HARDCODE_AFFECTED
 } from 'src/app/utilities/constants/constants';
 import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -40,9 +39,9 @@ import { CdkDragDrop, DragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: ReOrderableDropdownComponent,
-    },
-  ],
+      useExisting: ReOrderableDropdownComponent
+    }
+  ]
 })
 export class ReOrderableDropdownComponent
   implements OnInit, OnChanges, ControlValueAccessor
@@ -193,7 +192,7 @@ export class ReOrderableDropdownComponent
             this.onChange(value.value);
             this.valueChange.emit({
               value: value.value,
-              key: this.element.key,
+              key: this.element.key
             });
             this.elementChanged();
           }
@@ -264,7 +263,7 @@ export class ReOrderableDropdownComponent
           ...valueOption,
           label: valueOption.name || valueOption.label,
           oldKey: valueOption['key'],
-          key: valueOption[this.keyToMap],
+          key: valueOption[this.keyToMap]
         };
       }
     );
@@ -585,7 +584,7 @@ export class ReOrderableDropdownComponent
           roles_id: userCredentials.roleId,
           fields: {},
           collection: element.relation?.source,
-          showHidden: false,
+          showHidden: false
         };
 
         this.apiInput.fields['listTable'] = {};
@@ -611,46 +610,39 @@ export class ReOrderableDropdownComponent
         if (this.apiInput.fields['listTable']['query']) {
           if (this.apiInput.fields['listTable']['query'] != '') {
             if (element.relation?.source == 'users') {
-              this.apiInput.fields['listTable'][
-                'query'
-              ] += ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable']['query'] +=
+                ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
             } else {
-              this.apiInput.fields['listTable'][
-                'query'
-              ] += ` and orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable']['query'] +=
+                ` and orgs_id eq '${userCredentials.orgId}'`;
             }
           } else {
             if (element.relation?.source == 'users') {
-              this.apiInput.fields['listTable'][
-                'query'
-              ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable']['query'] =
+                `orgs.orgs_id eq '${userCredentials.orgId}'`;
             } else {
-              this.apiInput.fields['listTable'][
-                'query'
-              ] = `orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable']['query'] =
+                `orgs_id eq '${userCredentials.orgId}'`;
             }
           }
         } else {
           if (element.relation?.source == 'users') {
-            this.apiInput.fields['listTable'][
-              'query'
-            ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable']['query'] =
+              `orgs.orgs_id eq '${userCredentials.orgId}'`;
           } else {
-            this.apiInput.fields['listTable'][
-              'query'
-            ] = `orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable']['query'] =
+              `orgs_id eq '${userCredentials.orgId}'`;
           }
         }
 
         //setting limit
         if (this.dropDownApiLimit > 0)
-          this.apiInput.fields['listTable'][
-            'limit'
-          ] = `listTable limit ${this.dropDownApiLimit}`;
+          this.apiInput.fields['listTable']['limit'] =
+            `listTable limit ${this.dropDownApiLimit}`;
         // apiInput.fields['listTable']['limit'] = `listTable limit 6`;
         //asking for paginator data
         this.apiInput.fields['paginator'] = {
-          _id: 1,
+          _id: 1
         };
 
         //setting query to not include already chosen data present in fvalue
@@ -749,7 +741,7 @@ export class ReOrderableDropdownComponent
                         // key:item['key'],
                         oldKey: item['key'],
                         _id: item[this.keyToMap],
-                        label: labelValue, // Use the dynamically found key's value as `label`
+                        label: labelValue // Use the dynamically found key's value as `label`
                       };
                     } else {
                       // If `_id` is missing, return item as-is or handle it differently
@@ -1012,8 +1004,8 @@ export class ReOrderableDropdownComponent
               _id: input._id,
               oldKey: input.key,
               key: input._id,
-              label: input.name || input.label,
-            },
+              label: input.name || input.label
+            }
           ];
         } else {
           //fill valueOptions for type 8
@@ -1023,7 +1015,7 @@ export class ReOrderableDropdownComponent
                 _id: valueOption['_id'],
                 oldKey: valueOption['key'],
                 key: valueOption[this.keyToMap],
-                label: valueOption['name'] || valueOption['label'],
+                label: valueOption['name'] || valueOption['label']
               };
             });
           }
@@ -1123,25 +1115,16 @@ export class ReOrderableDropdownComponent
       isMultiple: this.isMultiple,
       totalCount: this.totalCount,
       key: this.element.key,
-      queryKey: this.element.relation?.queryKey || 'key',
+      queryKey: this.element.relation?.queryKey || 'key'
     };
     if (!this.magicModeEnabled || this.inMagicModal) {
       // element['collection'] = this.collection;
-      const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
-
       const openDialog = this.dialog.open(SeeMoreModalComponent, {
         // height: '75vh',
         // width: '60vw',
         height: '80vh',
-        // width: '60vw',
-        width: isVertical ? '100%' : '60vw',
-        maxWidth: '100vw',
-        maxHeight: '90vh',
-        hasBackdrop: true,
-        autoFocus: false,
-        position: isVertical ? { bottom: '0' } : undefined,
-        panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
-        data: data,
+        width: '60vw',
+        data: data
       });
 
       openDialog.afterClosed().subscribe((result) => {
@@ -1208,7 +1191,7 @@ export class ReOrderableDropdownComponent
           this.onChange(result.returnData);
           this.valueChange.emit({
             value: result.returnData,
-            key: this.element.key,
+            key: this.element.key
           });
         }
         if (result == null || result == undefined) {
@@ -1260,14 +1243,14 @@ export class ReOrderableDropdownComponent
         // Set the 'hidden' property to true for non-matching options
         return {
           ...option,
-          hidden: !matches,
+          hidden: !matches
         };
       });
     } else if (this.searchQuery == '') {
       this.filteredOptions = this.filteredOptions.map((option: any) => {
         return {
           ...option,
-          hidden: false,
+          hidden: false
         };
       });
     }
@@ -1286,7 +1269,7 @@ export class ReOrderableDropdownComponent
       this.filteredOptions = this.filteredOptions?.map((option: any) => {
         return {
           ...option,
-          hidden: false,
+          hidden: false
         };
       });
   }

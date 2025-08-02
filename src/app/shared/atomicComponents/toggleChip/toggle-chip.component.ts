@@ -6,7 +6,7 @@ import {
   EventEmitter,
   Output,
   SimpleChanges,
-  OnDestroy,
+  OnDestroy
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -23,9 +23,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: ToggleChipComponent,
-    },
-  ],
+      useExisting: ToggleChipComponent
+    }
+  ]
 })
 export class ToggleChipComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
@@ -113,7 +113,7 @@ export class ToggleChipComponent implements ControlValueAccessor, OnDestroy {
         this.element.fValue = !this.element.fValue;
         this.valueChange.emit({
           value: this.element.fValue,
-          key: this.element.key,
+          key: this.element.key
         });
       }
       this.setCaptions();
@@ -142,7 +142,7 @@ export class ToggleChipComponent implements ControlValueAccessor, OnDestroy {
     if (this.element && this.element.fType == 0) {
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
-        { key: false, label: 'False' },
+        { key: false, label: 'False' }
       ];
 
       const trueOption = valueOptions.find((option) => option.key == true);

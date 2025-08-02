@@ -9,13 +9,13 @@ import {
   MOBILE_NUM_PATTERN,
   NAME_PATTERN,
   ORG_PATTERN,
-  PASSWORD_PATTERN,
+  PASSWORD_PATTERN
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.scss'],
+  styleUrls: ['./register.component.scss']
 })
 export class RegisterComponent {
   registerElements: FieldInterface[] | any[] = [
@@ -25,12 +25,12 @@ export class RegisterComponent {
       placeholder: 'Enter Email-ID',
       fValue: '',
       edit: {
-        isEditable: false,
+        isEditable: false
       },
       pattern: EMAIL_PATTERN,
       error: 'Invalid Email Format',
       status: '',
-      autoComplete: false,
+      autoComplete: false
     },
     {
       name: 'Name',
@@ -38,12 +38,12 @@ export class RegisterComponent {
       fValue: '',
       key: 'name',
       edit: {
-        isEditable: true,
+        isEditable: true
       },
       pattern: NAME_PATTERN,
       error: 'Invalid User Name',
       status: '',
-      autoComplete: false,
+      autoComplete: false
     },
     {
       name: 'Organisation Name',
@@ -51,12 +51,12 @@ export class RegisterComponent {
       fValue: '',
       key: 'orgName',
       edit: {
-        isEditable: true,
+        isEditable: true
       },
       pattern: ORG_PATTERN,
       error: 'Invalid Company Name',
       status: '',
-      autoComplete: false,
+      autoComplete: false
     },
     {
       name: 'Mobile Number',
@@ -64,12 +64,12 @@ export class RegisterComponent {
       fValue: '',
       key: 'mobNum',
       edit: {
-        isEditable: true,
+        isEditable: true
       },
       pattern: MOBILE_NUM_PATTERN,
       error: 'Invalid Mobile Number',
       status: '',
-      autoComplete: false,
+      autoComplete: false
     },
     {
       name: 'Password',
@@ -77,14 +77,14 @@ export class RegisterComponent {
       fValue: '',
       key: 'password',
       edit: {
-        isEditable: true,
+        isEditable: true
       },
       pattern: PASSWORD_PATTERN,
       type: 'password',
       error: 'Invalid Password',
       status: '',
-      autoComplete: false,
-    },
+      autoComplete: false
+    }
   ];
   authData!: any;
   isLoading: boolean = false;
@@ -92,7 +92,7 @@ export class RegisterComponent {
     private _commonService: CommonService,
     private _backendService: BackendService,
     private _router: Router,
-    private _snackbar: MatSnackBar,
+    private _snackbar: MatSnackBar
   ) {}
   ngOnInit(): void {
     this._commonService.setUserVerified(false);
@@ -140,7 +140,7 @@ export class RegisterComponent {
     const registerData: any = {
       countryCode: '+91',
       type: this.authData.type,
-      email: this.authData.email,
+      email: this.authData.email
     };
     let isValid: boolean = true;
     this.registerElements.forEach((element) => {
@@ -155,9 +155,9 @@ export class RegisterComponent {
             verticalPosition: 'bottom',
             data: {
               isError: true,
-              title: `Invalid ${element.name}`,
+              title: `Invalid ${element.name}`
               // message: 'Org created successfully',
-            },
+            }
           });
         }
       }
@@ -181,8 +181,8 @@ export class RegisterComponent {
             data: {
               isSuccess: true,
               title: 'Registration Successfully',
-              message: 'Org created successfully',
-            },
+              message: 'Org created successfully'
+            }
           });
 
           this._commonService.setAuthDetail({});
@@ -199,11 +199,11 @@ export class RegisterComponent {
               isError: true,
 
               title: 'Error',
-              message: error.error.message,
-            },
+              message: error.error.message
+            }
           });
           console.log('$error: ', error);
-        },
+        }
       );
   }
 }

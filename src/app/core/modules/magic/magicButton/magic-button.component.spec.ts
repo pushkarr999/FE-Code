@@ -8,7 +8,7 @@ describe('MagicButtonComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MagicButtonComponent],
+      declarations: [MagicButtonComponent]
     });
     fixture = TestBed.createComponent(MagicButtonComponent);
     component = fixture.componentInstance;

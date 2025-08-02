@@ -4,7 +4,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-magic-textbox',
   templateUrl: './magic-textbox.component.html',
-  styleUrls: ['./magic-textbox.component.scss'],
+  styleUrls: ['./magic-textbox.component.scss']
 })
 export class MagicTextboxComponent {
   @Input() element!: FieldInterface;

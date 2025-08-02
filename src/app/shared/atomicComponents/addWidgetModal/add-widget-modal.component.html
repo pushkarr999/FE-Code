@@ -46,7 +46,7 @@
               [ngStyle]="{
                 cursor: !alreadyAddedWidgets.includes(element._id)
                   ? 'pointer'
-                  : 'not-allowed',
+                  : 'not-allowed'
               }"
             />
             <!-- (click)="onChecked(element)" -->
@@ -74,7 +74,7 @@
           class="custom-data-row"
           [ngClass]="{
             'highlight-row': hoveredRow === row && !row.check,
-            'selected-row': row.check,
+            'selected-row': row.check
           }"
           (mouseenter)="hoveredRow = row"
           (mouseleave)="hoveredRow = null"

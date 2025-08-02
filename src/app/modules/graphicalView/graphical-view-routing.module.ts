@@ -5,12 +5,12 @@ import { GraphicalViewComponent } from './graphical-view-component/graphical-vie
 const routes: Routes = [
   {
     path: '',
-    component: GraphicalViewComponent,
-  },
+    component: GraphicalViewComponent
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class GraphicalViewRoutingModule {}

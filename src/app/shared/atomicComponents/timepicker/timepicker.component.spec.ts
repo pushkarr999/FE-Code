@@ -8,7 +8,7 @@ describe('TimepickerComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TimepickerComponent],
+      declarations: [TimepickerComponent]
     });
     fixture = TestBed.createComponent(TimepickerComponent);
     component = fixture.componentInstance;

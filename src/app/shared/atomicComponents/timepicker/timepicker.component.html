@@ -1,7 +1,7 @@
 <div
   class="timeContainer {{ expression ? 'height-unset' : '' }}"
   [ngStyle]="{
-    height: element[1240].valRepresentation != 17 ? '32px' : '24px',
+    height: element[1240].valRepresentation != 17 ? '32px' : '24px'
   }"
   [customStyle]="element"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
@@ -83,14 +83,16 @@
   <div
     class="form-field-overlay"
     [customToolTip]="
-      element?.edit?.isEditable || magicModeEnabled
+      magicModeEnabled
         ? ''
-        : element.disabled_tooltip ?? 'This is non-editable'
+        : element?.edit?.isEditable
+          ? ''
+          : (element.disabled_tooltip ?? 'This is non-editable')
     "
     [ngClass]="{
       disabled:
         (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal),
+        (magicModeEnabled && !inMagicModal)
     }"
   >
     <mat-form-field
@@ -111,7 +113,7 @@
       "
       [ngClass]="{
         component: element[1240].valRepresentation == 17,
-        standalone: element[1240].valRepresentation != 17,
+        standalone: element[1240].valRepresentation != 17
       }"
     >
       <!-- [ngClass]="{ component: element[1240].valRepresentation == 17 }" -->
@@ -135,7 +137,7 @@
           cursor:
             (element.edit && !element.edit.isEditable) || magicModeEnabled
               ? 'not-allowed'
-              : 'text',
+              : 'text'
         }"
       />
       <!-- [customStyle]="element" -->
@@ -158,7 +160,7 @@
           cursor:
             (element.edit && !element.edit.isEditable) || magicModeEnabled
               ? 'not-allowed'
-              : 'text',
+              : 'text'
         }"
         autocomplete="off"
       />
@@ -181,7 +183,7 @@
           cursor:
             (element.edit && !element.edit.isEditable) || magicModeEnabled
               ? 'not-allowed'
-              : 'text',
+              : 'text'
         }"
         autocomplete="off"
       />
@@ -203,7 +205,7 @@
           cursor:
             (element.edit && !element.edit.isEditable) || magicModeEnabled
               ? 'not-allowed'
-              : 'text',
+              : 'text'
         }"
         autocomplete="off"
       />

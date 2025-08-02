@@ -83,12 +83,14 @@
     [ngClass]="{
       disabled:
         (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal),
+        (magicModeEnabled && !inMagicModal)
     }"
     [customToolTip]="
-      element?.edit?.isEditable || magicModeEnabled
+      magicModeEnabled
         ? ''
-        : element.disabled_tooltip ?? 'This is non-editable'
+        : element?.edit?.isEditable
+          ? ''
+          : (element.disabled_tooltip ?? 'This is non-editable')
     "
   >
     <mat-form-field
@@ -203,10 +205,11 @@
         "
         class="iconInTextBox"
         [svgIcon]="hide ? 'visibilityOff' : 'visibilityOn'"
-        (mousedown)="hide = false"
+        (click)="toggleHideVisibility()"
+        ></mat-icon>
+        <!-- (mousedown)="hide = false"
         (mouseup)="hide = true"
-        (mouseout)="hide = true"
-      ></mat-icon>
+        (mouseout)="hide = true" -->
 
       <mat-icon
         *ngIf="

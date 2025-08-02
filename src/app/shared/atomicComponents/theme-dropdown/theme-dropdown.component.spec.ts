@@ -8,7 +8,7 @@ describe('ThemeDropdownComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ThemeDropdownComponent],
+      declarations: [ThemeDropdownComponent]
     });
     fixture = TestBed.createComponent(ThemeDropdownComponent);
     component = fixture.componentInstance;

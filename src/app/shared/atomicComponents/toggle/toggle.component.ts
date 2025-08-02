@@ -6,13 +6,13 @@ import {
   OnDestroy,
   Output,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   AFFECTED_ACTION,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -26,9 +26,9 @@ import { Subscription } from 'rxjs';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: ToggleComponent,
-    },
-  ],
+      useExisting: ToggleComponent
+    }
+  ]
 })
 export class ToggleComponent
   implements ControlValueAccessor, OnInit, OnChanges, OnDestroy
@@ -128,7 +128,7 @@ export class ToggleComponent
       const visibility = this.element['1240'].visibility;
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
-        { key: false, label: 'False' },
+        { key: false, label: 'False' }
       ];
       const isCaptionVisible =
         visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
@@ -173,7 +173,7 @@ export class ToggleComponent
                     const visibility = this.element['1240'].visibility;
                     const valueOptions = this.element.valueOptions || [
                       { key: true, label: 'True' },
-                      { key: false, label: 'False' },
+                      { key: false, label: 'False' }
                     ];
                     const isCaptionVisible =
                       visibility ===
@@ -237,7 +237,7 @@ export class ToggleComponent
           changed: this.element.key,
           type: this.element.type,
           value: this.element.fValue,
-          action: 'load',
+          action: 'load'
         });
       }
     }
@@ -260,7 +260,7 @@ export class ToggleComponent
       changed: this.element.key,
       type: this.element.type,
       value: this.element.fValue,
-      action: 'change',
+      action: 'change'
     });
     // console.log("FORM RAW VALUIE ",value);
 
@@ -305,7 +305,7 @@ export class ToggleComponent
       const visibility = this.element['1240'].visibility;
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
-        { key: false, label: 'False' },
+        { key: false, label: 'False' }
       ];
       const isCaptionVisible =
         visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||

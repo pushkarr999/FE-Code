@@ -9,14 +9,14 @@ import {
   getKeysFromViewMap,
   isNotPresent,
   makeGridsterPolicy,
-  newGETFormat,
+  newGETFormat
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-preview-window',
   templateUrl: './preview-window.component.html',
-  styleUrls: ['./preview-window.component.scss'],
+  styleUrls: ['./preview-window.component.scss']
 })
 export class PreviewWindowComponent {
   fields: any;
@@ -25,7 +25,7 @@ export class PreviewWindowComponent {
   constructor(
     private router: Router,
     private commonService: CommonService,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
   widgetPolicy: any = {};
   widgetInfo!: any;
@@ -61,7 +61,7 @@ export class PreviewWindowComponent {
             0,
             0,
             0,
-            this.commonService,
+            this.commonService
           );
           if (key == 'cardIconV2') {
             // this.widgetInfo = this.commonService.getWidgetInformation();
@@ -111,7 +111,7 @@ export class PreviewWindowComponent {
       roles_id: userCredentails.roleId,
       viewType: 4,
       type: this.widgetTypeId,
-      source: navbarFields['widgets'],
+      source: navbarFields['widgets']
     };
     this.backendService.getViewMap(data).subscribe((result: any) => {
       this.viewmapId = result.result.viewmaps[0]['_id'];
@@ -120,7 +120,7 @@ export class PreviewWindowComponent {
         'This is the data from getview',
         result,
         this.viewmapId,
-        this.element,
+        this.element
       );
       const [
         fieldKeys,
@@ -128,7 +128,7 @@ export class PreviewWindowComponent {
         tableKeys,
         tableViewIDs,
         canvasKeys,
-        tabKeys,
+        tabKeys
       ] = getKeysFromViewMap(this.element, {}, [], [], [], {}, [], {});
 
       // delete fieldKeys.lineChartV2;
@@ -144,7 +144,7 @@ export class PreviewWindowComponent {
     fieldviews_id: string[],
     isGeneric?: boolean,
     element?: FieldInterface,
-    tabKeys?: any,
+    tabKeys?: any
   ) {
     console.log('projection ', projection);
     projection = { ...projection, key: 1 };
@@ -158,12 +158,12 @@ export class PreviewWindowComponent {
       if (this.resourceId) {
         newFieldFormat = {
           ...newFieldFormat,
-          query: `_id eq '${this.resourceId}' `,
+          query: `_id eq '${this.resourceId}' `
         };
       } else {
         newFieldFormat = {
           ...newFieldFormat,
-          query: `_id eq 'readResource' `,
+          query: `_id eq 'readResource' `
         };
       }
       // const getSource =
@@ -174,7 +174,7 @@ export class PreviewWindowComponent {
         fields: newFieldFormat,
         fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
 
-        collection: 'widgets',
+        collection: 'widgets'
       };
       //this loader should only come in user mode
       //-----------remove loader here
@@ -199,7 +199,7 @@ export class PreviewWindowComponent {
             0,
             0,
             0,
-            this.commonService,
+            this.commonService
           );
 
           makeGridsterPolicy(
@@ -214,7 +214,7 @@ export class PreviewWindowComponent {
             null,
             null,
             null,
-            'widgetBody',
+            'widgetBody'
           );
           let widgetFieldKey = '';
           result.result.fields.forEach((field: FieldInterface) => {
@@ -244,7 +244,7 @@ export class PreviewWindowComponent {
             ...genericResult,
             ...result.result.data,
             fieldviews: this.fieldviews,
-            type: this.widgetTypeId,
+            type: this.widgetTypeId
           };
           console.log(
             'beforecallingapi final',
@@ -252,7 +252,7 @@ export class PreviewWindowComponent {
             genericData,
             typeResult,
             // structuredClone(this.widgetInfo),
-            genericResult,
+            genericResult
           );
           if (genericResult && genericResult['name'] != undefined) {
             this.widgetInfo['name'] = genericResult['name'];
@@ -265,7 +265,7 @@ export class PreviewWindowComponent {
 
           console.log('!! error from read');
           this.commonService.setMagicModeLoaderListener(false);
-        },
+        }
       );
     }
   }
@@ -294,7 +294,7 @@ export class PreviewWindowComponent {
           else if (Array.isArray(value)) {
             const ids = value
               .filter(
-                (item) => item && typeof item === 'object' && '_id' in item,
+                (item) => item && typeof item === 'object' && '_id' in item
               )
               .map((item) => item._id);
 

@@ -4,9 +4,11 @@
   (click)="stopPropogation($event)"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
   [customToolTip]="
-    element?.edit?.isEditable || magicModeEnabled
+    magicModeEnabled
       ? ''
-      : element.disabled_tooltip ?? 'This is non-editable'
+      : element?.edit?.isEditable
+        ? ''
+        : (element.disabled_tooltip ?? 'This is non-editable')
   "
   [ngClass]="[
     inHeader ? 'headerToggle' : '',
@@ -115,7 +117,7 @@
         (magicModeEnabled && !inMagicModal)
       "
       [ngClass]="{
-        disabledToggle: element.edit && !element.edit?.isEditable,
+        disabledToggle: element.edit && !element.edit?.isEditable
       }"
     />
     <span
@@ -124,7 +126,7 @@
       [ngClass]="{
         disabledToggle: element.edit && !element.edit.isEditable,
         checked: element.fValue,
-        unchecked: !element.fValue,
+        unchecked: !element.fValue
       }"
       [ngStyle]="{
         cursor:
@@ -132,7 +134,7 @@
           element.edit.isEditable &&
           (!magicModeEnabled || inMagicModal)
             ? 'pointer'
-            : 'not-allowed',
+            : 'not-allowed'
       }"
     ></span>
   </label>

@@ -5,7 +5,7 @@ import {
   Inject,
   OnDestroy,
   OnInit,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -20,7 +20,7 @@ import {
   LOADER_FALLBACK_TIMEOUT,
   rowsBasedOnValRepresentation,
   SUCCESS,
-  WIDGET_AFFECTED_KEYS,
+  WIDGET_AFFECTED_KEYS
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
@@ -39,7 +39,7 @@ import {
   newGETFormat,
   returnAPIStatus,
   showAPIStatus,
-  isPresent,
+  isPresent
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -49,7 +49,7 @@ import { filter, Subscription } from 'rxjs';
 @Component({
   selector: 'app-detail-view-modal',
   templateUrl: './detail-view-modal.component.html',
-  styleUrls: ['./detail-view-modal.component.scss'],
+  styleUrls: ['./detail-view-modal.component.scss']
 })
 export class DetailViewModalComponent implements OnInit, OnDestroy {
   modalName: string = '';
@@ -76,8 +76,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     },
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   gridstackBodyOptions: GridStackOptions = {
     staticGrid: false,
@@ -97,8 +97,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     },
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   gridstackHeaderOptions: any = {
     staticGrid: true,
@@ -113,8 +113,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   viewMap!: ViewMapInterface;
   genericViewMapId!: string;
@@ -167,7 +167,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         color: '#6C757D',
         '--button-background-color': '#EAF1F8',
         '--button-hover-color': '#DEE2E6',
-        '--button-click-color': '#CED4DA',
+        '--button-click-color': '#CED4DA'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -182,8 +182,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       edit: { isEditable: true },
       stroke: false,
       white: true,
-      elementType: 11,
-    },
+      elementType: 11
+    }
   };
   addBtn = {
     valRepresentation: 2,
@@ -200,7 +200,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       display: 'flex',
       'align-items': 'center',
       cursor: 'pointer',
-      background: '#fff',
+      background: '#fff'
     },
     name: 'Create Widget',
     cta: {
@@ -212,16 +212,16 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           data: {
             params: {
               resourceId: 'addResource',
-              collection: 'devices',
-            },
-          },
-        },
-      },
+              collection: 'devices'
+            }
+          }
+        }
+      }
     },
     edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
-    fieldviews_id: '00000000',
+    fieldviews_id: '00000000'
   };
   isApiCalled!: boolean;
   alreadyAddedWidgetsInArray: any = [];
@@ -232,7 +232,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     widgetViewMaps: [],
     resourceViewMapView: {},
     fields: [],
-    fieldViews: [],
+    fieldViews: []
   };
   timeOutId!: ReturnType<typeof setTimeout>;
   readCalled: boolean = true;
@@ -1294,10 +1294,10 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 'white-space': 'pre-line',
                 width: '20rem !important',
                 'line-height': '8px',
-                'padding-top': '0.5rem',
-              },
-            },
-          },
+                'padding-top': '0.5rem'
+              }
+            }
+          }
         });
         this.isBodyLoading = false;
         if (this.bodyContainer) {
@@ -1432,7 +1432,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         collection: this.collection,
         viewMapId: [this.genericViewMapId, this.viewMapId],
         action: 1,
-        typeId: this.typeId,
+        typeId: this.typeId
         // query: [['_id', 'in', [this.resourceId]]],
       };
 
@@ -1580,7 +1580,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       data: [data],
       collection: 'dashboards',
       viewMapId: dashboardData.viewMapId,
-      action: 1,
+      action: 1
     };
 
     if (
@@ -1644,7 +1644,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         roles_id: userCredentials.roleId,
         source: source,
         resourceId: widgetId,
-        viewType: 4,
+        viewType: 4
       };
 
       this.backendService.getViewMap(viewMapData).subscribe(
@@ -1677,8 +1677,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         source: 'dashboards',
         idex: false,
         dbType: 0,
-        primaryKey: '_id',
-      },
+        primaryKey: '_id'
+      }
     };
     const data: any = {
       orgs_id: userCredentials.orgId,
@@ -1687,7 +1687,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       roles_id: userCredentials.roleId,
       data: [],
       collection: 'fields',
-      action: 1,
+      action: 1
     };
 
     let widgetKeys = Object.keys(viewMaps);
@@ -1731,7 +1731,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           this.showToaster({ isError: true }, result.data[0].message);
           this.commonService.setGraphicData({
             isLoading: false,
-            data: null,
+            data: null
           });
         }
       },
@@ -1742,7 +1742,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         );
         this.commonService.setGraphicData({
           isLoading: false,
-          data: null,
+          data: null
         });
       }
     );
@@ -1761,11 +1761,11 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             rows: 1,
             cols: 1,
             x: 0,
-            y: 0,
+            y: 0
           },
-          isVisible: true,
-        },
-      },
+          isVisible: true
+        }
+      }
     };
     let data = {
       orgs_id: userCredentials.orgId,
@@ -1773,7 +1773,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       roles_id: userCredentials.roleId,
       data: [],
       collection: 'fieldviews',
-      action: 1,
+      action: 1
     };
 
     let fieldViewsData: any = [];
@@ -1804,7 +1804,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
 
         //construct the object to be inserted in viewMap
         viewMapObjects[currentField._id] = {
-          key: currentField.key,
+          key: currentField.key
         };
       }
     });
@@ -1841,7 +1841,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         );
         this.commonService.setGraphicData({
           isLoading: false,
-          data: null,
+          data: null
         });
         console.log('!! error from write', error);
       }
@@ -1895,12 +1895,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       data: [
         {
           view: viewMapUpdated,
-          _id: this.dialogData.addWidgetData.dashboard.viewMap['_id'],
-        },
+          _id: this.dialogData.addWidgetData.dashboard.viewMap['_id']
+        }
       ],
       collection: 'viewmaps',
       viewMapId: this.dialogData.addWidgetData.dashboard.viewMap['_id'],
-      action: 1,
+      action: 1
     };
 
     this.backendService.updateAPI(viewMapData).subscribe(
@@ -1911,7 +1911,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           this.dataToBeUpdated['resourceViewMapView'] = viewMapUpdated;
           this.commonService.setGraphicData({
             isLoading: false,
-            data: this.dataToBeUpdated,
+            data: this.dataToBeUpdated
           });
           this.showToaster({ isSuccess: true }, 'Widget added successfully!');
         } else {
@@ -1936,8 +1936,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       verticalPosition: 'bottom',
       data: {
         title: title,
-        ...toasterData,
-      },
+        ...toasterData
+      }
     });
   }
 
@@ -1951,7 +1951,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       source: this.collectionId,
-      viewType: 2,
+      viewType: 2
     };
 
     // data['resourceId'] = this.resourceId;
@@ -1975,7 +1975,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           tableKeys,
           tableViewIDs,
           canvasKeys,
-          tabKeys,
+          tabKeys
         ] = getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {}, [], {});
 
         let query: any = '';
@@ -1993,7 +1993,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           tableKeys,
           tableViewIDs,
           canvasKeys,
-          tabKeys,
+          tabKeys
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {}, [], {});
 
         let query: any = '';
@@ -2022,12 +2022,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       if (this.resourceId) {
         newFieldFormat = {
           ...newFieldFormat,
-          query: `_id eq '${this.resourceId}' `,
+          query: `_id eq '${this.resourceId}' `
         };
       } else {
         newFieldFormat = {
           ...newFieldFormat,
-          query: `_id eq 'readResource' `,
+          query: `_id eq 'readResource' `
         };
       }
       // const getSource =
@@ -2039,7 +2039,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
 
         conditionSource: 'getSource eq 0',
-        collection: this.collection,
+        collection: this.collection
       };
 
       this.backendService.readv4(data).subscribe(

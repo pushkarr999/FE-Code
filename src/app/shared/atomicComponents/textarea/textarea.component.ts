@@ -6,7 +6,7 @@ import {
   SimpleChanges,
   ElementRef,
   ViewChild,
-  OnDestroy,
+  OnDestroy
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -21,7 +21,7 @@ import {
   HARDCODE_AFFECTED,
   REV_VALUETYPE_ENUM,
   REV_VAL_REPRESENTATION,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import { Router } from '@angular/router';
 import { isPresent, updateJSON } from 'src/app/utilities/helpers';
@@ -35,9 +35,9 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: TextareaComponent,
-    },
-  ],
+      useExisting: TextareaComponent
+    }
+  ]
 })
 export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   isObject: boolean = false;
@@ -107,7 +107,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           x: 0,
           y: 0,
           rows: 1,
-          cols: 30,
+          cols: 30
         },
         theme: {
           'background-color': '#484C50',
@@ -115,7 +115,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           color: 'white !important',
           'font-weight': '500',
           'font-size': '0.75rem !important',
-          'line-height': '0.975rem',
+          'line-height': '0.975rem'
         },
         isVisible: true,
         valRepresentation: 71,
@@ -127,11 +127,11 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
-        stroke: false,
+        stroke: false
       },
       isVisible: true,
-      fValue: '',
-    },
+      fValue: ''
+    }
   };
   openCronInput(event: any) {
     if (this.element['1240'].valRepresentation == 70) {
@@ -153,7 +153,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           key: 'edit theme',
           title: `Scheduler`,
           theme: {
-            height: '2rem',
+            height: '2rem'
           },
           elementType: 8,
           buttonLabel: 'Set',
@@ -166,19 +166,19 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
             // color: '#F36565',
 
             position: 'absolute',
-            right: '0.75rem',
+            right: '0.75rem'
           },
           cronInput: this.element.fValue,
-          modalPolicy: this.cronInputModalPolicy,
-        },
+          modalPolicy: this.cronInputModalPolicy
+        }
       });
       dialogRef.afterClosed().subscribe((value) => {
         if (isPresent(value)) {
           console.log('dialogdialogdialog ', value);
           this.inputChanges({
             target: {
-              value: value,
-            },
+              value: value
+            }
           });
           this.element.fValue = value;
           this.humanInput = this.parseCronToHuman();
@@ -304,7 +304,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         'Wednesday',
         'Thursday',
         'Friday',
-        'Saturday',
+        'Saturday'
       ];
       return `Every ${days[parseInt(dow)]} ${formatTime(hour, min)}`;
     }
@@ -328,7 +328,15 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     if (dom === '28-31' && month === '*' && dow === '*') {
       return `Every last day of the month ${formatTime(hour, min)}`;
     }
-
+    if (
+      !isNaN(parseInt(min, 10)) &&
+      !isNaN(parseInt(hour, 10)) &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every day at ${formatTime(hour, min)}`;
+    }
     return `Unrecognized cron expression`;
   }
   getOrdinal(n: string | number): string {
@@ -362,9 +370,9 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           apiData: {
             typeId: this.typeId,
             key: this.element.key,
-            collection: this.element.dbConfig?.source,
-          },
-        },
+            collection: this.element.dbConfig?.source
+          }
+        }
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       const magicModalDbConfigSource =
@@ -390,9 +398,9 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           apiData: {
             typeId: this.typeId,
             key: this.element.key,
-            collection: this.element.dbConfig?.source,
-          },
-        },
+            collection: this.element.dbConfig?.source
+          }
+        }
       }) as any;
     }
   }
@@ -422,7 +430,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           apiData: {
             typeId: this.typeId,
             key: this.element.key,
-            collection: this.element.dbConfig?.source,
+            collection: this.element.dbConfig?.source
           },
           key: this.element.name,
           aceType: 'javascript',
@@ -441,13 +449,13 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
             'border-radius': '4px !important',
             color: '#326EE9',
             fill: '#326EE9',
-            stroke: '#326EE9',
+            stroke: '#326EE9'
           },
           viewmapId: this.viewMapId,
           modalPolicy: this.codeModalPolicy,
-          inMagicModal: this.inMagicModal,
+          inMagicModal: this.inMagicModal
           // toBeUpdated: this.selectedElement['1240.theme'],
-        },
+        }
       });
       this.dialogRef.afterClosed().subscribe((result) => {
         console.log('CLOSING CODE EDITOR', result);
@@ -476,7 +484,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           apiData: {
             typeId: this.typeId,
             key: this.element.key,
-            collection: this.element.dbConfig?.source,
+            collection: this.element.dbConfig?.source
           },
           // theme: '{xyz:abcd}',
           theme: this.element.fValue,
@@ -497,13 +505,13 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
             'border-radius': '4px !important',
             color: '#326EE9',
             fill: '#326EE9',
-            stroke: '#326EE9',
+            stroke: '#326EE9'
           },
           modalPolicy: this.codeModalPolicy,
           viewmapId: this.viewMapId,
-          inMagicModal: this.inMagicModal,
+          inMagicModal: this.inMagicModal
           // toBeUpdated: this.selectedElement['1240.theme'],
-        },
+        }
       });
       this.dialogRef.afterClosed().subscribe((result) => {
         console.log('CLOSING CODE EDITOR', result);
@@ -582,7 +590,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         apiData: {
           typeId: this.typeId,
           key: this.element.key,
-          collection: this.element.dbConfig?.source,
+          collection: this.element.dbConfig?.source
         },
         buttonStyle: {
           '--button-background-color': '#FFFFFF ',
@@ -599,13 +607,13 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           'border-radius': '4px !important',
           color: '#326EE9',
           fill: '#326EE9',
-          stroke: '#326EE9',
+          stroke: '#326EE9'
         },
         modalPolicy: this.codeModalPolicy,
         inMagicModal: this.inMagicModal,
-        viewmapId: this.viewMapId,
+        viewmapId: this.viewMapId
         // toBeUpdated: this.selectedElement['1240.theme'],
-      },
+      }
     });
     this.dialogRef.afterClosed().subscribe((result) => {
       console.log('CLOSING CODE EDITOR', result);
@@ -629,9 +637,9 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         apiData: {
           _id: this.selectedElement._id,
           fieldKey: 'valueOptions',
-          collectionKey: 'fields',
-        },
-      },
+          collectionKey: 'fields'
+        }
+      }
     });
   }
   humanInput!: string;
@@ -811,7 +819,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
             this.onChange(value.value);
             this.valueChange.emit({
               value: value.value,
-              key: this.element.key,
+              key: this.element.key
             });
             // this.getModel = value.value;
             if (typeof value.value == 'object') {
@@ -831,7 +839,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           x: 0,
           y: 0,
           rows: 50,
-          cols: 30,
+          cols: 30
         },
         theme: {},
         elementType: 6,
@@ -847,18 +855,18 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
               view: '',
               data: {
                 params: {
-                  collection: '',
-                },
-              },
-            },
-          },
+                  collection: ''
+                }
+              }
+            }
+          }
         },
         visibility: 1,
         edit: { isEditable: false },
         key: 'fields',
         _id: '00000002',
         fieldviews_id: '00011959',
-        stroke: false,
+        stroke: false
       },
       key: 'fields',
       fieldviews_id: '00011959',
@@ -870,11 +878,11 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
             view: '',
             data: {
               params: {
-                collection: '',
-              },
-            },
-          },
-        },
+                collection: ''
+              }
+            }
+          }
+        }
       },
       _id: '00000002',
       name: 'Fields',
@@ -885,32 +893,32 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         canStore: false,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       edit: {
         condition: {
           dependentField: [],
-          expr: '',
+          expr: ''
         },
-        isEditable: true,
+        isEditable: true
       },
       updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       onDelete: {
         dType: 0,
-        value: null,
+        value: null
       },
       validation: [],
       query: {
         userQuery: [],
-        defaultQuery: [],
+        defaultQuery: []
       },
       realTimeUpdate: true,
       getSource: 0,
@@ -921,13 +929,13 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        idex: false,
+        idex: false
       },
       orgs: [
         {
           orgs_id: '00000004',
-          departments_id: '00000001',
-        },
+          departments_id: '00000001'
+        }
       ],
       group: [],
       systemField: true,
@@ -938,11 +946,11 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       accessControl: true,
       access: {
         view: ['00000001'],
-        control: ['00000001'],
+        control: ['00000001']
       },
       visibility: 1,
-      isVisible: true,
-    },
+      isVisible: true
+    }
   };
 
   openModal() {
@@ -991,7 +999,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
               // newCode=this.cssStringToJson(newCode)
               this.selectedElement = {
                 ...this.selectedElement,
-                [`${this.element.key}`]: {},
+                [`${this.element.key}`]: {}
               };
               this.selectedElement[`${this.element.key}`] = newCode;
             }
@@ -1056,7 +1064,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
             apiData: {
               typeId: this.typeId,
               key: this.element.key,
-              collection: this.element.dbConfig?.source,
+              collection: this.element.dbConfig?.source
             },
             // theme: '{xyz:abcd}',
             theme: this.element.fValue,
@@ -1070,13 +1078,13 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
               color: '#326EE9',
               position: 'absolute',
               right: '1.5rem',
-              '--body-regular': '#326EE9',
+              '--body-regular': '#326EE9'
             },
             modalPolicy: this.codeModalPolicy,
-            inMagicModal: this.inMagicModal,
+            inMagicModal: this.inMagicModal
 
             // toBeUpdated: this.selectedElement['1240.theme'],
-          },
+          }
         });
       }
       // if (this.isExpression && this.activeTab == 3) {
@@ -1157,7 +1165,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         apiData: {
           typeId: this.typeId,
           key: this.element.key,
-          collection: this.element.dbConfig?.source,
+          collection: this.element.dbConfig?.source
         },
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
@@ -1171,7 +1179,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
                 color: '#30D5C8',
 
                 position: 'absolute',
-                right: '1.5rem',
+                right: '1.5rem'
               }
             : {
                 '--button-background-color': '#FFFFFF ',
@@ -1189,12 +1197,12 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
                 'border-radius': '4px !important',
                 color: '#326EE9',
                 fill: '#326EE9',
-                stroke: '#326EE9',
+                stroke: '#326EE9'
               },
         modalPolicy: this.codeModalPolicy,
-        inMagicModal: this.inMagicModal,
+        inMagicModal: this.inMagicModal
         // toBeUpdated: this.selectedElement['1240.theme'],
-      },
+      }
     });
     // }
   }

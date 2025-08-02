@@ -163,7 +163,7 @@
                     #childMenuTrigger="matMenuTrigger"
                     (click)="onChildMenuOpened(i)"
                     [style]="{
-                      background: convertHexOpacity(stop.color, stop.opacity),
+                      background: convertHexOpacity(stop.color, stop.opacity)
                     }"
                   ></div>
 
@@ -240,7 +240,7 @@
             padding:
               !isChild || (isChild && !color.key.startsWith('linear-gradient'))
                 ? ''
-                : '0px',
+                : '0px'
           }"
         >
           <ng-container
@@ -337,7 +337,7 @@
                 element?.['1240']?.valRepresentation !==
                 REV_VAL_REPRESENTATION['LIST_COLORPICKER']
                   ? '-6px'
-                  : '',
+                  : ''
             }"
           >
             <ng-container
@@ -356,7 +356,7 @@
                 element?.['1240']?.valRepresentation !==
                 REV_VAL_REPRESENTATION['LIST_COLORPICKER']
                   ? '12px'
-                  : '44px',
+                  : '44px'
             }"
           >
             Color
@@ -395,7 +395,7 @@
                   element?.['1240']?.valRepresentation ==
                   REV_VAL_REPRESENTATION['LIST_COLORPICKER']
                     ? '1px solid #DEE2E6'
-                    : null,
+                    : null
               }"
             />
             <!-- (input)="stopChanged(stop.position, i, $event)" -->
@@ -407,7 +407,7 @@
                 #childMenuTrigger="matMenuTrigger"
                 (click)="onChildMenuOpened(i)"
                 [style]="{
-                  background: convertHexOpacity(stop.color, stop.opacity),
+                  background: convertHexOpacity(stop.color, stop.opacity)
                 }"
               ></div>
 

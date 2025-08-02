@@ -10,7 +10,7 @@
     class="grid-stack widgetRendererHeader"
   >
     <div class="headerClass">
-      <div>
+      <div style="width: 90%">
         <app-label-text
           *ngIf="
             widgetInformation &&
@@ -239,7 +239,7 @@
     class="rendererBody"
     style="background-color: var(--widget-background-color) !important"
     [ngClass]="{
-      previewBody: isPreview,
+      previewBody: isPreview
     }"
     [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'rendererBody'"
   >
@@ -259,7 +259,7 @@
                 widgetInformation?.cardIconV2 != '')
               ? widgetData?.theme?.area
               : (widgetData?.theme?.area || '').replace('icon', '').trim()
-            : '',
+            : ''
       }"
       [ngClass]="{ cardBody: isCard, cardBodyNotPreview: !isPreview }"
     >
@@ -377,6 +377,7 @@
                 overflow: 'hidden',
                 'text-overflow': 'ellipsis',
                 'max-width': isPreview ? '14ch' : '',
+                cursor: 'default'
               }"
             >
               {{ item.name }}
@@ -393,6 +394,7 @@
                 overflow: 'hidden',
                 'text-overflow': 'ellipsis',
                 'max-width': isPreview ? '14ch' : '',
+                cursor: 'default'
               }"
             >
               {{ item.value }}
@@ -410,6 +412,7 @@
                 overflow: 'hidden',
                 'text-overflow': 'ellipsis',
                 'max-width': isPreview ? '14ch' : '',
+                cursor: 'default'
               }"
             >
               {{ item.time }}
@@ -434,7 +437,7 @@
           <!-- {{widgetData?.theme?.showIcon}} -->
           <app-font-awesome-icon
             [ngClass]="{
-              fontAwesomeClass: !isPreview,
+              fontAwesomeClass: !isPreview
             }"
             *ngIf="
               widgetData?.theme?.showIcon &&
@@ -453,7 +456,7 @@
               color: widgetData.series.data[index].color
                 ? widgetData.series.data[index].color
                 : '',
-              'grid-area': 'icon',
+              'grid-area': 'icon'
             }"
             [element]="cardElement"
           ></app-font-awesome-icon>

@@ -5,7 +5,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -19,7 +19,7 @@ import { REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 @Component({
   selector: 'app-magic-textarea',
   templateUrl: './magic-textarea.component.html',
-  styleUrls: ['./magic-textarea.component.scss'],
+  styleUrls: ['./magic-textarea.component.scss']
 })
 export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
@@ -47,10 +47,10 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         element: {
           ...this.selectedElement,
           key: 'expr.user',
-          'dbConfig.source': 'fields',
+          'dbConfig.source': 'fields'
         },
-        apiData: { collection: 'fields' },
-      },
+        apiData: { collection: 'fields' }
+      }
     });
   }
   openValOptions(valOptions: any) {
@@ -60,7 +60,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     if (this.selectedElement.valueType == 0 && valOptions.length == 0) {
       valOptions = [
         { key: true, label: 'True' },
-        { key: false, label: 'False' },
+        { key: false, label: 'False' }
       ];
     }
 
@@ -73,11 +73,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         apiData: {
           _id: this.selectedElement._id,
           fieldKey: 'valueOptions',
-          collectionKey: 'fields',
+          collectionKey: 'fields'
         },
         valueType: this.selectedElement.valueType,
-        title: this.selectedElement.name,
-      },
+        title: this.selectedElement.name
+      }
     });
   }
   ngOnDestroy(): void {
@@ -212,7 +212,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           x: 0,
           y: 0,
           rows: 50,
-          cols: 30,
+          cols: 30
         },
         theme: {},
         elementType: 6,
@@ -228,18 +228,18 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               view: '',
               data: {
                 params: {
-                  collection: '',
-                },
-              },
-            },
-          },
+                  collection: ''
+                }
+              }
+            }
+          }
         },
         visibility: 1,
         edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
-        stroke: false,
+        stroke: false
       },
       key: 'devices',
       fieldviews_id: '00001303',
@@ -251,11 +251,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             view: '',
             data: {
               params: {
-                collection: '',
-              },
-            },
-          },
-        },
+                collection: ''
+              }
+            }
+          }
+        }
       },
       _id: '00000303',
       name: 'Devices',
@@ -266,39 +266,39 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         canStore: false,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       edit: {
         condition: {
           dependentField: [],
-          expr: '',
+          expr: ''
         },
-        isEditable: true,
+        isEditable: true
       },
       visible: {
         isVisible: true,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       onDelete: {
         dType: 0,
-        value: null,
+        value: null
       },
       validation: [],
       query: {
         userQuery: [],
-        defaultQuery: [],
+        defaultQuery: []
       },
       realTimeUpdate: true,
       getSource: 0,
@@ -309,13 +309,13 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        idex: false,
+        idex: false
       },
       orgs: [
         {
           orgs_id: '00000002',
-          departments_id: '00000001',
-        },
+          departments_id: '00000001'
+        }
       ],
       group: [],
       systemField: true,
@@ -326,11 +326,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       accessControl: true,
       access: {
         view: ['00000001'],
-        control: ['00000001'],
+        control: ['00000001']
       },
       visibility: 1,
-      isVisible: true,
-    },
+      isVisible: true
+    }
   };
   removeSpacesOutsideQuotes(inputString: any) {
     let insideQuotes = false;
@@ -402,7 +402,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               (item: { label: any; key: any }) => {
                 return {
                   label: item.label,
-                  key: item.key,
+                  key: item.key
                 };
               }
             );
@@ -441,7 +441,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
             this.selectedElement = {
               ...this.selectedElement,
-              [`${this.element.key}`]: {},
+              [`${this.element.key}`]: {}
             };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
               structuredClone(newCode)
@@ -494,7 +494,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           aceType: 'scss',
           apiData: {
             key: '1240.theme',
-            collection: 'fieldviews',
+            collection: 'fieldviews'
           },
           valRepresentation: REV_VAL_REPRESENTATION['CSS_EDITOR'],
           // theme: this.element.fValue,
@@ -510,12 +510,12 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             width: '5rem !important',
 
             position: 'absolute',
-            right: '1.5rem',
+            right: '1.5rem'
           },
           modalPolicy: this.codeModalPolicy,
-          selectedElement: this.selectedElement,
+          selectedElement: this.selectedElement
           // toBeUpdated: this.selectedElement['1240.theme'],
-        },
+        }
       });
       // }else{
       //   if (this.element.fValue == undefined) {

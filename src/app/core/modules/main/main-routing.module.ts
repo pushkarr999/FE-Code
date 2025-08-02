@@ -17,8 +17,8 @@ const routes: Routes = [
         path: 'list',
         loadChildren: () =>
           import('../../../modules/listView/list-view.module').then(
-            (m) => m.ListViewModule,
-          ),
+            (m) => m.ListViewModule
+          )
       },
       {
         canActivate: [AuthGuard],
@@ -27,8 +27,8 @@ const routes: Routes = [
         path: 'detail',
         loadChildren: () =>
           import('../../../modules/detailView/detail-view.module').then(
-            (m) => m.DetailViewModule,
-          ),
+            (m) => m.DetailViewModule
+          )
       },
       {
         canActivate: [AuthGuard],
@@ -37,8 +37,8 @@ const routes: Routes = [
         path: 'graphical',
         loadChildren: () =>
           import('../../../modules/graphicalView/graphical-view.module').then(
-            (m) => m.GraphicalViewModule,
-          ),
+            (m) => m.GraphicalViewModule
+          )
       },
       {
         canActivate: [AuthGuard],
@@ -47,8 +47,8 @@ const routes: Routes = [
         path: 'flow',
         loadChildren: () =>
           import('../../../modules/flowView/flow-view.module').then(
-            (m) => m.FlowViewModule,
-          ),
+            (m) => m.FlowViewModule
+          )
       },
       {
         canDeactivate: [AuthGuard],
@@ -56,8 +56,8 @@ const routes: Routes = [
         path: 'search',
         loadChildren: () =>
           import('../../../modules/searchView/search-view.module').then(
-            (m) => m.SearchViewModule,
-          ),
+            (m) => m.SearchViewModule
+          )
       },
       {
         canActivate: [AuthGuard],
@@ -66,31 +66,31 @@ const routes: Routes = [
         path: 'navbar',
         loadChildren: () =>
           import('../../../modules/navbar/navbar.module').then(
-            (m) => m.NavbarModule,
-          ),
+            (m) => m.NavbarModule
+          )
         // component:NavbarComponent
       },
 
       {
         canDeactivate: [AuthGuard],
         path: 'loader',
-        component: LoaderComponent,
-      },
-    ],
+        component: LoaderComponent
+      }
+    ]
   },
   {
     path: 'main',
-    component: MainComponent,
+    component: MainComponent
   },
   {
     path: 'noPageFound',
-    component: NoPageFoundComponent,
+    component: NoPageFoundComponent
     // component
-  },
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class MainRoutingModule {}

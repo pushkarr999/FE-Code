@@ -8,7 +8,7 @@ describe('CustomCheckBoxComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [CustomCheckBoxComponent],
+      declarations: [CustomCheckBoxComponent]
     });
     fixture = TestBed.createComponent(CustomCheckBoxComponent);
     component = fixture.componentInstance;

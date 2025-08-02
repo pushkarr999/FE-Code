@@ -5,14 +5,14 @@ import {
   AfterViewInit,
   ViewChild,
   ElementRef,
-  inject,
+  inject
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import {
   DisplayGrid,
   GridType,
   CompactType,
-  GridsterConfig,
+  GridsterConfig
 } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -26,7 +26,7 @@ import {
   CdkDragPreview,
   CdkDrag,
   CdkDragHandle,
-  moveItemInArray,
+  moveItemInArray
 } from '@angular/cdk/drag-drop';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -36,12 +36,12 @@ import { ActivatedRoute } from '@angular/router';
 enum Mode {
   select = 1,
   add = 2,
-  display = 3,
+  display = 3
 }
 @Component({
   selector: 'app-nav-bar-modal',
   templateUrl: './navBarModal.component.html',
-  styleUrls: ['./navBarModal.component.scss'],
+  styleUrls: ['./navBarModal.component.scss']
 })
 export class NavBarModalComponent implements OnInit, AfterViewInit {
   elementData: any = {};
@@ -55,72 +55,72 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
   labelField: FieldInterface = {
     name: 'Name',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     fValue: '',
-    placeholder: 'Enter Label',
+    placeholder: 'Enter Label'
   };
   keyField: FieldInterface = {
     name: 'Key',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     fValue: '',
-    placeholder: 'Enter key',
+    placeholder: 'Enter key'
   };
   dataBaseField: FieldInterface = {
     name: 'Database Type',
     edit: {
-      isEditable: false,
+      isEditable: false
     },
 
     fValue: 'application',
     valueOptions: [
       {
         key: 'application',
-        label: 'Application',
+        label: 'Application'
       },
       {
         label: 'Time Series',
-        key: 'timeSeries',
-      },
-    ],
+        key: 'timeSeries'
+      }
+    ]
   };
   collectionTypeField: FieldInterface = {
     name: 'Type',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     fValue: 'no',
     valueOptions: [
       {
         key: 'no',
-        label: 'No',
+        label: 'No'
       },
       {
         key: 'yes',
-        label: 'Yes',
-      },
-    ],
+        label: 'Yes'
+      }
+    ]
   };
   foreignKeyField: FieldInterface = {
     name: 'Foreign Key',
     edit: {
-      isEditable: false,
+      isEditable: false
     },
 
     fValue: '_id',
     valueOptions: [
       {
         key: '_id',
-        label: '_id',
-      },
-    ],
+        label: '_id'
+      }
+    ]
   };
   // editMode: boolean = false;
   transformedKey: string = '';
@@ -159,7 +159,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
     let id = this.elementData.buttonId;
     let idsForQuery: any[] = [];
@@ -210,12 +210,12 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
           'dbConfig.collectionType': 1,
           // 'relation.source': 1,
           // 'dbConfig.source': 1,
-          query: this.query,
+          query: this.query
           // [['fieldListTable', 'skip', 0]],
         },
-        query: '',
+        query: ''
       },
-      collection: 'fields',
+      collection: 'fields'
     };
     this.isLoading = true;
     // this.existingFieldList = [];
@@ -258,14 +258,14 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         this.isLoading = false;
 
         console.log('getExistingFields error: ');
-      },
+      }
     );
   }
   applyFilter(filterValue: string) {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.name.toLowerCase().includes(filterValue),
+      item.name.toLowerCase().includes(filterValue)
     );
   }
   backButtonClicked(event: Event) {
@@ -423,7 +423,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         key: this.transformedKey,
         type: this.selectedType,
         databaseType: this.selectedDatabase,
-        foreignKey: this.selectedForeignKey,
+        foreignKey: this.selectedForeignKey
       };
       if (isNotPresent(newModelData) && newModelData.name.length < 2) {
         this.throwError('Invalid Name Format');
@@ -451,7 +451,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         key: this.transformedKey,
         type: this.selectedType,
         databaseType: this.selectedDatabase,
-        foreignKey: this.selectedForeignKey,
+        foreignKey: this.selectedForeignKey
       };
       if (isNotPresent(newModelData) && newModelData.name.length < 2) {
         isError = true;
@@ -470,7 +470,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
             isExisting: true,
             // source: this.labels[this.currentSelected].key,
             primaryKey: this.foreignKeyField.fValue,
-            source: this.filteredLabels[this.currentSelected].key,
+            source: this.filteredLabels[this.currentSelected].key
           };
           this.dialogRef.close(newerData);
         } else if (!this.existingFieldClicked) {
@@ -504,7 +504,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         name: this.filteredLabels[this.currentSelected]['name'],
         type: this.filteredLabels[this.currentSelected][
           'dbConfig.collectionType'
-        ],
+        ]
       };
       this.currentMode = 2;
       this.transformedKey = '';
@@ -530,7 +530,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
+      showAPIStatus([], message)
     );
   }
 

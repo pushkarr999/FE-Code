@@ -4,7 +4,7 @@ import {
   Input,
   OnDestroy,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
@@ -17,7 +17,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-icon',
   templateUrl: './icon.component.html',
-  styleUrls: ['./icon.component.scss'],
+  styleUrls: ['./icon.component.scss']
 })
 export class IconComponent implements OnDestroy {
   @Input() element!: FieldInterface;
@@ -43,7 +43,10 @@ export class IconComponent implements OnDestroy {
   fullScreenSubscription!: Subscription;
   ctaListener!: Subscription;
 
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router
+  ) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
@@ -167,12 +170,7 @@ export class IconComponent implements OnDestroy {
       this.element.edit?.isEditable
     ) {
       this.isMenuOpen = !this.isMenuOpen;
-      console.log(
-        'In callCta of icon component',
-        this.isMenuOpen,
-        element,
-        this.element
-      );
+      console.log('In callCta of icon component', this.isMenuOpen);
       if (this.resourceId) element.resourceId = this.resourceId;
       this.commonService.callCta(element);
     }

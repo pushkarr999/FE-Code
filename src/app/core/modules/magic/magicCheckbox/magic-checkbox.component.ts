@@ -5,7 +5,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-magic-checkbox',
   templateUrl: './magic-checkbox.component.html',
-  styleUrls: ['./magic-checkbox.component.scss'],
+  styleUrls: ['./magic-checkbox.component.scss']
 })
 export class MagicCheckboxComponent implements OnInit {
   @Input() element!: FieldInterface;

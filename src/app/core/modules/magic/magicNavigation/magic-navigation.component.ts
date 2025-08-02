@@ -5,7 +5,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   REV_TYPE_ENUM,
   VAL_REPRESENTATION,
-  VIEW_URL_ENUM,
+  VIEW_URL_ENUM
 } from 'src/app/utilities/constants/constants';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -15,7 +15,7 @@ import { Location } from '@angular/common';
 @Component({
   selector: 'app-magic-navigation',
   templateUrl: './magic-navigation.component.html',
-  styleUrls: ['./magic-navigation.component.scss'],
+  styleUrls: ['./magic-navigation.component.scss']
 })
 export class MagicNavigationComponent implements OnInit, OnDestroy {
   activeViewIndex: number = 0;
@@ -24,28 +24,28 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     {
       icon: 'listview',
       name: 'List View',
-      url: 'list',
+      url: 'list'
     },
     {
       icon: 'detailview',
       name: 'Detail View',
-      url: 'detail',
+      url: 'detail'
     },
     {
       icon: 'magicSearch',
       name: 'Search View',
-      url: 'search',
+      url: 'search'
     },
     {
       icon: 'flowView',
       name: 'Flow View',
-      url: 'flow',
+      url: 'flow'
     },
     {
       icon: 'navbar',
       name: 'Nav View',
-      url: 'navbar',
-    },
+      url: 'navbar'
+    }
   ];
   viewMapRecord: boolean = false;
   selectedCollection: string = 'devices';
@@ -63,14 +63,14 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       {
         key: 'type1',
         label: 'ILM',
-        canEdit: false,
+        canEdit: false
       },
       {
         key: 'type2',
         label: 'RTU',
-        canEdit: false,
-      },
-    ],
+        canEdit: false
+      }
+    ]
   };
 
   viewMapList: FieldInterface = {
@@ -80,7 +80,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     // name: 'Types',
     // valRepresentation: 20,
     edit: { isEditable: true },
-    valueOptions: [],
+    valueOptions: []
   };
 
   flowType: FieldInterface = {
@@ -93,9 +93,9 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     valueOptions: [
       {
         key: '00000000',
-        label: 'Common',
-      },
-    ],
+        label: 'Common'
+      }
+    ]
   };
 
   hasWorkflowAccess: boolean = false;
@@ -164,8 +164,8 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
             ...viewMap,
             source: { _id: viewMap.source },
             key: viewMap._id,
-            label: viewMap.name,
-          },
+            label: viewMap.name
+          }
         ];
         if (!this.viewMapList.fValue) this.viewMapList.fValue = viewMap._id;
       });
@@ -368,7 +368,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       magic: true,
       tabId: this.navigationType.fValue,
       collectionId: this.collectionId,
-      developer: developerMode,
+      developer: developerMode
     };
 
     //!RESET SELECTED FLOW TO DEFAULT
@@ -442,12 +442,12 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           vType: 1,
           source: 1,
           viewType: 1,
-          tabId: 1,
+          tabId: 1
         },
-        paginator: { _id: 1 },
+        paginator: { _id: 1 }
       },
       // fieldViews: fieldviews_id,
-      collection: 'viewmaps',
+      collection: 'viewmaps'
       // showHidden: this.showHiddenElement,
     };
 
@@ -461,7 +461,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
             return {
               key: data._id,
               label: data.name,
-              ...data,
+              ...data
             };
           }
         );
@@ -584,7 +584,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           const newType: any = {
             key: navBar[key]._id,
             label: navBar[key][1240].name as string,
-            cta: navBar[key][1240].cta as string,
+            cta: navBar[key][1240].cta as string
           };
 
           const relatedModal = navbarFieldsData?.find(
@@ -636,13 +636,13 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           _id: 1,
           name: 1,
           query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`, // !&& _id ne [${this.alreadyAddedWidgets}] backend is not ready for not in
-          sort: '',
+          sort: ''
         },
-        query: '',
+        query: ''
       },
       fieldViews: [],
       collection: 'workflows',
-      showHidden: false,
+      showHidden: false
     };
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
@@ -657,7 +657,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
         data.forEach((workflow: any) => {
           valOptions.push({
             key: workflow._id,
-            label: workflow.name,
+            label: workflow.name
           });
         });
 
@@ -678,7 +678,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           console.log('Data for magic Navigation triggered');
           this.commonService.setTriggerGetViewMap([
             { _id: '00000000' },
-            { _id: valOptions[0].key, label: valOptions[0].label },
+            { _id: valOptions[0].key, label: valOptions[0].label }
           ]);
         }
         this.flowType.valueOptions = valOptions;
@@ -710,7 +710,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       magic: true,
       resourceId: (event as any).value,
       tabId: this.navigationType.fValue,
-      collectionId: this.navigationType.fValue,
+      collectionId: this.navigationType.fValue
     };
 
     if (url == 'detail') {

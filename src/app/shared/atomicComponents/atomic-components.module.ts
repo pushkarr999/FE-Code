@@ -195,7 +195,7 @@ import { CronInputComponent } from './cron-input/cron-input.component';
     PreviewWindowComponent,
     DetailViewModalComponent,
     CronInputComponent,
-    GenericDialogModalComponent,
+    GenericDialogModalComponent
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,
@@ -216,7 +216,7 @@ import { CronInputComponent } from './cron-input/cron-input.component';
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
     ImageCarourselComponent,
-    FileUploadModule,
+    FileUploadModule
 
     // AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
   ],
@@ -267,7 +267,7 @@ import { CronInputComponent } from './cron-input/cron-input.component';
     CanvasComponent,
     PaginatorComponent,
     TimepickerComponent,
-    DateTimePickerComponent,
-  ],
+    DateTimePickerComponent
+  ]
 })
 export class AtomicComponentsModule {}

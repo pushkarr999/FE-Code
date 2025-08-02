@@ -8,7 +8,7 @@ describe('TableGroupByComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TableGroupByComponent],
+      declarations: [TableGroupByComponent]
     });
     fixture = TestBed.createComponent(TableGroupByComponent);
     component = fixture.componentInstance;

@@ -9,21 +9,21 @@ import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   REV_TYPE_ENUM,
-  TYPE_ENUM_ICON,
+  TYPE_ENUM_ICON
 } from 'src/app/utilities/constants/constants';
 import {
   parseInfixToJSON,
   jsonToInfix,
   flattenExpression,
   showAPIStatus,
-  returnAPIStatus,
+  returnAPIStatus
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-magic-expression-builder',
   templateUrl: './magic-expression-builder.component.html',
-  styleUrls: ['./magic-expression-builder.component.scss'],
+  styleUrls: ['./magic-expression-builder.component.scss']
 })
 export class MagicExpressionBuilderComponent implements OnInit {
   isLoading: boolean = false;
@@ -100,7 +100,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       x: 0,
       y: 0,
       rows: 1,
-      cols: 1,
+      cols: 1
     },
     theme: {
       '--button-background-color': '#282B2E',
@@ -109,7 +109,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       '--button-disabled-color': '#636363',
       color: '#30D5C8',
       'border-radius': '4px !important',
-      'padding-inline': '8px',
+      'padding-inline': '8px'
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -124,14 +124,14 @@ export class MagicExpressionBuilderComponent implements OnInit {
         type: 0,
         detail: {
           url: '',
-          view: '',
-        },
-      },
+          view: ''
+        }
+      }
     },
     visibility: 1,
     edit: { isEditable: false },
     stroke: false,
-    isVisible: true,
+    isVisible: true
   };
   footerPolicyUC: { [key: string]: any } = {
     edit: { isEditable: true },
@@ -141,7 +141,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         x: 0,
         y: 0,
         rows: 1,
-        cols: 1,
+        cols: 1
       },
       theme: {
         // '--button-click-color': '#CED4DA',
@@ -164,7 +164,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         color: '#fff !important',
         background: 'var(--primary-color) !important',
         '--button-hover-color': '#DEE2E6 !important',
-        '--button-click-color': '#CED4DA !important',
+        '--button-click-color': '#CED4DA !important'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -180,14 +180,14 @@ export class MagicExpressionBuilderComponent implements OnInit {
           type: 0,
           detail: {
             url: '',
-            view: '',
-          },
-        },
+            view: ''
+          }
+        }
       },
       visibility: 1,
 
-      stroke: false,
-    },
+      stroke: false
+    }
   };
   isMagicMode = false;
   activatedRouteSubscription!: Subscription;
@@ -267,10 +267,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
       if (
         !expressionObj.field ||
         expressionObj.field.trim() === '' ||
-        !expressionObj.value ||
         expressionObj.value === undefined ||
         expressionObj.value === null ||
-        (typeof expressionObj.value === 'number' && isNaN(expressionObj.value))
+        (typeof expressionObj.value === 'number' &&
+          isNaN(expressionObj.value)) ||
+        expressionObj.operator === undefined
       ) {
         return false;
       }
@@ -325,16 +326,16 @@ export class MagicExpressionBuilderComponent implements OnInit {
         newData = [
           {
             [newKey]: this.expression,
-            _id: id && id != undefined ? id : this.elementData.element._id,
-          },
+            _id: id && id != undefined ? id : this.elementData.element._id
+          }
         ];
       } else {
         this.elementData.element.fValue = this.expression;
         newData = [
           {
             [this.elementData.element.key]: this.expression,
-            _id: id && id != undefined ? id : this.elementData.element._id,
-          },
+            _id: id && id != undefined ? id : this.elementData.element._id
+          }
         ];
       }
       console.log('SAVING EXPR ', structuredClone(this.elementData.element));
@@ -347,7 +348,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         collection: this.elementData.element.dbConfig?.source
           ? this.elementData.element.dbConfig?.source
           : this.elementData.element['dbConfig.source'],
-        action: 1,
+        action: 1
         // viewMapId: (parseInt(this.elementData?.viewmapId?this.elementData?.viewmapId:'')).toString().padStart(8, '0')
       };
 
@@ -368,7 +369,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       ) {
         data = {
           ...data,
-          typeId: this.elementData?.apiData?.typeId + '',
+          typeId: this.elementData?.apiData?.typeId + ''
         };
       }
 
@@ -379,7 +380,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
             this.elementData?.viewmapId ? this.elementData?.viewmapId : ''
           )
             .toString()
-            .padStart(8, '0'),
+            .padStart(8, '0')
         };
       }
       console.log('EXPRESSION COMPARISON', initialValue, this.expression);
@@ -422,7 +423,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
               this.commonService.setCodeUpdate(this.expression);
               this.socketService.emitData({
                 [this.elementData.element.key]: this.expression,
-                _id: id && id !== undefined ? id : this.elementData.element._id,
+                _id: id && id !== undefined ? id : this.elementData.element._id
               });
               this.dialogRef.close();
 
@@ -472,7 +473,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         this.commonService.setCodeUpdate(this.expression);
         this.socketService.emitData({
           [this.elementData.element.key]: this.expression,
-          _id: id && id !== undefined ? id : this.elementData.element._id,
+          _id: id && id !== undefined ? id : this.elementData.element._id
         });
         this.dialogRef.close();
       } else {
@@ -485,8 +486,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
         verticalPosition: 'bottom',
         data: {
           isError: true,
-          title: 'Few expressions are empty',
-        },
+          title: 'Few expressions are empty'
+        }
       });
     }
   }
@@ -506,7 +507,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         field: '',
         operator: 'gte',
         value: '',
-        valRepresentation: 11,
+        valRepresentation: 11
       });
     } else if (
       this.expressionBuilderArray != undefined &&
@@ -520,9 +521,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
             field: '',
             operator: '',
             value: '',
-            valRepresentation: 11,
-          },
-        ],
+            valRepresentation: 11
+          }
+        ]
       };
       this.expressionBuilderArray = expression;
     } else {
@@ -530,7 +531,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         field: '',
         operator: '',
         value: '',
-        valRepresentation: 11,
+        valRepresentation: 11
       };
     }
     this.expressionBuilderArray = structuredClone(this.expressionBuilderArray); //this is to trigger ngOnCHanges in expression component
@@ -578,13 +579,13 @@ export class MagicExpressionBuilderComponent implements OnInit {
               expr.valueOptions = valueOptions;
               this.expressionRelationalValue.push({
                 ...field,
-                apiValue: valueOptions,
+                apiValue: valueOptions
               });
             } else if (expr.value === valueOptions[0].key) {
               expr.valueOptions = valueOptions;
               this.expressionRelationalValue.push({
                 ...field,
-                apiValue: valueOptions,
+                apiValue: valueOptions
               });
             }
           }
@@ -612,13 +613,13 @@ export class MagicExpressionBuilderComponent implements OnInit {
             expression.valueOptions = valueOptions;
             this.expressionRelationalValue.push({
               ...field,
-              apiValue: valueOptions,
+              apiValue: valueOptions
             });
           } else if (expression.value === valueOptions[0].key) {
             expression.valueOptions = valueOptions;
             this.expressionRelationalValue.push({
               ...field,
-              apiValue: valueOptions,
+              apiValue: valueOptions
             });
           }
         }
@@ -678,10 +679,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
-          query: `${dbConfigExpr} and create.canStore eq true and state eq 0 and ${fTypeQuery}`,
+          query: `${dbConfigExpr} and create.canStore eq true and state eq 0 and ${fTypeQuery}`
 
           // query: `dbConfig.source eq ${this.collection}`,
-        },
+        }
       },
       fieldViews: [
         // '00000125',
@@ -692,7 +693,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         // '00000212',
       ],
       // },
-      collection: 'fields',
+      collection: 'fields'
     };
     console.log('Extracted fields ', this.extractedFields, dbConfigExpr);
     if (this.extractedFields.length !== 0) {
@@ -731,7 +732,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
               icon: TYPE_ENUM_ICON[field.fType as number] || 'string',
               action: 'existingField',
               field_id: field['_id'],
-              label: field['name'],
+              label: field['name']
               // key: field['_id'],
               // help: VALUE_TYPE_ENUM[field.valueType as number],
             };
@@ -743,7 +744,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
               [
                 REV_TYPE_ENUM['MANY2MANY'],
                 REV_TYPE_ENUM['ONE2MANY'],
-                REV_TYPE_ENUM['MANY2ONE'],
+                REV_TYPE_ENUM['MANY2ONE']
               ].includes(field.fType as number)
             ) {
               if (this.extractedFields.includes(field.key))
@@ -795,10 +796,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
         listTable: {
           _id: 1,
           key: 1,
-          name: 1,
-        },
+          name: 1
+        }
       },
-      collection: (fields as any)['relation.source']?.key,
+      collection: (fields as any)['relation.source']?.key
     };
     // let similarFields = []
     for (let fieldVal of this.fieldAndValue) {

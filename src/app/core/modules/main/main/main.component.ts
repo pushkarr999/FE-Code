@@ -2,7 +2,7 @@ import {
   FlexibleConnectedPositionStrategyOrigin,
   Overlay,
   OverlayPositionBuilder,
-  OverlayRef,
+  OverlayRef
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
@@ -11,7 +11,7 @@ import {
   ComponentRef,
   ElementRef,
   HostListener,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -29,16 +29,17 @@ import {
   makeGridsterPolicy,
   newGETFormat,
   showAPIStatus,
-  addAffectee,
+  addAffectee
 } from 'src/app/utilities/helpers';
+
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 import {
   CONTAINER_BREAKPOINT,
   CTA_TYPE_ENUM,
   REV_TYPE_ENUM,
-  VIEW_URL_ENUM,
+  VIEW_URL_ENUM
 } from 'src/app/utilities/constants/constants';
-import { Subscription, filter } from 'rxjs';
+import { Subscription, debounce, debounceTime, filter, min } from 'rxjs';
 import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-org-modal/change-org-modal.component';
 import { Location } from '@angular/common';
 import { io } from 'socket.io-client';
@@ -46,7 +47,7 @@ import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { GenericDialogModalComponent } from 'src/app/shared/atomicComponents/generic-dialog-modal/generic-dialog-modal.component';
 import {
   JWT_EXPIRED,
-  UNAUTHORIZED,
+  UNAUTHORIZED
 } from 'src/app/utilities/constants/statusCode';
 import { MatDrawer } from '@angular/material/sidenav';
 import { Capacitor } from '@capacitor/core';
@@ -57,7 +58,7 @@ import { App as CapacitorApp } from '@capacitor/app';
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss'],
+  styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements AfterViewInit {
   socket!: ReturnType<typeof io>;
@@ -111,7 +112,7 @@ export class MainComponent implements AfterViewInit {
   navbarPolicy: any = {
     header: {},
     body: {},
-    footer: {},
+    footer: {}
   };
   getCtaSubscription!: Subscription;
   viewMapRecordField: FieldInterface = {
@@ -120,7 +121,7 @@ export class MainComponent implements AfterViewInit {
     name: 'Viewmap Mode',
     valRepresentation: 19,
     visibility: 2,
-    edit: { isEditable: true },
+    edit: { isEditable: true }
   };
 
   ngOnDestroy() {
@@ -149,21 +150,21 @@ export class MainComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     console.log('gestureBoxgestureBox ', this.gestureBox);
 
-    new AlloyFinger(this.gestureBox.nativeElement, {
-      swipe: (evt: any) => {
-        console.log('this.sideNavbar? ', this.sideNavbar);
-        if (evt.direction === 'Left') {
-          this.sideNavbar?.close();
-        }
-        if (evt.direction === 'Right') this.sideNavbar?.open();
-        if (evt.direction === 'Down') {
-          // this.onSwipeDown();
-          // alert('swipe down');
-        }
-      },
-      tap: () => console.log('Tapped'),
-      rotate: (evt: any) => console.log('Rotated ' + evt.angle),
-    });
+    // new AlloyFinger(this.gestureBox.nativeElement, {
+    //   swipe: (evt: any) => {
+    //     console.log('this.sideNavbar? ', this.sideNavbar);
+    //     if (evt.direction === 'Left') {
+    //       this.sideNavbar?.close();
+    //     }
+    //     if (evt.direction === 'Right') this.sideNavbar?.open();
+    //     if (evt.direction === 'Down') {
+    //       // this.onSwipeDown();
+    //       // alert('swipe down');
+    //     }
+    //   },
+    //   tap: () => console.log('Tapped'),
+    //   rotate: (evt: any) => console.log('Rotated ' + evt.angle)
+    // });
 
     // CapacitorApp.addListener('backButton', ({ canGoBack }) => {
     //   // Example: prevent exit on root page
@@ -182,7 +183,7 @@ export class MainComponent implements AfterViewInit {
     this.developerModeEnabled = !this.developerModeEnabled;
 
     const newQuery = {
-      developer: this.developerModeEnabled,
+      developer: this.developerModeEnabled
     };
     this.viewMapRecordField.fValue = false;
     localStorage.setItem('viewMapMode', false + '');
@@ -190,7 +191,7 @@ export class MainComponent implements AfterViewInit {
     this.commonService.setDeveloperModeSubscription(this.developerModeEnabled);
 
     this.router.navigate(['/main'], {
-      queryParams: { developer: this.developerModeEnabled },
+      queryParams: { developer: this.developerModeEnabled }
     });
   }
 
@@ -216,6 +217,11 @@ export class MainComponent implements AfterViewInit {
           this.isLoading = false;
         }
       });
+
+    if (this.commonService.getLoginGetTokenCalled() == false) {
+      this.callGetToken();
+    }
+
     this.commonService.setUserVerified(false);
     //! Navigation logic to disable forward and back button
     // this.checkForwardBackward()
@@ -246,12 +252,12 @@ export class MainComponent implements AfterViewInit {
       this.commonService.getMagicModeAccess() == true
     ) {
       this.commonService.setMagicModeToggle({
-        isMagicEnabled: true,
+        isMagicEnabled: true
       });
       this.magicModeEnabled = true;
     } else {
       this.commonService.setMagicModeToggle({
-        isMagicEnabled: false,
+        isMagicEnabled: false
       });
       this.magicModeEnabled = false;
     }
@@ -292,7 +298,7 @@ export class MainComponent implements AfterViewInit {
               GenericDialogModalComponent,
               {
                 height: '10rem',
-                width: '25rem',
+                width: '25rem'
                 // data: element,
               }
             );
@@ -313,7 +319,7 @@ export class MainComponent implements AfterViewInit {
               queryParams = {
                 ...queryParams,
                 collectionId: queryParams.collection['_id'],
-                collection: queryParams.collection['key'],
+                collection: queryParams.collection['key']
               };
             }
             // queryParams
@@ -333,7 +339,7 @@ export class MainComponent implements AfterViewInit {
                 ...queryParams,
                 tabId: this.selectedElement
                   ? this.selectedElement._id
-                  : this.firstElement?._id,
+                  : this.firstElement?._id
               };
 
               // console.log(
@@ -370,7 +376,7 @@ export class MainComponent implements AfterViewInit {
                   tabId: queryParams.collectionId,
                   resourceId:
                     element?.cta['click']?.detail?.data?.params.collection
-                      .resourceId,
+                      .resourceId
                 };
                 console.log(
                   'setting fienal esle',
@@ -387,7 +393,7 @@ export class MainComponent implements AfterViewInit {
                     ? this.selectedElement._id
                     : this.firstElement
                     ? this.firstElement._id
-                    : queryParams?.collectionId,
+                    : queryParams?.collectionId
                 };
               }
             }
@@ -523,7 +529,7 @@ export class MainComponent implements AfterViewInit {
         this.commonService.setSelectedElementKey({
           key: '',
           grid: '',
-          gridKey: '',
+          gridKey: ''
         });
         if (typeof element['isMagicEnabled'] == 'boolean') {
           this.isLoading = false;
@@ -566,7 +572,7 @@ export class MainComponent implements AfterViewInit {
             this.commonService.setDeveloperModeSubscription(developerMode);
           }
           this.router.navigate([], {
-            queryParams: { ...params, developer: developerMode },
+            queryParams: { ...params, developer: developerMode }
           });
         }
         // console.log("Checking the navbar fields on the init of main",this.commonService.getNavbarFields(),params)
@@ -583,6 +589,8 @@ export class MainComponent implements AfterViewInit {
           this.commonService.setWholeUrl(this.router.url);
       }
     );
+
+    //calling gettoken on reload
 
     // if(!this.router.url.includes('/navbar?'))(was calling read two times for magic mode navbar, one already called in navbar-view.ts)
     this.getViewMap('');
@@ -661,7 +669,7 @@ export class MainComponent implements AfterViewInit {
           x: 0,
           y: 0,
           rows: 50,
-          cols: 30,
+          cols: 30
         },
         theme: {},
         elementType: 6,
@@ -677,18 +685,18 @@ export class MainComponent implements AfterViewInit {
               view: '',
               data: {
                 params: {
-                  collection: '',
-                },
-              },
-            },
-          },
+                  collection: ''
+                }
+              }
+            }
+          }
         },
         visibility: 1,
         edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
-        stroke: false,
+        stroke: false
       },
       key: 'devices',
       fieldviews_id: '00001303',
@@ -700,11 +708,11 @@ export class MainComponent implements AfterViewInit {
             view: '',
             data: {
               params: {
-                collection: '',
-              },
-            },
-          },
-        },
+                collection: ''
+              }
+            }
+          }
+        }
       },
       _id: '00000303',
       name: 'Devices',
@@ -715,57 +723,57 @@ export class MainComponent implements AfterViewInit {
         canStore: false,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       edit: {
         condition: {
           dependentField: [],
-          expr: '',
+          expr: ''
         },
-        isEditable: true,
+        isEditable: true
       },
       visible: {
         isVisible: true,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       onDelete: {
         dType: 0,
-        value: null,
+        value: null
       },
       parsing: {
         db2ui: {
           dependentField: [],
-          parsing: '',
+          parsing: ''
         },
         ui2db: {
           dependentField: [],
-          parsing: '',
+          parsing: ''
         },
         device2db: {
           dependentField: [],
-          parsing: '',
+          parsing: ''
         },
         db2device: {
           dependentField: [],
-          parsing: '',
-        },
+          parsing: ''
+        }
       },
       validation: [],
       query: {
         userQuery: [],
-        defaultQuery: [],
+        defaultQuery: []
       },
       realTimeUpdate: true,
       getSource: 0,
@@ -776,13 +784,13 @@ export class MainComponent implements AfterViewInit {
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        idex: false,
+        idex: false
       },
       orgs: [
         {
           orgs_id: '00000002',
-          departments_id: '00000001',
-        },
+          departments_id: '00000001'
+        }
       ],
       groups: [],
       systemField: true,
@@ -793,13 +801,13 @@ export class MainComponent implements AfterViewInit {
       accessControl: true,
       access: {
         view: ['00000001'],
-        control: ['00000001'],
+        control: ['00000001']
       },
       dependent: [],
       parentId: [],
       visibility: 1,
-      isVisible: true,
-    },
+      isVisible: true
+    }
   };
   alertModalPolicy = {
     '00000123': {
@@ -808,7 +816,7 @@ export class MainComponent implements AfterViewInit {
           x: 0,
           y: 0,
           rows: 7,
-          cols: 30,
+          cols: 30
         },
         theme: {
           'background-color': '#484C50',
@@ -816,7 +824,7 @@ export class MainComponent implements AfterViewInit {
           color: 'white !important',
           'font-weight': '500',
           'font-size': '0.75rem !important',
-          'line-height': '0.975rem',
+          'line-height': '0.975rem'
         },
         elementType: 7,
         isVisible: true,
@@ -831,18 +839,18 @@ export class MainComponent implements AfterViewInit {
               view: '',
               data: {
                 params: {
-                  collection: '',
-                },
-              },
-            },
-          },
+                  collection: ''
+                }
+              }
+            }
+          }
         },
         visibility: 1,
         edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
-        stroke: false,
+        stroke: false
       },
       key: 'devices',
       fieldviews_id: '00001303',
@@ -854,11 +862,11 @@ export class MainComponent implements AfterViewInit {
             view: '',
             data: {
               params: {
-                collection: '',
-              },
-            },
-          },
-        },
+                collection: ''
+              }
+            }
+          }
+        }
       },
       _id: '00000303',
       name: 'Devices',
@@ -869,57 +877,57 @@ export class MainComponent implements AfterViewInit {
         canStore: false,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       edit: {
         condition: {
           dependentField: [],
-          expr: '',
+          expr: ''
         },
-        isEditable: true,
+        isEditable: true
       },
       visible: {
         isVisible: true,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       onDelete: {
         dType: 0,
-        value: null,
+        value: null
       },
       parsing: {
         db2ui: {
           dependentField: [],
-          parsing: '',
+          parsing: ''
         },
         ui2db: {
           dependentField: [],
-          parsing: '',
+          parsing: ''
         },
         device2db: {
           dependentField: [],
-          parsing: '',
+          parsing: ''
         },
         db2device: {
           dependentField: [],
-          parsing: '',
-        },
+          parsing: ''
+        }
       },
       validation: [],
       query: {
         userQuery: [],
-        defaultQuery: [],
+        defaultQuery: []
       },
       realTimeUpdate: true,
       getSource: 0,
@@ -930,13 +938,13 @@ export class MainComponent implements AfterViewInit {
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        idex: false,
+        idex: false
       },
       orgs: [
         {
           orgs_id: '00000002',
-          departments_id: '00000001',
-        },
+          departments_id: '00000001'
+        }
       ],
       groups: [],
       systemField: true,
@@ -947,13 +955,13 @@ export class MainComponent implements AfterViewInit {
       accessControl: true,
       access: {
         view: ['00000001'],
-        control: ['00000001'],
+        control: ['00000001']
       },
       dependent: [],
       parentId: [],
       visibility: 1,
-      isVisible: true,
-    },
+      isVisible: true
+    }
   };
   private _overlayRef!: OverlayRef;
 
@@ -1070,7 +1078,7 @@ export class MainComponent implements AfterViewInit {
     ) {
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
-        upgrade: false, // Disable upgrading from polling to WebSocket
+        upgrade: false // Disable upgrading from polling to WebSocket
       });
       this.socketService.setSocket(this.socket);
     }
@@ -1079,15 +1087,13 @@ export class MainComponent implements AfterViewInit {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      viewType: 0,
+      viewType: 0
     };
     this.isLoading = true;
-    alert('calling getview');
+
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        alert('calling getview success');
-
-        this.isLoading = false;
+        // this.isLoading = false;
         this.viewMap = result.result.viewmaps[0].view;
         this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
@@ -1101,7 +1107,7 @@ export class MainComponent implements AfterViewInit {
           fieldViewIDs,
           tableKeys,
           tableViewIDs,
-          tableProjection,
+          tableProjection
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
         let query: any = '';
@@ -1114,8 +1120,6 @@ export class MainComponent implements AfterViewInit {
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
-        alert('calling getview error' + JSON.stringify(err));
-
         console.log('erorr ', err);
         this.isLoading = false;
 
@@ -1160,7 +1164,7 @@ export class MainComponent implements AfterViewInit {
       roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
-      collection: 'navbars',
+      collection: 'navbars'
     };
 
     this.isLoading = true;
@@ -1309,7 +1313,7 @@ export class MainComponent implements AfterViewInit {
                 queryParam = {
                   ...queryParam,
                   collectionId: queryParam['collection']['_id'],
-                  collection: queryParam['collection']['key'],
+                  collection: queryParam['collection']['key']
                 };
               }
               if (this.magicModeEnabled) {
@@ -1318,7 +1322,7 @@ export class MainComponent implements AfterViewInit {
               if (urlView?.includes('list')) {
                 queryParam = {
                   ...queryParam,
-                  tabId: this.firstElement._id,
+                  tabId: this.firstElement._id
                 };
 
                 this.commonService.setNavigationKey(
@@ -1327,7 +1331,7 @@ export class MainComponent implements AfterViewInit {
               } else {
                 queryParam = {
                   ...queryParam,
-                  key: this.commonService.getNavigationKey(),
+                  key: this.commonService.getNavigationKey()
                 };
               }
               // this.commonService.callCta(lowestYChild);
@@ -1452,7 +1456,7 @@ export class MainComponent implements AfterViewInit {
                 // delete params['magic']
                 this.magicModeEnabled = false;
                 this.commonService.setMagicModeToggle({
-                  isMagicEnabled: this.magicModeEnabled,
+                  isMagicEnabled: this.magicModeEnabled
                 });
                 console.log('checking magic mode', params, queryParams);
                 queryParams['magic'] = 'false';
@@ -1473,7 +1477,7 @@ export class MainComponent implements AfterViewInit {
               this.router.navigate([], {
                 relativeTo: this.route,
                 queryParams: queryParams,
-                queryParamsHandling: 'merge', // This keeps other query parameters intact
+                queryParamsHandling: 'merge' // This keeps other query parameters intact
               });
             }
             this.commonService.setCanvasState(
@@ -1542,14 +1546,32 @@ export class MainComponent implements AfterViewInit {
         let currentChild = structuredClone(navBarBody[nbody]['1240']);
         currentChild = {
           ...currentChild,
-          expanded: (navBarBody[nbody] as any)['expandInNav'],
+          expanded: (navBarBody[nbody] as any)['expandInNav']
         };
+
+        let minY = Infinity;
+        let minYelement: any;
         if (
           (this.firstElement === null &&
             currentChild.valRepresentation != 14 &&
             currentChild.valRepresentation != 66) ||
           (this.firstElement != null &&
-            currentChild.layout.y <
+            (currentChild.layout.y <
+              (
+                this.firstElement?.layout as {
+                  x: number;
+                  y: number;
+                  rows: number;
+                  cols: number;
+                }
+              ).y ||
+              this.commonService.getNotFoundIds().size > 0) &&
+            currentChild.valRepresentation != 14 &&
+            currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
+        ) {
+          if (
+            this.firstElement != null &&
+            currentChild.layout.y >
               (
                 this.firstElement?.layout as {
                   x: number;
@@ -1558,17 +1580,60 @@ export class MainComponent implements AfterViewInit {
                   cols: number;
                 }
               ).y &&
-            currentChild.valRepresentation != 14 &&
-            currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
-        ) {
+            currentChild.layout.y < minY
+          ) {
+            minY = currentChild.layout.y;
+            minYelement = currentChild;
+          }
+          console.log(
+            'finding childs',
+            currentChild,
+            this.commonService.getNotFoundIds()
+          );
+
+          let notFoundIDs = this.commonService.getNotFoundIds();
+          if (notFoundIDs) {
+            if (
+              !notFoundIDs.has(currentChild._id) &&
+              this.firstElement != null &&
+              currentChild.layout.y <
+                (
+                  this.firstElement?.layout as {
+                    x: number;
+                    y: number;
+                    rows: number;
+                    cols: number;
+                  }
+                ).y &&
+              currentChild.layout.y < minY
+            ) {
+              console.log(
+                'Retry message:',
+                notFoundIDs,
+                currentChild,
+                this.firstElement?.layout?.y,
+                currentChild.layout.y,
+                minY
+              );
+              minY = currentChild.layout.y;
+              minYelement = currentChild;
+              this.firstElement = currentChild;
+            }
+            // else{
+            //   this.commonService.removeNotFoundId(currentChild)
+            // }
+          } else {
+            this.firstElement = currentChild;
+          }
+
           //for filtering access/view
           if (currentChild?.isVisible && currentChild.isVisible == true) {
-            console.log(
-              'checking fiels',
-              currentChild,
-              currentChild.valRepresentation != 66,
-              currentChild.valRepresentation
-            );
+            // console.log(
+            //   'checking fiels',
+            //   currentChild,
+            //   currentChild.valRepresentation != 66,
+            //   currentChild.valRepresentation
+            // );
             this.firstElement = currentChild;
           }
         } else if (
@@ -1579,22 +1644,24 @@ export class MainComponent implements AfterViewInit {
           this.firstAccordion = navBarBody[nbody];
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
-              currentChild['childs'][a]['1240'].layout.y -
-              currentChild['childs'][b]['1240'].layout.y
+              currentChild['childs'][a]?.['1240']?.layout?.y -
+              currentChild['childs'][b]?.['1240']?.layout?.y
           );
           for (let i = 0; i < sortedChildY.length; i++) {
             if (i == 0) {
               currentChild['childs'][sortedChildY[i]]['1240'].layout = {
-                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
-                y: currentChild.layout.y + 1,
+                ...currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout,
+                y: currentChild.layout?.y + 1
               };
             } else {
               const previousLayout =
-                currentChild['childs'][sortedChildY[i - 1]]['1240'].layout;
-              currentChild['childs'][sortedChildY[i]]['1240'].layout = {
-                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
-                y: previousLayout.y + previousLayout.rows,
-              };
+                currentChild['childs']?.[sortedChildY[i - 1]]?.['1240']?.layout;
+              if (currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout)
+                currentChild['childs'][sortedChildY[i]]['1240'].layout = {
+                  ...currentChild['childs']?.[sortedChildY[i]]?.['1240']
+                    ?.layout,
+                  y: previousLayout.y + previousLayout.rows
+                };
             }
           }
           this.getFirstModel(currentChild['childs']);
@@ -1611,8 +1678,8 @@ export class MainComponent implements AfterViewInit {
       data: {
         isInfo: true,
         title: 'Info message',
-        message: 'Server started successfully on port 3000',
-      },
+        message: 'Server started successfully on port 3000'
+      }
     });
   }
   openWarnToaster() {
@@ -1624,8 +1691,8 @@ export class MainComponent implements AfterViewInit {
         isWarn: true,
         title: 'Warning message',
         message: `(node:166777) [MONGOOSE] Warning: mongoose: Cannot specify a custom index on "_id" for model name "dashboard", MongoDB does not allow overwriting the default "_id" index. See https://bit.ly/mongodb-id-index
-          `,
-      },
+          `
+      }
     });
   }
   openSuccessToaster() {
@@ -1637,8 +1704,8 @@ export class MainComponent implements AfterViewInit {
         isSuccess: true,
         title: 'This is a success message',
         message:
-          'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
-      },
+          'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV'
+      }
     });
   }
   openErrorToaster() {
@@ -1652,8 +1719,8 @@ export class MainComponent implements AfterViewInit {
         message: `return new TSError(diagnosticText, diagnosticCodes, diagnostics);
                   TSError: ⨯ Unable to compile TypeScript:
                   src/main/write/writeController.ts:25:77 - error TS2339: Property '_doc' does not exist on type 'ViewMapInterface'.
-                  25 const extractedFieldIdsFromViewMap = extractFieldIdsFromViewMap(viewMap._doc.main)`,
-      },
+                  25 const extractedFieldIdsFromViewMap = extractFieldIdsFromViewMap(viewMap._doc.main)`
+      }
     });
   }
 
@@ -1669,7 +1736,7 @@ export class MainComponent implements AfterViewInit {
           overlayX: 'start',
           overlayY: 'center',
           offsetX: (element?.offsetWidth ? element.offsetWidth : 0) + 10,
-          offsetY: 5,
+          offsetY: 5
         },
         {
           originX: 'start',
@@ -1677,14 +1744,14 @@ export class MainComponent implements AfterViewInit {
           overlayX: 'end',
           overlayY: 'top',
           offsetX: -(element?.offsetWidth ? element.offsetWidth : 0) + 10,
-          offsetY: 5,
-        },
+          offsetY: 5
+        }
       ]);
 
     this._overlayRef = this._overlay.create({
       positionStrategy: positionStrategy,
       hasBackdrop: true,
-      backdropClass: 'backdropClass',
+      backdropClass: 'backdropClass'
     });
     if (this._overlayRef && !this._overlayRef.hasAttached()) {
       const tooltipRef: ComponentRef<CustomTooltipComponent> =
@@ -1711,7 +1778,7 @@ export class MainComponent implements AfterViewInit {
         title: `${this.codeModalPolicy['00000123']['1240'].name}`,
         theme: {
           color: 'red',
-          height: '2rem',
+          height: '2rem'
         },
         elementType: 6,
         buttonLabel: 'save',
@@ -1722,10 +1789,10 @@ export class MainComponent implements AfterViewInit {
           color: '#30D5C8',
 
           position: 'absolute',
-          right: '0.75rem',
+          right: '0.75rem'
         },
-        modalPolicy: this.codeModalPolicy,
-      },
+        modalPolicy: this.codeModalPolicy
+      }
     });
   }
 
@@ -1733,7 +1800,7 @@ export class MainComponent implements AfterViewInit {
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80vh', // 55rem
       width: '55rem', // 35rem
-      data: {},
+      data: {}
     });
   }
 
@@ -1746,7 +1813,7 @@ export class MainComponent implements AfterViewInit {
         title: `${this.alertModalPolicy['00000123']['1240'].name}`,
         theme: {
           color: 'red',
-          height: '2rem',
+          height: '2rem'
         },
         elementType: 7,
         buttonLabel: 'delete',
@@ -1757,10 +1824,10 @@ export class MainComponent implements AfterViewInit {
           color: '#F36565',
 
           position: 'absolute',
-          right: '0.75rem',
+          right: '0.75rem'
         },
-        modalPolicy: this.alertModalPolicy,
-      },
+        modalPolicy: this.alertModalPolicy
+      }
     });
   }
 
@@ -1805,6 +1872,7 @@ export class MainComponent implements AfterViewInit {
       developerMode = false;
       this.commonService.setDeveloperModeSubscription(developerMode);
     }
+    this.sideNavbar?.close();
     console.log('Routing to user account page...', id);
     // this.router.navigate([`/detail?resourceId=${userCredentials.orgId}&collection=users&collectionId=${id}&tabId=${id}`])
     this.router
@@ -1828,7 +1896,7 @@ export class MainComponent implements AfterViewInit {
       hasBackdrop: true,
       autoFocus: false,
       position: isMobile ? { bottom: '0' } : undefined,
-      panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
+      panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog'
     });
   }
   openMagicMode() {
@@ -1865,7 +1933,7 @@ export class MainComponent implements AfterViewInit {
         // this.magicModeEnabled = true; // not needed
 
         let passObject = {
-          isMagicEnabled: true,
+          isMagicEnabled: true
         };
 
         // this.location.go('magic' + this.router.url);
@@ -1900,11 +1968,11 @@ export class MainComponent implements AfterViewInit {
             relativeTo: this.route,
             queryParams: {
               magic: true,
-              developer: this.developerModeEnabled,
+              developer: this.developerModeEnabled
             },
             queryParamsHandling: 'merge',
             // preserve the existing query params in the route
-            skipLocationChange: false,
+            skipLocationChange: false
             // do not trigger navigation
           });
         }
@@ -1924,11 +1992,11 @@ export class MainComponent implements AfterViewInit {
             relativeTo: this.route,
             queryParams: {
               magic: true,
-              developer: this.developerModeEnabled, // Comment later
+              developer: this.developerModeEnabled // Comment later
             },
             queryParamsHandling: 'merge',
             // preserve the existing query params in the route
-            skipLocationChange: false,
+            skipLocationChange: false
             // do not trigger navigation
           });
         }
@@ -1941,8 +2009,8 @@ export class MainComponent implements AfterViewInit {
         data: {
           isError: true,
           title: 'Access Denied',
-          message: "This User Doesn't have access to Magic Mode.",
-        },
+          message: "This User Doesn't have access to Magic Mode."
+        }
       });
     }
   }
@@ -1981,7 +2049,7 @@ export class MainComponent implements AfterViewInit {
         // Update the URL and reload the page
         this.router
           .navigateByUrl(urlTree.toString(), {
-            skipLocationChange: false,
+            skipLocationChange: false
           })
           .then(() => {
             // history.pushState(null, '', window.location.href);
@@ -2021,7 +2089,7 @@ export class MainComponent implements AfterViewInit {
         );
         this.router.navigate([path], {
           queryParams: queryParam,
-          skipLocationChange: false,
+          skipLocationChange: false
         });
       } else {
         // If 'navbar' is not in the URL, proceed with the existing logic
@@ -2043,7 +2111,7 @@ export class MainComponent implements AfterViewInit {
           // Update the URL and reload the page
           this.router
             .navigateByUrl(urlTree.toString(), {
-              skipLocationChange: false,
+              skipLocationChange: false
             })
             .then(() => {
               // history.pushState(null, '', window.location.href);
@@ -2063,11 +2131,11 @@ export class MainComponent implements AfterViewInit {
               queryParams: {
                 magic: null,
                 typeId: null,
-                developer: this.developerModeEnabled,
+                developer: this.developerModeEnabled
               },
               queryParamsHandling: 'merge',
               // preserve the existing query params in the route
-              skipLocationChange: false,
+              skipLocationChange: false
               // do not trigger navigation
             })
             .then(() => {
@@ -2086,7 +2154,7 @@ export class MainComponent implements AfterViewInit {
       this.isLoading = true;
       // Update magic mode state
       let passObject = {
-        isMagicEnabled: false,
+        isMagicEnabled: false
       };
       this.commonService.setMagicModeToggle(passObject);
 
@@ -2104,8 +2172,8 @@ export class MainComponent implements AfterViewInit {
       data: {
         isInfo: true,
         title: 'Invalid session',
-        message: 'Org mismatch error',
-      },
+        message: 'Org mismatch error'
+      }
     });
     snackbarRef.afterDismissed().subscribe(() => {
       console.log('$snackbarRef.afterDismissed');
@@ -2118,6 +2186,7 @@ export class MainComponent implements AfterViewInit {
     // localStorage.removeItem('refreshToken');
     // sessionStorage.removeItem('accessToken');
     // sessionStorage.removeItem('refreshToken');
+    this.commonService.clearNotFoundId();
     localStorage.clear();
     sessionStorage.clear();
     //resetting developer mode
@@ -2244,7 +2313,7 @@ export class MainComponent implements AfterViewInit {
         {
           collection: this.route.snapshot.queryParams['collection'],
           collectionId: this.route.snapshot.queryParams['collectionId'],
-          tabId: this.route.snapshot.queryParams['tabId'],
+          tabId: this.route.snapshot.queryParams['tabId']
         }
       );
       // }
@@ -2292,10 +2361,118 @@ export class MainComponent implements AfterViewInit {
   getNavigationDirection(): 'forward' | 'backward' {
     const currentState = history.state;
     const newState = {
-      direction:
-        currentState?.direction === 'backward' ? 'forward' : 'backward',
+      direction: currentState?.direction === 'backward' ? 'forward' : 'backward'
     };
     history.replaceState(newState, '', window.location.href);
     return newState.direction as 'forward' | 'backward';
+  }
+
+  callGetToken() {
+    //calling gettoken
+    const rememberMe = this.commonService.getRememberMe();
+
+    console.log('rememberMe before calling', rememberMe);
+
+    let tokens: any = this.commonService.getToken();
+    let accessToken: any = tokens.accessToken;
+    // let refreshToken: any = tokens.refreshToken;
+
+    const userCredentials: any = this.commonService.getUserCredentials();
+
+    if (rememberMe) {
+      // const rememberMe = this.commonService.getRememberMe();
+      const sessionToken = sessionStorage.getItem('refreshToken');
+      const localToken = localStorage.getItem('refreshToken');
+      let finalToken: string = '';
+
+      if (rememberMe) {
+        // Use the token from localStorage
+        finalToken = localToken ?? '';
+      } else if (sessionToken) {
+        // Use the token from sessionStorage
+        finalToken = sessionToken;
+      }
+      // Fallback: finalToken = an empty string
+      else {
+        finalToken = '';
+      }
+      this.getToken(finalToken, 'refreshToken', userCredentials.orgId);
+    } else {
+      // getTokenForModal(): string {
+      this.getToken(accessToken, 'accessToken', userCredentials.orgId);
+    }
+  }
+
+  getToken(token: string, type: string, orgs_id: string) {
+    const tokenData = {
+      token: token,
+      type: type,
+      orgs_id: orgs_id
+      // departments_id: departments_id,
+    };
+
+    // this.isLoading = true;
+    // this.backendService.getToken(tokenData).subscribe(
+    //   (getTokenResult: any) => {
+    //     // this.isLoading = false;
+    //     this.commonService.setOrgList([]);
+    //     const accessToken = getTokenResult.headers.get('access-token');
+    //     const refreshToken = getTokenResult.headers.get('refresh-token');
+    //     const workflowToken = getTokenResult.headers.get('workflow-token');
+    //     this.commonService.setToken(accessToken, refreshToken);
+    //     this.commonService.setWorkflowToken(workflowToken);
+
+    //     if (
+    //       getTokenResult.body.result &&
+    //       getTokenResult.body.result.orgs?.length > 0
+    //     ) {
+    //       const orgId = getTokenResult.body.result.orgs[0].orgs_id;
+    //       const userId = getTokenResult.body.result._id;
+    //       const roleId = getTokenResult.body.result.orgs[0].roles_id;
+    //       const emailId = getTokenResult.body.result.email;
+    //       const orgName = getTokenResult.body.result.orgs[0].orgs_name;
+    //       const userName = getTokenResult.body.result.name;
+
+    //       const hasDeveloperModeAccess =
+    //         getTokenResult.body.result.developermode;
+    //       const hasWorkflowAccess =
+    //         getTokenResult.body.result.hasWorkflowAccess;
+    //       const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+    //       const rolelevel =
+    //         getTokenResult.body.result.roleDoc.rolelevel !== undefined
+    //           ? getTokenResult.body.result.roleDoc.rolelevel
+    //           : 10;
+
+    //       this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
+    //       this.commonService.setWorkflowAccess(hasWorkflowAccess);
+    //       this.commonService.setMagicModeAccess(hasMagicModeAccess);
+    //       this.commonService.setRoleLevel(rolelevel);
+
+    //       const data = {
+    //         orgId: orgId,
+    //         userId: userId,
+    //         roleId: roleId,
+    //         emailId: emailId,
+    //         orgName: orgName,
+    //         userName: userName,
+    //       };
+    //       this.commonService.setUserCredentials(data);
+    //     }
+
+    //     // this.router
+    //     //   .navigateByUrl('/loader', { skipLocationChange: true })
+    //     //   .then(() => {
+    //     //     this.router.navigateByUrl('/main');
+    //     //   });
+    //   },
+    //   (error: any) => {
+    //     // this.isLoading = false;
+
+    //     this.snackBar.openFromComponent(
+    //       ToasterComponent,
+    //       showAPIStatus([], error.error.message, 'chooseOrg'),
+    //     );
+    //   },
+    // );
   }
 }

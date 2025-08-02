@@ -91,10 +91,10 @@
           !(element?.edit?.isEditable || magicModeEnabled)
             ? element?.edit?.isEditable || magicModeEnabled
               ? ''
-              : element.disabled_tooltip ?? 'This is non-editable'
+              : (element.disabled_tooltip ?? 'This is non-editable')
             : child.label!.length >= 25
-            ? child.label + ''
-            : ''
+              ? child.label + ''
+              : ''
         "
       >
         <div class="checkbox-container">

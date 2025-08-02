@@ -4,14 +4,14 @@ import {
   Input,
   OnDestroy,
   OnInit,
-  Renderer2,
+  Renderer2
 } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {
   GridItemHTMLElement,
   GridStack,
   GridStackNode,
-  GridStackOptions,
+  GridStackOptions
 } from 'gridstack';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -20,14 +20,14 @@ import {
   CONTAINER_BREAKPOINT,
   DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE,
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS,
-  VAL_REPRESENTATION,
+  VAL_REPRESENTATION
 } from 'src/app/utilities/constants/constants';
 import {
   flattenObj,
   getBifurcatedDataFromField,
   returnAPIStatus,
   showAPIStatus,
-  unflattenObject,
+  unflattenObject
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -35,11 +35,11 @@ import { ToasterComponent } from '../toaster/toaster.component';
 @Component({
   selector: 'app-canvas',
   templateUrl: './canvas.component.html',
-  styleUrls: ['./canvas.component.scss'],
+  styleUrls: ['./canvas.component.scss']
 })
 export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
-    name: 'Graphical Component',
+    name: 'Graphical Component'
   };
   svgUrl = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 50'><rect width='106' height='34' y='10' x='14' rx='4' fill='%23e5f1fa'/></svg>")`;
   @Input() isMagicModal = false;
@@ -50,13 +50,13 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   VISIBLITY_ENUM: any = {
     0: 'SHOW_ONLY_HEADER',
     1: 'SHOW_ONLY_BODY',
-    2: 'SHOW_BOTH_HEADER_AND_BODY',
+    2: 'SHOW_BOTH_HEADER_AND_BODY'
   };
   settingElement: FieldInterface = {
     '1240': {
       fValue: 'kebab',
       theme: {
-        width: '16px',
+        width: '16px'
       },
       childs: {
         addBtn: {
@@ -72,17 +72,17 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
               click: {
                 type: 0,
                 detail: {
-                  url: 'addWidgetModalInDetail',
-                },
-              },
+                  url: 'addWidgetModalInDetail'
+                }
+              }
             },
             layout: {
               x: 0,
               y: 0,
               rows: 2,
-              cols: 1,
-            },
-          },
+              cols: 1
+            }
+          }
         },
         editBtn: {
           valRepresentation: 2,
@@ -97,20 +97,20 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
               x: 0,
               y: 2,
               rows: 2,
-              cols: 1,
+              cols: 1
             },
             cta: {
               click: {
                 type: 0,
                 detail: {
-                  url: 'toggleEditWidgetHeader',
-                },
-              },
-            },
-          },
-        },
-      },
-    },
+                  url: 'toggleEditWidgetHeader'
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   };
   private outlineCooldown = new Set<HTMLElement>();
   rowOptions!: GridStackOptions;
@@ -126,6 +126,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   fullScreenSubscription!: Subscription;
   editMode: boolean = true;
   exceededResizeLimit: boolean = false;
+  widgetTypeKey!: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -135,7 +136,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
-
+    this.widgetPolicy = this.commonService.getLayoutMapping();
     this.ctaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -188,26 +189,35 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     if (obj != undefined) return Object.values(obj);
     else return [];
   }
-  calculateHeight(id: any, property: string) {
-    if (this.widgetPolicies) {
-      const matchedPolicy = this.widgetPolicies[`${id}`]['view']['body'];
-      let widgetTypeKey = null;
-      for (const key in matchedPolicy) {
-        if (matchedPolicy[key].fType === 109) {
-          widgetTypeKey = matchedPolicy[key]['key'];
-          break; // Exit loop once found
+
+  widgetPolicy: any = {};
+  calculateHeight(item: any, property: string) {
+    if (item && item._id != undefined && this.widgetPolicies) {
+      if (this.widgetPolicies) {
+        const matchedPolicy =
+          this.widgetPolicies[`${item._id}`]['view']['body'];
+        let widgetTypeKey = null;
+        for (const key in matchedPolicy) {
+          if (matchedPolicy[key].fType === 109) {
+            widgetTypeKey = matchedPolicy[key]['key'];
+            break; // Exit loop once found
+          }
         }
+        this.widgetTypeKey = widgetTypeKey;
+        // console.log(
+        //   'This is the key for this widgett:',
+        //   structuredClone(widgetTypeKey)
+        //   // DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+        // );
+        return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey]
+          ? DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+          : 0;
       }
-      // console.log(
-      //   'This is the key for this widgett:',
-      //   widgetTypeKey,
-      //   DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
-      // );
-      return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey]
-        ? DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
-        : 0;
+    } else {
+      return item['1240']?.layout?.[property];
     }
   }
+
   private initializeGridStack(): void {
     console.log('initializeGridStack in canvas ');
     if (this.element.key !== undefined) {
@@ -240,16 +250,16 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           },
           draggable: {
             handle: '.drag',
-            scroll: true,
+            scroll: true
             // cursor: 'move'
           },
           resizable: {
-            handles: 'se, sw, ne, nw, e, w, n, s',
+            handles: 'se, sw, ne, nw, e, w, n, s'
           },
           columnOpts: {
-            breakpoints: [{ w: CONTAINER_BREAKPOINT, c: 1 }],
+            breakpoints: [{ w: CONTAINER_BREAKPOINT, c: 1 }]
             // breakpointForWindow: true,
-          },
+          }
         };
 
         this.grid = GridStack.init(this.rowOptions, element);
@@ -258,7 +268,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
         this.grid.column(12, 'none');
         this.toggleEditWidget({
-          fValue: isEditable,
+          fValue: isEditable
         });
         this.gridstackEventListener();
         this.gridInitialized = true;
@@ -287,8 +297,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.grid.on('dragstart', (event, el) => {
       // el.style.cursor = 'move';
       const element = document.getElementById(el.id);
-      this.renderer.setStyle(element, 'cursor', `move`);
-      console.log('el', element);
+      this.renderer.setStyle(element, 'cursor', `grabbing !important`);
     });
     this.grid.on('dragstop', (event, el) => {
       // el.style.cursor = '';
@@ -299,7 +308,112 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       }, 500);
       console.log('el', element);
     });
+    this.grid.on('resizestart', (event: any, elem) => {
+      const node = (elem as any).gridstackNode;
+      console.log('this is the resize start event element', event, elem, node);
 
+      // Clear all limit classes (same as your resize handler)
+      elem.classList.remove(
+        'max-width-hit',
+        'max-height-hit',
+        'min-width-hit',
+        'min-height-hit',
+        'max-both-hit',
+        'min-both-hit',
+        'max-width-min-height-hit',
+        'min-width-max-height-hit'
+      );
+
+      const tolerance = 0.1;
+      const maxWidthHit =
+        node.maxW !== undefined && Math.abs(node.w - node.maxW) < tolerance;
+      const maxHeightHit =
+        node.maxH !== undefined && Math.abs(node.h - node.maxH) < tolerance;
+      const minWidthHit =
+        node.minW !== undefined && Math.abs(node.w - node.minW) < tolerance;
+      const minHeightHit =
+        node.minH !== undefined && Math.abs(node.h - node.minH) < tolerance;
+
+      // Apply all possible combinations (same logic as resize handler)
+      if (maxWidthHit && maxHeightHit) {
+        elem.classList.add('max-both-hit');
+      } else if (minWidthHit && minHeightHit) {
+        elem.classList.add('min-both-hit');
+      } else if (maxWidthHit && minHeightHit) {
+        elem.classList.add('max-width-min-height-hit');
+      } else if (minWidthHit && maxHeightHit) {
+        elem.classList.add('min-width-max-height-hit');
+      } else {
+        // Individual limits
+        if (maxWidthHit) elem.classList.add('max-width-hit');
+        if (maxHeightHit) elem.classList.add('max-height-hit');
+        if (minWidthHit) elem.classList.add('min-width-hit');
+        if (minHeightHit) elem.classList.add('min-height-hit');
+      }
+    });
+
+    this.grid.on('resize', (event: Event, elem: HTMLElement) => {
+      const node = (elem as any).gridstackNode;
+
+      // Clear all limit classes
+      elem.classList.remove(
+        'max-width-hit',
+        'max-height-hit',
+        'min-width-hit',
+        'min-height-hit',
+        'max-both-hit',
+        'min-both-hit',
+        'max-width-min-height-hit',
+        'min-width-max-height-hit'
+      );
+
+      const tolerance = 0.1;
+      const maxWidthHit =
+        node.maxW !== undefined && Math.abs(node.w - node.maxW) < tolerance;
+      const maxHeightHit =
+        node.maxH !== undefined && Math.abs(node.h - node.maxH) < tolerance;
+      const minWidthHit =
+        node.minW !== undefined && Math.abs(node.w - node.minW) < tolerance;
+      const minHeightHit =
+        node.minH !== undefined && Math.abs(node.h - node.minH) < tolerance;
+
+      // Check all possible combinations
+      if (maxWidthHit && maxHeightHit) {
+        elem.classList.add('max-both-hit');
+      } else if (minWidthHit && minHeightHit) {
+        elem.classList.add('min-both-hit');
+      } else if (maxWidthHit && minHeightHit) {
+        elem.classList.add('max-width-min-height-hit');
+      } else if (minWidthHit && maxHeightHit) {
+        elem.classList.add('min-width-max-height-hit');
+      } else {
+        // Individual limits
+        if (maxWidthHit) elem.classList.add('max-width-hit');
+        if (maxHeightHit) elem.classList.add('max-height-hit');
+        if (minWidthHit) elem.classList.add('min-width-hit');
+        if (minHeightHit) elem.classList.add('min-height-hit');
+      }
+    });
+
+    this.grid.on('resizestop', (event, elem) => {
+      const node = elem.gridstackNode;
+      console.log('Resize complete:');
+      elem.classList.remove(
+        'max-width-hit',
+        'max-height-hit',
+        'min-width-hit',
+        'min-height-hit',
+        'max-both-hit',
+        'max-width-hit',
+        'max-height-hit',
+        'min-width-hit',
+        'min-height-hit',
+        'max-both-hit',
+        'min-both-hit',
+        'max-width-min-height-hit',
+        'min-width-max-height-hit'
+      );
+    });
     // let previousSizeMap = new Map<HTMLElement, { w: number, h: number }>();
 
     // // Start tracking mouse movement
@@ -444,7 +558,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         if (this.element.childs[key].fieldviews_id != undefined) {
           changedData.push({
             view: { ...fieldViews },
-            _id: this.element.childs[key].fieldviews_id,
+            _id: this.element.childs[key].fieldviews_id
           });
         }
       }
@@ -458,7 +572,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         action: 1,
         roles_id: userCredentials.roleId,
         data: changedData,
-        collection: 'fieldviews',
+        collection: 'fieldviews'
       };
 
       this.commonService.setDashboardFieldviews(changedData);

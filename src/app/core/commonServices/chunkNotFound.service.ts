@@ -4,13 +4,10 @@ import { Router } from '@angular/router';
 import { CommonService } from './common.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChunkNotFound implements ErrorHandler {
-  constructor(
-    private router: Router,
-    private commonService: CommonService,
-  ) {
+  constructor(private router: Router, private commonService: CommonService) {
     console.log('ChunkNotFound error ', router.url);
   }
   handleError(error: any): void {

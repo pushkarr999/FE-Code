@@ -6,7 +6,7 @@ import {
   ViewChild,
   ElementRef,
   inject,
-  HostListener,
+  HostListener
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 // import {
@@ -19,7 +19,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 // import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   TYPE_ENUM_ICON,
-  VAL_REPRESENTATION,
+  VAL_REPRESENTATION
 } from 'src/app/utilities/constants/constants';
 import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -46,7 +46,7 @@ import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 @Component({
   selector: 'app-new-field-modal',
   templateUrl: './new-field-modal.component.html',
-  styleUrls: ['./new-field-modal.component.scss'],
+  styleUrls: ['./new-field-modal.component.scss']
 })
 export class NewFieldModalComponent implements OnInit, AfterViewInit {
   elementData: any = {};
@@ -58,7 +58,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     // private commonService: CommonService,
     private snackBar: MatSnackBar,
     // private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     // private activatedRoute: ActivatedRoute,
   }
@@ -66,13 +66,13 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     name: 'Name',
     edit: { isEditable: true },
     fValue: '',
-    placeholder: 'Enter Label',
+    placeholder: 'Enter Label'
   };
   keyField: FieldInterface = {
     name: 'Key',
     edit: { isEditable: true },
     fValue: '',
-    placeholder: 'Enter key',
+    placeholder: 'Enter key'
   };
   closePolicyUC: { [key: string]: any } = {
     edit: { isEditable: false },
@@ -83,7 +83,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         '--button-background-color': '#EAF1F8',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
-        '--button-disabled-color': '#636363',
+        '--button-disabled-color': '#636363'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -96,8 +96,8 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       visibility: 1,
       edit: { isEditable: false },
       stroke: false,
-      elementType: 11,
-    },
+      elementType: 11
+    }
   };
   formHeaderContentField: FieldInterface = {
     name: 'Header Content',
@@ -106,19 +106,19 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 0,
-        label: 'Label',
+        label: 'Label'
       },
       {
         key: 1,
-        label: 'Save Button',
+        label: 'Save Button'
       },
       {
         key: 2,
-        label: 'Fetch Button',
-      },
+        label: 'Fetch Button'
+      }
     ],
     isMultiSelect: true,
-    placeHolder: 'Choose form header',
+    placeHolder: 'Choose form header'
   };
   o2mHeader: FieldInterface = {
     name: 'Header Content',
@@ -127,11 +127,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 5,
-        label: 'Remove',
-      },
+        label: 'Remove'
+      }
     ],
     isMultiSelect: true,
-    placeHolder: 'Choose form header',
+    placeHolder: 'Choose form header'
   };
   m2mTypeHeader: FieldInterface = {
     name: 'Choose a table type',
@@ -140,15 +140,15 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 0,
-        label: 'Data Table',
+        label: 'Data Table'
       },
       {
         key: 1,
-        label: 'Normal M2M',
-      },
+        label: 'Normal M2M'
+      }
     ],
     isMultiSelect: false,
-    placeHolder: 'Choose Table Type',
+    placeHolder: 'Choose Table Type'
   };
   m2mHeader: FieldInterface = {
     name: 'Header Content',
@@ -157,15 +157,15 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 4,
-        label: 'Assign',
+        label: 'Assign'
       },
       {
         key: 5,
-        label: 'Unassign',
-      },
+        label: 'Unassign'
+      }
     ],
     isMultiSelect: true,
-    placeHolder: 'Choose form header',
+    placeHolder: 'Choose form header'
   };
   aooHeader: FieldInterface = {
     name: 'Header Content',
@@ -174,19 +174,19 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 7,
-        label: 'Edit',
+        label: 'Edit'
       },
       {
         key: 8,
-        label: 'Save',
+        label: 'Save'
       },
       {
         key: 11,
-        label: 'Fetch',
+        label: 'Fetch'
       },
       {
         key: 9,
-        label: 'Add',
+        label: 'Add'
       },
       // {
       //   key: 4,
@@ -198,11 +198,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       // },
       {
         key: 10,
-        label: 'Remove',
-      },
+        label: 'Remove'
+      }
     ],
     isMultiSelect: true,
-    placeHolder: 'Choose form header',
+    placeHolder: 'Choose form header'
   };
   formFetchSource: FieldInterface = {
     name: 'Source For Fetch',
@@ -210,15 +210,15 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 0,
-        label: 'Software',
+        label: 'Software'
       },
       {
         key: 1,
-        label: 'Hardware',
-      },
+        label: 'Hardware'
+      }
     ],
     fValue: undefined,
-    placeHolder: 'Choose fetch source',
+    placeHolder: 'Choose fetch source'
   };
   tableFetchSource: FieldInterface = {
     name: 'Source For Fetch',
@@ -226,29 +226,29 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 0,
-        label: 'Software',
+        label: 'Software'
       },
       {
         key: 1,
-        label: 'Hardware',
-      },
+        label: 'Hardware'
+      }
     ],
     fValue: undefined,
-    placeHolder: 'Choose fetch source',
+    placeHolder: 'Choose fetch source'
   };
   tablePartialEdit: FieldInterface = {
     name: 'Partial Edit',
     edit: { isEditable: true },
     fValue: false,
     visibility: 2,
-    placeHolder: '',
+    placeHolder: ''
   };
   formPartialEdit: FieldInterface = {
     name: 'Partial Edit',
     edit: { isEditable: false },
     fValue: false,
     visibility: 2,
-    placeHolder: '',
+    placeHolder: ''
   };
 
   sendToDevice: FieldInterface = {
@@ -256,7 +256,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     edit: { isEditable: false },
     fValue: false,
     visibility: 2,
-    placeHolder: '',
+    placeHolder: ''
   };
 
   fieldFetchSource: FieldInterface = {
@@ -265,56 +265,56 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 1,
-        label: 'Hardware',
+        label: 'Hardware'
       },
       {
         key: 2,
-        label: 'Both',
-      },
+        label: 'Both'
+      }
     ],
     fValue: undefined,
-    placeHolder: 'Choose read source',
+    placeHolder: 'Choose read source'
   };
 
   dataTypeField: FieldInterface = {
     name: 'Data Type',
     edit: { isEditable: true },
     fValue: '',
-    placeHolder: 'Choose a Data Type',
+    placeHolder: 'Choose a Data Type'
   };
 
   selectValueOptions: any = [
     {
       key: '0',
-      label: 'Boolean',
+      label: 'Boolean'
     },
     {
       key: '1',
-      label: 'Integer',
+      label: 'Integer'
     },
     {
       key: '2',
-      label: 'Float',
+      label: 'Float'
     },
     {
       key: '3',
-      label: 'String',
-    },
+      label: 'String'
+    }
   ];
 
   multiSelectValueOptions: any = [
     {
       key: '4',
-      label: 'Array of String',
+      label: 'Array of String'
     },
     {
       key: '7',
-      label: 'Array of Integer',
+      label: 'Array of Integer'
     },
     {
       key: '8',
-      label: 'Array of Float',
-    },
+      label: 'Array of Float'
+    }
   ];
   headerContentField: FieldInterface = {
     name: 'Data Type',
@@ -324,13 +324,13 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: '0',
-        label: 'Boolean',
+        label: 'Boolean'
       },
       {
         key: '1',
-        label: 'Integer',
-      },
-    ],
+        label: 'Integer'
+      }
+    ]
   };
 
   buttonId: string = '';
@@ -371,7 +371,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     console.log(
       'elementData.buttonId',
       this.data?.item?.data?.[0].fType,
-      structuredClone(this.data),
+      structuredClone(this.data)
     );
     if (
       this.data &&
@@ -387,8 +387,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
           .split(' ') // Split the string into words
           .filter(Boolean) // Remove empty entries after the replacement
           .map(
-            (word) =>
-              word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
+            (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
           ) // Capitalize the first letter of each word
           .join(' ');
     }
@@ -482,22 +481,22 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         ) {
           this.data.item.data[0]['valueType'] = parseInt(
             this.dataTypeField.fValue,
-            10,
+            10
           );
           if (this.componentType == 'newFields') {
             if (this.fieldFetchSource.fValue == undefined) {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'Please select Read source', 'mail'),
+                showAPIStatus([], 'Please select Read source', 'mail')
               );
               return;
             } else {
               let fValue = this.fieldFetchSource.fValue;
               this.data.item.data[0]['read'] = {
-                getSource: fValue,
+                getSource: fValue
               };
               this.data.item.data[0]['updt'] = {
-                sendToDevice: this.sendToDevice.fValue,
+                sendToDevice: this.sendToDevice.fValue
               };
             }
           }
@@ -507,7 +506,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Invalid Data Type', 'mail'),
+            showAPIStatus([], 'Invalid Data Type', 'mail')
           );
           return;
         }
@@ -522,7 +521,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
           if (Object.keys(fValue).length == 0) {
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], 'Please select header content', 'mail'),
+              showAPIStatus([], 'Please select header content', 'mail')
             );
             return;
           }
@@ -535,7 +534,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
             if (this.formFetchSource.fValue == undefined) {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'Please select fetch source', 'mail'),
+                showAPIStatus([], 'Please select fetch source', 'mail')
               );
               return;
             } else {
@@ -552,7 +551,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         if (this.tableFetchSource.fValue == undefined) {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Please select fetch source', 'mail'),
+            showAPIStatus([], 'Please select fetch source', 'mail')
           );
           return;
         } else {
@@ -575,7 +574,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
             'Dropping o2m field',
             this.m2mHeader.fValue,
             this.data,
-            this.m2mTypeHeader.fValue,
+            this.m2mTypeHeader.fValue
           );
           if (this.m2mTypeHeader.fValue == 1) {
             this.data.item.data[0]['headerContents'].push(2);
@@ -589,16 +588,16 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         if (this.fieldFetchSource.fValue == undefined) {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Please select Read source', 'mail'),
+            showAPIStatus([], 'Please select Read source', 'mail')
           );
           return;
         } else {
           let fValue = this.fieldFetchSource.fValue;
           this.data.item.data[0]['read'] = {
-            getSource: fValue,
+            getSource: fValue
           };
           this.data.item.data[0]['updt'] = {
-            sendToDevice: this.sendToDevice.fValue,
+            sendToDevice: this.sendToDevice.fValue
           };
         }
       }
@@ -606,7 +605,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     } else {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'Invalid Label or Key', 'mail'),
+        showAPIStatus([], 'Invalid Label or Key', 'mail')
       );
     }
   }
@@ -619,7 +618,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
+      showAPIStatus([], message)
     );
   }
 

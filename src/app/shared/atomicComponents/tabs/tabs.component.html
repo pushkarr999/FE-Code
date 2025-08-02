@@ -14,7 +14,7 @@
           [id]="tab.key + 'tab'"
           [ngClass]="i == activeTabIndex ? 'activeTabUC' : ''"
           [ngStyle]="{
-            'border-right': i == activeTabIndex - 1 ? 'none' : '',
+            'border-right': i == activeTabIndex - 1 ? 'none' : ''
           }"
           (click)="changeTab(tab, i, true, false)"
           (click)="selectItem(tab.key, $event)"
@@ -27,7 +27,7 @@
           <span
             class="tab-name"
             [ngStyle]="{
-              color: i == activeTabIndex ? 'var(--primary-color)' : '',
+              color: i == activeTabIndex ? 'var(--primary-color)' : ''
             }"
           >
             {{ tab.value.name }}
@@ -126,14 +126,14 @@
             gs-autoPosition="false"
             (click)="changeTab(tabs[tab.key], i, true, true)"
             [ngStyle]="{
-              color: i == activeTabIndex ? '#326EE9' : '#6C757D',
+              color: i == activeTabIndex ? '#326EE9' : '#6C757D'
             }"
           >
             <span
               class="tab-name"
               style="text-align: unset"
               [ngStyle]="{
-                color: i == activeTabIndex ? 'var(--primary-color)' : '',
+                color: i == activeTabIndex ? 'var(--primary-color)' : ''
               }"
             >
               {{ tabs[tab.key].name }}

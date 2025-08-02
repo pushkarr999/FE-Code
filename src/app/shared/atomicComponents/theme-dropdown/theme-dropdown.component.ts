@@ -1,7 +1,7 @@
 import { Component, Input, SimpleChanges } from '@angular/core';
 import {
   REV_VAL_REPRESENTATION,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -18,9 +18,9 @@ import { arraysAreDifferent } from 'src/app/utilities/helpers';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: ThemeDropdownComponent,
-    },
-  ],
+      useExisting: ThemeDropdownComponent
+    }
+  ]
 })
 export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   @Input() element!: any;
@@ -47,12 +47,12 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
       this.element.valueOptions &&
       this.element.valueOptions.some(
         (option: { key: any }) =>
-          option.key === this.element.fValue && 'fIcon' in option,
+          option.key === this.element.fValue && 'fIcon' in option
       )
     ) {
       this.filteredFIcon = this.findFIcon(
         this.element.valueOptions,
-        this.element.fValue,
+        this.element.fValue
       );
     } else {
       this.filteredFIcon = this.element.fValue;
@@ -60,7 +60,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
 
     this.fValueToShow = this.findLabel(
       this.element.valueOptions,
-      this.element.fValue,
+      this.element.fValue
     );
   }
   onOptionSelect(selectedKey: any) {
@@ -85,7 +85,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   }
   getObjectById(id: string) {
     return this.element.valueOptions?.find(
-      (option: IValueOptions) => option[this.keyToMap] === id,
+      (option: IValueOptions) => option[this.keyToMap] === id
     );
   }
 
@@ -106,11 +106,11 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
     this.element.fValue = this.element.valueOptions[event.value].key;
     this.filteredFIcon = this.findFIcon(
       this.element.valueOptions,
-      this.element.fValue,
+      this.element.fValue
     );
     this.fValueToShow = this.findLabel(
       this.element.valueOptions,
-      this.element.fValue,
+      this.element.fValue
     );
     // this.element.fValue = event.value;
     // this.findMatchingLabel(this.element.fValue)
@@ -119,7 +119,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   }
   getKeyByLabel(label: string): string | undefined {
     const matchedOption = this.element.valueOptions?.find(
-      (option: IValueOptions) => option.label === label,
+      (option: IValueOptions) => option.label === label
     );
     return matchedOption ? matchedOption.key : undefined;
   }
@@ -167,14 +167,14 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
         // Set the 'hidden' property to true for non-matching options
         return {
           ...option,
-          hidden: !matches,
+          hidden: !matches
         };
       });
     } else if (this.searchQuery == '') {
       this.filteredOptions = this.filteredOptions.map((option: any) => {
         return {
           ...option,
-          hidden: false,
+          hidden: false
         };
       });
     }
@@ -192,7 +192,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
     this.filteredOptions = this.filteredOptions.map((option: any) => {
       return {
         ...option,
-        hidden: false,
+        hidden: false
       };
     });
   }

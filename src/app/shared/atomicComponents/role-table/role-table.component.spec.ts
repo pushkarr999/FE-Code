@@ -8,7 +8,7 @@ describe('RoleTableComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [RoleTableComponent],
+      declarations: [RoleTableComponent]
     });
     fixture = TestBed.createComponent(RoleTableComponent);
     component = fixture.componentInstance;

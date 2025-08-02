@@ -11,14 +11,14 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-sign-in-with-link',
   templateUrl: './sign-in-with-link.component.html',
-  styleUrls: ['./sign-in-with-link.component.scss'],
+  styleUrls: ['./sign-in-with-link.component.scss']
 })
 export class SignInWithLinkComponent {
   constructor(
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   emailElement: FieldInterface = {
@@ -26,11 +26,11 @@ export class SignInWithLinkComponent {
     placeholder: 'user@domain.com',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
-    status: '',
+    status: ''
   };
 
   isEmailInvalid: boolean = false;
@@ -63,7 +63,7 @@ export class SignInWithLinkComponent {
 
       const data = {
         email: emailElement.fValue,
-        type: 'linkLogin',
+        type: 'linkLogin'
       };
 
       this.backendService.sendLink(data).subscribe(
@@ -76,8 +76,8 @@ export class SignInWithLinkComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'sendMail',
-            ),
+              'sendMail'
+            )
           );
           this.router.navigateByUrl('verifyMail');
         },
@@ -86,9 +86,9 @@ export class SignInWithLinkComponent {
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'sendMail'),
+            showAPIStatus([], error.error.message, 'sendMail')
           );
-        },
+        }
       );
     }
   }

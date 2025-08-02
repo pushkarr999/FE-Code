@@ -7,13 +7,13 @@ import { BehaviorSubject, Subject } from 'rxjs';
 import {
   isNotPresent,
   isPresent,
-  modifyBreadcrumb,
+  modifyBreadcrumb
 } from 'src/app/utilities/helpers';
 import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import {
   IFilter,
-  IGroupBy,
+  IGroupBy
 } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
@@ -21,7 +21,7 @@ import SelectedItem from 'src/app/utilities/interfaces/gridType.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CommonService {
   viewMap!: ViewMapInterface;
@@ -44,13 +44,13 @@ export class CommonService {
   magicModalDbConfigSource: string = '';
   globalFormValue: any = {
     oldValue: {},
-    newValue: {},
+    newValue: {}
   };
 
   selectedElement: GridTypeInterface = {
     key: '',
     grid: '',
-    gridKey: '',
+    gridKey: ''
   };
 
   developerAccess!: boolean;
@@ -71,8 +71,10 @@ export class CommonService {
   refreshToken!: string;
   workflowToken!: string;
   authDetail!: any;
+  fieldViews!: any;
   orgList!: any[];
   loginToken!: string;
+  layoutMapping!: any;
   loginTokenType!: string;
   rememberMe!: boolean;
   widgetPolicies: any = {};
@@ -80,7 +82,7 @@ export class CommonService {
   navigationKey!: string;
   tempFieldsAndFieldViews = {
     fields: {},
-    fieldViews: {},
+    fieldViews: {}
   };
   modalFields: { [key: string]: string } = {};
   modalFieldsData: FieldInterface[] = [];
@@ -93,12 +95,12 @@ export class CommonService {
   genericViewInformation: any = {
     fields: [],
     fieldViews: [],
-    data: {},
+    data: {}
   };
   typeSpecificViewInformation: any = {
     fields: [],
     fieldViews: [],
-    data: {},
+    data: {}
   };
   widgetInformation!: any;
   widgetOptions: { [key: string]: EChartsOption } = {};
@@ -211,6 +213,7 @@ export class CommonService {
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
   private tableCardValueChanges = new Subject<any>();
+  private tableValueChanges = new Subject<any>();
   private tableCardAffectedChanges = new BehaviorSubject<any>({});
   private reCalulateContainer = new Subject();
   private reCalculateNavbar = new Subject();
@@ -224,6 +227,8 @@ export class CommonService {
   private hardcodeAffectedListener = new Subject<any>();
   private updateMagicDropdownValueOptions = new Subject<any>();
 
+  private collectionIdsNotFound = new Set<string>();
+
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
   resourceType: string = '';
@@ -235,10 +240,12 @@ export class CommonService {
   isDetailViewModal!: boolean;
   dbInprStatus!: any;
 
+  loginGetTokenCalled: boolean = false;
+
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
       data: data,
-      collection: collection,
+      collection: collection
     };
     this.magicNavbarDataSubscription.next(subscriptionData);
   }
@@ -257,7 +264,12 @@ export class CommonService {
   getPreviewOpenedStatus() {
     return this.previewStatus;
   }
-
+  setLayoutMapping(layoutMapping: any) {
+    this.layoutMapping = layoutMapping;
+  }
+  getLayoutMapping() {
+    return this.layoutMapping;
+  }
   setMagicModalDbConfigSource(source: string) {
     this.magicModalDbConfigSource = source;
   }
@@ -276,6 +288,12 @@ export class CommonService {
   getEditModeToggle() {
     return this.editModeToggle;
   }
+  setFieldviewsData(fieldViews: any) {
+    this.fieldViews = fieldViews;
+  }
+  getFieldViewsData() {
+    return this.fieldViews;
+  }
   setUpdateModalData(data: any) {
     this.modalUpdateData = data;
   }
@@ -292,7 +310,7 @@ export class CommonService {
         // Merge update into existing object
         updatedMap.set(update._id, {
           ...updatedMap.get(update._id),
-          ...update,
+          ...update
         });
       } else {
         // Add new object
@@ -420,7 +438,7 @@ export class CommonService {
     if (isPresent(this.widgetInformation))
       this.widgetInformation[widget._id] = {
         ...widget,
-        ...(this.widgetInformation ? this.widgetInformation[widget._id] : {}),
+        ...(this.widgetInformation ? this.widgetInformation[widget._id] : {})
       };
   }
   getWidgetInformation() {
@@ -465,20 +483,20 @@ export class CommonService {
       this.genericViewInformation = {
         fields: fields,
         fieldViews: fieldView,
-        data: data,
+        data: data
       };
     } else {
       this.typeSpecificViewInformation = {
         fields: fields,
         fieldViews: fieldView,
-        data: data,
+        data: data
       };
     }
   }
   getAllViewInformation() {
     return {
       generic: this.genericViewInformation,
-      typeSpecific: this.typeSpecificViewInformation,
+      typeSpecific: this.typeSpecificViewInformation
     };
   }
 
@@ -576,7 +594,7 @@ export class CommonService {
   setGlobalFormNewValue(formKey: string, value: any, key?: string) {
     this.globalFormValue.newValue[formKey] = {
       ...this.globalFormValue.newValue[formKey],
-      ...value,
+      ...value
     };
     // this.globalFormValue.newValue[formKey] =  value;
   }
@@ -584,7 +602,7 @@ export class CommonService {
   resetGlobalFormValue() {
     this.globalFormValue = {
       oldValue: {},
-      newValue: {},
+      newValue: {}
     };
   }
 
@@ -736,7 +754,7 @@ export class CommonService {
       roleId,
       emailId,
       orgName,
-      userName,
+      userName
     };
     return this.userCredentials;
   }
@@ -1373,11 +1391,10 @@ export class CommonService {
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(breadc);
-      // console.log('updated nameno', breadc.name);
-
+        // console.log('updated nameno', breadc.name);
       } else if (isExists.name !== breadc.name) {
-      isExists.name = breadc.name; // update the name
-      // console.log('updated name', isExists.name, breadc.name);
+        isExists.name = breadc.name; // update the name
+        // console.log('updated name', isExists.name, breadc.name);
       }
     }
 
@@ -1631,6 +1648,15 @@ export class CommonService {
   getTableCardValueChanges() {
     return this.tableCardValueChanges.asObservable();
   }
+
+  setTableValueChanges(row: any) {
+    this.tableValueChanges.next(row);
+  }
+
+  getTableValueChanges() {
+    return this.tableValueChanges.asObservable();
+  }
+
   setTableCardAffectedChanges(row: any) {
     this.tableCardAffectedChanges.next(row);
   }
@@ -1761,7 +1787,7 @@ export class CommonService {
   setGroupbySelected(groupBySelected: any, lastSelectedGroup: any = null) {
     this.groupBySelectedTree = {
       selectedTree: groupBySelected,
-      lastGroup: lastSelectedGroup,
+      lastGroup: lastSelectedGroup
     };
   }
 
@@ -1775,5 +1801,29 @@ export class CommonService {
 
   getupdateMagicDropdownValueOptions() {
     return this.updateMagicDropdownValueOptions.asObservable();
+  }
+
+  setNotFoundId(id: string) {
+    console.log('setNotFoundId', id);
+    this.collectionIdsNotFound.add(id);
+  }
+
+  clearNotFoundId() {
+    console.log('removeNotFoundId');
+    this.collectionIdsNotFound.clear();
+  }
+
+  getNotFoundIds() {
+    return this.collectionIdsNotFound;
+  }
+
+  //to avoid 2 calls of getToken() on main login
+  setLoginGetTokenCalled(value: boolean) {
+    // console.log('calling get token from asd',value)
+    this.loginGetTokenCalled = value;
+  }
+
+  getLoginGetTokenCalled() {
+    return this.loginGetTokenCalled;
   }
 }

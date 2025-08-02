@@ -3,7 +3,7 @@ import {
   ElementRef,
   Input,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -18,9 +18,9 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: RadioButtonComponent,
-    },
-  ],
+      useExisting: RadioButtonComponent
+    }
+  ]
 })
 export class RadioButtonComponent implements ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
@@ -30,9 +30,9 @@ export class RadioButtonComponent implements ControlValueAccessor {
     fValue: '',
     valueOptions: [
       { key: 'Label1', canEdit: true, label: 'Label 1' },
-      { key: 'Label2', canEdit: true, label: 'Label 2' },
+      { key: 'Label2', canEdit: true, label: 'Label 2' }
     ],
-    visibility: 1,
+    visibility: 1
   };
 
   @ViewChild('labelContent') labelContent!: ElementRef;
@@ -50,7 +50,7 @@ export class RadioButtonComponent implements ControlValueAccessor {
       changed: this.element.key,
       type: this.element.type,
       value: this.element.fValue,
-      action: 'change',
+      action: 'change'
     });
   }
   writeValue(input: any) {
@@ -124,7 +124,7 @@ export class RadioButtonComponent implements ControlValueAccessor {
           changed: this.element.key,
           type: this.element.type,
           value: this.element.fValue,
-          action: 'load',
+          action: 'load'
         });
       }
     }

@@ -4,7 +4,7 @@ import {
   OnChanges,
   OnDestroy,
   OnInit,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -14,7 +14,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-font-awesome-icon',
   templateUrl: './font-awesome-icon.component.html',
-  styleUrls: ['./font-awesome-icon.component.scss'],
+  styleUrls: ['./font-awesome-icon.component.scss']
 })
 export class FontAwesomeIconComponent implements OnInit, OnDestroy, OnChanges {
   // fValue!: string;

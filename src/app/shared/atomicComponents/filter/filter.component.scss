@@ -613,7 +613,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(
+  background:
+    radial-gradient(
         farthest-side,
         var(--global-loader-spinner-color) 94%,
         #0000

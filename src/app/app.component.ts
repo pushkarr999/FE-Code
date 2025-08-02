@@ -8,7 +8,7 @@ import { Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
   title = 'EazyIoT';
@@ -30,7 +30,7 @@ export class AppComponent {
     private iconRegistryService: IconRegistryService,
     private commonService: CommonService,
     private router: Router,
-    private titleService: Title,
+    private titleService: Title
   ) {
     if (window.origin.includes('admin.eazyiot.in'))
       this.titleService.setTitle('Admin - EazyIoT (Beta)');

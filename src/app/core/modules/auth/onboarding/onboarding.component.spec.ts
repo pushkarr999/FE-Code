@@ -8,7 +8,7 @@ describe('OnboardingComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [OnboardingComponent],
+      declarations: [OnboardingComponent]
     });
     fixture = TestBed.createComponent(OnboardingComponent);
     component = fixture.componentInstance;

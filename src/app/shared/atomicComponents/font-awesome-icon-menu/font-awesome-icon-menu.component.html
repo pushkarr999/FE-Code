@@ -80,14 +80,16 @@
   <div
     class="form-field-overlay"
     [customToolTip]="
-      element?.edit?.isEditable
+      magicModeEnabled
         ? ''
-        : element.disabled_tooltip ?? 'This is non-editable'
+        : element?.edit?.isEditable
+          ? ''
+          : (element.disabled_tooltip ?? 'This is non-editable')
     "
     [ngClass]="{
       disabled:
         (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal),
+        (magicModeEnabled && !inMagicModal)
     }"
   >
     <mat-form-field
@@ -103,7 +105,7 @@
       class="dropDownInputField themeDropdown"
       [ngStyle]="{
         cursor:
-          element.edit && element.edit.isEditable ? 'pointer' : 'not-allowed',
+          element.edit && element.edit.isEditable ? 'pointer' : 'not-allowed'
       }"
       [ngClass]="{
         maxWidth:
@@ -112,7 +114,7 @@
             element[1240].visibility !== undefined &&
             element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
             (element.visibility !== undefined &&
-              element.visibility != VISIBILITY_ENUM['VALUE'])),
+              element.visibility != VISIBILITY_ENUM['VALUE']))
       }"
     >
       <div class="dropdown">
@@ -215,7 +217,7 @@
                   <div
                     class="dropDownIconWithLabel"
                     [ngStyle]="{
-                      color: data.key == element.fValue ? '#326EE9' : '',
+                      color: data.key == element.fValue ? '#326EE9' : ''
                     }"
                   >
                     <!-- [ngStyle]="{ 'color': data.key == element.fValue ?  'blue !important':'red !important' }" -->
@@ -230,12 +232,12 @@
                         [element]="{
                           '1240': {
                             fValue: data.fIcon ? data.fIcon : data.key,
-                            isVisible: true,
-                          },
+                            isVisible: true
+                          }
                         }"
                         [ngStyle]="{
                           color:
-                            data.key == element.fValue ? '#326EE9' : '#6c757d',
+                            data.key == element.fValue ? '#326EE9' : '#6c757d'
                         }"
                       ></app-font-awesome-icon>
                     </div>
@@ -272,7 +274,7 @@
           class="dropdownIcon"
           [ngClass]="{
             dropDownOpen: !dropdown.panelOpen,
-            dropDownClose: dropdown.panelOpen,
+            dropDownClose: dropdown.panelOpen
           }"
           [svgIcon]="'down'"
         ></mat-icon>

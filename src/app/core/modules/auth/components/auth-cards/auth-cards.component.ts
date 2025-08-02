@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 @Component({
   selector: 'app-auth-cards',
   templateUrl: './auth-cards.component.html',
-  styleUrls: ['./auth-cards.component.scss'],
+  styleUrls: ['./auth-cards.component.scss']
 })
 export class AuthCardsComponent implements OnInit {
   @Input() elementList: any[] = [];
@@ -12,7 +12,7 @@ export class AuthCardsComponent implements OnInit {
     '#FDE5E5',
     '#EAE5FD',
     '#E5FCFD',
-    '#F3FDE5',
+    '#F3FDE5'
   ];
   ngOnInit(): void {
     this.elementList.forEach((item) => {

@@ -9,13 +9,13 @@ import { DebounceClickDirective } from './debounceClick.directive';
   declarations: [
     CustomStyleDirectives,
     ToolTipRendererDirective,
-    DebounceClickDirective,
+    DebounceClickDirective
   ],
   imports: [CommonModule],
   exports: [
     CustomStyleDirectives,
     ToolTipRendererDirective,
-    DebounceClickDirective,
-  ],
+    DebounceClickDirective
+  ]
 })
 export class DirectivesModule {}

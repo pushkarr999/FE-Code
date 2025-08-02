@@ -8,7 +8,7 @@ describe('ProfileIconComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ProfileIconComponent],
+      declarations: [ProfileIconComponent]
     });
     fixture = TestBed.createComponent(ProfileIconComponent);
     component = fixture.componentInstance;

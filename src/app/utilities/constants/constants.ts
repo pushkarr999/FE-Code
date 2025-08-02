@@ -5,7 +5,7 @@ export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
-export const FORM_INPR_FIELD_TIMEOUT = 60000;
+export const FORM_INPR_FIELD_TIMEOUT = 45000;
 export const LOADER_FALLBACK_TIMEOUT = 20000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
@@ -15,7 +15,7 @@ export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
 // export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
 export const MOBILE_NUM_PATTERN = '^\\d{10}$';
 export const CONFIG = {
-  SOCKET_URL: 'https://uatworkflow.eazyiot.in/',
+  SOCKET_URL: 'https://uatworkflow.eazyiot.in/'
 };
 export const CONTAINER_BREAKPOINT = 700;
 export const PASSWORD_PATTERN =
@@ -24,32 +24,32 @@ export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',
   1: 'LIST',
   2: 'DETAIL',
-  3: 'SEARCH',
+  3: 'SEARCH'
 };
 
 export const VIEW_URL_ENUM: EnumInterface = {
   0: 'navbar',
   1: 'list',
   2: 'detail',
-  3: 'search',
+  3: 'search'
 };
 export const DEFAULT_VALUE_OF_TYPES: any = {
   1: 0,
   2: 0.0,
-  3: '',
+  3: ''
 };
 export const VISIBILITY_ENUM = {
   LABEL: 1,
   LABEL_WITH_COLON_AND_VALUE: 2,
   VALUE: 3,
   LABEL_WITH_VALUE_AND_CAPTION: 4,
-  VALUE_WITH_CAPTION: 5,
+  VALUE_WITH_CAPTION: 5
 };
 export const SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = {
   0: 'DONT_SHOW_FIELDS_AND_FIELDVIEWS',
   1: 'DONT_SHOW_FIELDS',
   2: 'DONT_SHOW_FIELDVIEWS',
-  3: 'SHOW_BOTH_FIELDS_AND_FIELDVIEWS',
+  3: 'SHOW_BOTH_FIELDS_AND_FIELDVIEWS'
 };
 export const VAL_REPRESENTATION: EnumInterface = {
   //! If changing any value then also change EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION
@@ -124,7 +124,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   68: 'BLUE_FILLED_BUTTON',
   69: 'BLUE_OUTLINE_BUTTON',
   70: 'CRON_JOB_BUTTON',
-  71: 'CRON_JOB_INPUT',
+  71: 'CRON_JOB_INPUT'
 };
 
 export const VALREP_FOR_TYPE: any = {
@@ -143,7 +143,7 @@ export const VALREP_FOR_TYPE: any = {
   5: 18,
   16: 39,
   17: 16,
-  18: 17,
+  18: 17
 };
 export const CTA_ACCESS_ENUM: any = {
   // 0 - DB CONFIG.SOURCE
@@ -166,21 +166,21 @@ export const CTA_ACCESS_ENUM: any = {
   inviteModal: [{ key: 2, collection: 'users', accessKeys: ['crt'] }],
   accountSettings: [{ key: 2, collection: 'users', accessKeys: ['view'] }],
   addWidgetModalInDetail: [
-    { key: 2, collection: 'widget', accessKeys: ['view'] },
+    { key: 2, collection: 'widget', accessKeys: ['view'] }
   ],
   globalSubmit: [{ key: 0, accessKeys: ['updt'] }],
   globalFetch: [{ key: 0, accessKeys: ['view'] }],
   changePassword: [{ key: 2, collection: 'users', accessKeys: ['updt'] }],
   navigateToDeviceDetailPage: [
-    { key: 2, collection: 'devices', accessKeys: ['view'] },
+    { key: 2, collection: 'devices', accessKeys: ['view'] }
   ],
   addWidgetModal: [
     { key: 2, collection: 'dashboards', accessKeys: ['updt'] },
-    { key: 2, collection: 'widgets', accessKeys: ['view'] },
+    { key: 2, collection: 'widgets', accessKeys: ['view'] }
   ],
   fetchWidgets: [
     { key: 2, collection: 'dashboards', accessKeys: ['view'] },
-    { key: 2, collection: 'widgets', accessKeys: ['view'] },
+    { key: 2, collection: 'widgets', accessKeys: ['view'] }
   ],
   fullScreen: [{ key: 2, collection: 'dashboards', accessKeys: ['view'] }],
   remove: [{ key: 0, accessKeys: ['dlt'] }],
@@ -203,7 +203,7 @@ export const CTA_ACCESS_ENUM: any = {
   deleteRowsArrayOfObjects: [{ key: 0, accessKeys: ['updt'] }],
   saveM2M: [{ key: 0, accessKeys: ['updt'] }],
   fetchData: [{ key: 0, accessKeys: ['view'] }],
-  refreshDataTable: [{ key: 0, accessKeys: ['updt'] }],
+  refreshDataTable: [{ key: 0, accessKeys: ['updt'] }]
 };
 export const REV_VAL_REPRESENTATION = {
   TEXT: 0,
@@ -268,7 +268,7 @@ export const REV_VAL_REPRESENTATION = {
   HEADING: 66,
   NAV_LIST_BUTTON: 67,
   BLUE_FILLED_BUTTON: 68,
-  BLUE_OUTLINE_BUTTON: 69,
+  BLUE_OUTLINE_BUTTON: 69
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -281,7 +281,7 @@ export const VALUE_TYPE_ENUM: EnumInterface = {
   6: 'any',
   7: 'array_of_integer',
   8: 'array_of_float',
-  9: 'array_of_object',
+  9: 'array_of_object'
 };
 export const FTYPE_ENUM: EnumInterface = {
   0: 'boolean ',
@@ -310,7 +310,7 @@ export const FTYPE_ENUM: EnumInterface = {
   23: 'Data Table',
   24: 'Computed Field',
   25: 'File',
-  26: 'Multipe File',
+  26: 'Multipe File'
 };
 
 export const GRID_TYPES: EnumInterface = {
@@ -321,7 +321,7 @@ export const GRID_TYPES: EnumInterface = {
   4: 'container',
   5: 'tabs',
   6: 'column',
-  7: 'accordion',
+  7: 'accordion'
 };
 
 export const REV_GRID_TYPES: any = {
@@ -332,7 +332,7 @@ export const REV_GRID_TYPES: any = {
   container: 4,
   tabs: 5,
   column: 6,
-  accordion: 7,
+  accordion: 7
 };
 
 export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
@@ -349,7 +349,7 @@ export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
   // 10: 'self field',
   11: '11',
   17: '16',
-  18: '17',
+  18: '17'
 };
 
 export const TYPE_ENUM_ICON: EnumInterface = {
@@ -387,7 +387,7 @@ export const TYPE_ENUM_ICON: EnumInterface = {
   108: 'CANVAS COMPONENT ',
   109: 'WIDGET ',
   110: 'TABLE_CARD ',
-  111: 'HEADER',
+  111: 'HEADER'
 };
 
 // 0 - boolean
@@ -420,87 +420,87 @@ export const valTypeData: { [key: number]: any } = {
   0: [
     {
       label: 'Check box',
-      key: 6,
+      key: 6
     },
     {
       label: 'Toggle',
-      key: 19,
-    },
+      key: 19
+    }
   ],
   1: [
     {
       label: 'Textbox',
-      key: 11,
+      key: 11
     },
     {
       label: 'Text',
-      key: 0,
-    },
+      key: 0
+    }
   ],
   2: [
     {
       label: 'Textbox',
-      key: 11,
+      key: 11
     },
     {
       label: 'Text',
-      key: 0,
+      key: 0
     },
     {
       label: 'Time',
-      key: 17,
-    },
+      key: 17
+    }
   ],
   3: [
     {
       label: 'Textbox',
-      key: 11,
+      key: 11
     },
     {
       label: 'Text',
-      key: 0,
+      key: 0
     },
     {
       label: 'Chip',
-      key: 8,
+      key: 8
     },
     {
       label: 'Text Area',
-      key: 12,
+      key: 12
     },
     {
       label: 'Code Editor',
-      key: 28,
-    },
+      key: 28
+    }
   ],
   4: [
     {
       label: 'Chip',
-      key: 9,
+      key: 9
     },
     {
       label: 'Dropdown',
-      key: 20,
+      key: 20
     },
     {
       label: 'Checkbox',
-      key: 6,
-    },
+      key: 6
+    }
   ],
   5: [
     {
       label: 'Date',
-      key: 16,
+      key: 16
     },
     {
       label: 'Time',
-      key: 17,
+      key: 17
     },
     {
       label: 'Datetime',
-      key: 18,
-    },
-  ],
+      key: 18
+    }
+  ]
 };
 
 export const keysToInsertInsideScreen: string[] = [
@@ -535,7 +535,7 @@ export const keysToInsertInsideScreen: string[] = [
   'access_control',
   'accessControl',
   // 'isVisible',
-  'relation',
+  'relation'
 ];
 
 export const PREVIEW_FIELDS: {
@@ -598,7 +598,7 @@ export const PREVIEW_FIELDS: {
     'baselineValue4',
     'baselineValue5',
     'baselineValue6',
-    'maximum1',
+    'maximum1'
   ],
   BE: [
     'timeRange',
@@ -660,7 +660,7 @@ export const PREVIEW_FIELDS: {
     'interval5',
     'interval6',
     'mOpApp1',
-    'groupBy1',
+    'groupBy1'
   ],
   BE_DEPENDENT: {
     minimumRequirement: [
@@ -698,24 +698,24 @@ export const PREVIEW_FIELDS: {
       ['src6', 'timeRange', 'resId6', 'params6'],
       ['src6', 'timeRange', 'srcType6', 'flds6'],
       ['src6', 'timeRange', 'resExpr6', 'flds6'],
-      ['src6', 'timeRange', 'resExpr6', 'params6'],
+      ['src6', 'timeRange', 'resExpr6', 'params6']
     ],
     flds1: [
       ['src1', 'timeRange', 'resId1', 'mOp1'],
-      ['srcTyp1', 'src1', 'timeRange', 'mOp1'],
+      ['srcTyp1', 'src1', 'timeRange', 'mOp1']
     ],
     resId1: [
       ['src1', 'flds1', 'timeRange', 'mOp1'],
-      ['params1', 'src1', 'timeRange', 'mOp1'],
+      ['params1', 'src1', 'timeRange', 'mOp1']
     ],
     srcTyp1: [
       ['src1', 'flds1', 'timeRange', 'mOp1'],
-      ['params1', 'src1', 'timeRange', 'mOp1'],
+      ['params1', 'src1', 'timeRange', 'mOp1']
     ],
     // isExpr1: [['src1', 'resExpr1']],
     resExpr1: [
       ['src1', 'flds1', 'timeRange', 'mOp1'],
-      ['params1', 'src1', 'timeRange', 'mOp1'],
+      ['params1', 'src1', 'timeRange', 'mOp1']
     ],
     fillersvg: [['src1']],
     skeletalsvg: [['src1']],
@@ -724,18 +724,18 @@ export const PREVIEW_FIELDS: {
       ['mOp1'],
       ['timeRange', 'mOp1', 'flds1', 'resId1'],
       ['timeRange', 'mOp1', 'flds1', 'srcTyp1'],
-      ['timeRange', 'mOp1', 'params1', 'srcTyp1'],
+      ['timeRange', 'mOp1', 'params1', 'srcTyp1']
     ],
     mOp1: [
       // ['src1'],
-      ['src1', 'flds1', 'resId1', 'timeRange'],
+      ['src1', 'flds1', 'resId1', 'timeRange']
     ],
     groupBy1: [['flds1']],
     flds2: [['src2']],
     resId2: [['src2', 'flds2']],
     srcTyp2: [
       ['params2', 'src2'],
-      ['flds2', 'src2'],
+      ['flds2', 'src2']
     ],
     isExpr2: [['src2', 'resExpr2']],
     resExpr2: [['src2', 'isExpr2']],
@@ -745,7 +745,7 @@ export const PREVIEW_FIELDS: {
     resId3: [['src3', 'flds3']],
     srcTyp3: [
       ['params3', 'src3'],
-      ['flds3', 'src3'],
+      ['flds3', 'src3']
     ],
     isExpr3: [['src3', 'resExpr3']],
     resExpr3: [['src3', 'isExpr3']],
@@ -756,7 +756,7 @@ export const PREVIEW_FIELDS: {
     resId4: [['src4', 'flds4']],
     srcTyp4: [
       ['params4', 'src4'],
-      ['flds4', 'src4'],
+      ['flds4', 'src4']
     ],
     isExpr4: [['src4', 'resExpr4']],
     resExpr4: [['src4', 'isExpr4']],
@@ -766,7 +766,7 @@ export const PREVIEW_FIELDS: {
     resId5: [['src5', 'flds5']],
     srcTyp5: [
       ['params5', 'src5'],
-      ['flds5', 'src5'],
+      ['flds5', 'src5']
     ],
     isExpr5: [['src5', 'resExpr5']],
     resExpr5: [['src5', 'isExpr5']],
@@ -776,7 +776,7 @@ export const PREVIEW_FIELDS: {
     resId6: [['src6', 'flds6']],
     srcTyp6: [
       ['params6', 'src6'],
-      ['flds6', 'src6'],
+      ['flds6', 'src6']
     ],
     isExpr6: [['src6', 'resExpr6']],
     resExpr6: [['src6', 'isExpr6']],
@@ -784,12 +784,12 @@ export const PREVIEW_FIELDS: {
     src6: [['flds6']],
     mOpApp1: [
       ['flds1', 'src1'],
-      ['params1', 'src1'],
+      ['params1', 'src1']
     ],
     mOp2: [['flds2', 'src2']],
     mOp3: [
       ['flds3', 'src3'],
-      ['params3', 'src3'],
+      ['params3', 'src3']
     ],
     mOp4: [['flds4', 'src4']],
     mOp5: [['flds5', 'src5']],
@@ -798,7 +798,7 @@ export const PREVIEW_FIELDS: {
     interval2: [['flds2', 'src2']],
     interval3: [
       ['flds3', 'src3'],
-      ['params3', 'src3'],
+      ['params3', 'src3']
     ],
     interval4: [['flds4', 'src4']],
     interval5: [['flds5', 'src5']],
@@ -811,9 +811,9 @@ export const PREVIEW_FIELDS: {
       ['src3', 'flds3'],
       ['src4', 'flds4'],
       ['src5', 'flds5'],
-      ['src6', 'flds6'],
-    ],
-  },
+      ['src6', 'flds6']
+    ]
+  }
 };
 export const screenSizes: string[] = ['1240'];
 
@@ -870,7 +870,7 @@ export const FIELD_PROPERTIES = [
   'access.control',
   'dependent',
   'parentId',
-  'visibility',
+  'visibility'
 ];
 
 export const FIELDVIEW_PROPERTIES = [
@@ -935,7 +935,7 @@ export const FIELDVIEW_PROPERTIES = [
   'partialEdit',
   'fIcon',
   'headerContents',
-  'expandInNav',
+  'expandInNav'
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -948,7 +948,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   8: 'DROPDOWN_WITH_MULTISELECT',
   9: 'MAGIC_ICON_BUTTON',
   10: 'SINGLE_CHECKBOX',
-  11: 'ICON_BUTTON',
+  11: 'ICON_BUTTON'
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
@@ -961,8 +961,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         source: 'navbars',
         idex: false,
         dbType: 0,
-        primaryKey: '_id',
-      },
+        primaryKey: '_id'
+      }
     },
     {
       '1240': {
@@ -970,10 +970,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 5,
-        },
-      },
-    },
+          cols: 5
+        }
+      }
+    }
   ],
   1: [
     // filter
@@ -983,8 +983,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
       // visibility: 1,
       // expr: {
       //   user: 'state eq 0',
@@ -999,10 +999,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
         // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\n}',
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   2: [
     // saved queries
@@ -1013,8 +1013,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         source: 'devices',
         idex: false,
         dbType: 0,
-        primaryKey: '_id',
-      },
+        primaryKey: '_id'
+      }
       // visibility: 0,
     },
     {
@@ -1023,10 +1023,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   3: [
     {
@@ -1035,13 +1035,13 @@ export const NEW_FIELDS_DATA: DataInterface = {
       //fixed valOptions for boolean type
       valueOptions: [
         { key: true, label: 'True' },
-        { key: false, label: 'False' },
+        { key: false, label: 'False' }
       ],
       dbConfig: {
         source: 'fields',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1049,10 +1049,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   4: [
     {
@@ -1061,8 +1061,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'fields',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1070,10 +1070,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   5: [
     {
@@ -1082,8 +1082,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1091,26 +1091,26 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   6: [
     {
       fType: 6,
       valueType: 8,
       create: {
-        canStore: false,
+        canStore: false
       },
       edit: {
-        isEditable: true,
+        isEditable: true
       },
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1118,10 +1118,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 2,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   7: [
     {
@@ -1130,8 +1130,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1139,10 +1139,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   8: [
     {
@@ -1151,8 +1151,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1160,10 +1160,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   9: [
     {
@@ -1171,8 +1171,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1180,10 +1180,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   10: [
     {
@@ -1191,8 +1191,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1200,10 +1200,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   11: [
     {
@@ -1212,8 +1212,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1221,10 +1221,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   12: [
     {
@@ -1234,8 +1234,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         source: 'fields',
         idex: false,
         dbType: 0,
-        primaryKey: '_id',
-      },
+        primaryKey: '_id'
+      }
     },
     {
       allowedView: [1, 2, 3],
@@ -1245,10 +1245,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
+          cols: 1
         },
         fIcon: 'devices',
-        theme: {},
+        theme: {}
       },
       '1240': {
         defaultView: 1,
@@ -1256,10 +1256,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
+          cols: 1
         },
         fIcon: 'devices',
-        theme: '',
+        theme: ''
         // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\nmargin:0px;\n}',
       },
       '900': {
@@ -1268,10 +1268,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
+          cols: 1
         },
         fIcon: 'devices',
-        theme: {},
+        theme: {}
       },
       '600': {
         defaultView: 1,
@@ -1279,10 +1279,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
+          cols: 1
         },
         fIcon: 'devices',
-        theme: {},
+        theme: {}
       },
       '500': {
         defaultView: 1,
@@ -1290,12 +1290,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
+          cols: 1
         },
         fIcon: 'devices',
-        theme: {},
-      },
-    },
+        theme: {}
+      }
+    }
   ],
   13: [
     {
@@ -1305,8 +1305,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         source: 'fields',
         idex: false,
         dbType: 0,
-        primaryKey: '_id',
-      },
+        primaryKey: '_id'
+      }
     },
     {
       '1240': {
@@ -1315,10 +1315,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
 
   14: [
@@ -1327,15 +1327,15 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
+        dbType: 0
       },
       create: {
-        canStore: false,
+        canStore: false
       },
       // visibility: 1,
       expr: {
-        user: '',
-      },
+        user: ''
+      }
     },
     {
       '1240': {
@@ -1347,10 +1347,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
         // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
 
   17: [
@@ -1360,12 +1360,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
+        dbType: 0
       },
       // visibility: 1,
       expr: {
-        user: '',
-      },
+        user: ''
+      }
     },
     {
       '1240': {
@@ -1375,10 +1375,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   18: [
     {
@@ -1387,12 +1387,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
+        dbType: 0
       },
       // visibility: 1,
       expr: {
-        user: '',
-      },
+        user: ''
+      }
     },
     {
       '1240': {
@@ -1402,10 +1402,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   16: [
     {
@@ -1414,12 +1414,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
       dbConfig: {
         source: 'devices',
         idex: false,
-        dbType: 0,
+        dbType: 0
       },
       // visibility: 1,
       expr: {
-        user: '',
-      },
+        user: ''
+      }
     },
     {
       '1240': {
@@ -1429,10 +1429,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   //this is for existing fields
   15: [
@@ -1444,11 +1444,11 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         layout: {
           rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
+          cols: 1
+        }
+      }
+    }
+  ]
 };
 
 export const NEW_COMPONENT_DATA: DataInterface = {
@@ -1457,71 +1457,71 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       fType: 103,
       // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
       create: {
-        canStore: false,
+        canStore: false
       },
       edit: {
-        isEditable: false,
+        isEditable: false
       },
       dbConfig: {
         source: 'devices',
         idex: false,
         primaryKey: '_id',
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
         valRepresentation: 27,
         layout: {
           rows: 5,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   1: [
     {
       fType: 101,
       // key: 'FORM1' + Math.random() * 10000000,
       create: {
-        canStore: false,
+        canStore: false
       },
       edit: {
-        isEditable: false,
+        isEditable: false
       },
       dbConfig: {
         source: 'navbars',
         idex: false,
         primaryKey: '_id',
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
         valRepresentation: 15,
         layout: {
           rows: 20,
-          cols: 12,
-        },
-      },
-    },
+          cols: 12
+        }
+      }
+    }
   ],
   3: [
     {
       fType: 105,
       // key: 'FORM1' + Math.random() * 10000000,
       create: {
-        canStore: false,
+        canStore: false
       },
       edit: {
-        isEditable: false,
+        isEditable: false
       },
       dbConfig: {
         source: 'navbars',
         idex: false,
         primaryKey: '_id',
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1529,10 +1529,10 @@ export const NEW_COMPONENT_DATA: DataInterface = {
         fIcon: 'devices',
         layout: {
           rows: 5,
-          cols: 1,
-        },
-      },
-    },
+          cols: 1
+        }
+      }
+    }
   ],
   4: [
     {
@@ -1540,17 +1540,17 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       valueType: 4,
       // key: 'FORM1' + Math.random() * 10000000,
       create: {
-        canStore: false,
+        canStore: false
       },
       edit: {
-        isEditable: false,
+        isEditable: false
       },
       dbConfig: {
         source: 'navbars',
         idex: false,
         primaryKey: '_id',
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1558,10 +1558,10 @@ export const NEW_COMPONENT_DATA: DataInterface = {
         visibility: 2,
         layout: {
           rows: 17,
-          cols: 2,
-        },
-      },
-    },
+          cols: 2
+        }
+      }
+    }
   ],
   5: [
     {
@@ -1569,44 +1569,44 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       valueType: 3,
       // key: 'FORM1' + Math.random() * 10000000,
       create: {
-        canStore: false,
+        canStore: false
       },
       edit: {
-        isEditable: false,
+        isEditable: false
       },
       dbConfig: {
         source: 'navbars',
         idex: false,
         primaryKey: '_id',
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
         valRepresentation: 4,
         layout: {
           rows: 17,
-          cols: 2,
-        },
-      },
-    },
+          cols: 2
+        }
+      }
+    }
   ],
   6: [
     {
       fType: 111,
       // key: 'FORM1' + Math.random() * 10000000,
       create: {
-        canStore: false,
+        canStore: false
       },
       edit: {
-        isEditable: false,
+        isEditable: false
       },
       dbConfig: {
         source: 'navbars',
         idex: false,
         primaryKey: '_id',
-        dbType: 0,
-      },
+        dbType: 0
+      }
     },
     {
       '1240': {
@@ -1614,29 +1614,29 @@ export const NEW_COMPONENT_DATA: DataInterface = {
         fIcon: 'devices',
         layout: {
           rows: 5,
-          cols: 1,
-        },
-      },
-    },
-  ],
+          cols: 1
+        }
+      }
+    }
+  ]
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12', '15', '21'],
   components: ['3', '6'],
-  existingField: true,
+  existingField: true
 };
 
 export const UI_BUILDER_FIELDS: DataInterface = {
   newFields: ['6'],
   components: ['1', '5'],
-  existingField: false,
+  existingField: false
 };
 
 export const ACCORDION_FIELDS: DataInterface = {
   newFields: ['0', '12', '15'],
   components: [],
-  existingField: true,
+  existingField: true
 };
 export const FORM_FIELDS: DataInterface = {
   newFields: [
@@ -1653,28 +1653,28 @@ export const FORM_FIELDS: DataInterface = {
     '15',
     '16',
     '17',
-    '18',
+    '18'
   ],
   components: [],
-  existingField: true,
+  existingField: true
 };
 
 export const CONTAINER_FIELDS: DataInterface = {
   newFields: ['6', '8', '15'],
   components: ['0', '4', '5'],
-  existingField: true,
+  existingField: true
 };
 
 export const FILTER_FIELDS: DataInterface = {
   newFields: ['14'],
   components: [],
-  existingField: false,
+  existingField: false
 };
 
 export const GROUPBY_FIELDS: DataInterface = {
   newFields: ['15'],
   components: [],
-  existingField: true,
+  existingField: true
 };
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
@@ -1683,13 +1683,13 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [
     [],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
-    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18]
   ],
   // '15', '16', '17'
   detail: [
     ['0', '1', '2'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
-    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18]
   ],
   // '14', '15'
   //[[index of component from COMPONENT_LIST],[index of field from NEW_FIELD_LIST],[fType for exisiting field query]]
@@ -1697,9 +1697,9 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   navbar: [
     ['4', '6'],
     ['15', '18'],
-    [12, 21],
+    [12, 21]
   ], //add 3 for accordion
-  flow: [[], []],
+  flow: [[], []]
 };
 
 export const COMPONENT_LIST: any = [
@@ -1713,8 +1713,8 @@ export const COMPONENT_LIST: any = [
         dbConfig: {
           source: 'devices',
           idex: false,
-          dbType: 0,
-        },
+          dbType: 0
+        }
       },
       {
         // !SCREEN SIZE HARDCODED
@@ -1723,54 +1723,54 @@ export const COMPONENT_LIST: any = [
         '1240': {
           valRepresentation: 27,
           visible: {
-            isVisible: true,
+            isVisible: true
           },
           visibility: 3,
           layout: {
             rows: 5,
-            cols: 1,
+            cols: 1
           },
-          key: 'Text123',
-        },
-      },
-    ],
+          key: 'Text123'
+        }
+      }
+    ]
   },
   {
     icon: 'table',
     id: 5,
     help: 'Table',
-    defaultDisabled: true,
+    defaultDisabled: true
   },
   {
     icon: 'tab',
     id: 1,
     help: 'Tab',
-    defaultDisabled: true,
+    defaultDisabled: true
   },
   {
     icon: 'table',
     id: 2,
     defaultDisabled: true,
-    help: 'Table',
+    help: 'Table'
   },
   {
     icon: 'accordion',
     id: 3,
     help: 'Accordion',
-    defaultDisabled: true,
+    defaultDisabled: true
   },
   {
     icon: 'graph',
     id: 4,
     help: 'Canvas',
-    defaultDisabled: true,
+    defaultDisabled: true
   },
   {
     icon: 'heading',
     id: 6,
     help: 'Heading',
-    defaultDisabled: true,
-  },
+    defaultDisabled: true
+  }
 ];
 
 //!THIS SHOULD COME FROM WIDGET DATA
@@ -1781,11 +1781,11 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
     minCols: 4,
     maxCols: 12,
     minRows: 4,
-    maxRows: 12,
+    maxRows: 12
   },
   '00000002': {
     rows: 5,
-    cols: 5,
+    cols: 5
   },
   '00000003': {
     rows: 3,
@@ -1793,7 +1793,7 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
     minCols: 3,
     maxCols: 12,
     minRows: 3,
-    maxRows: 12,
+    maxRows: 12
   },
   default: {
     rows: 4,
@@ -1801,8 +1801,8 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
     minCols: 4,
     maxCols: 12,
     minRows: 4,
-    maxRows: 12,
-  },
+    maxRows: 12
+  }
 };
 
 export const NEW_FIELD_LIST: any = [
@@ -1810,7 +1810,7 @@ export const NEW_FIELD_LIST: any = [
     icon: 'boolean',
     id: 3,
     defaultDisabled: true,
-    help: 'Boolean',
+    help: 'Boolean'
   },
   {
     icon: 'integer',
@@ -1822,8 +1822,8 @@ export const NEW_FIELD_LIST: any = [
         dbConfig: {
           source: 'devices',
           idex: false,
-          dbType: 0,
-        },
+          dbType: 0
+        }
       },
       {
         // !SCREEN SIZE HARDCODED
@@ -1833,17 +1833,17 @@ export const NEW_FIELD_LIST: any = [
           valRepresentation: 11,
           name: 'Search',
           visible: {
-            isVisible: true,
+            isVisible: true
           },
           visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
           layout: {
             rows: 5,
-            cols: 10,
+            cols: 10
           },
-          key: 'Text123',
-        },
-      },
-    ],
+          key: 'Text123'
+        }
+      }
+    ]
   },
   {
     icon: 'float',
@@ -1855,8 +1855,8 @@ export const NEW_FIELD_LIST: any = [
         dbConfig: {
           source: 'devices',
           idex: false,
-          dbType: 0,
-        },
+          dbType: 0
+        }
       },
       {
         // !SCREEN SIZE HARDCODED
@@ -1866,17 +1866,17 @@ export const NEW_FIELD_LIST: any = [
           valRepresentation: 11,
           name: 'Search',
           visible: {
-            isVisible: true,
+            isVisible: true
           },
           visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
           layout: {
             rows: 5,
-            cols: 10,
+            cols: 10
           },
-          key: 'Text123',
-        },
-      },
-    ],
+          key: 'Text123'
+        }
+      }
+    ]
   },
   {
     icon: 'string_new',
@@ -1888,8 +1888,8 @@ export const NEW_FIELD_LIST: any = [
         dbConfig: {
           source: 'devices',
           idex: false,
-          dbType: 0,
-        },
+          dbType: 0
+        }
       },
       {
         // !SCREEN SIZE HARDCODED
@@ -1899,83 +1899,83 @@ export const NEW_FIELD_LIST: any = [
           valRepresentation: 0,
           name: 'Search',
           visible: {
-            isVisible: true,
+            isVisible: true
           },
           layout: {
             rows: 5,
-            cols: 10,
+            cols: 10
           },
           key: 'Text123',
-          visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
-        },
-      },
-    ],
+          visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+        }
+      }
+    ]
   },
   {
     id: 5,
     icon: 'selection_new',
     defaultDisabled: true,
-    help: 'Selection',
+    help: 'Selection'
   },
   {
     icon: 'multiselect_new',
     help: 'Multiple Selection',
     defaultDisabled: true,
-    id: 16,
+    id: 16
   },
   {
     icon: 'dateandtimenew',
     id: 4,
     defaultDisabled: true,
-    help: 'Datetime',
+    help: 'Datetime'
   },
   {
     icon: 'datenew',
     help: 'Date',
     defaultDisabled: true,
-    id: 17,
+    id: 17
   },
   {
     icon: 'time_new',
     help: 'Time',
     defaultDisabled: true,
-    id: 18,
+    id: 18
   },
   {
     id: 6,
     icon: 'o2m_new',
     defaultDisabled: true,
-    help: 'One-to-many',
+    help: 'One-to-many'
   },
   {
     id: 7,
     icon: 'm21_new',
     defaultDisabled: true,
-    help: 'Many-to-one',
+    help: 'Many-to-one'
   },
   {
     id: 8,
     icon: 'm2m_new',
     defaultDisabled: true,
-    help: 'Many-to-many',
+    help: 'Many-to-many'
   },
   {
     id: 9,
     icon: 'link',
     defaultDisabled: true,
-    help: 'Related Field',
+    help: 'Related Field'
   },
   {
     id: 10,
     icon: 'link',
     defaultDisabled: true,
-    help: 'Self Field',
+    help: 'Self Field'
   },
   {
     id: 11,
     icon: 'link',
     defaultDisabled: true,
-    help: 'Count',
+    help: 'Count'
   },
 
   {
@@ -1989,8 +1989,8 @@ export const NEW_FIELD_LIST: any = [
         dbConfig: {
           source: 'fields',
           idex: false,
-          dbType: 0,
-        },
+          dbType: 0
+        }
       },
       {
         // !SCREEN SIZE HARDCODED
@@ -2001,22 +2001,22 @@ export const NEW_FIELD_LIST: any = [
           valRepresentation: 2,
           name: 'Search',
           visible: {
-            isVisible: true,
+            isVisible: true
           },
           visibility: VISIBILITY_ENUM['VALUE'],
           layout: {
             rows: 1,
-            cols: 1,
-          },
-        },
-      },
-    ],
+            cols: 1
+          }
+        }
+      }
+    ]
   },
   {
     icon: '',
     help: '',
     defaultDisabled: true,
-    id: 13,
+    id: 13
     // data: [
     //   {
     //     fType: 12,
@@ -2050,14 +2050,14 @@ export const NEW_FIELD_LIST: any = [
     icon: 'magicFilter',
     help: 'Filter',
     defaultDisabled: true,
-    id: 14,
+    id: 14
   },
   {
     icon: 'expressionAdd',
     help: 'Existing Fields',
     defaultDisabled: true,
-    id: 15,
-  },
+    id: 15
+  }
 ];
 
 export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
@@ -2072,7 +2072,7 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   x: 0,
   y: 0,
   cols: 4,
-  rows: 4,
+  rows: 4
 };
 
 export const WIDGET_AFFECTED_KEYS: any = [
@@ -2080,7 +2080,7 @@ export const WIDGET_AFFECTED_KEYS: any = [
   'lineWidget',
   'pieWidget',
   'cardWidget',
-  'pictorialWidget',
+  'pictorialWidget'
 ];
 
 export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
@@ -2092,7 +2092,7 @@ export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
     x: 0,
     y: 0,
     cols: 4,
-    rows: 6,
+    rows: 6
   },
   circularChart: {
     minCols: 5,
@@ -2102,7 +2102,7 @@ export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
     x: 0,
     y: 0,
     cols: 5,
-    rows: 6,
+    rows: 6
   },
   lineChartV2: {
     minCols: 6,
@@ -2112,7 +2112,7 @@ export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
     x: 0,
     y: 0,
     cols: 6,
-    rows: 4,
+    rows: 4
   },
   cardChartV2: {
     minCols: 2,
@@ -2122,7 +2122,7 @@ export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
     x: 0,
     y: 0,
     cols: 2,
-    rows: 4,
+    rows: 4
   },
   GuageChartV2: {
     minCols: 4,
@@ -2132,8 +2132,8 @@ export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
     x: 0,
     y: 0,
     cols: 4,
-    rows: 5,
-  },
+    rows: 5
+  }
 };
 
 export const KEYS_WITH_BINDING_ON_KEY = {
@@ -2162,7 +2162,7 @@ export const KEYS_WITH_BINDING_ON_KEY = {
     // 'reqv.condition.dependentField',
     // 'chkv.condition.dependentField',
     // 'unique.condition.dependentField',
-  ],
+  ]
 };
 
 export const REV_TYPE_ENUM = {
@@ -2187,7 +2187,7 @@ export const REV_TYPE_ENUM = {
   ACCORDION: 105,
   FILE: 25,
   MULTIPLE_FILE: 26,
-  HEADING: 111,
+  HEADING: 111
 };
 
 export const REV_VALUETYPE_ENUM = {
@@ -2200,12 +2200,12 @@ export const REV_VALUETYPE_ENUM = {
   ANY: 6,
   ARRAY_OF_INTEGER: 7,
   ARRAY_OF_FLOAT: 8,
-  ARRAY_OF_OBJECT: 9,
+  ARRAY_OF_OBJECT: 9
 };
 
 //if we add valReps here we have to change in formBuilder addUnits on socket receive
 export const fValueTransformBasedOnValRepresentation: any = {
-  60: { useUnits: true },
+  60: { useUnits: true }
 };
 
 export const rowsBasedOnValRepresentation: any = {
@@ -2256,7 +2256,7 @@ export const rowsBasedOnValRepresentation: any = {
     useValOptions: false,
     rows: 20,
     useChilds: false,
-    useViewMapLimit: true,
+    useViewMapLimit: true
     // ignoreElement: true,
   },
   47: { useValOptions: false, rows: 2 },
@@ -2267,7 +2267,7 @@ export const rowsBasedOnValRepresentation: any = {
   61: { useValOptions: false, rows: 5 },
   63: { useValOptions: false, rows: 5 },
   67: { useValOptions: false, rows: 1 },
-  70: { useValOptions: false, rows: 2, ignoreElement: true },
+  70: { useValOptions: false, rows: 2, ignoreElement: true }
 };
 
 export const FAILURE = -1;
@@ -2275,7 +2275,7 @@ export const SUCCESS = 1;
 
 export const CTA_TYPE_ENUM: EnumInterface = {
   1: 'ROUTE',
-  0: 'FUNCTION',
+  0: 'FUNCTION'
 };
 
 export const ALLOWED_PLACEHOLDER = `
@@ -2291,7 +2291,7 @@ export const NOT_ALLOWED_PLACEHOLDER = `
 export const AFFECTED_ACTION = {
   onLoad: 0,
   onChange: 1,
-  onClick: 2,
+  onClick: 2
 };
 
 export const AFFECTED_FIELD_CHANGES = [
@@ -2309,7 +2309,7 @@ export const AFFECTED_FIELD_CHANGES = [
   '1240.fIcon', //
   'help',
   'name',
-  'value',
+  'value'
 ];
 
 //!add all the keys below which are shown and can be changed from magic navbar, to store a copy of the original data
@@ -2321,7 +2321,7 @@ export const keysToStoreOriginal: string[] = [
   '1240.valRepresentation',
   'visibility',
   'help',
-  'name',
+  'name'
 ];
 
 export const EMPTY_VALUES_PER_VALUETYPE: any = {
@@ -2334,7 +2334,7 @@ export const EMPTY_VALUES_PER_VALUETYPE: any = {
   6: '',
   7: [],
   8: [],
-  9: [],
+  9: []
 };
 export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
   // 0: 'ui',
@@ -2358,8 +2358,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       0: { visibleParentGrids: [2] },
       4: { visibleParentGrids: [2] },
       16: { visibleParentGrids: [2] },
-      7: { visibleParentGrids: [2] },
-    },
+      7: { visibleParentGrids: [2] }
+    }
   },
 
   {
@@ -2371,8 +2371,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       1: { visibleParentGrids: [1, 2] },
       2: { visibleParentGrids: [1, 2] },
-      3: { visibleParentGrids: [1, 2] },
-    },
+      3: { visibleParentGrids: [1, 2] }
+    }
   },
   {
     key: 6,
@@ -2383,8 +2383,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleValueTypes: [0],
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1] },
-      4: { visibleParentGrids: [1] },
-    },
+      4: { visibleParentGrids: [1] }
+    }
   },
   {
     key: 8,
@@ -2396,8 +2396,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       1: { visibleParentGrids: [1, 4, 2] },
       2: { visibleParentGrids: [1, 4, 2] },
       3: { visibleParentGrids: [1, 4, 2] },
-      4: { visibleParentGrids: [1, 4] },
-    },
+      4: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 9,
@@ -2406,8 +2406,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [0],
     visibleFTypesPerParentGrids: {
-      0: { visibleParentGrids: [1, 4] },
-    },
+      0: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 11,
@@ -2418,8 +2418,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       1: { visibleParentGrids: [1, 4, 2] },
       2: { visibleParentGrids: [1, 4, 2] },
-      3: { visibleParentGrids: [1, 4, 2] },
-    },
+      3: { visibleParentGrids: [1, 4, 2] }
+    }
   },
   {
     key: 12,
@@ -2430,8 +2430,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       1: { visibleParentGrids: [1, 4] },
       2: { visibleParentGrids: [1, 4] },
-      3: { visibleParentGrids: [1, 4] },
-    },
+      3: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 13,
@@ -2441,8 +2441,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [0, 4],
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1, 4] },
-      4: { visibleParentGrids: [1, 4] },
-    },
+      4: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 16,
@@ -2451,8 +2451,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [17],
     visibleFTypesPerParentGrids: {
-      17: { visibleParentGrids: [1, 4] },
-    },
+      17: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 17,
@@ -2461,8 +2461,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [18],
     visibleFTypesPerParentGrids: {
-      18: { visibleParentGrids: [1, 4] },
-    },
+      18: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 18,
@@ -2471,8 +2471,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [5],
     visibleFTypesPerParentGrids: {
-      5: { visibleParentGrids: [1, 4, 2] },
-    },
+      5: { visibleParentGrids: [1, 4, 2] }
+    }
   },
   {
     key: 19,
@@ -2483,8 +2483,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleValueTypes: [0],
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1, 4, 2] },
-      4: { visibleParentGrids: [1, 4] },
-    },
+      4: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 20,
@@ -2495,8 +2495,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1, 4] },
       4: { visibleParentGrids: [1, 4, 2] },
-      7: { visibleParentGrids: [1, 4] },
-    },
+      7: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 28,
@@ -2506,8 +2506,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [3, 9],
     visibleFTypesPerParentGrids: {
       3: { visibleParentGrids: [1, 4] },
-      9: { visibleParentGrids: [1, 4] },
-    },
+      9: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 29,
@@ -2518,8 +2518,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       1: { visibleParentGrids: [1, 4, 2] },
       2: { visibleParentGrids: [1, 4, 2] },
-      3: { visibleParentGrids: [1, 4, 2] },
-    },
+      3: { visibleParentGrids: [1, 4, 2] }
+    }
   },
   {
     key: 30,
@@ -2530,8 +2530,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       1: { visibleParentGrids: [1, 4, 2] },
       2: { visibleParentGrids: [1, 4] },
-      3: { visibleParentGrids: [1, 4, 2] },
-    },
+      3: { visibleParentGrids: [1, 4, 2] }
+    }
   },
   {
     key: 38,
@@ -2541,8 +2541,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [8, 16],
     visibleFTypesPerParentGrids: {
       8: { visibleParentGrids: [1] },
-      16: { visibleParentGrids: [1] },
-    },
+      16: { visibleParentGrids: [1] }
+    }
   },
   {
     key: 39,
@@ -2552,8 +2552,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [8, 16],
     visibleFTypesPerParentGrids: {
       8: { visibleParentGrids: [1] },
-      16: { visibleParentGrids: [1, 2] },
-    },
+      16: { visibleParentGrids: [1, 2] }
+    }
   },
   {
     key: 46,
@@ -2564,8 +2564,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       9: { visibleParentGrids: [1, 4] },
       8: { visibleParentGrids: [2] },
-      16: { visibleParentGrids: [2] },
-    },
+      16: { visibleParentGrids: [2] }
+    }
   },
   {
     key: 47,
@@ -2574,8 +2574,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [3],
     visibleFTypesPerParentGrids: {
-      3: { visibleParentGrids: [1, 4] },
-    },
+      3: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 48,
@@ -2584,8 +2584,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [3],
     visibleFTypesPerParentGrids: {
-      3: { visibleParentGrids: [1, 4] },
-    },
+      3: { visibleParentGrids: [1, 4] }
+    }
   },
   // {  commented as backend uses this to update objects like fieldviews
   //   key: 49,
@@ -2609,8 +2609,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       6: { visibleParentGrids: [4] },
       8: { visibleParentGrids: [4] },
-      19: { visibleParentGrids: [2, 4] },
-    },
+      19: { visibleParentGrids: [2, 4] }
+    }
   },
   {
     key: 4,
@@ -2619,8 +2619,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [100],
     visibleFTypesPerParentGrids: {
-      100: { visibleParentGrids: [2] },
-    },
+      100: { visibleParentGrids: [2] }
+    }
   },
   {
     key: 58,
@@ -2633,8 +2633,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       12: { visibleParentGrids: [2] },
       17: { visibleParentGrids: [1, 4, 2] },
       18: { visibleParentGrids: [1, 4, 2] },
-      9: { visibleParentGrids: [1, 4, 2] },
-    },
+      9: { visibleParentGrids: [1, 4, 2] }
+    }
   },
 
   {
@@ -2644,8 +2644,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [103],
     visibleFTypesPerParentGrids: {
-      103: { visibleParentGrids: [4] },
-    },
+      103: { visibleParentGrids: [4] }
+    }
   },
   {
     key: 15,
@@ -2656,8 +2656,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleFTypesPerParentGrids: {
       102: { visibleParentGrids: [3, 5] },
       101: { visibleParentGrids: [3, 5] },
-      104: { visibleParentGrids: [3, 5] },
-    },
+      104: { visibleParentGrids: [3, 5] }
+    }
   },
   {
     key: 31,
@@ -2667,8 +2667,8 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [14, 4],
     visibleFTypesPerParentGrids: {
       14: { visibleParentGrids: [0] },
-      4: { visibleParentGrids: [0] },
-    },
+      4: { visibleParentGrids: [0] }
+    }
   },
   {
     key: 3,
@@ -2677,74 +2677,74 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [12],
     visibleFTypesPerParentGrids: {
-      12: { visibleParentGrids: [0, 7] },
-    },
-  },
+      12: { visibleParentGrids: [0, 7] }
+    }
+  }
 ];
 
 export const PARENT_GRID_TYPES: any = {
   FORM: 0,
   CONTAINER: 1,
-  TABLE: 2,
+  TABLE: 2
 };
 export const DEFAULT_VALREPS_FOR_TABLE: any = {
   0: {
     edit: 19,
-    read: 0,
+    read: 0
   },
   1: {
     edit: 11,
-    read: 0,
+    read: 0
   },
   2: {
     edit: 11,
-    read: 0,
+    read: 0
   },
   3: {
     edit: 11,
-    read: 0,
+    read: 0
   },
   4: {
     edit: 20,
-    read: 46,
+    read: 46
   },
   5: {
     edit: 18,
-    read: 58,
+    read: 58
   },
   6: {
     edit: 0,
-    read: 0,
+    read: 0
   },
   7: {
     edit: 20,
-    read: 46,
+    read: 46
   },
   8: {
     edit: 39,
-    read: 46,
+    read: 46
   },
   9: {
     edit: 11,
-    read: 11,
+    read: 11
   },
   16: {
     edit: 39,
-    read: 46,
+    read: 46
   },
   17: {
     edit: 16,
-    read: 0,
+    read: 0
   },
   18: {
     edit: 17,
-    read: 0,
-  },
+    read: 0
+  }
 };
 
 export const FORM_READ_SOURCE = {
   SOFTWARE: 0,
-  HARDWARE: 1,
+  HARDWARE: 1
 };
 export const FORM_KEYS_FOR_WIDGET_AFFECTED: any = {
   gaugeWidget: ['', 'dataconfigurationgauge'],
@@ -2755,7 +2755,7 @@ export const FORM_KEYS_FOR_WIDGET_AFFECTED: any = {
     'configurationthree',
     'configurationfour',
     'configurationfive',
-    'configurationsix',
+    'configurationsix'
   ],
   pieWidget: [
     '',
@@ -2764,10 +2764,10 @@ export const FORM_KEYS_FOR_WIDGET_AFFECTED: any = {
     'dataconfigurationthree',
     'dataconfigurationfour',
     'dataconfigurationfive',
-    'dataconfigurationsix',
+    'dataconfigurationsix'
   ],
   cardWidget: ['', 'dataconfigurationcard'],
-  pictorialWidget: ['', 'dataconfigurationforpict'],
+  pictorialWidget: ['', 'dataconfigurationforpict']
 };
 export const HARDCODE_AFFECTED: any = {
   reprtResSrc: {
@@ -2783,154 +2783,154 @@ export const HARDCODE_AFFECTED: any = {
       'operation',
       'isExpr1',
       'resExpr1',
-      'resId1',
-    ],
+      'resId1'
+    ]
   },
   dtType: {
     action: [0, 1],
-    change: ['filters', 'fieldVal'],
+    change: ['filters', 'fieldVal']
   },
   paramVal: {
-    change: ['fieldVal'],
+    change: ['fieldVal']
   },
   mOp1: {
-    change: ['mOpApp1'],
+    change: ['mOpApp1']
   },
   src1: {
     // act
-    change: ['resId1', 'srcTyp1', 'resExpr1', 'params1', 'flds1', 'isExpr1'],
+    change: ['resId1', 'srcTyp1', 'resExpr1', 'params1', 'flds1', 'isExpr1']
   },
   flds1: {
-    change: ['groupBy1'],
+    change: ['groupBy1']
   },
   showLabel1: {
-    change: ['labelName1'],
+    change: ['labelName1']
   },
   srcTyp1: {
-    change: ['resId1'],
+    change: ['resId1']
   },
   isExpr1: {
-    change: ['resExpr1'],
+    change: ['resExpr1']
   },
   params1: {
-    change: ['flds1'],
+    change: ['flds1']
   },
   baselineType1: {
-    change: ['baselineValue1'],
+    change: ['baselineValue1']
   },
   showBaseline1: {
-    change: ['baselineType1', 'baselineValue1'],
+    change: ['baselineType1', 'baselineValue1']
   },
   src2: {
     //act
-    change: ['resId2', 'srcTyp2', 'resExpr2', 'params2', 'flds2', 'isExpr2'],
+    change: ['resId2', 'srcTyp2', 'resExpr2', 'params2', 'flds2', 'isExpr2']
   },
   srcTyp2: {
-    change: ['resId2'],
+    change: ['resId2']
   },
   isExpr2: {
-    change: ['resExpr2'],
+    change: ['resExpr2']
   },
   params2: {
-    change: ['flds2'],
+    change: ['flds2']
   },
   baselineType2: {
-    change: ['baselineValue2'],
+    change: ['baselineValue2']
   },
   showBaseline2: {
-    change: ['baselineType2', 'baselineValue2'],
+    change: ['baselineType2', 'baselineValue2']
   },
 
   src3: {
     // act
-    change: ['resId3', 'srcTyp3', 'resExpr3', 'params3', 'flds3', 'isExpr3'],
+    change: ['resId3', 'srcTyp3', 'resExpr3', 'params3', 'flds3', 'isExpr3']
   },
   srcTyp3: {
-    change: ['resId3'],
+    change: ['resId3']
   },
   isExpr3: {
-    change: ['resExpr3'],
+    change: ['resExpr3']
   },
   params3: {
-    change: ['flds3'],
+    change: ['flds3']
   },
   baselineType3: {
-    change: ['baselineValue3'],
+    change: ['baselineValue3']
   },
   showBaseline3: {
-    change: ['baselineType3', 'baselineValue3'],
+    change: ['baselineType3', 'baselineValue3']
   },
 
   src4: {
     // act
-    change: ['resId4', 'srcTyp4', 'resExpr4', 'params4', 'flds4', 'isExpr4'],
+    change: ['resId4', 'srcTyp4', 'resExpr4', 'params4', 'flds4', 'isExpr4']
   },
   srcTyp4: {
-    change: ['resId4'],
+    change: ['resId4']
   },
   isExpr4: {
-    change: ['resExpr4'],
+    change: ['resExpr4']
   },
   params4: {
-    change: ['flds4'],
+    change: ['flds4']
   },
   baselineType4: {
-    change: ['baselineValue4'],
+    change: ['baselineValue4']
   },
   showBaseline4: {
-    change: ['baselineType4', 'baselineValue4'],
+    change: ['baselineType4', 'baselineValue4']
   },
 
   src5: {
     // act
-    change: ['resId5', 'srcTyp5', 'resExpr5', 'params5', 'flds5', 'isExpr5'],
+    change: ['resId5', 'srcTyp5', 'resExpr5', 'params5', 'flds5', 'isExpr5']
   },
   srcTyp5: {
-    change: ['resId5'],
+    change: ['resId5']
   },
   isExpr5: {
-    change: ['resExpr5'],
+    change: ['resExpr5']
   },
   params5: {
-    change: ['flds5'],
+    change: ['flds5']
   },
   baselineType5: {
-    change: ['baselineValue5'],
+    change: ['baselineValue5']
   },
   showBaseline5: {
-    change: ['baselineType5', 'baselineValue5'],
+    change: ['baselineType5', 'baselineValue5']
   },
 
   src6: {
     // act
-    change: ['resId6', 'srcTyp6', 'resExpr6', 'params6', 'flds6', 'isExpr6'],
+    change: ['resId6', 'srcTyp6', 'resExpr6', 'params6', 'flds6', 'isExpr6']
   },
   srcTyp6: {
-    change: ['resId6'],
+    change: ['resId6']
   },
   isExpr6: {
-    change: ['resExpr'],
+    change: ['resExpr']
   },
   params6: {
-    change: ['flds6'],
+    change: ['flds6']
   },
   baselineType6: {
-    change: ['baselineValue6'],
+    change: ['baselineValue6']
   },
   showBaseline6: {
-    change: ['baselineType6', 'baselineValue6'],
+    change: ['baselineType6', 'baselineValue6']
   },
   timeRange: {
-    change: ['interval1'],
+    change: ['interval1']
   },
   noCond: {
-    change: ['yfjomyjwdx'],
+    change: ['yfjomyjwdx']
   },
   actionsId: {
-    change: [],
+    change: []
   },
   rType: {
-    change: ['noCond', 'source'],
+    change: ['noCond', 'source']
   },
   source: {
     change: [
@@ -2945,72 +2945,72 @@ export const HARDCODE_AFFECTED: any = {
       'condExpr3',
       'condExpr4',
       'condExpr5',
-      'condExpr6',
-    ],
+      'condExpr6'
+    ]
   },
   resExprOrId1: {
-    change: ['resExpr1', 'resId1'],
+    change: ['resExpr1', 'resId1']
   },
   resExprOrId2: {
-    change: ['resExpr2', 'resId2'],
+    change: ['resExpr2', 'resId2']
   },
   resExprOrId3: {
-    change: ['resExpr3', 'resId3'],
+    change: ['resExpr3', 'resId3']
   },
   resExprOrId4: {
-    change: ['resExpr4', 'resId4'],
+    change: ['resExpr4', 'resId4']
   },
   resExprOrId5: {
-    change: ['resExpr5', 'resId5'],
+    change: ['resExpr5', 'resId5']
   },
   resExprOrId6: {
-    change: ['resExpr6', 'resId6'],
+    change: ['resExpr6', 'resId6']
   },
   status: {
-    change: ['testnow'],
+    change: ['testnow']
   },
   timeOrSmpl1: {
-    change: [],
+    change: []
   },
   timeOrSmpl2: {
-    change: [],
+    change: []
   },
   timeOrSmpl3: {
-    change: [],
+    change: []
   },
   timeOrSmpl4: {
-    change: [],
+    change: []
   },
   timeOrSmpl5: {
-    change: [],
+    change: []
   },
   timeOrSmpl6: {
-    change: [],
+    change: []
   },
   uSrc: {
-    change: ['uResId'],
+    change: ['uResId']
   },
   resType1: {
-    change: [],
+    change: []
   },
   resType2: {
-    change: [],
+    change: []
   },
   resType3: {
-    change: [],
+    change: []
   },
   resType4: {
-    change: [],
+    change: []
   },
   resType5: {
-    change: [],
+    change: []
   },
   resType6: {
-    change: [],
+    change: []
   },
   datatype: {
-    change: ['paramVal'],
-  },
+    change: ['paramVal']
+  }
   // resExprOrId2: {
   //   change: ['resExpr2', 'resId2'],
   // },
@@ -3036,84 +3036,84 @@ export const GETPARAMS_API: any = {
     key: 'fieldVal',
     'dbConfig.source': 'reports',
     projection: 1,
-    fDbType: 1,
+    fDbType: 1
   },
   paramVal: {
     key: 'paramVal',
     'dbConfig.source': 'reports',
     projection: 0,
-    fDbType: 0,
+    fDbType: 2
   },
   params1: {
     key: 'params1',
     'dbConfig.source': 'widgets',
     projection: 0,
-    fDbType: 0,
+    fDbType: 2
   },
   params2: {
     key: 'params2',
     'dbConfig.source': 'widgets',
     projection: 0,
-    fDbType: 0,
+    fDbType: 2
   },
   params3: {
     key: 'params3',
     'dbConfig.source': 'widgets',
     projection: 0,
-    fDbType: 0,
+    fDbType: 2
   },
   params4: {
     key: 'params4',
     'dbConfig.source': 'widgets',
     projection: 0,
-    fDbType: 0,
+    fDbType: 2
   },
   params5: {
     key: 'params5',
     'dbConfig.source': 'widgets',
     projection: 0,
-    fDbType: 0,
+    fDbType: 2
   },
   params6: {
     key: 'params6',
     'dbConfig.source': 'widgets',
     projection: 0,
-    fDbType: 0,
+    fDbType: 2
   },
   flds1: {
     key: 'flds1',
     'dbConfig.source': 'widgets',
     projection: 1,
-    fDbType: 1,
+    fDbType: 1
   },
   flds2: {
     key: 'flds2',
     'dbConfig.source': 'widgets',
     projection: 1,
-    fDbType: 1,
+    fDbType: 1
   },
   flds3: {
     key: 'flds3',
     'dbConfig.source': 'widgets',
     projection: 1,
-    fDbType: 1,
+    fDbType: 1
   },
   flds4: {
     key: 'flds4',
     'dbConfig.source': 'widgets',
     projection: 1,
-    fDbType: 1,
+    fDbType: 1
   },
   flds5: {
     key: 'flds5',
     'dbConfig.source': 'widgets',
     projection: 1,
-    fDbType: 1,
+    fDbType: 1
   },
   flds6: {
     key: 'flds6',
     'dbConfig.source': 'widgets',
     projection: 1,
-    fDbType: 1,
-  },
+    fDbType: 1
+  }
 };

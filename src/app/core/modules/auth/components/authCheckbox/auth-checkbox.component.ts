@@ -4,7 +4,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-auth-checkbox',
   templateUrl: './auth-checkbox.component.html',
-  styleUrls: ['./auth-checkbox.component.scss'],
+  styleUrls: ['./auth-checkbox.component.scss']
 })
 export class AuthCheckboxComponent implements OnInit {
   @Input() element!: FieldInterface;

@@ -5,7 +5,7 @@ import {
   ElementRef,
   ViewChild,
   AfterViewInit,
-  HostListener,
+  HostListener
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarRef } from '@angular/material/snack-bar';
@@ -29,7 +29,7 @@ import {
   HARDCODE_AFFECTED,
   WIDGET_AFFECTED_KEYS,
   FORM_KEYS_FOR_WIDGET_AFFECTED,
-  CONTAINER_BREAKPOINT,
+  CONTAINER_BREAKPOINT
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
@@ -66,30 +66,30 @@ import {
   filterTimeOptions,
   makeHeaderPolicy,
   isPresent,
-  redirectToMainIfCollectionAbsent,
+  redirectToMainIfCollectionAbsent
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
-  viewMapHelperInterface,
+  viewMapHelperInterface
 } from 'src/app/utilities/interfaces/viewMap.interface';
 import { ChangePasswordModalComponent } from 'src/app/shared/atomicComponents/change-password-modal/change-password-modal.component';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFilterModal/save-filter-modal.component';
 import {
   DETAIL_FIELDVIEW,
-  GRAPHICAL_FIELVIEW,
+  GRAPHICAL_FIELVIEW
 } from 'src/app/utilities/constants/headerConstants';
 
 @Component({
   selector: 'app-detail-view',
   templateUrl: './detail-view.component.html',
-  styleUrls: ['./detail-view.component.scss'],
+  styleUrls: ['./detail-view.component.scss']
 })
 export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
   headerGrid: string = "'name . . . . . fetch save'";
   tableData: { [key: string]: any } = {};
   sfgData: any = {
-    sfg_type: 'list', // 'list' 'group'
+    sfg_type: 'list' // 'list' 'group'
   };
 
   reportHtml!: string;
@@ -126,14 +126,14 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
-    footer: {},
+    footer: {}
   };
 
   genericGridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } =
     {
       header: {},
       body: {},
-      footer: {},
+      footer: {}
     };
 
   gridstackHeaderOptions: any = {
@@ -149,8 +149,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   isLoading: Boolean = true;
   isWorkflow: boolean = false;
@@ -184,8 +184,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   gridstackBodyOptions: GridStackOptions = {
     staticGrid: false,
@@ -205,8 +205,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   viewMapType!: string;
   isHorizontal: boolean = true;
@@ -361,13 +361,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         })
       )
       .subscribe((element: string) => {
-        console.log(
-          'GRIDINIT ',
-          this.numberOfGridsForLoaderInit,
-          this.gridInits,
-          element
-        );
-
+        console.log('GRIDINIT');
         if (element == 'containerInit') {
           this.numberOfGridsForLoaderInit += 1;
         } else if (element == 'containerDestroy') {
@@ -516,7 +510,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   value: '',
                   childs:
                     this.genericGridsterPolicy['body'][tabsId]['1240'].childs,
-                  key: 'kszxydqfeq',
+                  key: 'kszxydqfeq'
                 });
               } else if (element.changed == 'actionsId') {
                 let tabsId = '';
@@ -557,54 +551,51 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
 
                 setTimeout(() => {
                   console.log('CONTSINER ', element.value);
-                  if (isPresent(emailTemplateForm)) {
-                    if (element?.value?.includes('00000001')) {
-                      emailTemplateForm['1240'].isVisible = true;
-                    } else {
+                  if (
+                    element?.value?.includes('00000001') &&
+                    emailTemplateForm
+                  ) {
+                    emailTemplateForm['1240'].isVisible = true;
+                  } else {
+                    if (emailTemplateForm)
                       emailTemplateForm['1240'].isVisible = false;
-                    }
                   }
-
-                  if (isPresent(smstemplateForm)) {
-                    if (element?.value?.includes('00000002')) {
-                      smstemplateForm['1240'].isVisible = true;
-                    } else {
+                  if (element?.value?.includes('00000002') && smstemplateForm) {
+                    smstemplateForm['1240'].isVisible = true;
+                  } else {
+                    if (smstemplateForm)
                       smstemplateForm['1240'].isVisible = false;
-                    }
                   }
 
-                  if (isPresent(updateForm)) {
-                    if (element?.value?.includes('00000003')) {
-                      updateForm['1240'].isVisible = true;
-                    } else {
-                      updateForm['1240'].isVisible = false;
-                    }
+                  if (element?.value?.includes('00000003') && updateForm) {
+                    updateForm['1240'].isVisible = true;
+                  } else {
+                    if (updateForm) updateForm['1240'].isVisible = false;
                   }
-                  if (isPresent(createForm)) {
-                    if (element?.value?.includes('00000004')) {
-                      createForm['1240'].isVisible = true;
-                    } else {
-                      createForm['1240'].isVisible = false;
-                    }
+
+                  if (element?.value?.includes('00000004') && createForm) {
+                    createForm['1240'].isVisible = true;
+                  } else {
+                    if (createForm) createForm['1240'].isVisible = false;
                   }
-                  if (isPresent(runCodeForm)) {
-                    if (element?.value?.includes('00000005')) {
-                      runCodeForm['1240'].isVisible = true;
-                    } else {
-                      runCodeForm['1240'].isVisible = false;
-                    }
+                  if (element?.value?.includes('00000005') && runCodeForm) {
+                    runCodeForm['1240'].isVisible = true;
+                  } else {
+                    if (runCodeForm) runCodeForm['1240'].isVisible = false;
                   }
-                  if (isPresent(whatsappTemplateForm)) {
-                    if (element?.value?.includes('00000006')) {
-                      whatsappTemplateForm['1240'].isVisible = true;
-                    } else {
+                  if (
+                    element?.value?.includes('00000006') &&
+                    whatsappTemplateForm
+                  ) {
+                    whatsappTemplateForm['1240'].isVisible = true;
+                  } else {
+                    if (whatsappTemplateForm)
                       whatsappTemplateForm['1240'].isVisible = false;
-                    }
                   }
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: '',
-                    key: element.changed,
+                    key: element.changed
                   });
                   // this.restoreLayoutOfTypePolicy();
                 }, 0);
@@ -659,7 +650,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     value: '',
                     childs:
                       this.genericGridsterPolicy['body'][tabsId]['1240'].childs,
-                    key: 'kszxydqfeq',
+                    key: 'kszxydqfeq'
                   });
                 } else {
                   // noCondField['1240'].isVisible = false;
@@ -687,19 +678,19 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   if (isNotPresent(oldFormValue)) {
                     this.commonService.setGlobalFormOldValue('commonForm1', {
                       noCond: null,
-                      source: null,
+                      source: null
                     });
                   }
                   this.genericdata['noCond'] = null;
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: null,
-                    key: 'noCond',
+                    key: 'noCond'
                   });
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: null,
-                    key: 'source',
+                    key: 'source'
                   });
                   noCondField.edit.isEditable = false;
                   sourceFields.edit.isEditable = false;
@@ -732,7 +723,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     value: '',
                     childs:
                       this.genericGridsterPolicy['body'][tabsId]['1240'].childs,
-                    key: 'kszxydqfeq',
+                    key: 'kszxydqfeq'
                   });
                 }
                 setTimeout(() => {
@@ -750,7 +741,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
 
                 if (element.action != 'load')
                   this.genericdata['source'] = {
-                    _id: element.value,
+                    _id: element.value
                   };
                 const resExprOrIdKeys = [
                   'resExprOrId1',
@@ -758,7 +749,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   'resExprOrId3',
                   'resExprOrId4',
                   'resExprOrId5',
-                  'resExprOrId6',
+                  'resExprOrId6'
                 ];
                 resExprOrIdKeys.forEach((key) => {
                   let resExprOrIdFields = findObjectByKey(
@@ -778,7 +769,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   'resType3',
                   'resType4',
                   'resType5',
-                  'resType6',
+                  'resType6'
                 ];
                 const keyFormMap: any = {
                   resType1: 'conditionForm1',
@@ -786,7 +777,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   resType3: 'conditionForm3',
                   resType4: 'conditionForm4',
                   resType5: 'conditionForm5',
-                  resType6: 'conditionForm6',
+                  resType6: 'conditionForm6'
                 };
                 const navbarModals = this.commonService.getNavbarFieldsData();
                 const navbarModal = navbarModals.find(
@@ -839,7 +830,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.commonService.setHardCodeAffected({
                       type: 'valuechange',
                       value: null,
-                      key: key,
+                      key: key
                     });
                   }
                 });
@@ -856,7 +847,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   'condExpr3',
                   'condExpr4',
                   'condExpr5',
-                  'condExpr6',
+                  'condExpr6'
                 ];
                 let exprkeyFormMap: any = {
                   resExpr1: 'conditionForm1',
@@ -870,7 +861,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   condExpr3: 'conditionForm3',
                   condExpr4: 'conditionForm4',
                   condExpr5: 'conditionForm5',
-                  condExpr6: 'conditionForm6',
+                  condExpr6: 'conditionForm6'
                 };
                 exprKeys.forEach((key) => {
                   let resExprField = findObjectByKey(
@@ -929,7 +920,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.commonService.setHardCodeAffected({
                       type: 'valuechange',
                       value: '',
-                      key: key,
+                      key: key
                     });
                   }
                   console.log('resExprField ', resExprField);
@@ -941,7 +932,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   'resId3',
                   'resId4',
                   'resId5',
-                  'resId6',
+                  'resId6'
                 ];
                 const resourceKeyFormMap: any = {
                   resId1: 'conditionForm1',
@@ -949,7 +940,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   resId3: 'conditionForm3',
                   resId4: 'conditionForm4',
                   resId5: 'conditionForm5',
-                  resId6: 'conditionForm6',
+                  resId6: 'conditionForm6'
                 };
                 resourceKeys.forEach((key) => {
                   let resExprField = findObjectByKey(
@@ -987,7 +978,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.commonService.setHardCodeAffected({
                       type: 'valuechange',
                       value: [],
-                      key: key,
+                      key: key
                     });
                   }
                 });
@@ -1042,7 +1033,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: [],
-                    key: `resId${index}`,
+                    key: `resId${index}`
                   });
 
                   resExpr1Field.fValue = '';
@@ -1070,7 +1061,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: '',
-                    key: `resExpr${index}`,
+                    key: `resExpr${index}`
                   });
                 }
               } else if (element.changed.includes('timeOrSmpl')) {
@@ -1182,7 +1173,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.commonService.setHardCodeAffected({
                       type: 'valuechange',
                       value: '',
-                      key: key,
+                      key: key
                     });
                   }
                   console.log('resExprField ', resExprField);
@@ -1226,7 +1217,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.commonService.setHardCodeAffected({
                       type: 'valuechange',
                       value: [],
-                      key: key,
+                      key: key
                     });
                   }
                 });
@@ -1298,7 +1289,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'dtType',
+                  key: 'dtType'
                 });
                 this.data['dtType'] = [];
                 this.genericdata['dtType'] = [];
@@ -1308,7 +1299,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'resExpr1',
+                  key: 'resExpr1'
                 });
                 this.data['resExpr1'] = '';
                 this.genericdata['resExpr1'] = '';
@@ -1318,7 +1309,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'resId1',
+                  key: 'resId1'
                 });
                 this.data['resId1'] = [];
                 this.genericdata['resId1'] = [];
@@ -1328,7 +1319,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'filters',
+                  key: 'filters'
                 });
                 this.data['filters'] = '';
 
@@ -1337,7 +1328,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'paramVal',
+                  key: 'paramVal'
                 });
                 this.data['paramVal'] = [];
 
@@ -1346,16 +1337,23 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'fieldVal',
+                  key: 'fieldVal'
                 });
                 this.data['fieldVal'] = [];
 
                 resExpr1Fields['1240'].fValue = false;
                 resExpr1Fields.fValue = false;
+                if (element.value == null) {
+                  resExpr1Fields.edit.isEditable = false;
+                  resExpr1Fields['1240'].edit.isEditable = false;
+                } else {
+                  resExpr1Fields.edit.isEditable = true;
+                  fieldId.edit.isEditable = true;
+                }
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: false,
-                  key: 'isExpr1',
+                  key: 'isExpr1'
                 });
                 this.genericdata['isExpr1'] = false;
 
@@ -1412,6 +1410,10 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     '$HARDCODE AFFECTED matching type12',
                     matchingType12
                   );
+
+                  // if(matchingType12?.key && matchingType12.key == 'consumptions'){
+                  //   fieldParams.dbConfig.source =
+                  // }
 
                   //---------------get dtType
                   let dtTypeValue = [];
@@ -1636,10 +1638,15 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     fieldParams.edit.isEditable = false;
                     fieldDataType.edit.isEditable = false;
                   }
+
+                  if (matchingType12 && matchingType12.key == 'consumptions') {
+                    fieldParams.edit.isEditable = true;
+                  }
                 }
               } else {
                 fieldDType.edit.isEditable = false;
                 fieldFilters.edit.isEditable = false;
+                resExpr1Fields.edit.isEditable = false;
                 fieldParams.edit.isEditable = false;
                 fieldFields.edit.isEditable = false;
                 fieldDataType.edit.isEditable = false;
@@ -1687,7 +1694,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'filters',
+                  key: 'filters'
                 });
                 this.data['filters'] = [];
 
@@ -1696,7 +1703,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'resExpr1',
+                  key: 'resExpr1'
                 });
                 this.data['resExpr1'] = '';
                 this.genericdata['resExpr1'] = '';
@@ -1706,7 +1713,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'resId1',
+                  key: 'resId1'
                 });
                 this.data['resId1'] = [];
                 this.genericdata['resId1'] = [];
@@ -1716,7 +1723,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'fieldVal',
+                  key: 'fieldVal'
                 });
                 this.data['fieldVal'] = [];
 
@@ -1727,7 +1734,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'paramVal',
+                  key: 'paramVal'
                 });
                 this.data['paramVal'] = [];
 
@@ -1965,7 +1972,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'dtType',
+                  key: 'dtType'
                 });
                 this.data['dtType'] = [];
                 this.genericdata['dtType'] = [];
@@ -1975,7 +1982,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'resExpr1',
+                  key: 'resExpr1'
                 });
                 this.data['resExpr1'] = '';
                 this.genericdata['resExpr1'] = '';
@@ -1985,7 +1992,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'resId1',
+                  key: 'resId1'
                 });
                 this.data['resId1'] = [];
                 this.genericdata['resId1'] = [];
@@ -1994,7 +2001,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'filters',
+                  key: 'filters'
                 });
                 this.data['filters'] = '';
 
@@ -2003,7 +2010,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'operation',
+                  key: 'operation'
                 });
                 this.data['operation'] = '';
 
@@ -2012,7 +2019,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'paramVal',
+                  key: 'paramVal'
                 });
                 this.data['paramVal'] = [];
 
@@ -2021,16 +2028,23 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'fieldVal',
+                  key: 'fieldVal'
                 });
                 this.data['fieldVal'] = [];
 
                 resExpr1Fields['1240'].fValue = false;
                 resExpr1Fields.fValue = false;
+                if (element.value == null) {
+                  resExpr1Fields.edit.isEditable = false;
+                  resExpr1Fields['1240'].edit.isEditable = false;
+                } else {
+                  resExpr1Fields.edit.isEditable = true;
+                  fieldId.edit.isEditable = true;
+                }
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: false,
-                  key: 'isExpr1',
+                  key: 'isExpr1'
                 });
                 this.genericdata['isExpr1'] = false;
 
@@ -2039,7 +2053,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'rowValues',
+                  key: 'rowValues'
                 });
                 this.data['rowValues'] = [];
 
@@ -2048,7 +2062,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'columnValues',
+                  key: 'columnValues'
                 });
                 this.data['columnValues'] = [];
 
@@ -2369,6 +2383,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 }
               } else {
                 fieldDType.edit.isEditable = false;
+                resExpr1Fields.edit.isEditable = false;
+                // fieldId.edit.isEditable=false
                 // fieldFilters.edit.isEditable = false;
                 fieldParams.edit.isEditable = false;
                 // fieldFields.edit.isEditable = false;
@@ -2426,7 +2442,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'filters',
+                  key: 'filters'
                 });
                 this.data['filters'] = '';
 
@@ -2435,7 +2451,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
-                  key: 'resExpr1',
+                  key: 'resExpr1'
                 });
                 this.data['resExpr1'] = '';
                 this.genericdata['resExpr1'] = '';
@@ -2445,7 +2461,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'resId1',
+                  key: 'resId1'
                 });
                 this.data['resId1'] = [];
                 this.genericdata['resId1'] = [];
@@ -2455,7 +2471,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'fieldVal',
+                  key: 'fieldVal'
                 });
                 this.data['fieldVal'] = [];
 
@@ -2464,7 +2480,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'paramVal',
+                  key: 'paramVal'
                 });
                 this.data['paramVal'] = [];
 
@@ -2602,7 +2618,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.commonService.setHardCodeAffected({
                       type: 'valuechange',
                       value: [],
-                      key: 'rowValues',
+                      key: 'rowValues'
                     });
                     this.data['rowValues'] = [];
 
@@ -2612,7 +2628,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.commonService.setHardCodeAffected({
                       type: 'valuechange',
                       value: [],
-                      key: 'columnValues',
+                      key: 'columnValues'
                     });
                     this.data['columnValues'] = [];
 
@@ -2754,7 +2770,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: [],
-                  key: 'fieldVal',
+                  key: 'fieldVal'
                 });
                 this.data['fieldVal'] = [];
 
@@ -2805,7 +2821,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: '',
-                    key: `resExpr1`,
+                    key: `resExpr1`
                   });
                 }
 
@@ -2815,7 +2831,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: '',
-                    key: 'resExpr1',
+                    key: 'resExpr1'
                   });
                   this.data['resExpr1'] = '';
                   this.genericdata['resExpr1'] = '';
@@ -2839,7 +2855,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: [],
-                    key: `resId1`,
+                    key: `resId1`
                   });
                 }
 
@@ -2849,7 +2865,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: [],
-                    key: 'resId1',
+                    key: 'resId1'
                   });
                   this.data['resId1'] = [];
                   this.genericdata['resId1'] = [];
@@ -2876,6 +2892,10 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.genericGridsterPolicy['body'],
                 `resExpr1`
               );
+              let isExpr1Fields = findObjectByKey(
+                this.genericGridsterPolicy['body'],
+                `isExpr1`
+              );
               let resIdField = findObjectByKey(
                 this.genericGridsterPolicy['body'],
                 `resId1`
@@ -2887,9 +2907,14 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 resExpr1Fields.edit.isEditable = element.value;
                 resExpr1Fields['1240'].edit.isEditable = element.value;
               }
-              if (resIdField) {
-                resIdField.edit.isEditable = !element.value;
-                resIdField['1240'].edit.isEditable = !element.value;
+              if (resIdField && isExpr1Fields) {
+                if (isExpr1Fields.edit.isEditable) {
+                  resIdField.edit.isEditable = !element.value;
+                  resIdField['1240'].edit.isEditable = !element.value;
+                } else {
+                  resIdField.edit.isEditable = false;
+                  resIdField['1240'].edit.isEditable = false;
+                }
               }
               // resExpr1Fields = structuredClone(resExpr1Fields);
               console.log('$toggle ResExpr1 ', resExpr1Fields);
@@ -2923,7 +2948,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: [],
-                    key: `paramVal`,
+                    key: `paramVal`
                   });
                 }
 
@@ -2933,7 +2958,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: [],
-                    key: 'paramVal',
+                    key: 'paramVal'
                   });
                   this.data['paramVal'] = [];
                   // this.genericdata['paramVal'] = '';
@@ -2956,7 +2981,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: [],
-                    key: `fieldVal`,
+                    key: `fieldVal`
                   });
                 }
 
@@ -2966,7 +2991,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: [],
-                    key: 'fieldVal',
+                    key: 'fieldVal'
                   });
                   this.data['fieldVal'] = [];
                   // this.genericdata['fieldVal'] = '';
@@ -3269,8 +3294,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                     tabId: qParams['tabId'],
                     magic: this.isMagicModeEnabled
                       ? this.isMagicModeEnabled
-                      : null,
-                  },
+                      : null
+                  }
                 });
                 console.log(
                   'routing to list view',
@@ -4349,7 +4374,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
     this.commonService.setSelectedElementKey({
       key: '',
       grid: '',
-      gridKey: '',
+      gridKey: ''
     });
     clearTimeout(this.timeOutId);
     this.commonService.resetTabIndexes();
@@ -4454,7 +4479,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       collection: this.collection,
       typeId: this.viewMapType,
       viewMapId: [this.genericViewMapId, this.viewMapId],
-      action: 1,
+      action: 1
       // query: [['_id', 'in', [this.resourceId]]],
     };
     this.backendService.updateAPI(updateData).subscribe(
@@ -4466,9 +4491,9 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: `Command Sent Successfully`,
+            title: `Command Sent Successfully`
             // message: 'Org created successfully',
-          },
+          }
         });
       },
       (error: any) => {
@@ -4492,9 +4517,9 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       data: [
         {
           nextRunAt: 1,
-          _id: this.resourceId,
-        },
-      ],
+          _id: this.resourceId
+        }
+      ]
     };
     if (this.resourceId != 'addResource' && this.resourceId != 'addRecord') {
       this.backendService.updateAPI(updateData).subscribe(
@@ -4573,7 +4598,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       roles_id: userCredentials.roleId,
       reporttypes_id: this.viewMapType,
       data: value,
-      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
       // collection: this.collection,
       // action: 1,
       // query: [['_id', 'in', [this.resourceId]]],
@@ -4586,8 +4611,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       verticalPosition: 'bottom',
       data: {
         isInfo: true,
-        title: 'Exporting Report...',
-      },
+        title: 'Exporting Report...'
+      }
     });
 
     //add toaster later for showing data is being eported
@@ -4623,9 +4648,9 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: `Data Exported Successfully`,
+            title: `Data Exported Successfully`
             // message: 'Org created successfully',
-          },
+          }
         });
       },
       (err) => {
@@ -4637,8 +4662,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           duration: 5000,
           data: {
             isError: true,
-            title: 'Error while Exporting Report',
-          },
+            title: 'Error while Exporting Report'
+          }
         });
         // this.setBodyLoaderFalse();
       }
@@ -4659,8 +4684,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           data: {
             isError: true,
             title: `Something went wrong`,
-            message: errorJson.message || 'Error',
-          },
+            message: errorJson.message || 'Error'
+          }
         });
       } catch (e) {
         console.error('Error parsing the error response:', e);
@@ -4703,14 +4728,14 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
               'font-family': 'poppins',
               '--btn-hover-color': '#F8F9FA',
               '--btn-click-color': '#E9ECEF',
-              '--button-disabled-color': 'yellow  ',
+              '--button-disabled-color': 'yellow  '
             },
             fIcon: 'update',
             isVisible: true,
-            valRepresentation: 69,
-          },
-        },
-      },
+            valRepresentation: 69
+          }
+        }
+      }
     });
     updateDialog.afterClosed().subscribe((result) => {
       if (isNotPresent(result)) {
@@ -4725,7 +4750,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           roles_id: userCredentials.roleId,
           // unique_id: value.uniqueCode,
           source: this.collection,
-          resource_id: this.resourceId,
+          resource_id: this.resourceId
           // version: value.version,
         };
         console.log('calling import Api');
@@ -4750,9 +4775,9 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 verticalPosition: 'bottom',
                 data: {
                   isSuccess: true,
-                  title: `${collectionName} Updated Successfully`,
+                  title: `${collectionName} Updated Successfully`
                   // message: 'Org created successfully',
-                },
+                }
               });
               this.globalFetch({});
             } else {
@@ -4762,9 +4787,9 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 verticalPosition: 'bottom',
                 data: {
                   isInfo: true,
-                  title: `${collectionName} is up to date`,
+                  title: `${collectionName} is up to date`
                   // message: 'Org created successfully',
-                },
+                }
               });
             }
           },
@@ -4783,10 +4808,6 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   publishAsset(field: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
-    console.log(
-      'These are the old and new form values in detail view',
-      structuredClone(formValue)
-    );
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
       formValue.newValue
@@ -4817,7 +4838,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
               'font-family': 'poppins',
               '--btn-hover-color': '#F8F9FA',
               '--btn-click-color': '#E9ECEF',
-              border: '1px solid #326EE9 !important',
+              border: '1px solid #326EE9 !important'
             },
             // fIcon: 'publish',
             valRepresentation: 69,
@@ -4830,13 +4851,13 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 'font-family': 'poppins',
                 '--btn-hover-color': '#F8F9FA',
                 '--btn-click-color': '#E9ECEF',
-                border: '1px solid #326EE9 !important',
+                border: '1px solid #326EE9 !important'
               },
               // fIcon: 'publish',
-              valRepresentation: 69,
-            },
-          },
-        },
+              valRepresentation: 69
+            }
+          }
+        }
       });
       // return
       unsavedDialog.afterClosed().subscribe((result) => {
@@ -4863,7 +4884,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
               'font-family': 'poppins',
               '--btn-hover-color': '#F8F9FA',
               '--btn-click-color': '#E9ECEF',
-              '--button-disabled-color': 'yellow  ',
+              '--button-disabled-color': 'yellow  '
             },
             fIcon: 'publish',
             valRepresentation: 69,
@@ -4876,13 +4897,13 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 'font-family': 'poppins',
                 '--btn-hover-color': '#F8F9FA',
                 '--btn-click-color': '#E9ECEF',
-                '--button-disabled-color': 'yellow  ',
+                '--button-disabled-color': 'yellow  '
               },
               fIcon: 'publish',
-              valRepresentation: 69,
-            },
-          },
-        },
+              valRepresentation: 69
+            }
+          }
+        }
       });
       publishDialog.afterClosed().subscribe((result) => {
         if (isNotPresent(result)) {
@@ -4908,7 +4929,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       roles_id: userCredentials.roleId,
       // unique_id: value.uniqueCode,
       source: this.collection,
-      resource_id: this.resourceId,
+      resource_id: this.resourceId
       // version: value.version,
     };
     this.bodyContainer.nativeElement.style.display = 'none';
@@ -4931,9 +4952,9 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: `${collectionName} Published Successfully`,
+            title: `${collectionName} Published Successfully`
             // message: 'Org created successfully',
-          },
+          }
         });
         const qParams = this.activatedRoute.snapshot.queryParams;
         let developerMode = this.commonService.getDeveloperMode();
@@ -4943,9 +4964,9 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
             collection: qParams['collection'],
             collectionId: qParams['collectionId'],
             tabId: qParams['tabId'],
-            developer: developerMode,
+            developer: developerMode
             // key: qParams['key'],
-          },
+          }
         });
       },
       (err) => {
@@ -4994,7 +5015,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       source: this.collectionId,
-      viewType: 2,
+      viewType: 2
     };
     if (
       getViewMapFromToggle == undefined ||
@@ -5124,7 +5145,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         this.entireTypeViewMap = structuredClone(data);
         this.viewMapType = data.resourceId;
         this.viewMapTypes[1] = {
-          _id: data.resourceId,
+          _id: data.resourceId
         };
         this.commonService.setResourceType(data.vType);
       } else {
@@ -5158,7 +5179,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
               fieldViewIDs,
               tableKeys,
               tableViewIDs,
-              canvasKey,
+              canvasKey
             ] = getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
             fieldviews_id.push(...fieldViewIDs);
           }
@@ -5178,7 +5199,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         tableKeys,
         tableViewIDs,
         canvasKeys,
-        tabKeys,
+        tabKeys
       ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {}, [], {});
 
       console.log('These are the tab Keys', tabKeys);
@@ -5222,7 +5243,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       roles_id: userCredentials.roleId,
       source: this.collection,
       viewType: 2,
-      resourceId: this.resourceId,
+      resourceId: this.resourceId
     };
 
     let completeViewMap: any = type;
@@ -5260,7 +5281,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
               fieldViewIDs,
               tableKeys,
               tableViewIDs,
-              canvasKeys,
+              canvasKeys
             ] = getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
             fieldviews_id.push(...fieldViewIDs);
           }
@@ -5284,7 +5305,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         tableKeys,
         tableViewIDs,
         canvasKeys,
-        tabKeys,
+        tabKeys
       ] = getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {}, [], {});
 
       let query: any = '';
@@ -5331,30 +5352,54 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       if (this.resourceId) {
         newFieldFormat = {
           ...newFieldFormat,
-          query: `_id eq '${this.resourceId}' `,
+          query: `_id eq '${this.resourceId}' `
         };
       } else {
         newFieldFormat = {
           ...newFieldFormat,
-          query: `_id eq 'readResource' `,
+          query: `_id eq 'readResource' `
         };
       }
       // const getSource =
-      const data = {
+      let data: any = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         fields: newFieldFormat,
-        fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+        fieldViews: fieldviews_id.filter(
+          (fv_id) => fv_id != null && fv_id != ''
+        ),
         conditionSource: `getSource eq ${
           isGeneric && this.commonReadSource != undefined
             ? this.commonReadSource
             : this.typeReadSource != undefined
-            ? this.typeReadSource
-            : readSource
+              ? this.typeReadSource
+              : readSource
         }`,
-        collection: this.collection,
+        collection: this.collection
       };
+      let matchingType12 = this.commonService
+        .getNavbarFieldsData()
+        .find((obj) => obj['_id'] == this.collectionId);
+      console.log(
+        'This is the read api payload here ',
+        this.collectionType,
+        this.viewMapType != '',
+        this.resourceId,
+        this.collection,
+        matchingType12,
+        this.commonService.getNavbarFieldsData()
+      );
+      if (
+        matchingType12 &&
+        matchingType12['dbConfig']?.['collectionType'] == true &&
+        this.viewMapType != '' &&
+        (this.resourceId == 'addResource' ||
+          this.resourceId == 'addRecord' ||
+          this.resourceId == undefined)
+      ) {
+        data = { ...data, typeId: this.viewMapType };
+      }
       //this loader should only come in user mode
       //-----------remove loader here
       // if (!this.isMagicModeEnabled) {
@@ -5730,7 +5775,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
     for (let fieldView of fieldViews) {
       fieldViewsAsHashMap[fieldView._id] = {
         x: fieldView.view['1240']?.layout?.x,
-        field_id: fieldView.fields_id,
+        field_id: fieldView.fields_id
       };
     }
 
@@ -5754,7 +5799,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       let data = {
         tabKey: minTabId,
         viewMapId: '00000058',
-        tabContainerId: key,
+        tabContainerId: key
       };
 
       if (data.tabKey && data.viewMapId && data.tabContainerId) {
@@ -5824,7 +5869,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
             resourceId: matchingWidget?._id,
-            fields: {},
+            fields: {}
           };
 
           readData.fields[field.key] = 1;
@@ -5836,9 +5881,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
             .map((item: any) => `'${item}'`)
             .join(',')}]`;
           //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields[
-            'query'
-          ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+          readData.fields['query'] =
+            `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
 
           this.backendService.readWidget(readData).subscribe((read) => {
             let options = matchingWidget.options;
@@ -5885,7 +5929,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
             resourceId: matchingWidget?._id,
-            fields: {},
+            fields: {}
           };
 
           readData.fields[field.key] = 1;
@@ -5897,9 +5941,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
             .map((item: any) => `'${item}'`)
             .join(',')}]`;
           //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields[
-            'query'
-          ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+          readData.fields['query'] =
+            `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
 
           this.backendService.readWidget(readData).subscribe((read) => {
             let options = matchingWidget.options;
@@ -6049,12 +6092,16 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
     // );
     makeHeaderPolicy(
       this.genericGridsterPolicy['header'],
-      DETAIL_FIELDVIEW,
+      structuredClone(DETAIL_FIELDVIEW),
       this.genericdata,
       0, //pass deviceCount here
       0, //pass items per page hardcode 50
       0,
-      { name: this.collection, id: this.collectionId },
+      {
+        name: this.collection,
+        id: this.collectionId,
+        resourceId: this.resourceId
+      },
       this.genericGridsterPolicy['body'],
       2,
       this.commonService
@@ -6077,21 +6124,36 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           const selectTypeElement =
             this.commonService.getselectElementForAddResource();
           if (this.genericGridsterPolicy['header'][gheader]) {
-            this.genericGridsterPolicy['header'][
-              gheader
-            ].fValue = `Add ${selectTypeElement?.name}`;
+            this.genericGridsterPolicy['header'][gheader].fValue =
+              `Add ${selectTypeElement?.name}`;
           }
 
           if (this.genericGridsterPolicy['header'][gheader]['1240']) {
-            this.genericGridsterPolicy['header'][gheader][
-              '1240'
-            ].fValue = `Add ${selectTypeElement?.name}`;
+            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+              `Add ${selectTypeElement?.name}`;
           }
         }
         this.nameField = this.genericGridsterPolicy['header'][gheader];
       } else if (
         this.genericGridsterPolicy['header'][gheader] &&
         this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
+        (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
+      ) {
+        if (this.genericGridsterPolicy['header'][gheader]['1240']) {
+          // this.genericGridsterPolicy['header'][gheader][
+          //   '1240'
+          // ].visible.isVisible = false;
+          this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
+            false;
+        }
+        // if (this.genericGridsterPolicy['header'][gheader]) {
+        //   this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+        //     false;
+        //   this.genericGridsterPolicy['header'][gheader].isVisible = false;
+        // }
+      } else if (
+        this.genericGridsterPolicy['header'][gheader] &&
+        this.genericGridsterPolicy['header'][gheader].key === 'export' &&
         (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
       ) {
         if (this.genericGridsterPolicy['header'][gheader]['1240']) {
@@ -6151,7 +6213,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   addRecord(element: FieldInterface) {
-    if (this.resourceId == 'addRecord') {
+    if (this.resourceId == 'addRecord' || this.resourceId == 'addResource') {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalFormValue();
@@ -6203,7 +6265,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           data: [differingValue],
           collection: this.collection,
           viewMapId: this.genericViewMapId,
-          action: 1,
+          action: 1
           // query: [['_id', 'in', [this.resourceId]]],
         };
 
@@ -6251,9 +6313,9 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                       collection: qParams['collection'],
                       collectionId: qParams['collectionId'],
                       tabId: qParams['tabId'],
-                      developer: developerMode,
+                      developer: developerMode
                       // key: qParams['key'],
-                    },
+                    }
                   });
                 }
               } else {
@@ -6401,7 +6463,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           collection: this.collection,
           viewMapId: [this.genericViewMapId],
           action: 1,
-          typeId: this.resourceType,
+          typeId: this.resourceType
           // query: [['_id', 'in', [this.resourceId]]],
         };
         if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
@@ -6449,8 +6511,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                       collection: qParams['collection'],
                       collectionId: qParams['collectionId'],
                       tabId: qParams['tabId'],
-                      developer: developerMode,
-                    },
+                      developer: developerMode
+                    }
                   });
                   if (!error) {
                     const qParams = this.activatedRoute.snapshot.queryParams;
@@ -6459,8 +6521,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                         collection: qParams['collection'],
                         collectionId: qParams['collectionId'],
                         tabId: qParams['tabId'],
-                        developer: developerMode,
-                      },
+                        developer: developerMode
+                      }
                     });
                   }
                 } else {
@@ -6553,11 +6615,11 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
             _id: this.resourceId,
             canvasKey: canvasFoundInCommon.key,
             viewMapId: this.entireCommonViewMap['_id'],
-            viewMap: this.entireCommonViewMap,
+            viewMap: this.entireCommonViewMap
           },
           collection: this.collection,
           typeId: this.viewMapType,
-          existingWidgetDimension: widgetDimensions,
+          existingWidgetDimension: widgetDimensions
         };
       } else if (
         canvasFoundInCommon == undefined &&
@@ -6576,11 +6638,11 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
             _id: this.resourceId,
             canvasKey: canvasFoundInType.key,
             viewMapId: this.entireTypeViewMap['_id'],
-            viewMap: this.entireTypeViewMap,
+            viewMap: this.entireTypeViewMap
           },
           collection: this.collection,
           typeId: this.viewMapType,
-          existingWidgetDimension: widgetDimensions,
+          existingWidgetDimension: widgetDimensions
         };
       } else {
         console.error('No Canvas Found');
@@ -6590,7 +6652,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
         height: '80vh',
         width: '60vw',
-        data: modalData,
+        data: modalData
       });
     }
   }
@@ -6678,8 +6740,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         verticalPosition: 'bottom',
         data: {
           isInfo: true,
-          title: 'No changes to save',
-        },
+          title: 'No changes to save'
+        }
       });
       return;
     }
@@ -6725,7 +6787,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         collection: this.collection,
         typeId: this.viewMapType,
         viewMapId: [this.genericViewMapId],
-        action: 1,
+        action: 1
         // query: [['_id', 'in', [this.resourceId]]],
       };
 
@@ -6796,7 +6858,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           this.setBodyLoaderFalse();
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], '')
+            showAPIStatus([], error?.error?.data?.[0]?.message)
           );
         }
       );
@@ -6853,7 +6915,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       //   ['_id', 'in', [policy._id]],
       //   // more array can be added
       // ],
-      resourceIds: [policy._id],
+      resourceIds: [policy._id]
     };
     this.isBodyLoading = true;
     if (this.bodyContainer) {
@@ -6883,7 +6945,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       //   ['_id', 'in', [policy.fieldviews_id]],
       //   // more array can be added
       // ],
-      resourceIds: [policy.fieldviews_id],
+      resourceIds: [policy.fieldviews_id]
     };
 
     this.backendService.delete(data).subscribe(
@@ -6927,7 +6989,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         const userCredentials = this.commonService.getUserCredentials();
         let data = {
           _id: updatedViewMap._id,
-          view: updatedViewMap.view,
+          view: updatedViewMap.view
         };
         const viewMapToBeUpdated = {
           orgs_id: userCredentials.orgId,
@@ -6935,7 +6997,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           roles_id: userCredentials.roleId,
           data: [data],
           action: 1,
-          collection: 'viewmaps',
+          collection: 'viewmaps'
         };
         // update viewMap
         this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
@@ -7001,7 +7063,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       data: [data],
       collection: this.collection,
       viewMapId: viewMap._id,
-      action: 1,
+      action: 1
     };
 
     if (this.viewMapType !== undefined) {
@@ -7080,7 +7142,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
         fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
         conditionSource: `getSource eq ${readSource}`,
-        collection: this.collection,
+        collection: this.collection
       };
       //this loader should only come in user mode
       // if (!this.isMagicModeEnabled) {
@@ -7278,17 +7340,16 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
                 'white-space': 'pre-line',
                 width: '20rem !important',
                 'line-height': '8px',
-                'padding-top': '0.5rem',
-              },
-            },
-          },
+                'padding-top': '0.5rem'
+              }
+            }
+          }
         });
         this.setBodyLoaderFalse();
       }
     }, LOADER_FALLBACK_TIMEOUT);
   }
   setBodyLoaderFalse() {
-    console.log('this.setBodyLoaderFalse();');
     this.isBodyLoading = false;
     if (this.bodyContainer) {
       this.bodyContainer.nativeElement.style.opacity = '0';
@@ -7364,7 +7425,6 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         this.breadcrumb.push(crumb);
       }
     }
-    console.log('settingb');
     this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
 
@@ -7390,8 +7450,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       data: {
         isSuccess: true,
         title: `Loading...`,
-        message: `${testName}: ${subTestName}`,
-      },
+        message: `${testName}: ${subTestName}`
+      }
     });
 
     try {
@@ -7403,7 +7463,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ testName, subTestName }),
+          body: JSON.stringify({ testName, subTestName })
         }
       );
 
@@ -7425,8 +7485,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
             message:
               subTestName && subTestName.length > 0 && subTestName != 'none'
                 ? `${testName}: ${subTestName}`
-                : `${testName}`,
-          },
+                : `${testName}`
+          }
         });
       } else {
         const error = await response.json();
@@ -7456,8 +7516,8 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         data: {
           isError: true,
           title: `No report available`,
-          message: `Run a test first.`,
-        },
+          message: `Run a test first.`
+        }
       });
     }
   }

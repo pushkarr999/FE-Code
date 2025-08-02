@@ -8,7 +8,7 @@ describe('TimeDropdownComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TimeDropdownComponent],
+      declarations: [TimeDropdownComponent]
     });
     fixture = TestBed.createComponent(TimeDropdownComponent);
     component = fixture.componentInstance;

@@ -8,7 +8,7 @@ describe('UiBuilderComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [UiBuilderComponent],
+      declarations: [UiBuilderComponent]
     });
     fixture = TestBed.createComponent(UiBuilderComponent);
     component = fixture.componentInstance;

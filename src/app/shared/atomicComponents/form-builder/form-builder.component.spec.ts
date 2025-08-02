@@ -8,7 +8,7 @@ describe('FormBuilderComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FormBuilderComponent],
+      declarations: [FormBuilderComponent]
     });
     fixture = TestBed.createComponent(FormBuilderComponent);
     component = fixture.componentInstance;

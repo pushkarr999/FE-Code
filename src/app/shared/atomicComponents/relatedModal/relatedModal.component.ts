@@ -6,14 +6,14 @@ import {
   ViewChild,
   ElementRef,
   inject,
-  ChangeDetectorRef,
+  ChangeDetectorRef
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import {
   DisplayGrid,
   GridType,
   CompactType,
-  GridsterConfig,
+  GridsterConfig
 } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -27,7 +27,7 @@ import {
   CdkDragPreview,
   CdkDrag,
   CdkDragHandle,
-  moveItemInArray,
+  moveItemInArray
 } from '@angular/cdk/drag-drop';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -48,7 +48,7 @@ interface ModelsArray {
 @Component({
   selector: 'app-related-modal',
   templateUrl: './relatedModal.component.html',
-  styleUrls: ['./relatedModal.component.scss'],
+  styleUrls: ['./relatedModal.component.scss']
 })
 export class RelatedModalComponent implements OnInit, AfterViewInit {
   m2mTableType: any;
@@ -59,7 +59,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
     private backendService: BackendService,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   // isBodyLoading: boolean = false
@@ -76,7 +76,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   query: any = [];
   activatedRouteSubscription!: Subscription;
   breadcrumb: { name: string; key: string }[] = [
-    { name: 'Related Field', key: 'Related Field' },
+    { name: 'Related Field', key: 'Related Field' }
   ];
 
   labels: any[] = [
@@ -104,7 +104,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     { id: 3, name: 'Option 3.3', key: 'Option3.3', fType: 7, selected: false },
     { id: 4, name: 'Option 3.4', key: 'Option3.4', fType: 4, selected: false },
     { id: 5, name: 'Option 3.5', key: 'Option3.5', fType: 2, selected: false },
-    { id: 6, name: 'Option 3.6', key: 'Option3.6', fType: 8, selected: false },
+    { id: 6, name: 'Option 3.6', key: 'Option3.6', fType: 8, selected: false }
   ];
 
   filteredLabels!: any[];
@@ -116,7 +116,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
     let id = this.elementData.buttonId;
     this.butId = id;
@@ -166,6 +166,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {}
 
   getExistingFields(source: string = 'devices') {
+    this.query += ` and dbConfig.dbType eq 0`;
     //! OLD INPUT
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
@@ -182,12 +183,12 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
           'dbConfig.dbType': 1,
           'relation.source': 1,
           'dbConfig.source': 1,
-          query: this.query,
+          query: this.query
           // [['fieldListTable', 'skip', 0]],
         },
-        query: '',
+        query: ''
       },
-      collection: 'fields',
+      collection: 'fields'
     };
     this.isLoading = true;
     // this.existingFieldList = [];
@@ -216,7 +217,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
             existingField = field;
             existingField['dbConfig.source'] = {
               key: field['dbConfig.source'].key,
-              label: field['dbConfig.source'].name,
+              label: field['dbConfig.source'].name
             };
             let updatedExistingField = { ...existingField, selected: false };
 
@@ -228,7 +229,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       },
       (err) => {
         this.isLoading = false;
-      },
+      }
     );
   }
 
@@ -236,7 +237,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.name.toLowerCase().includes(filterValue),
+      item.name.toLowerCase().includes(filterValue)
     );
   }
   selectModel(id: number) {
@@ -264,7 +265,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     key: string,
     relation: { _id: string; name: string; key: string },
     dbConfig: { _id: string; name: string },
-    oneLabel: any,
+    oneLabel: any
   ) {
     console.log('$showSubModel ', relation);
     this.currentTitle = label;
@@ -277,7 +278,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (this.butId == '9') {
       this.query = [];
       // this.query.push(['fieldListTable', 'skip', 0]);
-      this.query = `dbConfig.source eq '${relation.key}' and fType in [0,1,2,3,4,5,6,7,8,9,17,18]`;
+      this.query = `dbConfig.source eq '${relation.key}' and fType in [0,1,2,3,4,5,17,18]`; //,6,7,8,9
     }
     this.getExistingFields(relation.key);
   }
@@ -289,7 +290,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (this.breadcrumb.length >= 2) {
       let updatedArray = this.entityArrays.find(
         (models) =>
-          models.key == this.breadcrumb[this.breadcrumb.length - 1].key,
+          models.key == this.breadcrumb[this.breadcrumb.length - 1].key
       );
       if (updatedArray) {
         this.filteredLabels = [...updatedArray.model];
@@ -310,7 +311,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
 
   breadcrumbNavigation(breadcrumbKey: string) {
     let updatedArray = this.entityArrays.find(
-      (models) => models.key == breadcrumbKey,
+      (models) => models.key == breadcrumbKey
     );
     if (updatedArray) {
       this.filteredLabels = [...updatedArray.model];
@@ -342,7 +343,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       object: this.filteredLabels[this.currentSelectedId],
       breadcrumb: this.breadcrumb,
       buttonId: this.butId,
-      m2mTableType: this.m2mTableType,
+      m2mTableType: this.m2mTableType
     }); //pass data here
   }
 

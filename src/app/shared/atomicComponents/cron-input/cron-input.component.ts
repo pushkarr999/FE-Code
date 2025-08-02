@@ -6,7 +6,7 @@ import { PopupComponent } from '../popup/popup.component';
 @Component({
   selector: 'app-cron-input',
   templateUrl: './cron-input.component.html',
-  styleUrls: ['./cron-input.component.scss'],
+  styleUrls: ['./cron-input.component.scss']
 })
 export class CronInputComponent implements OnInit {
   @Input() element!: FieldInterface;
@@ -17,68 +17,68 @@ export class CronInputComponent implements OnInit {
     {
       description: 'Every 15 minutes',
       expression: '*/15 * * * *',
-      notes: 'Runs every 15 minutes, like 12:00, 12:15, 12:30, etc.',
+      notes: 'Runs every 15 minutes, like 12:00, 12:15, 12:30, etc.'
     },
     {
       description: 'Every 15th minute of the hour',
       expression: '15 * * * *',
-      notes: 'Runs once every hour at 15 minutes past (e.g., 1:15, 2:15).',
+      notes: 'Runs once every hour at 15 minutes past (e.g., 1:15, 2:15).'
     },
     {
       description: 'Every hour',
       expression: '0 * * * *',
-      notes: 'Runs at the start of every hour (e.g., 1:00, 2:00).',
+      notes: 'Runs at the start of every hour (e.g., 1:00, 2:00).'
     },
     {
       description: 'Every day between 3 AM to 7 PM',
       expression: '0 3-19 * * *',
-      notes: 'Runs hourly from 3 in the morning to 7 in the evening.',
+      notes: 'Runs hourly from 3 in the morning to 7 in the evening.'
     },
     {
       description: 'Every day at 12:00 AM',
       expression: '0 0 * * *',
-      notes: 'Runs once a day at midnight.',
+      notes: 'Runs once a day at midnight.'
     },
     {
       description: 'Every day',
       expression: '0 0 * * *',
-      notes: 'Same as above — runs daily at midnight.',
+      notes: 'Same as above — runs daily at midnight.'
     },
     {
       description: 'Every weekday',
       expression: '0 0 * * 1-5',
-      notes: 'Runs at midnight only on weekdays (Monday to Friday).',
+      notes: 'Runs at midnight only on weekdays (Monday to Friday).'
     },
     {
       description: 'Every weekday at 5 PM',
       expression: '0 17 * * 1-5',
-      notes: 'Runs at 5 PM from Monday to Friday.',
+      notes: 'Runs at 5 PM from Monday to Friday.'
     },
     {
       description: 'Every Tuesday at 9 PM',
       expression: '0 21 * * 2',
-      notes: 'Runs only on Tuesdays at 9 PM.',
+      notes: 'Runs only on Tuesdays at 9 PM.'
     },
     {
       description: 'Every weekend at 7:30 PM',
       expression: '30 19 * * 6,0',
-      notes: 'Runs at 7:30 PM on Saturday and Sunday.',
+      notes: 'Runs at 7:30 PM on Saturday and Sunday.'
     },
     {
       description: 'Every 1st of the month at 5 PM',
       expression: '0 17 1 * *',
-      notes: 'Runs at 5 PM on the 1st day of every month.',
+      notes: 'Runs at 5 PM on the 1st day of every month.'
     },
     {
       description: 'Every 7th of the month at 6:30 PM',
       expression: '30 18 7 * *',
-      notes: 'Runs at 6:30 PM on the 7th day of every month.',
+      notes: 'Runs at 6:30 PM on the 7th day of every month.'
     },
     {
       description: 'Every month',
       expression: '0 0 1 * *',
-      notes: 'Runs once a month at midnight on the 1st.',
-    },
+      notes: 'Runs once a month at midnight on the 1st.'
+    }
     // {
     //   description: 'Every last day of the month at 5 PM',
     //   expression: '0 17 28-31 * *',
@@ -105,7 +105,7 @@ export class CronInputComponent implements OnInit {
       wednesday: '3',
       thursday: '4',
       friday: '5',
-      saturday: '6',
+      saturday: '6'
     };
 
     const shortDayMap: Record<string, number> = {
@@ -115,7 +115,7 @@ export class CronInputComponent implements OnInit {
       wed: 3,
       thu: 4,
       fri: 5,
-      sat: 6,
+      sat: 6
     };
 
     const to24Hour = (hour: number, ampm?: string): number => {
@@ -183,7 +183,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every day between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/,
+      /^every day between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
     );
     if (match) {
       const start = to24Hour(+match[1], match[2]);
@@ -193,7 +193,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every weekday between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/,
+      /^every weekday between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
     );
     if (match) {
       const start = to24Hour(+match[1], match[2]);
@@ -202,7 +202,7 @@ export class CronInputComponent implements OnInit {
       return (this.element.fValue = `0 ${start}-${end} * * 1-5`);
     }
     match = input.match(
-      /^every weekend between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/,
+      /^every weekend between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
     );
     console.log('timeMatch ', match, input);
     if (match) {
@@ -213,7 +213,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every hour between (\d{1,2})(am|pm)? to (\d{1,2})(am|pm)?$/,
+      /^every hour between (\d{1,2})(am|pm)? to (\d{1,2})(am|pm)?$/
     );
     if (match) {
       const start = to24Hour(+match[1], match[2]);
@@ -245,7 +245,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every (mon|tue|wed|thu|fri|sat|sun)(,\s*(mon|tue|wed|thu|fri|sat|sun))* at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/,
+      /^every (mon|tue|wed|thu|fri|sat|sun)(,\s*(mon|tue|wed|thu|fri|sat|sun))* at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
     );
     if (match) {
       const days =
@@ -263,7 +263,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every (\w+)(?:day)? at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/,
+      /^every (\w+)(?:day)? at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
     );
     if (match) {
       const dow = dayMap[match[1]] ?? shortDayMap[match[1]];
@@ -277,7 +277,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every (\d{1,2})(st|nd|rd|th)? of (month)( at (\d{1,2})(:(\d{2}))? ?(am|pm)?)?$/,
+      /^every (\d{1,2})(st|nd|rd|th)? of (month)( at (\d{1,2})(:(\d{2}))? ?(am|pm)?)?$/
     );
     if (match) {
       dayOfMonth = match[1];
@@ -290,7 +290,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every last day of the month at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/,
+      /^every last day of the month at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
     );
     if (match) {
       hour = to24Hour(+match[1], match[4]).toString();
@@ -299,12 +299,12 @@ export class CronInputComponent implements OnInit {
       return (this.element.fValue = `${minute} ${hour} 28-31 * *`);
     }
     match = input.match(
-      /^every (\d{1,2})(st|nd|rd|th) of the month at (\d{1,2})(:(\d{2}))?\s*(am|pm)?$/,
+      /^every (\d{1,2})(st|nd|rd|th) of the month at (\d{1,2})(:(\d{2}))?\s*(am|pm)?$/
     );
     if (match) {
       console.log(
         '/^every (d{1,2})(st|nd|rd|th) of the month at (d{1,2})(:(d{2}))?s*(am|pm)?$/ ',
-        match,
+        match
       );
       hour = to24Hour(+match[3], match[6]).toString();
       minute = match[5] || '0';
@@ -333,7 +333,7 @@ export class CronInputComponent implements OnInit {
       'mon-fri': 'day range for weekdays',
       sunday: 'Day of the week',
       'every other day': 'Runs every 2 days',
-      '1st of the month': 'Triggers on day 1 of each month',
+      '1st of the month': 'Triggers on day 1 of each month'
     };
     return tooltips[keyword.toLowerCase()] || 'Keyword for cron parsing';
   }
@@ -454,7 +454,7 @@ export class CronInputComponent implements OnInit {
         'Wednesday',
         'Thursday',
         'Friday',
-        'Saturday',
+        'Saturday'
       ];
       return `Every ${days[parseInt(dow)]} ${formatTime(hour, min)}`;
     }
@@ -477,6 +477,16 @@ export class CronInputComponent implements OnInit {
 
     if (dom === '28-31' && month === '*' && dow === '*') {
       return `Every last day of the month ${formatTime(hour, min)}`;
+    }
+
+    if (
+      !isNaN(parseInt(min, 10)) &&
+      !isNaN(parseInt(hour, 10)) &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every day at ${formatTime(hour, min)}`;
     }
 
     return `Unrecognized cron expression`;

@@ -6,7 +6,7 @@ import {
   OnChanges,
   OnInit,
   Output,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
@@ -22,7 +22,7 @@ import { CONTAINER_BREAKPOINT } from 'src/app/utilities/constants/constants';
 @Component({
   selector: 'app-choose-org-uc',
   templateUrl: './choose-org-uc.component.html',
-  styleUrls: ['./choose-org-uc.component.scss'],
+  styleUrls: ['./choose-org-uc.component.scss']
 })
 export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() isChangeOrgModal: boolean = false;
@@ -30,6 +30,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
   @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
   isHorizantal: boolean = true;
   // @Output() loader: EventEmitter<boolean> = new EventEmitter<boolean>();
+  orgId: string = '';
   orgList: Array<any> = [];
   filteredOrgList: Array<any> = [];
   searchOrgElement = {
@@ -42,9 +43,9 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
       isVisible: true,
       valRepresentation: 11,
       theme: {
-        height: '24px !important;',
-      },
-    },
+        height: '24px !important;'
+      }
+    }
   };
   getTokenRequest: any;
   constructor(
@@ -79,9 +80,10 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
       });
     }
 
+    const userCredentials = this.commonService.getUserCredentials();
+    this.orgId = userCredentials?.orgId || '';
     let orgs = this.commonService.getOrgList();
     if (this.isChangeOrgModal) {
-      const userCredentials = this.commonService.getUserCredentials();
       const data = {
         roles_id: userCredentials.roleId,
         users_id: userCredentials.userId,
@@ -92,10 +94,10 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
           orgs: {
             idx: 1,
             orgs_id: 1,
-            query: `_id eq '${userCredentials.userId}' and orgs.users_state eq true `,
-          },
+            query: `_id eq '${userCredentials.userId}' and orgs.users_state eq true `
+          }
           // query: `_id eq '${userCredentials.userId}'`,
-        },
+        }
       };
       this.isLoading = true;
       this.backendService.readv4(data).subscribe(
@@ -111,7 +113,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
               title: org?.orgs_id?.name,
               orgs_id: org?.orgs_id?._id,
               orgs_name: org?.orgs_id?.name,
-              icon: 'magicAdd',
+              icon: 'magicAdd'
             }));
             this.orgList = orgs;
             console.log('$orgList ', this.orgList, userCredentials.orgId);
@@ -148,7 +150,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
           title: org.orgs_name,
           orgs_id: org.orgs_id,
           departments_id: org.departments_id,
-          icon: 'magicAdd',
+          icon: 'magicAdd'
         });
       }
     });
@@ -175,9 +177,9 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
         data: {
           title: 'Session Expired',
           description: 'It looks like your session expired. Please log out.',
-          buttonLabel: 'Log Out',
-          buttonIcon: '',
-        },
+          buttonLabel: 'Sign in Again',
+          buttonIcon: ''
+        }
       });
 
       dialogRef.afterClosed().subscribe(() => {
@@ -194,6 +196,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
           .forEach((el) => (el as HTMLElement).remove());
       });
     } else {
+      this.commonService.clearNotFoundId();
       this.getToken(token, type, org.orgs_id);
     }
   }
@@ -221,7 +224,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
     const tokenData = {
       token: token,
       type: type,
-      orgs_id: orgs_id,
+      orgs_id: orgs_id
       // departments_id: departments_id,
     };
     this.isLoading = true;
@@ -281,7 +284,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
             roleId: roleId,
             emailId: emailId,
             orgName: orgName,
-            userName: userName,
+            userName: userName
           };
           this.commonService.setUserCredentials(data);
         }
@@ -293,10 +296,38 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
           });
       },
       (error: any) => {
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg')
-        );
+        this.isLoading = false;
+        // console.log("jwt expiredddd", error)
+        if (error.status == 419) {
+          const dialogRef = this.dialog.open(GenericDialogModalComponent, {
+            data: {
+              title: 'Session Expired',
+              description:
+                'It looks like your session expired. Please log out.',
+              buttonLabel: 'Sign in Again',
+              buttonIcon: ''
+            }
+          });
+
+          dialogRef.afterClosed().subscribe(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+            this.router.navigate(['/login']);
+
+            const overlayElement = this.overlayContainer.getContainerElement();
+            overlayElement
+              .querySelectorAll('.cdk-overlay-pane')
+              .forEach((el) => (el as HTMLElement).remove());
+            overlayElement
+              .querySelectorAll('.cdk-overlay-backdrop')
+              .forEach((el) => (el as HTMLElement).remove());
+          });
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message, 'chooseOrg')
+          );
+        }
       }
     );
   }

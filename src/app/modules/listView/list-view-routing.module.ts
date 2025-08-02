@@ -5,12 +5,12 @@ import { ListViewComponent } from './listViewComponent/list-view-component.compo
 const routes: Routes = [
   {
     path: '',
-    component: ListViewComponent,
-  },
+    component: ListViewComponent
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class ListViewRoutingModule {}

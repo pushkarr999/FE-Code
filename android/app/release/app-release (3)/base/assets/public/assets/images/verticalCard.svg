@@ -1,19 +1,29 @@
-<svg width="16" height="16" viewBox="0 0 16 16"  xmlns="http://www.w3.org/2000/svg">
+<svg
+  width="16"
+  height="16"
+  viewBox="0 0 16 16"
+  xmlns="http://www.w3.org/2000/svg"
+>
 <g clip-path="url(#clip0_6067_21986)">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M4.16667 12.8333C4.16667 13.9379 5.0621 14.8333 6.16667 14.8333H10.8333C11.9379 14.8333 12.8333 13.9379 12.8333 12.8333V3.83333C12.8333 2.72876 11.9379 1.83333 10.8333 1.83333H6.16667C5.0621 1.83333 4.16667 2.72876 4.16667 3.83333L4.16667 12.8333ZM4.70832 12.2681C4.70832 13.3727 5.60375 14.2681 6.70832 14.2681H10.2917C11.3962 14.2681 12.2917 13.3727 12.2917 12.2681V4.39856C12.2917 3.29399 11.3962 2.39856 10.2917 2.39856H6.70832C5.60375 2.39856 4.70832 3.29399 4.70832 4.39856L4.70832 12.2681Z" fill="inherit"/>
-<rect x="6" y="4" width="5" height="0.75" rx="0.375" fill="inherit"/>
-<rect x="6" y="3" width="5" height="0.75" rx="0.375" fill="inherit"/>
-<rect x="6" y="5" width="5" height="0.75" rx="0.375" fill="inherit"/>
-<rect x="6" y="6.75" width="5" height="0.75" rx="0.375" fill="inherit"/>
-<rect x="6" y="7.75" width="5" height="0.75" rx="0.375" fill="inherit"/>
-<rect x="6" y="8.75" width="5" height="0.75" rx="0.375" fill="inherit"/>
-<rect x="6" y="10.5" width="5" height="0.75" rx="0.375" fill="inherit"/>
-<rect x="6" y="11.5" width="5" height="0.75" rx="0.375" fill="inherit"/>
-<rect x="6" y="12.5" width="5" height="0.75" rx="0.375" fill="inherit"/>
+<path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M4.16667 12.8333C4.16667 13.9379 5.0621 14.8333 6.16667 14.8333H10.8333C11.9379 14.8333 12.8333 13.9379 12.8333 12.8333V3.83333C12.8333 2.72876 11.9379 1.83333 10.8333 1.83333H6.16667C5.0621 1.83333 4.16667 2.72876 4.16667 3.83333L4.16667 12.8333ZM4.70832 12.2681C4.70832 13.3727 5.60375 14.2681 6.70832 14.2681H10.2917C11.3962 14.2681 12.2917 13.3727 12.2917 12.2681V4.39856C12.2917 3.29399 11.3962 2.39856 10.2917 2.39856H6.70832C5.60375 2.39856 4.70832 3.29399 4.70832 4.39856L4.70832 12.2681Z"
+      fill="inherit"
+    />
+<rect x="6" y="4" width="5" height="0.75" rx="0.375" fill="inherit" />
+<rect x="6" y="3" width="5" height="0.75" rx="0.375" fill="inherit" />
+<rect x="6" y="5" width="5" height="0.75" rx="0.375" fill="inherit" />
+<rect x="6" y="6.75" width="5" height="0.75" rx="0.375" fill="inherit" />
+<rect x="6" y="7.75" width="5" height="0.75" rx="0.375" fill="inherit" />
+<rect x="6" y="8.75" width="5" height="0.75" rx="0.375" fill="inherit" />
+<rect x="6" y="10.5" width="5" height="0.75" rx="0.375" fill="inherit" />
+<rect x="6" y="11.5" width="5" height="0.75" rx="0.375" fill="inherit" />
+<rect x="6" y="12.5" width="5" height="0.75" rx="0.375" fill="inherit" />
 </g>
 <defs>
 <clipPath id="clip0_6067_21986">
-<rect width="16" height="16" fill="inherit"/>
+<rect width="16" height="16" fill="inherit" />
 </clipPath>
 </defs>
 </svg>

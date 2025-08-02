@@ -10,7 +10,7 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import {
   FAILURE,
   SUCCESS,
-  rowsBasedOnValRepresentation,
+  rowsBasedOnValRepresentation
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
@@ -29,7 +29,7 @@ import {
   returnAPIStatus,
   showAPIStatus,
   areObjectsEqual,
-  isPresent,
+  isPresent
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -37,7 +37,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 @Component({
   selector: 'app-magic-modal',
   templateUrl: './magic-modal.component.html',
-  styleUrls: ['./magic-modal.component.scss'],
+  styleUrls: ['./magic-modal.component.scss']
 })
 export class MagicModalComponent {
   modalTitle: string = '';
@@ -56,7 +56,7 @@ export class MagicModalComponent {
     {
       header: {},
       body: {},
-      footer: {},
+      footer: {}
     };
   genericFields!: any[];
   genericFieldViews!: FieldInterface[];
@@ -78,8 +78,8 @@ export class MagicModalComponent {
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
 
   gridstackHeaderOptions: any = {
@@ -95,8 +95,8 @@ export class MagicModalComponent {
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   footerPolicy: { [key: string]: any } = {
     edit: { isEditable: false },
@@ -109,7 +109,7 @@ export class MagicModalComponent {
         x: 0,
         y: 4,
         rows: 2,
-        cols: 1,
+        cols: 1
       },
       // theme: this.elementData.buttonStyle,
       theme: {
@@ -121,7 +121,7 @@ export class MagicModalComponent {
         color: '#fff',
         fill: '#fff',
         stroke: '#fff !important',
-        background: 'var(--primary-color) !important',
+        background: 'var(--primary-color) !important'
       },
       isVisible: true,
       valRepresentation: 2,
@@ -132,17 +132,17 @@ export class MagicModalComponent {
           type: 0,
           detail: {
             url: '',
-            view: '',
-          },
-        },
+            view: ''
+          }
+        }
       },
       visibility: 1,
       edit: { isEditable: false },
       key: 'saveMagicModalField',
       _id: '00000302',
       fieldviews_id: '00001302',
-      stroke: false,
-    },
+      stroke: false
+    }
   };
   closeButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: false },
@@ -153,7 +153,7 @@ export class MagicModalComponent {
         '--button-background-color': '#fff',
         color: '#6C757D',
         '--button-hover-color': '#DEE2E6',
-        '--button-click-color': '#CED4DA',
+        '--button-click-color': '#CED4DA'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -167,14 +167,14 @@ export class MagicModalComponent {
       isVisible: true,
       stroke: false,
       white: true,
-      elementType: 11,
-    },
+      elementType: 11
+    }
   };
 
   MAGIC_TAB = {
     VIEWMAPS: 2,
     FIELDVIEWS: 3,
-    FIELDS: 4,
+    FIELDS: 4
   };
   foundValueTypeField: any;
 
@@ -383,7 +383,7 @@ export class MagicModalComponent {
         collection: magicModalData.collection,
         // typeId: this.viewMapType,
         viewMapId: [this.genericViewMapId],
-        action: 1,
+        action: 1
         // query: [['_id', 'in', [this.resourceId]]],
       };
       if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
@@ -407,7 +407,7 @@ export class MagicModalComponent {
 
               this.commonService.setUpdateDataInPolicyListener({
                 type: 'form_global_' + magicModalData.collection,
-                data: valueWithoutMagicModal,
+                data: valueWithoutMagicModal
               });
               this.makeGenericPolicy();
               // this.commonService.resetGlobalFormValue();
@@ -464,12 +464,12 @@ export class MagicModalComponent {
     const tabandModalMapping: any = {
       2: 'viewmaps',
       3: 'fieldviews',
-      4: 'fields',
+      4: 'fields'
     };
     const tabAndTitleMapping: any = {
       2: 'Viewmap',
       3: 'Fieldview',
-      4: 'Field',
+      4: 'Field'
     };
     if (!this.modalTitle) {
       // this.modalTitle = tabAndTitleMapping[this.data.currentTab];
@@ -485,7 +485,7 @@ export class MagicModalComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       source: modalFields[tabandModalMapping[this.data.currentTab]],
-      viewType: 2,
+      viewType: 2
     };
     if (getViewMapFromToggle == undefined)
       data['resourceId'] =
@@ -496,7 +496,7 @@ export class MagicModalComponent {
     console.log('$magicModalData', this.data);
     this.commonService.setMagicModalData({
       collection: collection,
-      resourceId: data['resourceId'],
+      resourceId: data['resourceId']
     });
 
     if (type != undefined && type.length > 0) {
@@ -616,7 +616,7 @@ export class MagicModalComponent {
       roles_id: userCredentials.roleId,
       source: this.collection,
       viewType: 2,
-      resourceId: this.resourceId,
+      resourceId: this.resourceId
     };
 
     let completeViewMap: any = type;
@@ -711,14 +711,15 @@ export class MagicModalComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
-      fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+      // fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+      fieldViews: fieldviews_id.filter((fv_id) => fv_id != ''),
       conditionSource: `getSource eq ${readSource}`,
       collection:
         this.data.currentTab !== this.MAGIC_TAB['FIELDS']
           ? this.data.currentTab == this.MAGIC_TAB['FIELDVIEWS']
             ? 'fieldviews'
             : 'viewmaps'
-          : 'fields',
+          : 'fields'
     };
 
     //this loader should only come in user mode

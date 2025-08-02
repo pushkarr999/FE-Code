@@ -4,10 +4,10 @@ import {
   redirectToMainIfCollectionAbsent,
   removeFromViewMap,
   returnAPIStatus,
-  showAPIStatus,
+  showAPIStatus
 } from './../../../utilities/helpers';
 import viewMapInterface, {
-  viewMapHelperInterface,
+  viewMapHelperInterface
 } from './../../../utilities/interfaces/viewMap.interface';
 import {
   Component,
@@ -15,7 +15,7 @@ import {
   HostListener,
   OnDestroy,
   OnInit,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -31,6 +31,7 @@ import {
   LOADER_FALLBACK_TIMEOUT,
   VIEW_URL_ENUM,
   REV_TYPE_ENUM,
+  DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE
 } from 'src/app/utilities/constants/constants';
 import {
   getFieldViewsOfCanvas,
@@ -40,7 +41,7 @@ import {
   makeGridsterPolicy,
   mergeArrayOfObjects,
   mergeArrayToObject,
-  mergeArraysToArray,
+  mergeArraysToArray
 } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -50,7 +51,7 @@ import { GRAPHICAL_FIELVIEW } from 'src/app/utilities/constants/headerConstants'
 @Component({
   selector: 'app-graphical-view-component',
   templateUrl: './graphical-view.component.html',
-  styleUrls: ['./graphical-view.component.scss'],
+  styleUrls: ['./graphical-view.component.scss']
 })
 export class GraphicalViewComponent implements OnInit, OnDestroy {
   headerGrid: string = "'name name . addWidget toggle'";
@@ -96,8 +97,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   gridHeaderOptions = {
     animate: true,
@@ -113,8 +114,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   gridstackPolicy: any = {};
   allViewmaps: any[] = [];
@@ -160,7 +161,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
       const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
         height: '10rem',
-        width: '25rem',
+        width: '25rem'
         // data: element,
       });
       unsavedDialog.afterClosed().subscribe((result: any) => {
@@ -171,6 +172,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     }
   };
   toggleButtonElement: any;
+  layoutMapping!: Record<string, any>;
 
   constructor(
     private commonService: CommonService,
@@ -390,9 +392,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             click: {
               type: 0,
               detail: {
-                url: 'addWidgetModal',
-              },
-            },
+                url: 'addWidgetModal'
+              }
+            }
           };
         } else {
           console.log(
@@ -406,10 +408,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           field['1240'].cta = {
             click: {
               detail: {
-                url: 'fullScreen',
+                url: 'fullScreen'
               },
-              type: 0,
-            },
+              type: 0
+            }
           };
         }
       }
@@ -430,7 +432,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         action: 1,
         roles_id: userCredentials.roleId,
         data: fieldViews,
-        collection: 'fieldviews',
+        collection: 'fieldviews'
       };
       this.commonService.setGraphicData({ isLoading: true, data: null });
       this._backendService.updateAPI(fieldViewData).subscribe(
@@ -482,8 +484,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         verticalPosition: 'bottom',
         data: {
           isInfo: true,
-          title: 'No changes to save',
-        },
+          title: 'No changes to save'
+        }
       });
     }
   }
@@ -499,8 +501,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       fieldViews: this.firstReadFieldViews,
       fields: {
         ...this.firstReadProjection,
-        query: `_id eq '${this.resourceId}'`,
-      },
+        query: `_id eq '${this.resourceId}'`
+      }
     };
 
     this.isBodyLoading = true;
@@ -519,7 +521,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //   ['_id', 'in', [policy._id]],
       //   // more array can be added
       // ],
-      resourceIds: [policy._id],
+      resourceIds: [policy._id]
     };
     this.isBodyLoading = true;
     if (this.bodyContainer) {
@@ -550,7 +552,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //   ['_id', 'in', [policy.fieldviews_id]],
       //   // more array can be added
       // ],
-      resourceIds: [policy.fieldviews_id],
+      resourceIds: [policy.fieldviews_id]
     };
 
     this._backendService.delete(data).subscribe(
@@ -580,7 +582,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       const userCredentials = this.commonService.getUserCredentials();
       let data = {
         _id: this.viewMap._id,
-        view: this.viewMap.view,
+        view: this.viewMap.view
       };
       const viewMapToBeUpdated = {
         orgs_id: userCredentials.orgId,
@@ -588,7 +590,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         roles_id: userCredentials.roleId,
         data: [data],
         action: 1,
-        collection: 'viewmaps',
+        collection: 'viewmaps'
       };
       // update viewMap
       this._backendService.updateAPI(viewMapToBeUpdated).subscribe(
@@ -635,7 +637,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       data: [data],
       collection: 'dashboards',
       viewMapId: this.dashBoardViewMap['_id'],
-      action: 1,
+      action: 1
     };
 
     this.widgetsViewMapPerCard = {};
@@ -679,7 +681,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             data = {
               ...data,
               name: field.fValue,
-              toggleEditMode: this.commonService.getEditModeToggle(),
+              toggleEditMode: this.commonService.getEditModeToggle()
             };
           }
         });
@@ -741,9 +743,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                 click: {
                   type: 0,
                   detail: {
-                    url: 'addWidgetModal',
-                  },
-                },
+                    url: 'addWidgetModal'
+                  }
+                }
               };
             } else {
               field.name = 'Full Screen';
@@ -752,10 +754,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               field['1240'].cta = {
                 click: {
                   detail: {
-                    url: 'fullScreen',
+                    url: 'fullScreen'
                   },
-                  type: 0,
-                },
+                  type: 0
+                }
               };
             }
           }
@@ -793,8 +795,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         verticalPosition: 'bottom',
         data: {
           title: title,
-          ...toasterData,
-        },
+          ...toasterData
+        }
       });
     }
   }
@@ -809,15 +811,15 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             _id: this.resourceId,
             canvasKey: this.canvasKeys[0],
             viewMapId: this.dashBoardViewMap['_id'],
-            viewMap: this.viewMap,
+            viewMap: this.viewMap
           },
           collection: this.collection,
-          existingWidgetDimension: this.getWidgetDimensions,
+          existingWidgetDimension: this.getWidgetDimensions
         };
         const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
           height: '80vh',
           width: '60vw',
-          data: modalData,
+          data: modalData
         });
       }
     } else {
@@ -825,7 +827,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
         height: '10rem',
         width: '25rem',
-        data: element,
+        data: element
       });
       unsavedDialog.afterClosed().subscribe((result: any) => {
         this.commonService.setDashboardChanged(false);
@@ -842,7 +844,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       roles_id: userCredentials.roleId,
       source: this.collectionId,
       resourceId: this.resourceId,
-      viewType: 4,
+      viewType: 4
     };
     this.isHeaderLoading = true;
     this.isBodyLoading = true;
@@ -864,6 +866,42 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         redirectToMainIfCollectionAbsent(err, this.router, this.snackBar);
       }
     );
+  }
+  getWidgetDimensionsMap(
+    dashboardViewmap: any,
+    widgetViewmaps: any
+  ): Record<string, any> {
+    const result: Record<string, any> = {};
+
+    // 1. Get the canvas object
+    const canvas: any = Object.values(dashboardViewmap).find(
+      (item: any) => item.key === 'canvas'
+    );
+
+    if (!canvas || !canvas.childs) return result;
+
+    // 2. Iterate through each child
+    Object.entries(canvas.childs).forEach(
+      ([childKey, child]: [string, any]) => {
+        const viewMapId = child.viewMapId;
+
+        // 3. Find the corresponding widget viewmap
+        const widgetViewmap = widgetViewmaps[viewMapId];
+        if (!widgetViewmap || !widgetViewmap.view?.body) return;
+        let defaultDimensions = DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE;
+        // 4. Find the first body element that matches our default dimensions
+        const bodyElement: any = Object.values(widgetViewmap.view.body).find(
+          (item: any) => defaultDimensions[item.key]
+        );
+
+        if (bodyElement) {
+          // 5. Map to the default dimensions
+          result[childKey] = { ...defaultDimensions[bodyElement.key] };
+        }
+      }
+    );
+
+    return result;
   }
   processViewmaps(viewMap: any, type: string) {
     let fieldViews: any = [];
@@ -897,7 +935,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         projection = { ...projection, _id: 1 };
         this.canvasKeys = canvasKeys;
         fieldViews.push(...fieldViewIDs);
-        console.log('These are the canvas keys', canvasKeys);
+
         if (this.widgetDataFetched.length == 0) {
           if (type != 'add') this.dashBoardViewMap = structuredClone(viewMap);
           else {
@@ -914,14 +952,28 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       // this.getViewData(query, projection, fieldviews_id, isGeneric);
     });
 
+    const widgetCollectionField =
+      this.commonService
+        .getNavbarFieldsData()
+        .find((item: any) => item.key === 'dashboards') || {};
+    let dashboardViewmap = viewMap.find(
+      (item: any) => item.source === widgetCollectionField?._id
+    );
+    this.layoutMapping = this.getWidgetDimensionsMap(
+      this.dashBoardViewMap.view.body,
+      structuredClone(this.widgetsViewMap)
+    );
+    this.commonService.setLayoutMapping(this.layoutMapping);
+
     const userCredentials = this.commonService.getUserCredentials();
+    fieldViews = fieldViews.filter((_id: string) => _id != '');
     const readData = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       collection: this.collection,
       fieldViews: fieldViews,
-      fields: { ...projection, query: `_id eq '${this.resourceId}'` },
+      fields: { ...projection, query: `_id eq '${this.resourceId}'` }
     };
     this.firstReadFieldViews = fieldViews;
     this.firstReadProjection = projection;
@@ -991,23 +1043,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           }
         });
 
-        // makeGridsterPolicy(
-        //   this.dashBoardViewMap.view.header,
-        //   dashboardsFields,
-        //   fieldViews,
-        //   data,
-        //   0,
-        //   0,
-        //   0,
-        //   this.commonService
-        // );
         Object.keys(this.dashBoardViewMap.view.header).forEach((headerKey) => {
-          console.log(
-            'Graphical component.ts dashboardViewMap ',
-            this.dashBoardViewMap.view.header,
-            ' headerKey ',
-            this.dashBoardViewMap.view.header[headerKey]
-          );
           if (this.dashBoardViewMap.view.header[headerKey].key === 'name') {
             this.nameField = this.dashBoardViewMap.view.header[headerKey];
             if (this.nameField != null && !this.isMagicModeEnabled) {
@@ -1044,12 +1080,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
         //construct viewMap of widgets according to data
         viewMapIds.forEach((widgetCardId: any, index: number) => {
-          let widgetCardField = this.widgetCardFields.filter(
-            (obj: any) => obj._id == widgetCardId
-          )[0];
+          const widgetCardField = this.widgetCardFields.find(
+            (obj: any) => obj._id === widgetCardId
+          );
+          if (!widgetCardField) return; // Skip if not found
           let widgetCardWidgetId = widgetCardField.value;
-
-          let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
           let widgetData = data[this.canvasKeys[0]].filter(
             (obj: any) => obj._id == widgetCardWidgetId
           )[0];
@@ -1057,40 +1092,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           this.widgetDataPerId[widgetCardId] = {
             ...(allWIdgetInfo ? allWIdgetInfo[widgetCardId] : {}),
             ...widgetData,
-            fieldViews: fieldViews,
+            fieldViews: fieldViews
           };
-          console.log(
-            'widgetDatawidgetData ',
-            this.widgetDataPerId[widgetCardId]
-          );
-          this.commonService.setWidgetInformation(this.widgetDataPerId);
-
-          makeGridsterPolicy(
-            widgetCardViewMap.view.header,
-            structuredClone(widgetInsideFields),
-            structuredClone(fieldViews),
-            widgetData,
-            0,
-            0,
-            0,
-            this.commonService,
-            null,
-            null,
-            null,
-            'widgetHeader'
-          );
-
-          makeGridsterPolicy(
-            widgetCardViewMap.view.body,
-            widgetInsideFields,
-            fieldViews,
-            widgetData,
-            0,
-            0,
-            0,
-            this.commonService
-          );
         });
+        this.commonService.setWidgetInformation(this.widgetDataPerId);
+        this.commonService.setFieldviewsData(structuredClone(fieldViews));
 
         if (!this.headerLoadedOnce) {
           makeHeaderPolicy(
@@ -1134,9 +1140,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                   click: {
                     type: 0,
                     detail: {
-                      url: 'addWidgetModal',
-                    },
-                  },
+                      url: 'addWidgetModal'
+                    }
+                  }
                 };
               } else {
                 field.name = 'Full Screen';
@@ -1145,10 +1151,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                 field['1240'].cta = {
                   click: {
                     detail: {
-                      url: 'fullScreen',
+                      url: 'fullScreen'
                     },
-                    type: 0,
-                  },
+                    type: 0
+                  }
                 };
               }
             }
@@ -1312,10 +1318,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                 'white-space': 'pre-line',
                 width: '20rem !important',
                 'line-height': '8px',
-                'padding-top': '0.5rem',
-              },
-            },
-          },
+                'padding-top': '0.5rem'
+              }
+            }
+          }
         });
         this.setBodyLoaderFalse();
       }

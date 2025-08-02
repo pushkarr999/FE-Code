@@ -10,13 +10,9 @@
 ></app-loader>
 
 <!-- *ngIf="shouldRerender != true" -->
-<div
-  id="mainContainer"
-
-  class="magicModeContainer"
->
+<div id="mainContainer" class="magicModeContainer">
   <div class="magicModeFlexBox" #gestureBox [ngStyle]="{ height: '100vh' }">
-    <div class="mainContainer"  >
+    <div class="mainContainer">
       <div class="navBarContainer" *ngIf="!isFullScreen">
         <!-- calling navbar -->
         <app-navbar
@@ -60,9 +56,7 @@
             <app-magic-navigation></app-magic-navigation>
           </div>
         </div>
-        <mat-drawer-container class="sideNavContainer" [hasBackdrop]="true"
-
-        >
+        <mat-drawer-container class="sideNavContainer" [hasBackdrop]="true">
           <mat-drawer #drawer [mode]="'over'" class="mobileNavbar">
             <app-navbar
               *ngIf="!magicModeEnabled"

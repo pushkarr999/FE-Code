@@ -3,7 +3,7 @@ import {
   Input,
   OnDestroy,
   OnInit,
-  ViewEncapsulation,
+  ViewEncapsulation
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -19,14 +19,14 @@ import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
   selector: 'app-custom-check-box',
   templateUrl: './custom-check-box.component.html',
   styleUrls: ['./custom-check-box.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+  encapsulation: ViewEncapsulation.None
 })
 export class CustomCheckBoxComponent implements OnInit, OnDestroy {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private route: ActivatedRoute,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
   @Input() element!: FieldInterface;
   @Input() completeElement!: FieldInterface;
@@ -81,7 +81,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
 
     let obj = {
       element: this.completeElement,
-      sectionKey: this.section.key,
+      sectionKey: this.section.key
     };
 
     this.commonService.updateCheckBoxListener(obj);
@@ -93,7 +93,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
       const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
         height: '10rem',
         width: '25rem',
-        data: this.completeElement,
+        data: this.completeElement
       });
 
       deleteDialog.afterClosed().subscribe((result: any) => {

@@ -7,7 +7,7 @@ import {
   OnDestroy,
   OnInit,
   SimpleChange,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { EChartsOption, XAXisComponentOption } from 'echarts';
 import * as echarts from 'echarts';
@@ -17,7 +17,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { RESIZE_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
 import {
   insertOptionsAndDataIntoWidget,
-  isNotPresent,
+  isNotPresent
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -26,7 +26,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-widget-builder',
   templateUrl: './widget-builder.component.html',
-  styleUrls: ['./widget-builder.component.scss'],
+  styleUrls: ['./widget-builder.component.scss']
 })
 export class WidgetBuilderComponent
   implements OnInit, OnDestroy, OnChanges, AfterViewInit
@@ -64,7 +64,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log('This might be causing the load data to be called ');
@@ -96,7 +96,7 @@ export class WidgetBuilderComponent
             '$widgetBuilder resized ',
             id,
             this.widgetInformation,
-            this.widget,
+            this.widget
           );
           // have to put widget id ( field Id of widget in chart field)
           setTimeout(() => {
@@ -146,12 +146,12 @@ export class WidgetBuilderComponent
           const dateStr = date.toLocaleDateString('en-GB', {
             day: '2-digit',
             month: 'short',
-            year: '2-digit',
+            year: '2-digit'
           }); // e.g., "13 Jun 25"
           const timeStr = date.toLocaleTimeString('en-US', {
             hour: '2-digit',
             minute: '2-digit',
-            hour12: true,
+            hour12: true
           }); // e.g., "10:30 AM"
           if ((option?.xAxis as any).currentDay) {
             return `${timeStr}`;
@@ -172,7 +172,7 @@ export class WidgetBuilderComponent
         ) {
           console.log(
             'This is setting the isError value to true',
-            this.isError,
+            this.isError
           );
           this.isError = true;
           // throw new Error('Widget options undefined');
@@ -182,7 +182,7 @@ export class WidgetBuilderComponent
           this.widgetHTMLElement = document.getElementById(
             'widget' +
               (this.isMagicModal ? 'fullScreen' : '') +
-              this.widgetCardId,
+              this.widgetCardId
           ) as HTMLElement;
           // Remove internal legend from chart
           // this.option.legend = { show: false };
@@ -192,7 +192,7 @@ export class WidgetBuilderComponent
             this.widget,
             this.option,
             this.widgetOptions,
-            this.widgetData.options,
+            this.widgetData.options
           );
           // Init and render the chart
           this.widget = echarts.init(this.widgetHTMLElement);
@@ -217,7 +217,7 @@ export class WidgetBuilderComponent
           'This is setting the isError value to true in catch',
           error,
           this.isError,
-          this.widgetOptions,
+          this.widgetOptions
         );
 
         this.isError = true;
@@ -295,7 +295,7 @@ export class WidgetBuilderComponent
 
   renderCustomLegend(): void {
     const legendContainer = document.getElementById(
-      `legend-${this.widgetCardId}`,
+      `legend-${this.widgetCardId}`
     );
     if (!legendContainer || !this.widget) return;
 
@@ -309,8 +309,8 @@ export class WidgetBuilderComponent
       legendItem.innerText = seriesItem.name
         ? seriesItem.name
         : seriesItem.data[0].name
-          ? seriesItem.data[0].name
-          : '';
+        ? seriesItem.data[0].name
+        : '';
       legendItem.className = 'custom-legend-item';
       legendItem.style.cursor = 'pointer';
       legendItem.style.margin = '4px';
@@ -328,7 +328,7 @@ export class WidgetBuilderComponent
         visible = !visible;
         this.widget!.dispatchAction({
           type: 'legendToggleSelect',
-          name: seriesItem.name,
+          name: seriesItem.name
         });
 
         legendItem.style.opacity = visible ? '1' : '0.5';
@@ -361,7 +361,7 @@ export class WidgetBuilderComponent
   ngAfterViewInit(): void {
     console.log('loadadad');
     this.widgetHTMLElement = document.getElementById(
-      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId,
+      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId
     ) as HTMLElement;
 
     setTimeout(() => {
@@ -408,8 +408,8 @@ export class WidgetBuilderComponent
       verticalPosition: 'bottom',
       data: {
         title: title,
-        ...toasterData,
-      },
+        ...toasterData
+      }
     });
   }
 }

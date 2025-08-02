@@ -3,11 +3,11 @@ import {
   ElementRef,
   Input,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import {
   REV_VAL_REPRESENTATION,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -26,9 +26,9 @@ import iro from '@jaames/iro';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: ColorPickerComponent,
-    },
-  ],
+      useExisting: ColorPickerComponent
+    }
+  ]
 })
 export class ColorPickerComponent implements ControlValueAccessor {
   @Input() element!: any;
@@ -80,7 +80,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
     } else {
       const found = this.element.valueOptions.find(
         (item: any) =>
-          item?.key?.toLowerCase() == this.element?.fValue?.toLowerCase(),
+          item?.key?.toLowerCase() == this.element?.fValue?.toLowerCase()
       );
       console.log(found, 'ada', this.element.fValue, this.element.valueOptions);
       this.displayLabel = found ? found.label : this.element.fValue;
@@ -95,7 +95,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
 
   ngAfterViewChecked() {
     const activeTabContent = document.querySelector(
-      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content',
+      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content'
     );
     if (activeTabContent) {
       const contentElement = activeTabContent as HTMLElement;

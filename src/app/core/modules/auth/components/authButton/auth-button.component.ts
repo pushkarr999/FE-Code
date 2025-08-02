@@ -4,14 +4,14 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-auth-button',
   templateUrl: './auth-button.component.html',
-  styleUrls: ['./auth-button.component.scss'],
+  styleUrls: ['./auth-button.component.scss']
 })
 export class AuthButtonComponent {
   @Input() element: any = {
     name: 'Submit',
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   };
 
   @Input() isLoading: boolean = false;

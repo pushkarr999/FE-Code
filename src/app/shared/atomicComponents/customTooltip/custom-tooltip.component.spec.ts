@@ -8,7 +8,7 @@ describe('CustomTooltipComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [CustomTooltipComponent],
+      declarations: [CustomTooltipComponent]
     });
     fixture = TestBed.createComponent(CustomTooltipComponent);
     component = fixture.componentInstance;

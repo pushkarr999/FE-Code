@@ -11,7 +11,7 @@ import { AtomicComponentsModule } from '../../shared/atomicComponents/atomic-com
     CommonModule,
     AtomicComponentsModule,
     SearchViewRoutingModule,
-    MainModule,
-  ],
+    MainModule
+  ]
 })
 export class SearchViewModule {}

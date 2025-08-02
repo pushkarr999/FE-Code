@@ -3,7 +3,7 @@ import {
   Component,
   Inject,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -12,14 +12,14 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   ADD_SIDEBAR_PER_VIEW,
-  CONTAINER_BREAKPOINT,
+  CONTAINER_BREAKPOINT
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
 @Component({
   selector: 'app-change-org-modal',
   templateUrl: './change-org-modal.component.html',
-  styleUrls: ['./change-org-modal.component.scss'],
+  styleUrls: ['./change-org-modal.component.scss']
 })
 export class ChangeOrgModalComponent {
   @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component
@@ -52,7 +52,7 @@ export class ChangeOrgModalComponent {
         color: '#6C757D',
         '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
-        '--button-click-color': '#CED4DA',
+        '--button-click-color': '#CED4DA'
       },
       valRepresentation: 2,
       fIcon: 'modalcross',
@@ -61,8 +61,8 @@ export class ChangeOrgModalComponent {
       edit: { isEditable: true },
       stroke: false,
       white: true,
-      elementType: 11,
-    },
+      elementType: 11
+    }
   };
 
   ngOnInit() {}

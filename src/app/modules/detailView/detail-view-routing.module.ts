@@ -5,12 +5,12 @@ import { DetailViewComponent } from './detailViewComponent/detail-view.component
 const routes: Routes = [
   {
     path: '',
-    component: DetailViewComponent,
-  },
+    component: DetailViewComponent
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class DetailViewRoutingModule {}

@@ -17,14 +17,14 @@ import {
   fValueTransformBasedOnValRepresentation,
   CTA_ACCESS_ENUM,
   FORM_KEYS_FOR_WIDGET_AFFECTED,
-  WIDGET_AFFECTED_KEYS,
+  WIDGET_AFFECTED_KEYS
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
 import { IGroupBy } from './interfaces/common.interface';
 import FieldInterface from './interfaces/field.interface';
 import ViewMapInterface, {
-  viewMapHelperInterface,
+  viewMapHelperInterface
 } from './interfaces/viewMap.interface';
 import widgetLayout from './interfaces/wigetLayout.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -48,7 +48,7 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   const arr1 = [
     breadcrumb[0],
     { name: '...', url: '/dummy' },
-    ...breadcrumb.slice(-7),
+    ...breadcrumb.slice(-7)
   ];
 
   const arr2 = breadcrumb.slice(1, -7);
@@ -148,7 +148,7 @@ export const processWidgetAffecteds = (
         [`params${index}`]: { value: '' },
         [`groupBy${index}`]: { value: '' },
         [`flds${index}`]: { value: '' },
-        [`isExpr${index}`]: { value: false },
+        [`isExpr${index}`]: { value: false }
       };
       const affectedKeys = Object.keys(affectedField);
       affectedKeys.forEach((key: string) => {
@@ -179,7 +179,7 @@ export const processWidgetAffecteds = (
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: affectedField[key].value,
-          key: key,
+          key: key
         });
       });
 
@@ -195,7 +195,7 @@ export const processWidgetAffecteds = (
           commonService.setHardCodeAffected({
             type: 'valuechange',
             value: '',
-            key: key,
+            key: key
           });
           resId1Fields['1240'].edit.isEditable = false;
           resId1Fields.edit.isEditable = false;
@@ -219,7 +219,7 @@ export const processWidgetAffecteds = (
           commonService.setHardCodeAffected({
             type: 'valuechange',
             value: '',
-            key: key,
+            key: key
           });
           paramsField.edit.isEditable = false;
           paramsField['1240'].edit.isEditable = false;
@@ -236,7 +236,7 @@ export const processWidgetAffecteds = (
             commonService.setHardCodeAffected({
               type: 'valuechange',
               value: '',
-              key: key,
+              key: key
             });
           }
         }
@@ -248,7 +248,7 @@ export const processWidgetAffecteds = (
           commonService.setHardCodeAffected({
             type: 'valuechange',
             value: '',
-            key: key,
+            key: key
           });
           fldsField.edit.isEditable = false;
           fldsField['1240'].edit.isEditable = false;
@@ -296,7 +296,7 @@ export const processWidgetAffecteds = (
           commonService.setHardCodeAffected({
             type: 'valuechange',
             value: '',
-            key: key,
+            key: key
           });
           isExprField['1240'].edit.isEditable = false;
           isExprField.edit.isEditable = false;
@@ -332,7 +332,7 @@ export const processWidgetAffecteds = (
         [`params${index}`]: { value: '' },
         [`groupBy${index}`]: { value: '' },
         [`flds${index}`]: { value: '' },
-        [`isExpr${index}`]: { value: false },
+        [`isExpr${index}`]: { value: false }
       };
       const affectedKeys = Object.keys(affectedField);
       affectedKeys.forEach((key: string) => {
@@ -488,7 +488,7 @@ export const processWidgetAffecteds = (
     commonService.setHardCodeAffected({
       type: 'valuechange',
       value: [],
-      key: key,
+      key: key
     });
     let callKey =
       matchingType12?.key == 'consumptions'
@@ -543,7 +543,7 @@ export const processWidgetAffecteds = (
       commonService.setHardCodeAffected({
         type: 'valuechange',
         value: '',
-        key: paramkey,
+        key: paramkey
       });
       let getNewFormValue =
         commonService.getGlobalFormValue().newValue[`${formKey[index]}`] || {};
@@ -643,7 +643,7 @@ export const processWidgetAffecteds = (
       commonService.setHardCodeAffected({
         type: 'valuechange',
         value: '',
-        key: paramkey,
+        key: paramkey
       });
       let getNewFormValue =
         commonService.getGlobalFormValue().newValue[`${formKey[index]}`] || {};
@@ -678,7 +678,7 @@ export const processWidgetAffecteds = (
           commonService.setHardCodeAffected({
             type: 'valuechange',
             value: '',
-            key: `resExpr${index}`,
+            key: `resExpr${index}`
           });
 
           // commonService.setGlobalFormNewValue(
@@ -695,7 +695,7 @@ export const processWidgetAffecteds = (
           commonService.setHardCodeAffected({
             type: 'valuechange',
             value: [],
-            key: `resId${index}`,
+            key: `resId${index}`
           });
         }
       }
@@ -712,7 +712,7 @@ export const processWidgetAffecteds = (
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: '',
-          key: `resExpr${index}`,
+          key: `resExpr${index}`
         });
       }
       if (resIdField) {
@@ -721,7 +721,7 @@ export const processWidgetAffecteds = (
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: [],
-          key: `resId${index}`,
+          key: `resId${index}`
         });
       }
     }
@@ -784,7 +784,7 @@ export const processWidgetAffecteds = (
     commonService.setHardCodeAffected({
       type: 'valuechange',
       value: value,
-      key: key,
+      key: key
     });
     commonService.setGlobalFormNewValue(
       `${formKey[index]}`,
@@ -816,7 +816,7 @@ export const processWidgetAffecteds = (
       type: 'valuechange',
       value: value,
       // valueOptions: options,
-      key: key,
+      key: key
     });
   } else if (
     /^showBaseline\d+$/.test(element.changed) &&
@@ -879,12 +879,12 @@ export const processWidgetAffecteds = (
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: null,
-          key: `baselineType${index}`,
+          key: `baselineType${index}`
         });
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: '',
-          key: `baselineValue${index}`,
+          key: `baselineValue${index}`
         });
       } else {
         baseLineTypeField.edit.isEditable = true;
@@ -955,7 +955,7 @@ export const processWidgetAffecteds = (
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: null,
-          key: `mOpApp1`,
+          key: `mOpApp1`
         });
         //timeconfigurationcard
         //timeconfigurationsgauge
@@ -1012,15 +1012,14 @@ export const processWidgetAffecteds = (
 
       if (groupByField && element?.changedKey != null) {
         groupByField.fValue = `listTable groupBy '${element.changedKey}'`;
-        groupByField[
-          '1240'
-        ].fValue = `listTable groupBy '${element.changedKey}'`;
+        groupByField['1240'].fValue =
+          `listTable groupBy '${element.changedKey}'`;
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: `listTable groupBy '${element.changedKey}'`,
           // valueOptions: options,
           widgetType: 'pieWidget',
-          key: key,
+          key: key
           // element:groupByField
         });
         let getOldFormValue =
@@ -1056,7 +1055,7 @@ export const processWidgetAffecteds = (
           type: 'valuechange',
           value: '',
           // valueOptions: options,
-          key: key,
+          key: key
         });
       }
     }
@@ -1079,7 +1078,7 @@ export const processWidgetAffecteds = (
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: '',
-          key: `labelName${index}`,
+          key: `labelName${index}`
         });
       } else if (element.value == true) {
         labelName.edit.isEditable = true;
@@ -1156,8 +1155,7 @@ export const makeHeaderPolicy = (
     console.log(
       '$FIVLWIS ',
       key?.includes('save') && key !== 'saveDashboard',
-      key,
-      field
+      key
     );
     if (key?.includes('paginator')) {
       field.itemCount = resourceCount;
@@ -1168,7 +1166,7 @@ export const makeHeaderPolicy = (
     if (key?.includes('addButton')) {
       if (relatedMoal?.accessControl)
         field.edit = {
-          isEditable: relatedMoal?.access.crt.includes(userCred?.roleId),
+          isEditable: relatedMoal?.access.crt.includes(userCred?.roleId)
         };
       if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
       console.log('$makeHeader ', collection, field);
@@ -1178,9 +1176,9 @@ export const makeHeaderPolicy = (
           click: {
             type: 0,
             detail: {
-              url: 'importResourceModal',
-            },
-          },
+              url: 'importResourceModal'
+            }
+          }
         };
       } else {
         (field as any)['1240'].cta = {
@@ -1194,12 +1192,12 @@ export const makeHeaderPolicy = (
                   resourceId: 'addRecord',
                   collection: {
                     key: collection.name,
-                    _id: collection.id,
-                  },
-                },
-              },
-            },
-          },
+                    _id: collection.id
+                  }
+                }
+              }
+            }
+          }
         };
       }
       if (collection.name?.includes('users')) {
@@ -1209,7 +1207,7 @@ export const makeHeaderPolicy = (
         field.edit = {
           isEditable:
             relatedMoal?.access.crt.includes(userCred?.roleId) &&
-            roleModal?.access.view.includes(userCred?.roleId),
+            roleModal?.access.view.includes(userCred?.roleId)
         };
         if (!field.edit?.isEditable)
           field.disabled_tooltip = `Access Forbidden. `;
@@ -1230,9 +1228,9 @@ export const makeHeaderPolicy = (
             click: {
               type: 0,
               detail: {
-                url: 'inviteModal',
-              },
-            },
+                url: 'inviteModal'
+              }
+            }
           };
         }
       }
@@ -1247,15 +1245,25 @@ export const makeHeaderPolicy = (
           click: {
             type: 0,
             detail: {
-              url: 'addRecord',
-            },
-          },
+              url: 'addRecord'
+            }
+          }
         };
       }
-      if (relatedMoal?.accessControl)
+      if (
+        relatedMoal?.accessControl &&
+        collection?.resourceId != 'addRecord' &&
+        collection?.resourceId != 'addResource'
+      ) {
+        console.log(
+          'header accessControl inse',
+          relatedMoal?.accessControl,
+          collection
+        );
         field.edit = {
-          isEditable: relatedMoal?.access.updt.includes(userCred?.roleId),
+          isEditable: relatedMoal?.access.updt.includes(userCred?.roleId)
         };
+      }
       if (!field.edit?.isEditable)
         field.disabled_tooltip = `Access Forbidden. `;
     } else if (key?.includes('actionButton')) {
@@ -1277,11 +1285,11 @@ export const makeHeaderPolicy = (
       console.log('BodyPolicy ', BodyPolicy, bodyKey);
       field.affected[0].dependentFields = [
         checkFieldviewId,
-        (BodyPolicy as any)[bodyKey[0]].fieldviews_id,
+        (BodyPolicy as any)[bodyKey[0]].fieldviews_id
       ];
       if (relatedMoal?.accessControl)
         fieldViews['removeButton'].edit = {
-          isEditable: relatedMoal?.access.dlt.includes(userCred?.roleId),
+          isEditable: relatedMoal?.access.dlt.includes(userCred?.roleId)
         };
       if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
       const childKeys = Object.keys(field.childs || {});
@@ -1289,7 +1297,7 @@ export const makeHeaderPolicy = (
 
       (field as any)['1240'].childs[childKeys[0]] = {
         ...(field as any).childs[childKeys[0]],
-        ...fieldViews['removeButton'],
+        ...fieldViews['removeButton']
       };
     } else if (key === 'toggleEditMode' && data[key] == null) {
       console.log('We are setting toggle value', field);
@@ -1302,7 +1310,7 @@ export const makeHeaderPolicy = (
         field.edit = {
           isEditable:
             relatedMoal?.access.updt.includes(userCred?.roleId) &&
-            widgetModal?.access.crt.includes(userCred?.roleId),
+            widgetModal?.access.crt.includes(userCred?.roleId)
         };
       if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
       console.log('relatedMoalrelatedMoal ', field.edit);
@@ -1341,7 +1349,7 @@ export const makeGridsterPolicy = (
       }
       policy[element] = {
         ...policy[element],
-        ...fieldViews[fieldViewIndex].view,
+        ...fieldViews[fieldViewIndex].view
       };
     }
     // console.log('fieldindexs', fieldIndex, fieldViewIndex, fields[fieldIndex]);
@@ -1458,13 +1466,24 @@ export const makeGridsterPolicy = (
         ) {
           evaluateEditCondtions(fields[fieldIndex], data, fields);
         } else {
-          if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable)
-            // console.log('onoedit',fields[fieldIndex])
+          if (
+            fields[fieldIndex] &&
+            fields[fieldIndex]?.edit &&
+            !fields[fieldIndex]?.edit?.isEditable
+          ) {
+            // console.log('onoedit',fields[fieldIndex],fields[fieldIndex].edit!.isEditable)
             fields[fieldIndex].disabled_tooltip = `This is non-editable`;
-          fields[fieldIndex].edit!.isEditable =
-            fields[fieldIndex].edit?.isEditable &&
-            fields[fieldIndex].access_control;
-          if (!fields[fieldIndex].access_control) {
+          }
+
+          if (
+            fields[fieldIndex] &&
+            fields[fieldIndex]?.edit &&
+            fields[fieldIndex]?.edit!.isEditable
+          )
+            fields[fieldIndex].edit!.isEditable =
+              fields[fieldIndex]?.edit?.isEditable &&
+              fields[fieldIndex]?.access_control;
+          if (!fields[fieldIndex]?.access_control) {
             fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
           }
 
@@ -1474,7 +1493,11 @@ export const makeGridsterPolicy = (
           );
         }
       } else {
-        if (fields[fieldIndex]?.edit && fields[fieldIndex].fType != 12) {
+        if (
+          fields[fieldIndex]?.edit &&
+          fields[fieldIndex].fType != 12 &&
+          fields[fieldIndex].fType != 21
+        ) {
           fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
@@ -1633,7 +1656,7 @@ export const makeGridsterPolicy = (
 
       policy[element] = {
         ...policy[element],
-        ...fields[fieldIndex],
+        ...fields[fieldIndex]
       };
     }
     if (policy[element].key && data && policy[element].key) {
@@ -1660,7 +1683,7 @@ export const makeGridsterPolicy = (
                   groupby: structuredClone(currentGroup),
                   groupId: 0,
                   sfg_type: type,
-                  g_id: `${Math.floor(Math.random() * 10000000)}`,
+                  g_id: `${Math.floor(Math.random() * 10000000)}`
                 };
               });
             }
@@ -1692,13 +1715,11 @@ export const makeGridsterPolicy = (
             policy[element].tempfValue = structuredClone(
               data[policy[element].key + '']
             );
-          console.log('dropdownfix', structuredClone(policy[element]));
           policy[element].fValue = parseTypeSelectionAndM2MField(
             policy[element],
             data,
             type == 'group'
           );
-          console.log('dropdownfix after', structuredClone(policy[element]));
           // if(policy[element]?.key !== undefined && policy[element]?.key == 'developerToggle' && policy[element]?.['dbConfig']?.source == 'navbars') {
           //   let developer = commonService?.getDeveloperMode()
           //     fields[fieldIndex].fValue= developer
@@ -1806,7 +1827,7 @@ export const makeGridsterPolicy = (
 
   for (let element in policy) {
     const field: any = policy[element];
-    console.log('This is the field in makeGridsterPolicyss', field, field.key);
+    // console.log('This is the field in makeGridsterPolicyss', field, field.key);
     if (
       field?.['1240']?.valRepresentation === 14 &&
       field?.childs &&
@@ -1820,12 +1841,12 @@ export const makeGridsterPolicy = (
         policy[element].childs as any
       ).every((child: any) => child?.['1240']?.isVisible === false);
 
-      console.log('allchildsinvi', allChildsInvisible, field.key, field);
       if (allChildsInvisible) {
         field['1240'].isVisible = false;
       }
     } else if (field?.childs && Object.keys(field.childs).length == 0) {
-      field['1240'].isVisible = false;
+      // console.log('allchildsinvi', field.key, field);
+      // field['1240'].isVisible = false;
     }
 
     if (
@@ -1845,14 +1866,8 @@ export const makeGridsterPolicy = (
   return policy;
 };
 export function addUnits(field: FieldInterface) {
-  console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
 
-  // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
-  //   if(value.value == null){
-  //     value.value = ''
-  //   }
-  // }
   if (
     isPresent((field as any)?.unit?.condition?.expr) &&
     typeof (field as any)?.unit?.condition?.expr === 'string' &&
@@ -1881,7 +1896,14 @@ export function addUnits(field: FieldInterface) {
   }
 
   // console.log('$USE UNIT', structuredClone(value));
-  if (typeof field.fValue == 'object') {
+  if (typeof field.fValue == 'object' && field.fValue != null) {
+    console.log(
+      '$USE UNITS',
+      structuredClone(field),
+      field.key,
+      field.fValue,
+      structuredClone(value)
+    );
     field.fValue = {};
     if (value != undefined && value != null) {
       // console.log('$USE UNIT', structuredClone(value));
@@ -1899,20 +1921,20 @@ export function addUnits(field: FieldInterface) {
       field.fValue = {};
       field.fValue['value'] = value;
     }
-  } else {
+  } else if (field.fValue != null) {
     if (field['1240']?.valRepresentation == 60) {
-      field.fValue = {
-        value: value,
-      };
+      if (value != null)
+        field.fValue = {
+          value: value
+        };
     } else {
       field.fValue = value;
     }
   }
-  console.log('$USE UNIT final value else', value);
 }
 
 export function addUnitsAndReturnValue(field: FieldInterface): any {
-  console.log('$USE UNIT', field, (field as any)?.unit);
+  // console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
 
   // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
@@ -1969,7 +1991,7 @@ export function addUnitsAndReturnValue(field: FieldInterface): any {
   } else {
     if (field['1240']?.valRepresentation == 60) {
       field.fValue = {
-        value: value,
+        value: value
       };
     } else {
       field.fValue = value;
@@ -2022,7 +2044,7 @@ export const addChildsForGroupBy = (
             ? selectedGroupby.parent != undefined
               ? selectedGroupby.parent + selectedGroupby.value
               : selectedGroupby.value
-            : null,
+            : null
         // &&
         // commonService.getPreviousSelectedGroupBy()?.value == null
         //   ? `${selectedGroupby.value}`
@@ -2079,14 +2101,14 @@ export const addDataToFvalue = (
           dt = {
             ...dt,
             parent: groupByChild.parent,
-            g_id: `${Math.floor(Math.random() * 10000000)}`,
+            g_id: `${Math.floor(Math.random() * 10000000)}`
           };
           if (type === 'group' && filter != null) {
             dt = {
               ...dt,
               groupby: structuredClone(filter),
               groupId: level,
-              sfg_type: groupByChild.sfg_type,
+              sfg_type: groupByChild.sfg_type
             };
           }
           return dt;
@@ -2097,7 +2119,7 @@ export const addDataToFvalue = (
         fValue[selectedGroupByIndex].paginator = {
           ...selectedGroup.paginator,
           pageNumber: activePage,
-          fValue: pageSize,
+          fValue: pageSize
         };
       } else {
         if (!!fV.childs) {
@@ -2283,12 +2305,12 @@ export const addAffectee = (
           if (headerPath && perPol.affectee instanceof Set) {
             perPol.affectee.add({
               ref_id: `header.${headerPath}`,
-              action: action,
+              action: action
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
                 ref_id: `header.${headerPath}`,
-                action: action,
+                action: action
               });
             }
           }
@@ -2296,12 +2318,12 @@ export const addAffectee = (
           if (bodyPath && perPol.affectee instanceof Set) {
             perPol.affectee.add({
               ref_id: `body.${bodyPath}`,
-              action: action,
+              action: action
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
                 ref_id: `body.${bodyPath}`,
-                action: action,
+                action: action
               });
             }
           }
@@ -2309,12 +2331,12 @@ export const addAffectee = (
           if (footerPath && perPol.affectee instanceof Set) {
             perPol.affectee.add({
               ref_id: `footer.${footerPath}`,
-              action: action,
+              action: action
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
                 ref_id: `footer.${footerPath}`,
-                action: action,
+                action: action
               });
             }
           }
@@ -2327,12 +2349,12 @@ export const addAffectee = (
           if (headerPathGeneric && perPol.affectee instanceof Set) {
             perPol.affectee.add({
               ref_id: `header.${headerPathGeneric}`,
-              action: action,
+              action: action
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
                 ref_id: `header.${headerPathGeneric}`,
-                action: action,
+                action: action
               });
             }
           }
@@ -2343,12 +2365,12 @@ export const addAffectee = (
           if (bodyPathGeneric && perPol.affectee instanceof Set) {
             perPol.affectee.add({
               ref_id: `body.${bodyPathGeneric}`,
-              action: action,
+              action: action
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
                 ref_id: `body.${bodyPathGeneric}`,
-                action: action,
+                action: action
               });
             }
           }
@@ -2684,60 +2706,60 @@ export const returnResult = () => {
       {
         key: 'Text123',
         isVisible: {
-          '1400': true,
+          '1400': true
         },
 
-        name: 'Device',
+        name: 'Device'
       },
       {
         isVisible: {
-          '1400': true,
+          '1400': true
         },
         visibility: 1,
         fValue: '',
         name: 'Textbox',
         key: 'TEXTBOX123',
-        placeholder: 'Search',
+        placeholder: 'Search'
       },
       {
         isVisible: {
-          '1400': true,
+          '1400': true
         },
         fValue: 'plus',
-        key: 'ICON1',
+        key: 'ICON1'
       },
       {
         isVisible: {
-          '1400': true,
+          '1400': true
         },
         fValue: 'archive',
-        key: 'ICON2',
+        key: 'ICON2'
       },
       {
         isVisible: {
-          '1400': true,
+          '1400': true
         },
         // itemCount: resourceCount,
         // itemPerPage: resourcePerPage,
         // pageNumber: activePage,
-        key: 'page',
+        key: 'page'
       },
       {
         isVisible: {
-          '1400': true,
+          '1400': true
         },
         name: 'Hii',
-        key: 'TABLE123',
+        key: 'TABLE123'
       },
       {
         name: 'DEVICE ID',
 
-        key: 'sId',
+        key: 'sId'
       },
       {
         key: 'name',
-        name: 'DEVICE NAME',
-      },
+        name: 'DEVICE NAME'
+      }
     ],
     fieldViews: [
       {
@@ -2748,14 +2770,14 @@ export const returnResult = () => {
           x: 1,
           y: 0,
           rows: 2,
-          cols: 8,
-        },
+          cols: 8
+        }
       },
       {
         _id: '0002',
 
         theme: {
-          'background-color': 'blue',
+          'background-color': 'blue'
         },
         valRepresentation: 11,
         fIcon: 'filter',
@@ -2763,8 +2785,8 @@ export const returnResult = () => {
           x: 39,
           y: 0,
           rows: 2,
-          cols: 20,
-        },
+          cols: 20
+        }
       },
       {
         _id: '0003',
@@ -2774,12 +2796,12 @@ export const returnResult = () => {
           x: 1,
           y: 2,
           rows: 2,
-          cols: 1,
+          cols: 1
         },
         theme: {
           scale: 1,
-          width: '16px',
-        },
+          width: '16px'
+        }
       },
       {
         _id: '0004',
@@ -2789,13 +2811,13 @@ export const returnResult = () => {
           x: 2,
           y: 2,
           rows: 2,
-          cols: 2,
+          cols: 2
         },
         theme: {
           scale: 1,
           width: '16px',
-          'padding-left': '0.75rem',
-        },
+          'padding-left': '0.75rem'
+        }
       },
 
       {
@@ -2806,8 +2828,8 @@ export const returnResult = () => {
           x: 52,
           y: 2,
           rows: 2,
-          cols: 7,
-        },
+          cols: 7
+        }
       },
       {
         _id: '0006',
@@ -2817,11 +2839,11 @@ export const returnResult = () => {
           x: 0,
           y: 5,
           rows: 1,
-          cols: 60,
+          cols: 60
         },
         theme: {
-          'background-color': 'blue',
-        },
+          'background-color': 'blue'
+        }
       },
       {
         _id: '0007',
@@ -2830,9 +2852,9 @@ export const returnResult = () => {
           x: 0,
           y: 0,
           rows: 1,
-          cols: 20,
+          cols: 20
         },
-        valRepresentation: 0,
+        valRepresentation: 0
       },
       {
         _id: '0008',
@@ -2842,9 +2864,9 @@ export const returnResult = () => {
           x: 21,
           y: 0,
           rows: 1,
-          cols: 40,
-        },
-      },
+          cols: 40
+        }
+      }
     ],
     data: {
       TABLE123: {
@@ -2855,10 +2877,10 @@ export const returnResult = () => {
           { sId: '003', name: 'DEVICE 3' },
           { sId: '004', name: 'DEVICE 4' },
           { sId: '005', name: 'DEVICE 5' },
-          { sId: '006', name: 'DEVICE 6' },
-        ],
-      },
-    },
+          { sId: '006', name: 'DEVICE 6' }
+        ]
+      }
+    }
   };
 };
 
@@ -3006,7 +3028,7 @@ export const getKeysFromObject = (
             tableViewIds?.push(mapObject[obj].fieldviews_id);
             tableKeys?.push({
               key: mapObject[obj].key,
-              elementType: mapObject[obj].elementType,
+              elementType: mapObject[obj].elementType
             });
             getKeysFromObject(
               mapObject[obj].childs,
@@ -3094,7 +3116,7 @@ export const getKeysFromObject = (
           keys[mapObject[obj].key] = {};
           tableKeys?.push({
             key: mapObject[obj].key,
-            elementType: mapObject[obj].elementType,
+            elementType: mapObject[obj].elementType
           });
         }
       }
@@ -3372,10 +3394,10 @@ export function getPartialEditValue(
             returnValue[key] = formFields[key];
           }
         } else if (
-          formFields[key] !== validationValue[key] ||
-          typeof formFields[key] == 'boolean'
+          formFields[key] !== validationValue[key]
           //! WHY WAS THIS ADDED??
         ) {
+          // console.log("These are the validation and form fields in helpers", formFields[key], validationValue[key])
           returnValue[key] = formFields[key];
         } else if (formFields[key] == null && validationValue[key] != null) {
           returnValue[key] = formFields[key];
@@ -3652,7 +3674,7 @@ function parseComparison(tokens: string[]): Expression {
   return {
     field,
     operator: operator,
-    value: convertValue(value),
+    value: convertValue(value)
   };
 }
 
@@ -3784,15 +3806,15 @@ export function jsonToInfix(json: any) {
           ? [
               REV_TYPE_ENUM['DATETIME'],
               REV_TYPE_ENUM['DATE'],
-              REV_TYPE_ENUM['TIME'],
+              REV_TYPE_ENUM['TIME']
             ].includes(expression.fType)
             ? convertToEpoch(expression.value, expression)
             : expression?.valueType == 2 || expression?.valueType == 1
-            ? `${parseFloat(expression.value)}`
-            : `'${expression.value}'`
+              ? `${parseFloat(expression.value)}`
+              : `'${expression.value}'`
           : Array.isArray(expression.value)
-          ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
-          : expression.value
+            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+            : expression.value
       }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
@@ -3836,7 +3858,7 @@ export function flattenExpression(expr: Expression): Expression {
 
   return {
     ...expr,
-    expression: flattenedExpressions,
+    expression: flattenedExpressions
   };
 }
 
@@ -3884,11 +3906,11 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
   let msg: any = {
     duration: 5000,
     horizontalPosition: 'start',
-    verticalPosition: 'top',
+    verticalPosition: 'bottom',
     data: {
       title: result,
-      message: result,
-    },
+      message: result
+    }
   };
   if (!api) {
     api = 'update';
@@ -4104,7 +4126,7 @@ export function insertRectangles(
       minCols,
       maxCols,
       minRows,
-      maxRows,
+      maxRows
     } = newRect;
     let foundPosition: widgetLayout | null = null;
     // Perform binary search to find the lowest possible y
@@ -4138,7 +4160,7 @@ export function insertRectangles(
             minCols: minCols,
             maxCols: maxCols,
             minRows: minRows,
-            maxRows: maxRows,
+            maxRows: maxRows
           };
           rightX = midX - 1; // Try to find a smaller `x` in the same row
           foundInRow = true;
@@ -4586,8 +4608,8 @@ export function parseTypeSelectionAndM2MField(
               value[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
               ? value[element.key as string].name
               : table
-              ? '--'
-              : null;
+                ? '--'
+                : null;
           }
 
         case REV_TYPE_ENUM['MANY2MANY']:
@@ -4616,8 +4638,8 @@ export function parseTypeSelectionAndM2MField(
             return valOpValue != undefined
               ? valOpValue.label
               : table
-              ? '--'
-              : null;
+                ? '--'
+                : null;
           } else {
             return value[element.key as string];
           }
@@ -4625,8 +4647,8 @@ export function parseTypeSelectionAndM2MField(
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : table
-            ? '--'
-            : null;
+              ? '--'
+              : null;
       }
     } else if (
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] &&
@@ -4679,8 +4701,6 @@ export function parseTypeSelectionAndM2MField(
           const data = value[element.key as string];
           element.valueOptions = data;
           const values = data?.map((item: any) => item[keyOrId]);
-
-          console.log('checking dropdown valuesss', values, element.key);
           return values;
         default:
           return value[element.key as string] != undefined
@@ -4785,11 +4805,10 @@ export function fixLayoutWithScreenSize(
   changedElements: any[];
   maxHeight: any;
 } {
-  console.log(' fixLayoutWithScreenSize ', layoutData);
   const changedElements: any[] = [];
   let maxHeight: any = {
     0: 0,
-    1: 0,
+    1: 0
   };
   // Recursive function to process parent or child elements
   function processElement(element: any): number {
@@ -4887,7 +4906,7 @@ export function fixLayoutWithScreenSize(
 
   let currentY: any = {
     0: 0,
-    1: 0,
+    1: 0
   };
 
   //sort according to y
@@ -5143,7 +5162,7 @@ function sortBasedOnYIfEqualTakeSecondElUp(element: any, screenSize: string) {
     const entriesWithIndex = Object.entries(element).map((entry, index) => ({
       key: entry[0],
       value: entry[1],
-      originalIndex: index,
+      originalIndex: index
     }));
 
     const sortedEntries = entriesWithIndex.sort((a, b) => {
@@ -5197,7 +5216,7 @@ function isValidFormattedDate(dateStr: string, format: string): boolean {
     mm: '\\d{2}',
     SS: '\\d{2}',
     A: '(AM|PM)',
-    a: '(am|pm)',
+    a: '(am|pm)'
   };
 
   // Escape non-format characters (like "-", ":", ",", etc.)
@@ -5256,7 +5275,7 @@ export function formatUnixTimestamp(timestamp: any, format: string) {
       mm: String(date.getMinutes()).padStart(2, '0'),
       SS: String(date.getSeconds()).padStart(2, '0'),
       A: ampm,
-      a: ampm.toLowerCase(),
+      a: ampm.toLowerCase()
     };
 
     // Check if the format contains "A" or "a"
@@ -5305,7 +5324,7 @@ export function formatTimeInDay(seconds: any, format: string): string {
     mm: String(minutes).padStart(2, '0'),
     SS: String(sec).padStart(2, '0'),
     A: ampm,
-    a: ampm.toLowerCase(),
+    a: ampm.toLowerCase()
   };
 
   return format.replace(/HH|hh|mm|SS|A|a/g, (match) => formatMap[match]);
@@ -5392,7 +5411,6 @@ export function changeDataInPolicy(
           fValueTransformBasedOnValRepresentation[
             field['1240'].valRepresentation
           ];
-        console.log('$USE UNIT', (field as any)?.unit);
         if (transformObject.useUnits) {
           addUnits(field);
         }
@@ -5547,7 +5565,7 @@ export function fieldValidationAccordingToValueType(
               30,
               31,
               30,
-              31,
+              31
             ];
 
             if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
@@ -5667,7 +5685,7 @@ export function fieldValidationAccordingToValueType(
               30,
               31,
               30,
-              31,
+              31
             ];
 
             if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
@@ -6012,7 +6030,6 @@ export function applyAffectedv2(
   checkPolicy?: boolean,
   rowValue?: any
 ) {
-  console.log('getApplyAffectee ', data);
   const aff = data.field;
   const commonservice = new CommonService();
 
@@ -6149,7 +6166,7 @@ export function applyAffectedv2(
                 magicModeAccess: magicModeAccess,
                 workflowAccess: workflowAccess,
                 developer: developerMode,
-                userCredentials: userCredentials,
+                userCredentials: userCredentials
               };
             }
 
@@ -6185,18 +6202,18 @@ export function applyAffectedv2(
                 if (rowIndex != -1) {
                   rowValue['$affected'][rowIndex] = {
                     ...unflattenExprR,
-                    key: fieldDef.key,
+                    key: fieldDef.key
                   };
                 } else {
                   rowValue['$affected'].push({
                     ...unflattenExprR,
-                    key: fieldDef.key,
+                    key: fieldDef.key
                   });
                 }
               } else {
                 rowValue = {
                   ...rowValue,
-                  $affected: [{ ...unflattenExprR, key: fieldDef.key }],
+                  $affected: [{ ...unflattenExprR, key: fieldDef.key }]
                 };
               }
               console.log('affected ', rowValue);
@@ -6371,7 +6388,7 @@ export function extractParams(urlString: string): {
     url: baseUrl,
     resourceId: params['resourceId'],
     key: params['key'] || '',
-    collection: params['collection'] || '',
+    collection: params['collection'] || ''
   };
 }
 export function changeValueAccordingToValueType(policy: any, values: any) {
@@ -6452,12 +6469,12 @@ export function filterTimeOptions(
 const throwCustomError = (name: string, message: string) => {
   throw {
     name: name,
-    message: message,
+    message: message
   };
 };
 enum TIMERANGE_TYPE {
   ENUM = 1,
-  CUSTOM = 0,
+  CUSTOM = 0
 }
 
 export function getStartStopTime(
@@ -6498,7 +6515,7 @@ export function getStartStopTime(
       }
       return {
         start,
-        stop,
+        stop
       };
     } else if (typeof timeRange === 'string') {
       const splitTimeRange = timeRange.split(',');
@@ -6532,7 +6549,7 @@ export function getStartStopTime(
         }
         return {
           start,
-          stop,
+          stop
         };
       } else {
         throwCustomError('TimeRange', 'Provided time range is invalid enum');
@@ -6550,7 +6567,7 @@ export function getStartStopTime(
     }
     return {
       start: 0,
-      stop: 0,
+      stop: 0
     };
   } catch (error: any) {
     console.error('err', error);
@@ -6558,7 +6575,7 @@ export function getStartStopTime(
       name: error?.name ?? 'TimeRange',
       message:
         error?.message ??
-        'Error: While building time range using the fields parsing',
+        'Error: While building time range using the fields parsing'
     };
   }
 }
@@ -6673,7 +6690,7 @@ export function getTimeRangeFromEnum(
     // return `|> range(start: ${Math.floor(start.getTime() / 1000) + 1}, stop: ${Math.floor(stop.getTime() / 1000)})`;
     return {
       start: Math.floor(start.getTime() / 1000) + 1,
-      stop: Math.floor(stop.getTime() / 1000),
+      stop: Math.floor(stop.getTime() / 1000)
     };
   } catch (error: any) {
     console.error('err', error);
@@ -6681,7 +6698,7 @@ export function getTimeRangeFromEnum(
       name: error?.name ?? 'TimeRange',
       message:
         error?.message ??
-        'Error: While building time range using time range enum',
+        'Error: While building time range using time range enum'
     };
   }
 }
@@ -6700,8 +6717,8 @@ export function redirectToMainIfCollectionAbsent(
       data: {
         title: 'Error',
         message: 'Specified Resource not found.Redirecting.',
-        isError: true,
-      },
+        isError: true
+      }
     });
     setTimeout(() => {
       router.navigateByUrl('/main');

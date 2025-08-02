@@ -8,7 +8,7 @@ describe('AuthCheckboxComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AuthCheckboxComponent],
+      declarations: [AuthCheckboxComponent]
     });
     fixture = TestBed.createComponent(AuthCheckboxComponent);
     component = fixture.componentInstance;

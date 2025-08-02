@@ -13,7 +13,7 @@
       <mat-icon
         class="iconStyle"
         [ngStyle]="{
-          fill: element.theme?.fill ? element.theme?.fill : '#E3E6E8',
+          fill: element.theme?.fill ? element.theme?.fill : '#E3E6E8'
         }"
         mat-icon-button
         [svgIcon]="element.fIcon"
@@ -96,10 +96,22 @@
             *ngIf="
               element &&
               element.headerContents &&
-              element.headerContents.includes(8)
+              element.headerContents.includes(8) &&
+              !tableIconLoading
             "
           >
             <app-icon [element]="saveButtonElement"></app-icon>
+          </div>
+          <div
+            style="padding-right: 8px; display: flex; align-items: center"
+            *ngIf="
+              element &&
+              element.headerContents &&
+              element.headerContents.includes(8) &&
+              tableIconLoading
+            "
+          >
+            <mat-icon [svgIcon]="'smallLoader'" class="saveLoader"></mat-icon>
           </div>
           <div
             *ngIf="

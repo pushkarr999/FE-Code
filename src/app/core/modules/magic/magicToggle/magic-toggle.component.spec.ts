@@ -8,7 +8,7 @@ describe('MagicToggleComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MagicToggleComponent],
+      declarations: [MagicToggleComponent]
     });
     fixture = TestBed.createComponent(MagicToggleComponent);
     component = fixture.componentInstance;

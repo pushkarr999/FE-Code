@@ -6,7 +6,7 @@ import {
   QueryList,
   Renderer2,
   SimpleChanges,
-  ViewChildren,
+  ViewChildren
 } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { GridStack, GridStackOptions } from 'gridstack';
@@ -18,7 +18,7 @@ import {
   API_SUCCESS,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -29,10 +29,10 @@ import {
   isNotPresent,
   makeGridsterPolicy,
   returnAPIStatus,
-  showAPIStatus,
+  showAPIStatus
 } from 'src/app/utilities/helpers';
 import ViewMapInterface, {
-  viewMapHelperInterface,
+  viewMapHelperInterface
 } from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { DeleteFilterModalComponent } from '../deleteFilterModal/delete-filter-modal.component';
@@ -45,7 +45,7 @@ import { MatMenuTrigger } from '@angular/material/menu';
 @Component({
   selector: 'app-filter-content',
   templateUrl: './filter-content.component.html',
-  styleUrls: ['./filter-content.component.scss'],
+  styleUrls: ['./filter-content.component.scss']
 })
 export class FilterContentComponent implements OnChanges {
   checkboxListenerSubscription!: Subscription;
@@ -101,27 +101,27 @@ export class FilterContentComponent implements OnChanges {
     valRepresentation: 2,
     name: 'Save Current Search',
     visible: {
-      isVisible: true,
+      isVisible: true
     },
     layout: {
       x: 0,
       y: 34,
       rows: 10,
-      cols: 4,
-    },
+      cols: 4
+    }
   };
   applyFilterButton = {
     valRepresentation: 2,
     name: 'Apply Filter',
     visible: {
-      isVisible: true,
+      isVisible: true
     },
     layout: {
       x: 8,
       y: 34,
       rows: 10,
-      cols: 4,
-    },
+      cols: 4
+    }
   };
 
   filterChips: any[] = [];
@@ -130,7 +130,7 @@ export class FilterContentComponent implements OnChanges {
     key: 'toggleElement',
     fValue: '&',
     name: '&',
-    data: ['&', '||'],
+    data: ['&', '||']
   };
 
   saved_key!: string | undefined;
@@ -163,7 +163,7 @@ export class FilterContentComponent implements OnChanges {
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
           collection: 'fieldviews',
-          resourceIds: [filter.fieldviews_id],
+          resourceIds: [filter.fieldviews_id]
         };
 
         this.backendService.delete(fieldViewToBeDeleted).subscribe(
@@ -179,7 +179,7 @@ export class FilterContentComponent implements OnChanges {
             if (!isError) {
               const saveFilterBody = this.filterPolicy['body'];
               for (let key in saveFilterBody) {
-                if (saveFilterBody[key].key === 'saved') {
+                if (saveFilterBody[key].key?.includes('saved')) {
                   this.saveKeyInViewMap = key;
                 }
               }
@@ -201,10 +201,10 @@ export class FilterContentComponent implements OnChanges {
                 data: [
                   {
                     view: this.viewMap,
-                    _id: this.completeViewMap._id,
-                  },
+                    _id: this.completeViewMap._id
+                  }
                 ],
-                collection: 'viewmaps',
+                collection: 'viewmaps'
                 // query: [['_id', 'in', [this.completeViewMap._id]]],
               };
               this.backendService
@@ -248,7 +248,8 @@ export class FilterContentComponent implements OnChanges {
     this.checkboxListenerSubscription = this.commonService
       .getCheckBoxListener()
       .subscribe((obj: any) => {
-        // console.log('clickedCheckbox',obj)
+        console.log('clickedCheckbox', obj);
+        // obj.element.fValue=true
         let data = obj.element;
         let sectionKey = obj.sectionKey;
         // if (sectionKey == 'saved')
@@ -260,9 +261,9 @@ export class FilterContentComponent implements OnChanges {
         }
 
         if (
-          (obj.sectionKey == 'groupByField' ||
-            obj.sectionKey == 'filter' ||
-            obj.sectionKey == 'saved') &&
+          (obj.sectionKey.includes('groupByField') ||
+            obj.sectionKey.includes('filter') ||
+            obj.sectionKey.includes('saved')) &&
           (this.filterChips?.length > 0 || this.groupByChips?.length > 0)
         ) {
           //enabling all footer buttons
@@ -274,9 +275,9 @@ export class FilterContentComponent implements OnChanges {
             buttons.forEach((button: any) => {
               // console.log('disabling buttons',footer[button],footer[button].key)
               if (
-                footer[button].key == 'saveCurrentFilter' ||
-                footer[button].key == 'clearFilter' ||
-                footer[button].key == 'applyFilter'
+                footer[button].key.includes('saveCurrentFilter') ||
+                footer[button].key.includes('clearFilter') ||
+                footer[button].key.includes('applyFilter')
               ) {
                 footer[button].edit.isEditable = true;
               }
@@ -294,9 +295,9 @@ export class FilterContentComponent implements OnChanges {
             buttons.forEach((button: any) => {
               // console.log('disabling buttons',footer[button],footer[button].key)
               if (
-                footer[button].key == 'saveCurrentFilter' ||
-                footer[button].key == 'clearFilter' ||
-                footer[button].key == 'applyFilter'
+                footer[button].key.includes('saveCurrentFilter') ||
+                footer[button].key.includes('clearFilter') ||
+                footer[button].key.includes('applyFilter')
               ) {
                 footer[button].edit.isEditable = false;
               }
@@ -348,8 +349,6 @@ export class FilterContentComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('changesinfilter', changes);
-
     this.viewMap = this.completeViewMap?.view;
 
     if (Object.keys(this.filterPolicy['body']).length > 0) {
@@ -370,7 +369,7 @@ export class FilterContentComponent implements OnChanges {
             // click filters and groupBy fields, And add chips according to value array
             if (menuBody && sections) {
               sections.forEach((section: any) => {
-                if (menuBody[section].key !== 'saved') {
+                if (!menuBody[section].key.includes('saved')) {
                   if (menuBody[section].childs) {
                     for (let val of tempfilterAndGroupBy) {
                       let childIds = Object.values(menuBody[section].childs);
@@ -417,8 +416,8 @@ export class FilterContentComponent implements OnChanges {
       acceptWidgets: false,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
 
     this.bodyOptions = {
@@ -434,8 +433,8 @@ export class FilterContentComponent implements OnChanges {
       acceptWidgets: false,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
 
     this.unitOptions = {
@@ -452,8 +451,8 @@ export class FilterContentComponent implements OnChanges {
       acceptWidgets: true,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
     this.optionsForSaved = {
       animate: false,
@@ -469,8 +468,8 @@ export class FilterContentComponent implements OnChanges {
       acceptWidgets: false,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
     this.optionsForFilterAndGroupBy = {
       animate: false,
@@ -489,8 +488,8 @@ export class FilterContentComponent implements OnChanges {
       staticGrid: this.isMagicModeEnabled ? false : true,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
     this.footerOptions = {
       animate: false,
@@ -506,8 +505,8 @@ export class FilterContentComponent implements OnChanges {
       acceptWidgets: false,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
   }
 
@@ -863,7 +862,10 @@ export class FilterContentComponent implements OnChanges {
       // click filters and groupBy fields, And add chips according to value array
       if (menuBody && sections) {
         sections.forEach((section: any) => {
-          if (menuBody[section].key !== 'saved' && menuBody[section].childs) {
+          if (
+            !menuBody[section].key.includes('saved') &&
+            menuBody[section].childs
+          ) {
             for (let val of dataValueArr) {
               let childIds = Object.values(menuBody[section].childs);
               const child = childIds.find(
@@ -889,7 +891,7 @@ export class FilterContentComponent implements OnChanges {
 
             const mapping: any = {
               and: '&',
-              or: '||',
+              or: '||'
             };
             if (index > 0) {
               const tempToggleElement = structuredClone(this.toggleElement);
@@ -951,7 +953,7 @@ export class FilterContentComponent implements OnChanges {
       sections.forEach((section: any) => {
         if (
           menuBody[section] != undefined &&
-          menuBody[section].key == 'saved' &&
+          menuBody[section].key.includes('saved') &&
           menuBody[section].childs != undefined
         ) {
           let childIds = Object.keys(menuBody[section].childs);
@@ -969,7 +971,7 @@ export class FilterContentComponent implements OnChanges {
 
               changedData.push({
                 view: fieldViewToBeUpdated,
-                _id: child.fieldviews_id,
+                _id: child.fieldviews_id
               });
             }
           });
@@ -985,7 +987,7 @@ export class FilterContentComponent implements OnChanges {
           roles_id: userCredentials.roleId,
           data: changedData,
           action: 1,
-          collection: 'fieldviews',
+          collection: 'fieldviews'
           // "viewMapId": "00000001",
           // query: [['_id', 'in', [child.fieldviews_id]]],
         };
@@ -1004,8 +1006,8 @@ export class FilterContentComponent implements OnChanges {
                 type: 'userModeFilterDelete',
                 data: {
                   viewMap: this.updatedViewMap,
-                  update: fieldResult.data,
-                },
+                  update: fieldResult.data
+                }
               });
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -1038,8 +1040,8 @@ export class FilterContentComponent implements OnChanges {
           type: 'userModeFilterDelete',
           data: {
             viewMap: this.updatedViewMap,
-            update: [],
-          },
+            update: []
+          }
         });
       }
     }
@@ -1051,7 +1053,10 @@ export class FilterContentComponent implements OnChanges {
 
     if (menuBody && sections) {
       sections.forEach((section: any) => {
-        if (menuBody[section].key == 'saved' && !!menuBody[section].childs) {
+        if (
+          menuBody[section].key.includes('saved') &&
+          !!menuBody[section].childs
+        ) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
@@ -1073,7 +1078,10 @@ export class FilterContentComponent implements OnChanges {
 
     if (menuBody && sections) {
       sections.forEach((section: any) => {
-        if (menuBody[section].key == 'saved' && !!menuBody[section].childs) {
+        if (
+          menuBody[section].key.includes('saved') &&
+          !!menuBody[section].childs
+        ) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
@@ -1095,7 +1103,10 @@ export class FilterContentComponent implements OnChanges {
 
     if (menuBody && sections) {
       sections.forEach((section: any) => {
-        if (menuBody[section].key != 'saved' && menuBody[section].childs) {
+        if (
+          !menuBody[section].key.includes('saved') &&
+          menuBody[section].childs
+        ) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
@@ -1132,8 +1143,8 @@ export class FilterContentComponent implements OnChanges {
     if (menuBody && sections) {
       sections.forEach((section: any) => {
         if (
-          menuBody[section].key != 'saved' &&
-          menuBody[section].key != 'groupByField'
+          menuBody[section].key.includes('saved') &&
+          menuBody[section].key.includes('groupByField')
         ) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
@@ -1154,8 +1165,8 @@ export class FilterContentComponent implements OnChanges {
     if (menuBody && sections) {
       sections.forEach((section: any) => {
         if (
-          menuBody[section].key != 'saved' &&
-          menuBody[section].key != 'filter'
+          !menuBody[section].key.includes('saved') &&
+          !menuBody[section].key.includes('filter')
         ) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
@@ -1196,8 +1207,8 @@ export class FilterContentComponent implements OnChanges {
     if (menuBody && sections) {
       sections.forEach((section: any) => {
         if (
-          menuBody[section].key != 'saved' &&
-          menuBody[section].key != 'groupByField'
+          menuBody[section].key.includes('saved') &&
+          menuBody[section].key.includes('groupByField')
         ) {
           if (!!menuBody[section] && menuBody[section].childs) {
             let childIds = Object.keys(menuBody[section].childs);
@@ -1220,8 +1231,8 @@ export class FilterContentComponent implements OnChanges {
     if (menuBody && sections) {
       sections.forEach((section: any) => {
         if (
-          menuBody[section].key != 'saved' &&
-          menuBody[section].key != 'filter'
+          menuBody[section].key.includes('saved') &&
+          menuBody[section].key.includes('filter')
         ) {
           if (!!menuBody[section] && !!menuBody[section].childs) {
             let childIds = Object.keys(menuBody[section].childs);
@@ -1267,14 +1278,14 @@ export class FilterContentComponent implements OnChanges {
     if (this.filterChips.length > 0 || this.groupByChips.length > 0) {
       const mapping: any = {
         '&': 'and',
-        '||': 'or',
+        '||': 'or'
       };
       let saveOutput: any = '';
       let applyOutput: any = '';
       let filterOutput: any = '';
       let groupByOutput: any = '';
 
-      if (element.key == 'applyFilter') {
+      if (element.key.includes('applyFilter')) {
         let saveCopy: any = [];
         let filterCopy: any = [];
         let groupByCopy: any = [];
@@ -1345,7 +1356,7 @@ export class FilterContentComponent implements OnChanges {
         let saveSearchFound: any = {};
         if (menuBody && sections) {
           sections.forEach((section: any) => {
-            if (menuBody[section].key == 'saved') {
+            if (menuBody[section].key.includes('saved')) {
               if (!!menuBody[section] && !!menuBody[section].childs) {
                 saveSearchFound = Object.values(menuBody[section].childs).find(
                   (obj: any) => obj.fValue === true
@@ -1367,15 +1378,15 @@ export class FilterContentComponent implements OnChanges {
                 ? appliedFilter['searchText']
                 : '',
             query: filterOutput,
-            groupBy: groupByOutput,
-          },
+            groupBy: groupByOutput
+          }
         });
-      } else if (element.key == 'saveCurrentFilter') {
+      } else if (element.key.includes('saveCurrentFilter')) {
         event.stopPropagation();
         const saveDialog = this.dialog.open(SaveFilterModalComponent, {
           height: '10rem',
           width: '27rem',
-          data: {},
+          data: {}
         });
 
         saveDialog.afterClosed().subscribe((result: any) => {
@@ -1417,7 +1428,7 @@ export class FilterContentComponent implements OnChanges {
             let y;
             let body = this.filterPolicy['body'];
             for (const key in body) {
-              if (body[key].key == 'saved') {
+              if (body[key].key?.includes('saved')) {
                 this.saveKeyInViewMap = key;
                 let childs = body[key].childs;
                 if (childs != undefined) {
@@ -1431,7 +1442,7 @@ export class FilterContentComponent implements OnChanges {
               ...field,
               value: saveOutput,
               // label: 'Saved search' + Math.floor(1000 + Math.random() * 90),
-              name: result.name,
+              name: result.name
             };
             fieldViews['1240'].layout['x'] = 0;
             fieldViews['1240'].layout['y'] = y;
@@ -1441,7 +1452,7 @@ export class FilterContentComponent implements OnChanges {
             this.createFields(field, fieldViews);
           }
         });
-      } else if (element.key == 'clearFilter') {
+      } else if (element.key.includes('clearFilter')) {
         this.commonService.setGroupbySelected({});
 
         console.log('trying to clear filters', this.trigger);
@@ -1460,13 +1471,13 @@ export class FilterContentComponent implements OnChanges {
                   ? appliedFilter['searchText']
                   : '',
               query: '',
-              groupBy: '',
-            },
+              groupBy: ''
+            }
           });
         }, 200);
       }
     } else {
-      if (element.key == 'applyFilter') {
+      if (element.key.includes('applyFilter')) {
         // this.throwError('Empty query, please select some fields!');
         this.commonService.updateApplyFilterListener({
           [this.sourceFieldView as string]: {
@@ -1478,10 +1489,10 @@ export class FilterContentComponent implements OnChanges {
                 ? appliedFilter['searchText']
                 : '',
             query: '',
-            groupBy: '',
-          },
+            groupBy: ''
+          }
         });
-      } else if (element.key == 'saveCurrentFilter') {
+      } else if (element.key.includes('saveCurrentFilter')) {
         event.stopPropagation();
         this.throwError('No changes to save !!');
       }
@@ -1559,7 +1570,7 @@ export class FilterContentComponent implements OnChanges {
       data: [fields],
       // viewMapId: '00000009',
       collection: 'fields',
-      action: 1,
+      action: 1
     };
 
     this.backendService.write(data).subscribe(
@@ -1623,10 +1634,10 @@ export class FilterContentComponent implements OnChanges {
         layout: item.layout,
         theme: {
           'font-size': '12px !important',
-          'font-weight': '400',
+          'font-weight': '400'
         },
-        isVisible: true,
-      },
+        isVisible: true
+      }
     };
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -1639,11 +1650,11 @@ export class FilterContentComponent implements OnChanges {
         {
           name: fieldId,
           fields_id: item._id,
-          view: fieldViews,
-        },
+          view: fieldViews
+        }
       ],
       action: 1,
-      source: 'fieldviews',
+      source: 'fieldviews'
     };
 
     this.backendService.write(data).subscribe(
@@ -1653,12 +1664,12 @@ export class FilterContentComponent implements OnChanges {
           let fieldviews_id = result.savedData._id;
           let viewMapObj: any = {
             key: item.key,
-            fieldviews_id: result.savedData._id,
+            fieldviews_id: result.savedData._id
           };
 
           let fieldObj = {
             _id: item.field_id,
-            field_id: item.field_id,
+            field_id: item.field_id
           };
 
           this.insertInViewMap(
@@ -1710,11 +1721,11 @@ export class FilterContentComponent implements OnChanges {
         {
           name: fieldId,
           fields_id: fieldId,
-          view: fieldViews,
-        },
+          view: fieldViews
+        }
       ],
       collection: 'fieldviews',
-      action: 1,
+      action: 1
     };
 
     this.backendService.write(data).subscribe(
@@ -1723,7 +1734,7 @@ export class FilterContentComponent implements OnChanges {
         if (apiResponse.success) {
           let viewMapObj: any = {
             key: fieldKey,
-            fieldviews_id: result.data[0].data._id,
+            fieldviews_id: result.data[0].data._id
           };
           this.fieldViews = result.data;
           this.insertInViewMap(viewMapObj, field, result.data[0].data);
@@ -1789,10 +1800,10 @@ export class FilterContentComponent implements OnChanges {
         data: [
           {
             view: this.viewMap,
-            _id: this.completeViewMap._id,
-          },
+            _id: this.completeViewMap._id
+          }
         ],
-        collection: 'viewmaps',
+        collection: 'viewmaps'
         // "viewMapId": "00000001",
         // query: [['_id', 'in', [this.completeViewMap._id]]],
       };
@@ -1817,8 +1828,8 @@ export class FilterContentComponent implements OnChanges {
               data: {
                 viewMap: this.updatedViewMap,
                 field: this.fields,
-                fieldViews: this.fieldViews,
-              },
+                fieldViews: this.fieldViews
+              }
             });
 
             this.snackBar.openFromComponent(

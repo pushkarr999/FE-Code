@@ -1,12 +1,12 @@
 <div
   [ngClass]="{
     filterContainerBackground: isMagicModeEnabled,
-    filterContainerInMagicMode: isMagicModeEnabled,
+    filterContainerInMagicMode: isMagicModeEnabled
   }"
   [ngStyle]="{
     height: !isMagicModeEnabled ? '524px !important' : null,
     visibility:
-      headerGridInitialized && bodyGridInitialized ? 'visible' : 'hidden',
+      headerGridInitialized && bodyGridInitialized ? 'visible' : 'hidden'
   }"
 >
   <div
@@ -54,7 +54,7 @@
     <div
       class="grid-stack-item sections"
       *ngFor="
-        let section of filterPolicy['body'] | keyvalue : compareFn;
+        let section of filterPolicy['body'] | keyvalue: compareFn;
         let i = index
       "
       [attr.gs-x]="section.value['1240'].layout.x"
@@ -111,8 +111,11 @@
         [ngClass]="{
           'border-footer':
             ele?.value?.key !== 'applyFilter' &&
+            !ele?.value?.key?.includes('applyFilter') &&
             ele?.value?.key !== 'saveCurrentFilter' &&
-            ele?.value?.key !== 'clearFilter',
+            !ele?.value?.key?.includes('saveCurrentFilter') &&
+            ele?.value?.key !== 'clearFilter' &&
+            !ele?.value?.key?.includes('clearFilter'),
           chipsInside:
             ele &&
             ele.value &&
@@ -124,7 +127,7 @@
             ele.value &&
             ele.value['1240'] &&
             ele.value['1240'].valRepresentation &&
-            ele.value['1240'].valRepresentation != 26,
+            ele.value['1240'].valRepresentation != 26
         }"
       >
         <div gs-autoPosition="false" class="grid-stack-content">
@@ -132,7 +135,9 @@
             class="chipsContainer"
             *ngIf="ele.value['1240'].valRepresentation === 26"
           >
-            <ng-container *ngIf="ele.value.key == 'filterChipsContainer'">
+            <ng-container
+              *ngIf="ele.value.key?.includes('filterChipsContainer')"
+            >
               <div
                 class="chipsWrapper"
                 *ngFor="let filter of filterChips; let i = index"
@@ -148,7 +153,7 @@
                       '1240': { isVisible: true },
                       edit: { isEditable: true },
                       skipValidation: true,
-                      key: ele.value.key,
+                      key: ele.value.key
                     }"
                   ></app-label-text>
                   <mat-icon
@@ -170,8 +175,10 @@
                 </div>
               </div>
             </ng-container>
-
-            <ng-container *ngIf="ele.value.key == 'groupByChipsContainer'">
+            <!-- {{ele.value.key}} -->
+            <ng-container
+              *ngIf="ele.value.key?.includes('groupByChipsContainer')"
+            >
               <div *ngFor="let group of groupByChips; let i = index">
                 <div class="custom-chip">
                   <!-- <p class="chipLabel">{{group.label}}</p> -->
@@ -184,7 +191,7 @@
                       edit: { isEditable: true },
                       '1240': { isVisible: true },
                       skipValidation: true,
-                      key: ele.value.key,
+                      key: ele.value.key
                     }"
                   ></app-label-text>
                   <mat-icon

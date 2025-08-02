@@ -5,7 +5,7 @@ import {
   HttpHandler,
   HttpRequest,
   HttpErrorResponse,
-  HttpHeaders,
+  HttpHeaders
 } from '@angular/common/http';
 import { Observable, throwError, of } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
@@ -14,7 +14,7 @@ import { CommonService } from '../../commonServices/common.service';
 import { Router } from '@angular/router';
 import {
   JWT_EXPIRED,
-  UNAUTHORIZED,
+  UNAUTHORIZED
 } from 'src/app/utilities/constants/statusCode';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { MatDialog } from '@angular/material/dialog';
@@ -50,7 +50,7 @@ export class AuthInterceptorService implements HttpInterceptor {
             const tokenData = {
               token: refreshToken,
               type: 'refreshToken',
-              orgs_id: orgId,
+              orgs_id: orgId
             };
 
             return this.authService.getAccessTokenFromRefresh(tokenData).pipe(
@@ -76,9 +76,9 @@ export class AuthInterceptorService implements HttpInterceptor {
                       title: 'Session Expired',
                       description:
                         'It looks like your session expired. Please log out.',
-                      buttonLabel: 'Log Out',
-                      buttonIcon: '',
-                    },
+                      buttonLabel: 'Sign in Again',
+                      buttonIcon: ''
+                    }
                   }
                 );
 
@@ -107,9 +107,9 @@ export class AuthInterceptorService implements HttpInterceptor {
                 title: 'Session Expired',
                 description:
                   'It looks like your session expired. Please log out.',
-                buttonLabel: 'Log Out',
-                buttonIcon: '',
-              },
+                buttonLabel: 'Sign in Again',
+                buttonIcon: ''
+              }
             });
 
             dialogRef.afterClosed().subscribe(() => {
@@ -137,11 +137,41 @@ export class AuthInterceptorService implements HttpInterceptor {
               title: 'Forbidden',
               description: `Sorry you don't have access to this resource.`,
               buttonLabel: 'I understand',
-              buttonIcon: '',
-            },
+              buttonIcon: ''
+            }
           });
           return throwError(error);
+        } else if (error.status === 404 && req?.body?.viewType == 0) {
+          console.log('404 error occurred:', error, req, next);
+
+          this.commonService.setMagicModeLoaderListener(false);
+
+          const dialogRef = this.dialog.open(GenericDialogModalComponent, {
+            data: {
+              title: 'Forbidden',
+              description: `Sorry you don't have access to this resource.`,
+              buttonLabel: 'Sign in Again',
+              buttonIcon: ''
+            }
+          });
+
+          dialogRef.afterClosed().subscribe(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+            this.router.navigate(['/login']);
+
+            const overlayElement = this.overlayContainer.getContainerElement();
+            overlayElement
+              .querySelectorAll('.cdk-overlay-pane')
+              .forEach((el) => (el as HTMLElement).remove());
+            overlayElement
+              .querySelectorAll('.cdk-overlay-backdrop')
+              .forEach((el) => (el as HTMLElement).remove());
+          });
+
+          return throwError(error);
         } else {
+          console.log('Error occurred:', error, req, next);
           // If the error is not a 401, just pass it along
           return throwError(error);
         }

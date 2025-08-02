@@ -113,3 +113,28 @@
   /* Set the height of the scrollbar thumb */
   height: 6px; /* Adjust this value as needed */
 }
+
+.theme-toggle {
+  top: 1.25rem;
+  justify-self: flex-end;
+  display: flex;
+  align-self: center;
+  position: absolute;
+  right: 1rem;
+  border: none;
+  background: transparent;
+  z-index: 100;
+}
+
+// .iconContainer {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   width: 2.5rem;
+//   height: 2.5rem;
+//   border-radius: 50%;
+//   // background-color: var(--navbar-icon-bg-color);
+// }
+// .iconContainer:hover {
+//   background-color: var(--navbar-icon-hover-bg-color);
+// }

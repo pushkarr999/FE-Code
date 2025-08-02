@@ -43,7 +43,7 @@
                 type="checkbox"
                 [disabled]="magicModeEnabled"
                 [ngStyle]="{
-                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer'
                 }"
                 [(ngModel)]="element.view"
                 (ngModelChange)="onChecked(element, 'access.view')"
@@ -60,7 +60,7 @@
                 type="checkbox"
                 [disabled]="magicModeEnabled"
                 [ngStyle]="{
-                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer'
                 }"
                 [(ngModel)]="element.updt"
                 (ngModelChange)="onChecked(element, 'access.updt')"
@@ -77,7 +77,7 @@
                 type="checkbox"
                 [disabled]="magicModeEnabled"
                 [ngStyle]="{
-                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer'
                 }"
                 [(ngModel)]="element.crt"
                 (ngModelChange)="onChecked(element, 'access.crt')"
@@ -92,7 +92,7 @@
               <!-- <mat-checkbox [(ngModel)]="element.delete"></mat-checkbox> -->
               <input
                 [ngStyle]="{
-                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer'
                 }"
                 type="checkbox"
                 [disabled]="magicModeEnabled"
@@ -106,6 +106,9 @@
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
         </table>
+        <div *ngIf="dataSource && dataSource.length == 0" class="noData">
+          No Data
+        </div>
       </div>
     </div>
   </div>

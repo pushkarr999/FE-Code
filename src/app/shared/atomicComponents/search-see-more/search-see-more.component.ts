@@ -13,7 +13,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 @Component({
   selector: 'app-search-see-more',
   templateUrl: './search-see-more.component.html',
-  styleUrls: ['./search-see-more.component.scss'],
+  styleUrls: ['./search-see-more.component.scss']
 })
 export class SearchSeeMoreComponent {
   @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component
@@ -56,21 +56,21 @@ export class SearchSeeMoreComponent {
     fValue: 0,
     valRepresentation: 8,
     1240: {
-      visibility: 2,
-    },
+      visibility: 2
+    }
   };
 
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
     placeHolder: 'Fields',
     page_type: 'modal',
-    fValue: '',
+    fValue: ''
   };
   ffilterElement: FieldInterface & { page_type: string } = {
     edit: { isEditable: true },
     fIcon: 'search',
     placeholder: 'Search',
-    page_type: 'modal',
+    page_type: 'modal'
   };
 
   closeButtonPolicy: { [key: string]: any } = {
@@ -81,7 +81,7 @@ export class SearchSeeMoreComponent {
         color: '#6C757D',
         '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
-        '--button-click-color': '#CED4DA',
+        '--button-click-color': '#CED4DA'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -96,9 +96,9 @@ export class SearchSeeMoreComponent {
       stroke: false,
       white: true,
       elementType: 11,
-      isVisible: true,
+      isVisible: true
     },
-    edit: { isEditable: true },
+    edit: { isEditable: true }
     // name: '',
   };
 
@@ -108,8 +108,8 @@ export class SearchSeeMoreComponent {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     valRepresentation: 24,
     visibility: 1,
@@ -117,7 +117,7 @@ export class SearchSeeMoreComponent {
       x: 10,
       y: 3,
       rows: 2,
-      cols: 2,
+      cols: 2
     },
     name: 'Devices',
     itemCount: 150,
@@ -127,7 +127,7 @@ export class SearchSeeMoreComponent {
     edit: { isEditable: false },
     key: 'paginator',
     _id: '00002106',
-    fieldviews_id: '00002230',
+    fieldviews_id: '00002230'
   };
 
   addBtn = {
@@ -142,7 +142,7 @@ export class SearchSeeMoreComponent {
       'font-family': 'Poppins',
       stroke: '#fff !important',
       color: '#fff !important',
-      background: 'var(--primary-color) !important',
+      background: 'var(--primary-color) !important'
     },
     name: 'Select',
     cta: {
@@ -154,16 +154,16 @@ export class SearchSeeMoreComponent {
           data: {
             params: {
               resourceId: 'addResource',
-              collection: 'devices',
-            },
-          },
-        },
-      },
+              collection: 'devices'
+            }
+          }
+        }
+      }
     },
     edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
-    fieldviews_id: '00000000',
+    fieldviews_id: '00000000'
   };
   dataSource: any = [
     // {
@@ -276,21 +276,19 @@ export class SearchSeeMoreComponent {
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
           }`,
-          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`
         },
         paginator: {
           _id: 1,
-          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
-        },
-      },
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`
+        }
+      }
     };
     if (this.data && this.data.data && this.data.data['expr_user']) {
-      data['fields']['listTable'][
-        'query'
-      ] += ` and ${this.data.data['expr_user']}`;
-      data['fields']['paginator'][
-        'query'
-      ] += ` and ${this.data.data['expr_user']}`;
+      data['fields']['listTable']['query'] +=
+        ` and ${this.data.data['expr_user']}`;
+      data['fields']['paginator']['query'] +=
+        ` and ${this.data.data['expr_user']}`;
     }
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
@@ -307,7 +305,7 @@ export class SearchSeeMoreComponent {
         fValue: result.result.data.paginator,
         itemPerPage: this.itemsPerpage,
         pageNumber: this.activepage,
-        page_type: 'modal',
+        page_type: 'modal'
       };
       if (
         result.result.data.listTable == null ||
@@ -380,6 +378,13 @@ export class SearchSeeMoreComponent {
       this.data.data.selectedOption = element;
       if (this.data && this.data.data && this.data.data.selectedOption)
         this.data.data.selectedOption.check = true;
+
+      //setting checkboxes false once something else is selected
+      this.dataSource.forEach((element: any) => {
+        if (element._id != this.singleSelectedElement._id) {
+          element['check'] = false;
+        }
+      });
 
       this.chipElement.fValue = 1;
     }
@@ -479,8 +484,8 @@ export class SearchSeeMoreComponent {
         data: {
           isError: true,
           title: 'Error',
-          message: 'Please select one field',
-        },
+          message: 'Please select one field'
+        }
       });
     }
   }

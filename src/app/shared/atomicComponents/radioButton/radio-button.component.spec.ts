@@ -8,7 +8,7 @@ describe('RadioButtonComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [RadioButtonComponent],
+      declarations: [RadioButtonComponent]
     });
     fixture = TestBed.createComponent(RadioButtonComponent);
     component = fixture.componentInstance;

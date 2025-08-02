@@ -8,7 +8,7 @@ describe('TextboxComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TextboxComponent],
+      declarations: [TextboxComponent]
     });
     fixture = TestBed.createComponent(TextboxComponent);
     component = fixture.componentInstance;

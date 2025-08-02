@@ -8,7 +8,7 @@ describe('SaveFilterModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SaveFilterModalComponent],
+      declarations: [SaveFilterModalComponent]
     });
     fixture = TestBed.createComponent(SaveFilterModalComponent);
     component = fixture.componentInstance;

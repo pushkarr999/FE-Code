@@ -2,15 +2,15 @@
   class="customcheckboxContainer"
   [ngClass]="{
     disabled:
-      (isMagicModeEnabled && section?.key === 'saved') ||
+      (isMagicModeEnabled && section?.key.includes('saved')) ||
       (!isMagicModeEnabled &&
         completeElement.edit &&
         !completeElement.edit.isEditable),
     checkbox:
-      (isMagicModeEnabled && section?.key !== 'saved') ||
+      (isMagicModeEnabled && !section?.key.includes('saved')) ||
       (!isMagicModeEnabled &&
         completeElement.edit &&
-        completeElement.edit.isEditable),
+        completeElement.edit.isEditable)
   }"
 >
   <div class="checkBoxAndLabel">
@@ -27,15 +27,15 @@
       "
       [ngClass]="{
         disabled:
-          (isMagicModeEnabled && section?.key === 'saved') ||
+          (isMagicModeEnabled && section?.key.includes('saved')) ||
           (!isMagicModeEnabled &&
             completeElement.edit &&
             !completeElement.edit.isEditable),
         checkbox:
-          (isMagicModeEnabled && section?.key !== 'saved') ||
+          (isMagicModeEnabled && !section?.key.includes('saved')) ||
           (!isMagicModeEnabled &&
             completeElement.edit &&
-            completeElement.edit.isEditable),
+            completeElement.edit.isEditable)
       }"
       type="checkbox"
       [id]="completeElement.key"
@@ -66,25 +66,25 @@
         skipValidation: false,
         edit: {
           isEditable:
-            (isMagicModeEnabled && section?.key !== 'saved') ||
+            (isMagicModeEnabled && !section?.key.includes('saved')) ||
             (!isMagicModeEnabled &&
               completeElement.edit &&
-              completeElement.edit.isEditable),
+              completeElement.edit.isEditable)
         },
-        '1240': { isVisible: true },
+        '1240': { isVisible: true }
       }"
       [isMagicModeEnabled]="isMagicModeEnabled"
       [ngClass]="{
         disabled:
-          (isMagicModeEnabled && section?.key === 'saved') ||
+          (isMagicModeEnabled && section?.key.includes('saved')) ||
           (!isMagicModeEnabled &&
             completeElement.edit &&
             !completeElement.edit.isEditable),
         checkbox:
-          (isMagicModeEnabled && section?.key !== 'saved') ||
+          (isMagicModeEnabled && !section?.key.includes('saved')) ||
           (!isMagicModeEnabled &&
             completeElement.edit &&
-            completeElement.edit.isEditable),
+            completeElement.edit.isEditable)
       }"
       (click)="!isMagicModeEnabled ? selectedElement($event) : ''"
       type="checkbox"

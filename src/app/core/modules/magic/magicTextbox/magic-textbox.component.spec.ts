@@ -8,7 +8,7 @@ describe('MagicTextboxComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MagicTextboxComponent],
+      declarations: [MagicTextboxComponent]
     });
     fixture = TestBed.createComponent(MagicTextboxComponent);
     component = fixture.componentInstance;

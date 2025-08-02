@@ -97,7 +97,7 @@
                 optionDiv: !isExpr && !isInsideModal,
                 optionDivExpr: isExpr || isInsideModal,
               }"
-              *ngFor="let data of updatedValueOptions"
+              *ngFor="let data of updatedValueOptions; let i = index"
             >
               <mat-option
                 [value]="dataMapping(data)"
@@ -107,9 +107,11 @@
                   element.key === 'exprfields' ||
                   isInsideModal
                     ? 'matOptionExpr'
-                    : 'matOption',
+                    : 'matOption'
                 ]"
-                *ngIf="data && data.label != '' && data.key != 'see_more'"
+                *ngIf="
+                  data && data.label != '' && data.key != 'see_more' && i < 6
+                "
                 [customToolTip]="isTimeDropdown ? data.key : ''"
                 >{{ data.label }}</mat-option
               >
@@ -122,7 +124,7 @@
                   element.key === 'exprfields' ||
                   isInsideModal
                     ? 'matOptionExpr'
-                    : 'matOption',
+                    : 'matOption'
                 ]"
                 *ngIf="data && data.label != '' && data.key == 'see_more'"
               >
@@ -185,7 +187,7 @@
                 element.key === 'exprfields' ||
                 isInsideModal
                   ? 'matOptionExpr'
-                  : 'matOption',
+                  : 'matOption'
               ]"
               [value]="null"
               disabled
@@ -268,7 +270,7 @@
                 optionDiv: !isExpr && !isInsideModal,
                 optionDivExpr: isExpr || isInsideModal,
               }"
-              *ngFor="let data of updatedValueOptions"
+              *ngFor="let data of updatedValueOptions; let i = index"
             >
               <mat-option
                 [value]="dataMapping(data)"
@@ -278,9 +280,11 @@
                   element.key === 'exprfields' ||
                   isInsideModal
                     ? 'matOptionExpr'
-                    : 'matOption',
+                    : 'matOption'
                 ]"
-                *ngIf="data && data.label != '' && data.key != 'see_more'"
+                *ngIf="
+                  data && data.label != '' && data.key != 'see_more' && i < 6
+                "
                 >{{ data.label }}</mat-option
               >
               <div
@@ -291,7 +295,7 @@
                   element.key === 'exprfields' ||
                   isInsideModal
                     ? 'matOptionExpr'
-                    : 'matOption',
+                    : 'matOption'
                 ]"
                 (click)="openSeeMore($event, select)"
                 *ngIf="data && data.label != '' && data.key == 'see_more'"
@@ -356,7 +360,7 @@
                 element.key === 'exprfields' ||
                 isInsideModal
                   ? 'matOptionExpr'
-                  : 'matOption',
+                  : 'matOption'
               ]"
               [value]="null"
               disabled

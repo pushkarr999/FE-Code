@@ -8,7 +8,7 @@ describe('AddRecourceModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AddRecourceModalComponent],
+      declarations: [AddRecourceModalComponent]
     });
     fixture = TestBed.createComponent(AddRecourceModalComponent);
     component = fixture.componentInstance;

@@ -6,12 +6,12 @@ import { NavbarViewComponent } from './navbar-view/navbar-view.component';
 const routes: Routes = [
   {
     path: '',
-    component: NavbarViewComponent,
-  },
+    component: NavbarViewComponent
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class NavbarRoutingModule {}

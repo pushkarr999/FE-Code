@@ -3,13 +3,13 @@ import {
   Component,
   ElementRef,
   Input,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import {
   CompactType,
   DisplayGrid,
   GridType,
-  GridsterConfig,
+  GridsterConfig
 } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -18,7 +18,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-card',
   templateUrl: './card.component.html',
-  styleUrls: ['./card.component.scss'],
+  styleUrls: ['./card.component.scss']
 })
 export class CardComponent implements AfterViewInit {
   @Input() element!: FieldInterface;
@@ -55,10 +55,10 @@ export class CardComponent implements AfterViewInit {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: false,
+      enabled: false
     },
     resizable: {
-      enabled: false,
+      enabled: false
     },
     swap: true,
     pushItems: true,
@@ -69,7 +69,7 @@ export class CardComponent implements AfterViewInit {
     displayGrid: DisplayGrid.Always,
     disableWindowResize: false,
     disableWarnings: false,
-    scrollToNewItems: false,
+    scrollToNewItems: false
   };
 
   ngOndestroy() {
@@ -124,10 +124,10 @@ export class CardComponent implements AfterViewInit {
         emptyCellDragMaxRows: 50,
         ignoreMarginInRow: false,
         draggable: {
-          enabled: false,
+          enabled: false
         },
         resizable: {
-          enabled: false,
+          enabled: false
         },
         swap: true,
         pushItems: true,
@@ -138,7 +138,7 @@ export class CardComponent implements AfterViewInit {
         displayGrid: DisplayGrid.Always,
         disableWindowResize: false,
         disableWarnings: false,
-        scrollToNewItems: false,
+        scrollToNewItems: false
       };
     }
   }

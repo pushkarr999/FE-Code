@@ -10,7 +10,7 @@ import {
   ViewChild,
   AfterViewInit,
   Input,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -19,7 +19,7 @@ import { isNotPresent } from 'src/app/utilities/helpers';
 @Component({
   selector: 'app-focused-search',
   templateUrl: './focused-search.component.html',
-  styleUrls: ['./focused-search.component.scss'],
+  styleUrls: ['./focused-search.component.scss']
 })
 export class FocusedSearchComponent
   implements OnInit, AfterViewInit, OnDestroy, OnChanges
@@ -31,6 +31,7 @@ export class FocusedSearchComponent
     id: string;
     name: string;
     editableValue: any;
+    valueType?: any;
     isEditing: boolean;
     type: string;
     key: any;
@@ -48,7 +49,7 @@ export class FocusedSearchComponent
   enterCount = 0;
   constructor(
     private renderer: Renderer2,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit() {
@@ -58,7 +59,7 @@ export class FocusedSearchComponent
       .subscribe((data: any) => {
         console.log(
           'focused search is here Receiving data from service:',
-          data,
+          data
         );
         if (!isNotPresent(data.data.key)) {
           this.addChip(data.data);
@@ -91,7 +92,7 @@ export class FocusedSearchComponent
         'Firstelememt in focused search',
         this.firstElement,
         this.inputElement,
-        this.isMenuOpen,
+        this.isMenuOpen
       );
       this.textTyped.emit('');
       if (this.inputElement) {
@@ -144,6 +145,26 @@ export class FocusedSearchComponent
     this.commonService.setChipsForFilter(this.chips);
   }
 
+  backspacePressed(event: Event) {
+    // console.log('Backspace pressed in focused search',this.chips,this.chips.length - 1);
+    event.stopImmediatePropagation();
+    // if (event.key === 'Backspace') {
+    // }
+    // if (event instanceof KeyboardEvent && event.key == 'Enter') {
+    if (this.inputElement) {
+      this.inputElement.nativeElement.focus();
+      this.stopPropogation(event);
+    }
+    // if (this.chips[this.chips.length - 1].editableValue === '') {
+    if (
+      (this.chips && this.chips.length > 0 && this.fValue == '') ||
+      this.fValue == null
+    ) {
+      this.removeChip(this.chips.length - 1);
+    }
+    // }
+  }
+
   onInput(event: Event, chip?: any, index?: any): void {
     if (event instanceof InputEvent) {
       // Handle InputEvent logic
@@ -167,7 +188,7 @@ export class FocusedSearchComponent
         // Update only matching keys
         this.chips[index] = {
           ...this.chips[index], // Preserve existing keys
-          ...data, // Update with matching keys from newContent
+          ...data // Update with matching keys from newContent
         };
         this.commonService.setChipsForFilter(this.chips);
       } else {
@@ -181,14 +202,15 @@ export class FocusedSearchComponent
         id: data._id,
         name: data.name,
         editableValue: this.fValue,
+        valueType: data.valueType,
         isEditing: true,
         type: 'value',
-        key: data.key,
+        key: data.key
       });
 
       if (this.chips.length > 1) {
         if (this.chips[this.chips.length - 2].type === 'value') {
-          console.log('ADDING CHIP ', this.chips);
+          console.log('ADDING CHIP ', this.chips, data);
           let chipsName = '&';
           let chipsKey = 'and';
           if (this.chips.length > 3) {
@@ -201,7 +223,7 @@ export class FocusedSearchComponent
             type: 'operator',
             editableValue: '',
             isEditing: true,
-            key: chipsKey,
+            key: chipsKey
           });
         }
       }
@@ -256,7 +278,7 @@ export class FocusedSearchComponent
     console.log(
       'Filter data in filter.component.ts Chip removed. Updated chips:',
       this.chips,
-      this.inputElement,
+      this.inputElement
     );
   }
   clearChips(event: Event) {

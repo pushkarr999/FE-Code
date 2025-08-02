@@ -5,13 +5,13 @@ import {
   Input,
   OnDestroy,
   Renderer2,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import {
   GridItemHTMLElement,
   GridStack,
   GridStackNode,
-  GridStackOptions,
+  GridStackOptions
 } from 'gridstack';
 import {
   Subscription,
@@ -19,7 +19,7 @@ import {
   debounceTime,
   EMPTY,
   interval,
-  switchMap,
+  switchMap
 } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -27,7 +27,7 @@ import {
   VAL_REPRESENTATION,
   REV_VAL_REPRESENTATION,
   REV_TYPE_ENUM,
-  PREVIEW_FIELDS,
+  PREVIEW_FIELDS
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -41,7 +41,7 @@ import {
   isPresent,
   makeGridsterPolicy,
   mergeOldandNewValue,
-  showAPIStatus,
+  showAPIStatus
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -54,7 +54,7 @@ import { MatDialog } from '@angular/material/dialog';
 @Component({
   selector: 'app-widget-renderer',
   templateUrl: './widget-renderer.component.html',
-  styleUrls: ['./widget-renderer.component.scss'],
+  styleUrls: ['./widget-renderer.component.scss']
 })
 export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   apiCalled: boolean = false;
@@ -126,13 +126,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         x: 0,
         y: 0,
         rows: 1,
-        cols: 4,
+        cols: 4
       },
       theme: {
         'padding-inline-start': '1rem',
         'font-weight': '500',
         'font-family': 'Poppins',
-        color: '#212529 !important',
+        color: '#212529 !important'
       },
       isVisible: true,
       name: 'Name',
@@ -140,8 +140,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         isVisible: true,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       placeHolder: 'Label',
       fValue: 'Card Test',
@@ -155,8 +155,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         isEditable: true,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       access_view: true,
       access_control: true,
@@ -166,8 +166,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         source: '',
         localKey: '',
         queryKey: '',
-        projectionKey: '',
-      },
+        projectionKey: ''
+      }
     },
     key: 'name',
     fieldviews_id: '00076640',
@@ -179,22 +179,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       canStore: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     edit: {
       isEditable: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     visible: {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     updt: {
       updateSource: 1,
@@ -202,36 +202,36 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       conditionalSend: [],
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     onDelete: {
       dType: 4,
       type: 0,
-      value: null,
+      value: null
     },
     parsing: {
       ui2db: {
         dependentField: [],
-        parsing: '',
+        parsing: ''
       },
       db2ui: {
         dependentField: [],
-        parsing: '',
+        parsing: ''
       },
       device2db: {
         dependentField: [],
-        parsing: '',
+        parsing: ''
       },
       db2device: {
         dependentField: [],
-        parsing: '',
-      },
+        parsing: ''
+      }
     },
     expr: {
       user: '',
       sys: '',
-      default: '',
+      default: ''
     },
     validation: [],
     realTimeUpdate: false,
@@ -239,8 +239,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       getSource: 0,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     fType: 3,
     copyValue: true,
@@ -256,21 +256,21 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       '00000088',
       '00000089',
       '00000090',
-      '00000091',
+      '00000091'
     ],
     relation: {
       expr: null,
       source: '',
       localKey: '',
       queryKey: '',
-      projectionKey: '',
+      projectionKey: ''
     },
     dbConfig: {
       collectionType: false,
       dbType: 0,
       source: 'widgets',
       idex: false,
-      primaryKey: '_id',
+      primaryKey: '_id'
     },
     orgs_id: ['00000039'],
     groups: [],
@@ -290,7 +290,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       control: [],
       crt: [],
       updt: [],
-      dlt: [],
+      dlt: []
     },
     parentId: [],
     value: null,
@@ -300,29 +300,29 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       value: 0,
       condition: {
         dependentField: [],
-        expr: "function getRandomFieldKey(data) {\n  return 'Default Label'  \n}",
-      },
+        expr: "function getRandomFieldKey(data) {\n  return 'Default Label'  \n}"
+      }
     },
     reqv: {
       isRequired: false,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     chkv: {
       isValueCheck: false,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     unqv: {
       isUnique: false,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     childOf: [],
     __v: 0,
@@ -330,7 +330,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     access_view: true,
     access_control: true,
     tempfValue: 'Card Test',
-    fValue: 'Card Test',
+    fValue: 'Card Test'
   };
   kebabMenuElement: any = {
     '1240': {
@@ -338,20 +338,20 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         x: 11,
         y: 0,
         rows: 1,
-        cols: 1,
+        cols: 1
       },
       theme: {
         width: '100%',
         height: '24px',
         position: 'relative',
-        right: '0',
+        right: '0'
       },
       visible: {
         isVisible: true,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       valRepresentation: 7,
       fValue: 'kebab',
@@ -363,20 +363,20 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             theme: {
               color: 'var(--body-regular)',
               display: 'flex',
-              'justify-items': 'flex-start',
+              'justify-items': 'flex-start'
             },
             layout: {
               x: 1,
               y: 0,
               rows: 2,
-              cols: 1,
+              cols: 1
             },
             visible: {
               isVisible: true,
               condition: {
                 dependentField: [],
-                expr: '',
-              },
+                expr: ''
+              }
             },
             valRepresentation: 2,
             fIcon: '',
@@ -386,9 +386,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               click: {
                 type: 0,
                 detail: {
-                  url: 'removeWidget',
-                },
-              },
+                  url: 'removeWidget'
+                }
+              }
             },
             fType: 0,
             key: 'widgetRemove',
@@ -400,8 +400,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               isEditable: true,
               condition: {
                 dependentField: [],
-                expr: '',
-              },
+                expr: ''
+              }
             },
             access_view: true,
             access_control: true,
@@ -412,8 +412,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               localKey: '',
               queryKey: null,
               projectionKey: null,
-              rfType: null,
-            },
+              rfType: null
+            }
           },
           key: 'widgetRemove',
           fieldviews_id: '00076733',
@@ -421,9 +421,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             click: {
               type: 0,
               detail: {
-                url: 'removeWidget',
-              },
-            },
+                url: 'removeWidget'
+              }
+            }
           },
           _id: '00070033',
           name: 'Remove',
@@ -433,22 +433,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             canStore: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           edit: {
             isEditable: true,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           visible: {
             isVisible: true,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           updt: {
             updateSource: 1,
@@ -456,35 +456,35 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             conditionalSend: [],
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           onDelete: {
             dType: 4,
-            type: 0,
+            type: 0
           },
           parsing: {
             ui2db: {
               dependentField: [],
-              parsing: null,
+              parsing: null
             },
             db2ui: {
               dependentField: [],
-              parsing: null,
+              parsing: null
             },
             device2db: {
               dependentField: [],
-              parsing: null,
+              parsing: null
             },
             db2device: {
               dependentField: [],
-              parsing: null,
-            },
+              parsing: null
+            }
           },
           expr: {
             user: '',
             sys: '',
-            default: '',
+            default: ''
           },
           validation: [],
           realTimeUpdate: false,
@@ -492,8 +492,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             getSource: 0,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           fType: 0,
           copyValue: true,
@@ -506,7 +506,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             '00000088',
             '00000089',
             '00000090',
-            '00000091',
+            '00000091'
           ],
           relation: {
             expr: null,
@@ -514,14 +514,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             localKey: '',
             queryKey: null,
             projectionKey: null,
-            rfType: null,
+            rfType: null
           },
           dbConfig: {
             collectionType: false,
             dbType: 0,
             source: 'widgets',
             idex: false,
-            primaryKey: '_id',
+            primaryKey: '_id'
           },
           orgs_id: ['00000039'],
           groups: [],
@@ -541,7 +541,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             control: [],
             crt: [],
             updt: [],
-            dlt: [],
+            dlt: []
           },
           parentId: [],
           value: null,
@@ -552,67 +552,67 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             resolution: null,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           defv: {
             isDefault: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           reqv: {
             isRequired: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           chkv: {
             isValueCheck: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           unqv: {
             isUnique: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           childOf: [],
           params: {},
           ovride: {
-            props: [],
+            props: []
           },
           __v: 0,
           parent: 'Kebab Menu',
           parentGridKey: '00070032',
           access_view: true,
-          access_control: true,
+          access_control: true
         },
         '00070034': {
           '1240': {
             theme: {
               color: 'var(--body-regular)',
               display: 'flex',
-              'justify-items': 'flex-start',
+              'justify-items': 'flex-start'
             },
             layout: {
               x: 1,
               y: 1,
               rows: 2,
-              cols: 1,
+              cols: 1
             },
             visible: {
               isVisible: true,
               condition: {
                 dependentField: [],
-                expr: '',
-              },
+                expr: ''
+              }
             },
             valRepresentation: 2,
             fIcon: '',
@@ -629,12 +629,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                       resourceId: '',
                       collection: {
                         key: 'widgets',
-                        _id: '00056390',
-                      },
-                    },
-                  },
-                },
-              },
+                        _id: '00056390'
+                      }
+                    }
+                  }
+                }
+              }
             },
             fType: 106,
             key: 'widgetDetail',
@@ -646,8 +646,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               isEditable: true,
               condition: {
                 dependentField: [],
-                expr: '',
-              },
+                expr: ''
+              }
             },
             access_view: true,
             access_control: true,
@@ -658,8 +658,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               localKey: '',
               queryKey: null,
               projectionKey: null,
-              rfType: null,
-            },
+              rfType: null
+            }
           },
           key: 'widgetDetail',
           fieldviews_id: '00076734',
@@ -674,12 +674,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                     resourceId: '',
                     collection: {
                       key: 'widgets',
-                      _id: '00056390',
-                    },
-                  },
-                },
-              },
-            },
+                      _id: '00056390'
+                    }
+                  }
+                }
+              }
+            }
           },
           _id: '00070034',
           name: 'Detail',
@@ -689,22 +689,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             canStore: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           edit: {
             isEditable: true,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           visible: {
             isVisible: true,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           updt: {
             updateSource: 1,
@@ -712,35 +712,35 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             conditionalSend: [],
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           onDelete: {
             dType: 4,
-            type: 0,
+            type: 0
           },
           parsing: {
             ui2db: {
               dependentField: [],
-              parsing: null,
+              parsing: null
             },
             db2ui: {
               dependentField: [],
-              parsing: null,
+              parsing: null
             },
             device2db: {
               dependentField: [],
-              parsing: null,
+              parsing: null
             },
             db2device: {
               dependentField: [],
-              parsing: null,
-            },
+              parsing: null
+            }
           },
           expr: {
             user: '',
             sys: '',
-            default: '',
+            default: ''
           },
           validation: [],
           realTimeUpdate: false,
@@ -748,8 +748,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             getSource: 0,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           fType: 106,
           copyValue: true,
@@ -762,7 +762,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             '00000088',
             '00000089',
             '00000090',
-            '00000091',
+            '00000091'
           ],
           relation: {
             expr: null,
@@ -770,13 +770,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             localKey: '',
             queryKey: null,
             projectionKey: null,
-            rfType: null,
+            rfType: null
           },
           dbConfig: {
             collectionType: false,
             source: 'widgets',
             idex: false,
-            primaryKey: '_id',
+            primaryKey: '_id'
           },
           orgs_id: ['00000039'],
           groups: [],
@@ -796,7 +796,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             control: [],
             crt: [],
             updt: [],
-            dlt: [],
+            dlt: []
           },
           parentId: [],
           value: null,
@@ -807,48 +807,48 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             resolution: null,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           defv: {
             isDefault: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           reqv: {
             isRequired: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           chkv: {
             isValueCheck: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           unqv: {
             isUnique: false,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           childOf: [],
           params: {},
           ovride: {
-            props: [],
+            props: []
           },
           __v: 0,
           parent: 'Kebab Menu',
           parentGridKey: '00070032',
           access_view: true,
-          access_control: true,
-        },
+          access_control: true
+        }
       },
       fType: 107,
       key: 'widgetKebab',
@@ -859,8 +859,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         isEditable: true,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       access_view: true,
       access_control: true,
@@ -871,8 +871,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         localKey: '',
         queryKey: null,
         projectionKey: null,
-        rfType: null,
-      },
+        rfType: null
+      }
     },
     key: 'widgetKebab',
     fieldviews_id: '00076732',
@@ -882,20 +882,20 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           theme: {
             color: 'var(--body-regular)',
             display: 'flex',
-            'justify-items': 'flex-start',
+            'justify-items': 'flex-start'
           },
           layout: {
             x: 1,
             y: 0,
             rows: 2,
-            cols: 1,
+            cols: 1
           },
           visible: {
             isVisible: true,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           valRepresentation: 2,
           fIcon: '',
@@ -905,9 +905,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             click: {
               type: 0,
               detail: {
-                url: 'removeWidget',
-              },
-            },
+                url: 'removeWidget'
+              }
+            }
           },
           fType: 0,
           key: 'widgetRemove',
@@ -919,8 +919,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             isEditable: true,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           access_view: true,
           access_control: true,
@@ -931,8 +931,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             localKey: '',
             queryKey: null,
             projectionKey: null,
-            rfType: null,
-          },
+            rfType: null
+          }
         },
         key: 'widgetRemove',
         fieldviews_id: '00076733',
@@ -940,9 +940,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           click: {
             type: 0,
             detail: {
-              url: 'removeWidget',
-            },
-          },
+              url: 'removeWidget'
+            }
+          }
         },
         _id: '00070033',
         name: 'Remove',
@@ -952,22 +952,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           canStore: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         edit: {
           isEditable: true,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         visible: {
           isVisible: true,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         updt: {
           updateSource: 1,
@@ -975,35 +975,35 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           conditionalSend: [],
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         onDelete: {
           dType: 4,
-          type: 0,
+          type: 0
         },
         parsing: {
           ui2db: {
             dependentField: [],
-            parsing: null,
+            parsing: null
           },
           db2ui: {
             dependentField: [],
-            parsing: null,
+            parsing: null
           },
           device2db: {
             dependentField: [],
-            parsing: null,
+            parsing: null
           },
           db2device: {
             dependentField: [],
-            parsing: null,
-          },
+            parsing: null
+          }
         },
         expr: {
           user: '',
           sys: '',
-          default: '',
+          default: ''
         },
         validation: [],
         realTimeUpdate: false,
@@ -1011,8 +1011,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           getSource: 0,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         fType: 0,
         copyValue: true,
@@ -1025,7 +1025,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           '00000088',
           '00000089',
           '00000090',
-          '00000091',
+          '00000091'
         ],
         relation: {
           expr: null,
@@ -1033,14 +1033,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           localKey: '',
           queryKey: null,
           projectionKey: null,
-          rfType: null,
+          rfType: null
         },
         dbConfig: {
           collectionType: false,
           dbType: 0,
           source: 'widgets',
           idex: false,
-          primaryKey: '_id',
+          primaryKey: '_id'
         },
         orgs_id: ['00000039'],
         groups: [],
@@ -1060,7 +1060,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           control: [],
           crt: [],
           updt: [],
-          dlt: [],
+          dlt: []
         },
         parentId: [],
         value: null,
@@ -1071,67 +1071,67 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           resolution: null,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         defv: {
           isDefault: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         reqv: {
           isRequired: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         chkv: {
           isValueCheck: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         unqv: {
           isUnique: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         childOf: [],
         params: {},
         ovride: {
-          props: [],
+          props: []
         },
         __v: 0,
         parent: 'Kebab Menu',
         parentGridKey: '00070032',
         access_view: true,
-        access_control: true,
+        access_control: true
       },
       '00070034': {
         '1240': {
           theme: {
             color: 'var(--body-regular)',
             display: 'flex',
-            'justify-items': 'flex-start',
+            'justify-items': 'flex-start'
           },
           layout: {
             x: 1,
             y: 1,
             rows: 2,
-            cols: 1,
+            cols: 1
           },
           visible: {
             isVisible: true,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           valRepresentation: 2,
           fIcon: '',
@@ -1148,12 +1148,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                     resourceId: '',
                     collection: {
                       key: 'widgets',
-                      _id: '00056390',
-                    },
-                  },
-                },
-              },
-            },
+                      _id: '00056390'
+                    }
+                  }
+                }
+              }
+            }
           },
           fType: 106,
           key: 'widgetDetail',
@@ -1165,8 +1165,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             isEditable: true,
             condition: {
               dependentField: [],
-              expr: '',
-            },
+              expr: ''
+            }
           },
           access_view: true,
           access_control: true,
@@ -1177,8 +1177,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             localKey: '',
             queryKey: null,
             projectionKey: null,
-            rfType: null,
-          },
+            rfType: null
+          }
         },
         key: 'widgetDetail',
         fieldviews_id: '00076734',
@@ -1193,12 +1193,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   resourceId: '',
                   collection: {
                     key: 'widgets',
-                    _id: '00056390',
-                  },
-                },
-              },
-            },
-          },
+                    _id: '00056390'
+                  }
+                }
+              }
+            }
+          }
         },
         _id: '00070034',
         name: 'Detail',
@@ -1208,22 +1208,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           canStore: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         edit: {
           isEditable: true,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         visible: {
           isVisible: true,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         updt: {
           updateSource: 1,
@@ -1231,35 +1231,35 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           conditionalSend: [],
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         onDelete: {
           dType: 4,
-          type: 0,
+          type: 0
         },
         parsing: {
           ui2db: {
             dependentField: [],
-            parsing: null,
+            parsing: null
           },
           db2ui: {
             dependentField: [],
-            parsing: null,
+            parsing: null
           },
           device2db: {
             dependentField: [],
-            parsing: null,
+            parsing: null
           },
           db2device: {
             dependentField: [],
-            parsing: null,
-          },
+            parsing: null
+          }
         },
         expr: {
           user: '',
           sys: '',
-          default: '',
+          default: ''
         },
         validation: [],
         realTimeUpdate: false,
@@ -1267,8 +1267,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           getSource: 0,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         fType: 106,
         copyValue: true,
@@ -1281,7 +1281,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           '00000088',
           '00000089',
           '00000090',
-          '00000091',
+          '00000091'
         ],
         relation: {
           expr: null,
@@ -1289,13 +1289,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           localKey: '',
           queryKey: null,
           projectionKey: null,
-          rfType: null,
+          rfType: null
         },
         dbConfig: {
           collectionType: false,
           source: 'widgets',
           idex: false,
-          primaryKey: '_id',
+          primaryKey: '_id'
         },
         orgs_id: ['00000039'],
         groups: [],
@@ -1315,7 +1315,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           control: [],
           crt: [],
           updt: [],
-          dlt: [],
+          dlt: []
         },
         parentId: [],
         value: null,
@@ -1326,48 +1326,48 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           resolution: null,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         defv: {
           isDefault: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         reqv: {
           isRequired: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         chkv: {
           isValueCheck: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         unqv: {
           isUnique: false,
           condition: {
             dependentField: [],
-            expr: '',
-          },
+            expr: ''
+          }
         },
         childOf: [],
         params: {},
         ovride: {
-          props: [],
+          props: []
         },
         __v: 0,
         parent: 'Kebab Menu',
         parentGridKey: '00070032',
         access_view: true,
-        access_control: true,
-      },
+        access_control: true
+      }
     },
     _id: '00070032',
     name: 'Kebab Menu',
@@ -1377,22 +1377,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       canStore: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     edit: {
       isEditable: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     visible: {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     updt: {
       updateSource: 1,
@@ -1400,35 +1400,35 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       conditionalSend: [],
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     onDelete: {
       dType: 4,
-      type: 0,
+      type: 0
     },
     parsing: {
       ui2db: {
         dependentField: [],
-        parsing: null,
+        parsing: null
       },
       db2ui: {
         dependentField: [],
-        parsing: null,
+        parsing: null
       },
       device2db: {
         dependentField: [],
-        parsing: null,
+        parsing: null
       },
       db2device: {
         dependentField: [],
-        parsing: null,
-      },
+        parsing: null
+      }
     },
     expr: {
       user: '',
       sys: '',
-      default: '',
+      default: ''
     },
     validation: [],
     realTimeUpdate: false,
@@ -1436,8 +1436,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       getSource: 0,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     fType: 107,
     copyValue: true,
@@ -1450,7 +1450,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       '00000088',
       '00000089',
       '00000090',
-      '00000091',
+      '00000091'
     ],
     relation: {
       expr: null,
@@ -1458,14 +1458,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       localKey: '',
       queryKey: null,
       projectionKey: null,
-      rfType: null,
+      rfType: null
     },
     dbConfig: {
       collectionType: false,
       dbType: 0,
       source: 'widgets',
       idex: false,
-      primaryKey: '_id',
+      primaryKey: '_id'
     },
     orgs_id: ['00000039'],
     groups: [],
@@ -1485,7 +1485,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       control: [],
       crt: [],
       updt: [],
-      dlt: [],
+      dlt: []
     },
     parentId: [],
     value: null,
@@ -1496,46 +1496,46 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       resolution: null,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     defv: {
       isDefault: false,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     reqv: {
       isRequired: false,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     chkv: {
       isValueCheck: false,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     unqv: {
       isUnique: false,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     childOf: [],
     params: {},
     ovride: {
-      props: [],
+      props: []
     },
     __v: 0,
     parentGridKey: 'widgetHeader',
     access_view: true,
-    access_control: true,
+    access_control: true
   };
   // dynamicLayout: any[] = [
   //   [
@@ -1767,7 +1767,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     return {
       'border-right': !isLastColumn, // Add border-right unless it's the last column
-      'border-bottom': !isLastRow, // Add border-bottom unless it's the last row
+      'border-bottom': !isLastRow // Add border-bottom unless it's the last row
     };
   }
   wasPreviewWidgetcalled!: boolean;
@@ -1814,7 +1814,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           this.widgetData = { ...this.widgetData, ...value };
           this.widgetInformation = {
             ...structuredClone(this.widgetInformation),
-            ...value,
+            ...value
           };
           // Extracting the keys of the value object
           const valueKeys = Object.keys(value);
@@ -1846,7 +1846,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               }
               function mergeSvgPaths(svgString: any) {
                 const dAttributes = [
-                  ...svgString.matchAll(/<path[^>]*d="([^"]+)"/g),
+                  ...svgString.matchAll(/<path[^>]*d="([^"]+)"/g)
                 ];
                 return dAttributes.map((match) => match[1].trim()).join(' ');
               }
@@ -1887,15 +1887,17 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
               if (
                 key == 'showLabel1' &&
-                this.widgetInformation?.builderType == 2
+                (this.widgetInformation?.builderType == 2 ||
+                  this.widgetInformation?.uniquecode == 'UT_CARD2392')
               ) {
                 this.widgetData.theme = {
                   ...this.widgetData.theme,
-                  showLabel: value.showLabel1,
+                  showLabel: value.showLabel1
                 };
               } else if (
                 key == 'showLabel1' &&
-                this.widgetInformation?.builderType == 1
+                (this.widgetInformation?.builderType == 1 ||
+                  this.widgetInformation?.uniquecode != 'UT_CARD2392')
               ) {
                 this.widgetData.series[0].title.show =
                   value.showLabel1 == true ? 1 : 0;
@@ -1905,7 +1907,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
               if (
                 key === 'labelName1' &&
-                this.widgetInformation?.builderType == 2
+                (this.widgetInformation?.builderType == 2 ||
+                  this.widgetInformation?.uniquecode == 'UT_CARD2392')
               ) {
                 console.log(' labelName1 ', this.widgetData.series);
                 const dynamicKey = 'data[0].name';
@@ -2017,13 +2020,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                     colorStops: [
                       {
                         offset: 0,
-                        color: baseColor.slice(0, 7), // keep original solid color
+                        color: baseColor.slice(0, 7) // keep original solid color
                       },
                       {
                         offset: 1,
-                        color: hexToRgba(lightHex, alpha), // progressively transparent
-                      },
-                    ],
+                        color: hexToRgba(lightHex, alpha) // progressively transparent
+                      }
+                    ]
                   };
                 });
                 // console.log(
@@ -2112,7 +2115,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   globalValue.oldValue,
                   globalValue.newValue
                 ),
-                ...latestValue,
+                ...latestValue
               };
 
               console.log(
@@ -2187,18 +2190,18 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     //   structuredClone(allWidgetData[this.policy._id]?.uniquecode)
     // );
     if (
-      allWidgetData.hasOwnProperty('builderType') ||
-      allWidgetData[this.policy._id]?.uniquecode != null
+      allWidgetData?.hasOwnProperty('builderType') ||
+      allWidgetData?.[this.policy._id]?.uniquecode != null
     ) {
       //! COMMENTING THIS FOR TESTING READWIDGET FAIL, UNCOMMENT LATER
-      // if (
-      //   allWidgetData.builderType == 2 ||
-      //   allWidgetData[this.policy._id]?.uniquecode == 'UT_CARD2392'
-      // ) {
-      //   this.isCard = true;
-      // } else {
-      //   this.isCard = false; //Check if this creates any issues in other widgettypes
-      // }
+      if (
+        allWidgetData.builderType == 2 ||
+        allWidgetData[this.policy._id]?.uniquecode == 'UT_CARD2392'
+      ) {
+        this.isCard = true;
+      } else {
+        this.isCard = false; //Check if this creates any issues in other widgettypes
+      }
     }
     if (!this.isPreview) {
       // this.widgetInformation = allWidgetData?.find((widget: any) => {
@@ -2349,7 +2352,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           if (parameterIndex != -1) {
             this.widgetData.series.data.push({
               ...data,
-              createdAt: data._time,
+              createdAt: data._time
             });
             this.widgetData.series.data.sort(
               (a: any, b: any) => b.createdAt - a.createdAt
@@ -2400,8 +2403,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         widgetOpts.hasOwnProperty('name')
           ? widgetOpts['name']
           : this.widgetInformation?.name != ''
-          ? this.widgetInformation?.name
-          : '';
+            ? this.widgetInformation?.name
+            : '';
       //   this.nameElement.fValue =
       // widgetOpts &&
       // widgetOpts != undefined &&
@@ -2429,10 +2432,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               y2: 0,
               colorStops: [
                 { offset: 0, color: input },
-                { offset: 1, color: input },
-              ],
-            },
-          ],
+                { offset: 1, color: input }
+              ]
+            }
+          ]
         ];
       }
 
@@ -2476,9 +2479,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             y,
             x2,
             y2,
-            colorStops: stops,
-          },
-        ],
+            colorStops: stops
+          }
+        ]
       ];
     }
     if (this.widgetData?.series) {
@@ -2490,7 +2493,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   setCardColor(value: any) {
     const themeObject = value['colorThemeCard'] || {
       0: 'black',
-      1000: 'black',
+      1000: 'black'
     };
 
     const getThresholdColor = (value: any) => {
@@ -2539,21 +2542,26 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
       return `rgba(${r}, ${g}, ${b}, ${a})`;
     }
-    console.log(
-      'Value for setting card color',
-      themeObject,
-      this.widgetData?.series?.data[0].value
-    );
     if (value && this.widgetData && this.widgetData.series) {
       this.widgetData.series.data[0].color = getThresholdColor(
-        this.widgetData?.series?.data[0].value
+        this.widgetData?.series?.data[0].oldValue
+          ? parseFloat(this.widgetData?.series?.data[0].oldValue)
+          : this.widgetData?.series?.data[0].value
       );
       this.widgetData.series.data[0].labelColor = hexToRgba(
-        getThresholdColor(this.widgetData?.series?.data[0].value),
+        getThresholdColor(
+          this.widgetData?.series?.data[0].oldValue
+            ? parseFloat(this.widgetData?.series?.data[0].oldValue)
+            : this.widgetData?.series?.data[0].value
+        ),
         0.64
       );
       this.widgetData.series.data[0].timeColor = hexToRgba(
-        getThresholdColor(this.widgetData?.series?.data[0].value),
+        getThresholdColor(
+          this.widgetData?.series?.data[0].oldValue
+            ? parseFloat(this.widgetData?.series?.data[0].oldValue)
+            : this.widgetData?.series?.data[0].value
+        ),
         0.48
       );
     }
@@ -2624,7 +2632,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     if (showBaseline) {
       this.widgetData.series[position].markLine = {
-        data: [{ type: marklineType, name: 'MarkLine' }],
+        data: [{ type: marklineType, name: 'MarkLine' }]
       };
     } else {
       delete this.widgetData.series[position].markLine;
@@ -2659,11 +2667,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     console.log('$baseLIneTYpe ', marklineType);
     if (showBaseline && marklineType == 'fixedvalue') {
       this.widgetData.series[position].markLine = {
-        data: [{ yAxis: fixed }],
+        data: [{ yAxis: fixed }]
       };
     } else if (showBaseline) {
       this.widgetData.series[position].markLine = {
-        data: [{ type: marklineType, name: 'MarkLine' }],
+        data: [{ type: marklineType, name: 'MarkLine' }]
       };
     } else {
       delete this.widgetData.series[position].markLine;
@@ -2697,11 +2705,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     console.log('$baseLIneTYpe ', marklineType);
     if (showBaseline && marklineType == 'fixedvalue') {
       this.widgetData.series[position].markLine = {
-        data: [{ yAxis: latestValue[`baselineValue${index + 1}`] || 0 }],
+        data: [{ yAxis: latestValue[`baselineValue${index + 1}`] || 0 }]
       };
     } else if (showBaseline) {
       this.widgetData.series[position].markLine = {
-        data: [{ type: marklineType, name: 'MarkLine' }],
+        data: [{ type: marklineType, name: 'MarkLine' }]
       };
     } else {
       delete this.widgetData.series[position].markLine;
@@ -2759,7 +2767,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           ? matchingWidget.type
           : undefined,
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      viewmapId: this.viewMapId,
+      viewmapId: this.viewMapId
     };
 
     if (matchingWidget?.timeRangeChanged) {
@@ -2770,7 +2778,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         readData.data['timeRange'] = [
           matchingWidget.timeRange[0],
           matchingWidget.timeRange[1],
-          matchingWidget.timeRange[2],
+          matchingWidget.timeRange[2]
         ];
       }
     }
@@ -2814,6 +2822,32 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             this.isCard = true;
           }
         }
+        let fieldViews = this.commonService.getFieldViewsData();
+        makeGridsterPolicy(
+          this.element.header,
+          read.body.result.fields,
+          fieldViews,
+          this.widgetData,
+          0,
+          0,
+          0,
+          this.commonService,
+          null,
+          null,
+          null,
+          'widgetHeader'
+        );
+
+        makeGridsterPolicy(
+          this.element.body,
+          read.body.result.fields,
+          fieldViews,
+          this.widgetData,
+          0,
+          0,
+          0,
+          this.commonService
+        );
         //Connect Socket
         // setTimeout(() => {
         this.processReadWidget(read, matchingWidget);
@@ -2915,7 +2949,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           this.isCard = true;
           console.log('setting isCard true here');
           this.commonService.setWidgetOptions({}, this.widgetId);
-        },
+        }
       });
   }
 
@@ -2953,7 +2987,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.widgetInformation = {
       ...read.body.result,
       ...read.body.result.widgetData,
-      ...this.widgetInformation,
+      ...this.widgetInformation
     };
     console.log(
       'UPDATE WDHET INFORM ',
@@ -2964,12 +2998,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (!this.isPreview) {
       this.commonService.updateWidgetInformation({
         ...this.widgetInformation,
-        _id: this.policy._id,
+        _id: this.policy._id
       });
     } else {
       if (matchingWidget?._id !== 'readResource')
         this.commonService.setWidgetInformation({
-          ...this.widgetInformation,
+          ...this.widgetInformation
           // _id: this.policy._id,
         });
     }
@@ -3192,7 +3226,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       if (this.widgetData.parameterFields) {
         commands.push({
           _id: resourceId,
-          [this.widgetData.parameterFields[0].key]: value,
+          [this.widgetData.parameterFields[0].key]: value
         });
       }
     });
@@ -3212,7 +3246,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       collection: 'devices',
       typeId: this.widgetInformation.deviceType[0],
       action: 1,
-      viewMapId: this.viewMapId,
+      viewMapId: this.viewMapId
     };
 
     this.isLoading = true;
@@ -3328,7 +3362,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       },
       {
         root: null, // Observe within the viewport
-        threshold: 0.1, // Trigger if 10% of the element is visible
+        threshold: 0.1 // Trigger if 10% of the element is visible
       }
     );
     console.log('trying to fix widgets', this.widgetElement.nativeElement);
@@ -3377,11 +3411,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         },
         draggable: {
           handle: '.drag',
-          scroll: true,
+          scroll: true
         },
         resizable: {
-          handles: 'e, se, s, sw, w',
-        },
+          handles: 'e, se, s, sw, w'
+        }
       };
 
       this.gridHeader = GridStack.init(this.headerOptions, headerElement);
@@ -3431,11 +3465,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         },
         draggable: {
           handle: '.drag',
-          scroll: true,
+          scroll: true
         },
         resizable: {
-          handles: ' se',
-        },
+          handles: ' se'
+        }
       };
 
       this.gridBody = GridStack.init(this.bodyOptions, bodyELement);
@@ -3597,7 +3631,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
         height: '10rem',
         width: '25rem',
-        data: element,
+        data: element
       });
       deleteDialog.afterClosed().subscribe((result: any) => {
         console.log(
@@ -3705,8 +3739,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         recordByResourceId.faultimageurl != undefined
           ? recordByResourceId.faultimageurl
           : recordByResourceId.videourl != undefined
-          ? recordByResourceId.videourl
-          : null;
+            ? recordByResourceId.videourl
+            : null;
       if (url) {
         this._backendService.downloadFile(url).subscribe((blob) => {
           saveAs(

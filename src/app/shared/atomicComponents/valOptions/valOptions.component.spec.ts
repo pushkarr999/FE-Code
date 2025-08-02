@@ -8,7 +8,7 @@ describe('PopupComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ValOptionsComponent],
+      declarations: [ValOptionsComponent]
     });
     fixture = TestBed.createComponent(ValOptionsComponent);
     component = fixture.componentInstance;

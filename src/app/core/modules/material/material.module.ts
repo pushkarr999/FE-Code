@@ -15,7 +15,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import {
   OwlDateTimeModule,
-  OwlNativeDateTimeModule,
+  OwlNativeDateTimeModule
 } from '@danielmoncada/angular-datetime-picker';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -25,7 +25,7 @@ import { MatRippleModule } from '@angular/material/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatRadioGroup, MatRadioModule } from '@angular/material/radio';
-import {MatBottomSheetModule} from '@angular/material/bottom-sheet';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @NgModule({
   declarations: [],
@@ -55,7 +55,8 @@ import {MatBottomSheetModule} from '@angular/material/bottom-sheet';
     FormsModule,
     ReactiveFormsModule,
     MatDialogModule,
-    DragDropModule,MatBottomSheetModule
+    DragDropModule,
+    MatBottomSheetModule
   ],
   exports: [
     MatTooltipModule,
@@ -81,17 +82,18 @@ import {MatBottomSheetModule} from '@angular/material/bottom-sheet';
     FormsModule,
     ReactiveFormsModule,
     MatDialogModule,
-    DragDropModule,MatBottomSheetModule
+    DragDropModule,
+    MatBottomSheetModule
   ],
   providers: [
     {
       provide: MatDialogRef,
-      useValue: {},
+      useValue: {}
     },
     {
       provide: 'MAT_DAILOG_DATA',
-      useValue: {},
-    },
-  ],
+      useValue: {}
+    }
+  ]
 })
 export class MaterialModule {}

@@ -6,7 +6,7 @@ import {
   OnInit,
   Output,
   SimpleChange,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -22,9 +22,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: CheckboxComponent,
-    },
-  ],
+      useExisting: CheckboxComponent
+    }
+  ]
 })
 export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @ViewChild('labelContent') labelContent!: ElementRef;
@@ -87,7 +87,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       const visibility = this.element['1240'].visibility;
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
-        { key: false, label: 'False' },
+        { key: false, label: 'False' }
       ];
       const isCaptionVisible =
         visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
@@ -152,10 +152,10 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
             if (isCaptionVisible) {
               const trueOption = valueOptions.find(
-                (option) => option.key === this.element.fValue,
+                (option) => option.key === this.element.fValue
               );
               const falseOption = valueOptions.find(
-                (option) => option.key === this.element.fValue,
+                (option) => option.key === this.element.fValue
               );
 
               if (this.element.fValue) {

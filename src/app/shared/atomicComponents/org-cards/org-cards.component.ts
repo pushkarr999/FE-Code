@@ -4,16 +4,17 @@ import { CONTAINER_BREAKPOINT } from 'src/app/utilities/constants/constants';
 @Component({
   selector: 'app-org-cards',
   templateUrl: './org-cards.component.html',
-  styleUrls: ['./org-cards.component.scss'],
+  styleUrls: ['./org-cards.component.scss']
 })
 export class OrgCardsComponent {
   @Input() elementList: any[] = [];
+  @Input() orgId!: string;
   @Output() emitClick: EventEmitter<any> = new EventEmitter<any>();
   iconBackgroundColorList: string[] = [
     '#FDE5E5',
     '#EAE5FD',
     '#E5FCFD',
-    '#F3FDE5',
+    '#F3FDE5'
   ];
   isHorizantal: boolean = true;
 

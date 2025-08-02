@@ -13,7 +13,7 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss'],
+  styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
   formSubmitted = false;
@@ -22,30 +22,30 @@ export class LoginComponent implements OnInit {
     placeholder: 'user@domain.com',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
-    status: '',
+    status: ''
   };
   passwordElement: any = {
     name: 'Password',
     placeholder: '*****',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     type: 'password',
     // pattern: '^$',
     error: 'Password can’t be empty',
-    status: '',
+    status: ''
   };
   rememberMeElement: any = {
     name: 'Remember me',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
-    fValue: false,
+    fValue: false
   };
   isEmailInvalid: boolean = false;
   isLoading: boolean = false;
@@ -73,9 +73,9 @@ export class LoginComponent implements OnInit {
             title: 'Reminder',
             body: 'Check your task list!',
             id: 1,
-            schedule: { at: new Date(Date.now() + 1000 * 5) },
-          },
-        ],
+            schedule: { at: new Date(Date.now() + 1000 * 5) }
+          }
+        ]
       });
     } else {
       console.log('Notification permission not granted');
@@ -103,7 +103,7 @@ export class LoginComponent implements OnInit {
   callLoginApi() {
     const loginApiInput = {
       email: this.emailElement.fValue,
-      password: this.passwordElement.fValue,
+      password: this.passwordElement.fValue
     };
     this.formSubmitted = true;
 
@@ -181,11 +181,12 @@ export class LoginComponent implements OnInit {
     const tokenData = {
       token: token,
       type: type,
-      orgs_id: orgs_id,
+      orgs_id: orgs_id
       // departments_id: departments_id,
     };
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
+        this.commonService.setLoginGetTokenCalled(true);
         this.commonService.setOrgList([]);
 
         // console.log('!! rememberMe', this.rememberMeElement.fValue);
@@ -231,7 +232,7 @@ export class LoginComponent implements OnInit {
             roleId: roleId,
             emailId: emailId,
             userName: userName,
-            orgName: orgName,
+            orgName: orgName
           };
           this.commonService.setUserCredentials(data);
         }

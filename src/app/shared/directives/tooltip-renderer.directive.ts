@@ -6,18 +6,18 @@ import {
   OnInit,
   HostListener,
   ComponentRef,
-  OnDestroy,
+  OnDestroy
 } from '@angular/core';
 import {
   Overlay,
   OverlayPositionBuilder,
-  OverlayRef,
+  OverlayRef
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { CustomTooltipComponent } from '../atomicComponents/customTooltip/custom-tooltip.component';
 
 @Directive({
-  selector: '[customToolTip]',
+  selector: '[customToolTip]'
 })
 export class ToolTipRendererDirective {
   @Input() showToolTip: boolean = true;
@@ -34,7 +34,7 @@ export class ToolTipRendererDirective {
   constructor(
     private _overlay: Overlay,
     private _overlayPositionBuilder: OverlayPositionBuilder,
-    private _elementRef: ElementRef,
+    private _elementRef: ElementRef
   ) {}
 
   ngOnInit() {
@@ -62,8 +62,8 @@ export class ToolTipRendererDirective {
                 originY: 'bottom',
                 overlayX: 'center',
                 overlayY: 'top',
-                offsetY: 5,
-              },
+                offsetY: 5
+              }
             ]);
           this._overlayRef = this._overlay.create({ positionStrategy });
         }

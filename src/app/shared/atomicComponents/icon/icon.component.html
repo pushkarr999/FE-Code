@@ -6,7 +6,6 @@
       element['1240'].fIcon !== undefined) &&
     element['1240']?.isVisible
   "
-  [ngClass]="gridKey == 'navBarFooter' ? 'hideInVertical' : ''"
 >
   <div
     *ngIf="element['1240'].childs"
@@ -24,7 +23,7 @@
         parentPolicy['1240'] &&
         parentPolicy['1240'].layout &&
         parentPolicy['1240'].layout.cols >= 6,
-      hoverIcon: !magicModeEnabled,
+      hoverIcon: !magicModeEnabled
     }"
   >
     <mat-icon

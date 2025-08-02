@@ -21,7 +21,7 @@
           ? '100%'
           : sfgData.sfg_type == 'group'
             ? 'stretch'
-            : (dataSource.data.length + 1) * 32 + 8 + 'px',
+            : (dataSource.data.length + 1) * 32 + 8 + 'px'
   }"
   [ngClass]="{
     'visible-div': gridInitialized,
@@ -39,7 +39,7 @@
       sfgData.sfg_type != 'group' &&
       !magicModeEnabled &&
       !calledFromTableGroupby &&
-      devicePixelRatio > 1,
+      devicePixelRatio > 1
   }"
   [customStyle]="element"
 >
@@ -63,7 +63,7 @@
         isLoading ||
         (element.fValue && element.fValue[0] && element.fValue[0].groupId) > 0
           ? 'hidden'
-          : 'auto',
+          : 'auto'
     }"
   >
     <div
@@ -72,7 +72,7 @@
       onMouseDown="event.stopPropagation();"
       click="event.stopPropagation();"
       [ngStyle]="{
-        cursor: magicModeEnabled ? 'pointer' : 'default',
+        cursor: magicModeEnabled ? 'pointer' : 'default'
       }"
       #header
     >
@@ -82,7 +82,7 @@
         [ngStyle]="{ width: magicModeEnabled ? '' : '0px' }"
       ></div>
       <ng-container
-        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
+        *ngFor="let column of columns | keyvalue: compareFn; let i = index"
       >
         <div
           class="grid-stack-item tableColumns"
@@ -124,7 +124,7 @@
               [ngClass]="{
                 invisibleFieldGradient:
                   magicModeEnabled && !column.value['1240'].isVisible,
-                'disable-select': magicModeEnabled,
+                'disable-select': magicModeEnabled
               }"
             >
               <!-- Make column headers -->
@@ -135,11 +135,11 @@
                 "
                 [ngClass]="{
                   fullScreenBackground:
-                    gridKey === 'fullScreen' || gridKey === 'widget',
+                    gridKey === 'fullScreen' || gridKey === 'widget'
                 }"
                 [ngStyle]="{
                   'border-right': isInsideTableCard ? '1px solid #E9ECEF' : '',
-                  'border-bottom': isInsideTableCard ? '1px solid #E9ECEF' : '',
+                  'border-bottom': isInsideTableCard ? '1px solid #E9ECEF' : ''
                 }"
               >
                 <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
@@ -166,7 +166,7 @@
                 "
                 [ngClass]="{
                   fullScreenBackground:
-                    gridKey === 'fullScreen' || gridKey === 'widget',
+                    gridKey === 'fullScreen' || gridKey === 'widget'
                 }"
               >
                 <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
@@ -196,13 +196,16 @@
                   *ngFor="let row of dataSource?.data; let j = index"
                   class="tableRow bgColors"
                   [ngClass]="{
-                    hoveredRow: !magicModeEnabled && hoveredRowIndex === j,
+                    hoveredRow:
+                      !magicModeEnabled &&
+                      hoveredRowIndex === j &&
+                      !isChildHovered,
                     clickedRow:
                       (clickedRowIndex === j ||
                         clickedCheckBoxes.includes(j)) &&
                       !magicModeEnabled,
                     'background-color-unset':
-                      magicModeEnabled && !column.value['1240'].isVisible,
+                      magicModeEnabled && !column.value['1240'].isVisible
                   }"
                   [ngStyle]="{
                     cursor: magicModeEnabled ? 'default' : 'pointer',
@@ -211,7 +214,7 @@
                       : '',
                     'border-bottom': isInsideTableCard
                       ? '1px solid #E9ECEF'
-                      : '',
+                      : ''
                   }"
                   (mouseover)="hoveredRowIndex = j"
                   (mouseout)="hoveredRowIndex = null"
@@ -222,8 +225,7 @@
                     class="width-100"
                     [ngClass]="{
                       check: column.value['1240'].valRepresentation == 12,
-                      checkBoxTable:
-                        column.value['1240'].valRepresentation == 7,
+                      checkBoxTable: column.value['1240'].valRepresentation == 7
                     }"
                   >
                     <span
@@ -381,6 +383,8 @@
                           "
                         >
                           <app-button
+                            (mouseenter)="isChildHovered = true"
+                            (mouseleave)="isChildHovered = false"
                             [element]="column.value"
                             [resourceId]="row['_id']"
                             [insideTableCard]="isInsideTableCard"
@@ -455,7 +459,7 @@
                             ] === 'DROPDOWN'
                           "
                           [ngStyle]="{
-                            'max-width': '80%',
+                            'max-width': '80%'
                           }"
                         >
                           <app-dropdown
@@ -676,7 +680,7 @@
                                 column.value.edit &&
                                 column.value.edit.isEditable
                                   ? 'pointer'
-                                  : 'not-allowed !important',
+                                  : 'not-allowed !important'
                             }"
                             [ngClass]="
                               column.value.edit && column.value.edit.isEditable
@@ -757,7 +761,7 @@
     *ngIf="sfgData.sfg_type == 'list'"
   >
     <ng-container
-      *ngFor="let column of columns | keyvalue : compareFn; let i = index"
+      *ngFor="let column of columns | keyvalue: compareFn; let i = index"
     >
       <div
         *ngIf="column.value.key !== 'check'"

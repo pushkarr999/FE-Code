@@ -4,21 +4,21 @@ import {
   OnInit,
   AfterViewInit,
   ViewChild,
-  ElementRef,
+  ElementRef
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import {
   DisplayGrid,
   GridType,
   CompactType,
-  GridsterConfig,
+  GridsterConfig
 } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   VAL_REPRESENTATION,
   REV_VAL_REPRESENTATION,
-  CONTAINER_BREAKPOINT,
+  CONTAINER_BREAKPOINT
 } from 'src/app/utilities/constants/constants';
 import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -33,10 +33,12 @@ const AlloyFinger = require('alloyfinger');
 @Component({
   selector: 'app-popup',
   templateUrl: './popup.component.html',
-  styleUrls: ['./popup.component.scss'],
+  styleUrls: ['./popup.component.scss']
 })
 export class PopupComponent implements OnInit, AfterViewInit {
   isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
+  isLoading!: boolean;
+
   // public elementData: any;
   dialogContainer: any;
   constructor(
@@ -67,19 +69,19 @@ export class PopupComponent implements OnInit, AfterViewInit {
       x: 2,
       y: 2,
       rows: 20,
-      cols: 20,
+      cols: 20
     },
     theme: {
       color: 'white !important',
       'font-weight': '600',
-      cursor: 'default',
+      cursor: 'default'
     },
     visible: {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     valRepresentation: 28,
     fIcon: 'edit theme',
@@ -92,18 +94,18 @@ export class PopupComponent implements OnInit, AfterViewInit {
           view: '',
           data: {
             params: {
-              collection: '',
-            },
-          },
-        },
-      },
+              collection: ''
+            }
+          }
+        }
+      }
     },
     visibility: 1,
     edit: { isEditable: true },
     key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
-    stroke: false,
+    stroke: false
     // TEXT2: {
     //   valRepresentation: 0,
     //   visible: {
@@ -143,20 +145,20 @@ export class PopupComponent implements OnInit, AfterViewInit {
       x: 2,
       y: 2,
       rows: 20,
-      cols: 20,
+      cols: 20
     },
     theme: {
       color: '#354669 !important',
       'font-weight': '500',
       cursor: 'default',
-      'font-size': '14px !important',
+      'font-size': '14px !important'
     },
     visible: {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     valRepresentation: 28,
     fIcon: 'edit theme',
@@ -169,11 +171,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
           view: '',
           data: {
             params: {
-              collection: '',
-            },
-          },
-        },
-      },
+              collection: ''
+            }
+          }
+        }
+      }
     },
     '1240': { isVisible: true },
     visibility: 1,
@@ -181,7 +183,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
-    stroke: false,
+    stroke: false
     // TEXT2: {
     //   valRepresentation: 0,
     //   visible: {
@@ -223,7 +225,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       '--button-background-color': '#EAF1F8',
       '--button-hover-color': '#DEE2E6',
       '--button-click-color': '#CED4DA',
-      '--button-disabled-color': '#636363',
+      '--button-disabled-color': '#636363'
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -236,7 +238,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     visibility: 1,
     edit: { isEditable: true },
     stroke: false,
-    elementType: 11,
+    elementType: 11
   };
   closePolicyUC: { [key: string]: any } = {
     '1240': {
@@ -247,7 +249,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         '--button-click-color': '#CED4DA',
         '--button-disabled-color': '#636363',
         width: '20px !important',
-        height: '20px !important',
+        height: '20px !important'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -261,10 +263,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
       visibility: 1,
       edit: { isEditable: true },
       stroke: false,
-      elementType: 11,
+      elementType: 11
     },
     edit: { isEditable: true },
-    name: '',
+    name: ''
   };
 
   footerPolicy: { [key: string]: any } = {
@@ -278,7 +280,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         x: 0,
         y: 4,
         rows: 2,
-        cols: 1,
+        cols: 1
       },
       theme: this.elementData.buttonStyle,
       // theme: {
@@ -291,8 +293,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
         isVisible: true,
         condition: {
           dependentField: [],
-          expr: '',
-        },
+          expr: ''
+        }
       },
       valRepresentation: 68,
       fIcon: this.buttonIcon,
@@ -302,17 +304,17 @@ export class PopupComponent implements OnInit, AfterViewInit {
           type: 0,
           detail: {
             url: '',
-            view: '',
-          },
-        },
+            view: ''
+          }
+        }
       },
       visibility: 1,
       edit: { isEditable: true },
       key: 'reportsSidebarLink',
       _id: '00000302',
       fieldviews_id: '00001302',
-      stroke: false,
-    },
+      stroke: false
+    }
   };
 
   headerAndFooterGridsterOptions: GridsterConfig = {
@@ -353,10 +355,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: true,
+      enabled: true
     },
     resizable: {
-      enabled: true,
+      enabled: true
     },
     swap: true,
     pushItems: true,
@@ -367,7 +369,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     displayGrid: DisplayGrid.OnDragAndResize,
     disableWindowResize: false,
     disableWarnings: false,
-    scrollToNewItems: false,
+    scrollToNewItems: false
   };
   bodyGridsterOptions: GridsterConfig = {
     gridType: GridType.Fixed,
@@ -407,10 +409,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: true,
+      enabled: true
     },
     resizable: {
-      enabled: true,
+      enabled: true
     },
     swap: true,
     pushItems: true,
@@ -421,7 +423,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     displayGrid: DisplayGrid.Always,
     disableWindowResize: false,
     disableWarnings: false,
-    scrollToNewItems: false,
+    scrollToNewItems: false
   };
 
   rowOptions = {
@@ -438,8 +440,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   onDragEnd(event: CdkDragEnd) {
     const distance = event.distance.y;
@@ -454,7 +456,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     this.elementData.theme = {
       'font-weight': 400,
       color: '#5B6885',
-      cursor: 'pointer',
+      cursor: 'pointer'
     };
 
     // "\"{\\nfont-weight: 400;\\ncolor: #5B6885;\\ncursor: pointer;\\n}\""
@@ -492,7 +494,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           }
         },
         tap: () => console.log('Tapped'),
-        rotate: (evt: any) => console.log('Rotated ' + evt.angle),
+        rotate: (evt: any) => console.log('Rotated ' + evt.angle)
       });
     }, 200);
 
@@ -517,7 +519,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         wednesday: '3',
         thursday: '4',
         friday: '5',
-        saturday: '6',
+        saturday: '6'
       };
 
       const shortDayMap: Record<string, number> = {
@@ -527,7 +529,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         wed: 3,
         thu: 4,
         fri: 5,
-        sat: 6,
+        sat: 6
       };
 
       const to24Hour = (hour: number, ampm?: string): number => {
@@ -762,10 +764,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: true,
+        enabled: true
       },
       resizable: {
-        enabled: true,
+        enabled: true
       },
       swap: true,
       pushItems: true,
@@ -776,7 +778,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       displayGrid: DisplayGrid.OnDragAndResize,
       disableWindowResize: false,
       disableWarnings: false,
-      scrollToNewItems: false,
+      scrollToNewItems: false
     };
   }
   setBodyOptions(noOfRows: number, colWidth: number) {
@@ -818,10 +820,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: false,
+        enabled: false
       },
       resizable: {
-        enabled: false,
+        enabled: false
       },
       swap: true,
       pushItems: true,
@@ -832,7 +834,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       displayGrid: DisplayGrid.Always,
       disableWindowResize: false,
       disableWarnings: false,
-      scrollToNewItems: false,
+      scrollToNewItems: false
     };
   }
   cssStringToJson(styleString: string): string {
@@ -949,8 +951,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
               [this.elementData.apiData.key.includes('magicModal')
                 ? this.elementData.apiData.key.replace('magicModal', '')
                 : this.elementData.apiData.key]: value,
-              _id: id,
-            },
+              _id: id
+            }
           ];
 
           console.log(
@@ -966,7 +968,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           roles_id: userCredentials.roleId,
           data: fieldData,
           collection: this.elementData.apiData.collection,
-          action: 1,
+          action: 1
         };
         let navbarFieldsData = this.commonService.getNavbarFieldsData();
         const collectionField = navbarFieldsData.find((field) => {
@@ -983,7 +985,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         ) {
           data = {
             ...data,
-            typeId: this.elementData?.apiData?.typeId + '',
+            typeId: this.elementData?.apiData?.typeId + ''
           };
         }
         if (this.elementData.viewmapId != null) {
@@ -993,7 +995,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
               this.elementData?.viewmapId ? this.elementData?.viewmapId : ''
             )
               .toString()
-              .padStart(8, '0'),
+              .padStart(8, '0')
           };
         }
         console.log(
@@ -1107,14 +1109,14 @@ export class PopupComponent implements OnInit, AfterViewInit {
                   if (this.magicModeEnabled) {
                     this.commonService.setUpdateDataInPolicyListener({
                       type: 'form_global_' + data.collection,
-                      data: fieldData[0],
+                      data: fieldData[0]
                     });
                   }
 
                   this.socketService.emitData(
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,
-                      _id: id,
+                      _id: id
                     })
                   );
                 },
@@ -1146,6 +1148,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             this.commonService.setUpdateModalData(fieldData[0]);
             this.commonService.setCodeUpdate(newCode);
           } else {
+            this.isLoading = true;
             this.backendService.updateAPI(data).subscribe((result: any) => {
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -1159,8 +1162,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 ? this.elementData.apiData.key.replace('magicModal', '')
                 : this.elementData.apiData.key;
               this.commonService.mergeNewValueIntoGlobalForm(key, newCode);
+              this.isLoading = false;
             }),
               (error: any) => {
+                this.isLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus([], error.error.message, 'Update')
@@ -1216,7 +1221,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           }
 
           if (isDifferent) {
-            // this.dialogRef?.close();
+            // this.dialogRef.close();
             //   this.commonService.setCodeUpdate(newCode);//!remove these two lines
             console.log('Checking for if condition', structuredClone(newCode));
             if (
@@ -1324,7 +1329,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                   this.socketService.emitData(
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,
-                      _id: id,
+                      _id: id
                     })
                   );
                 },
@@ -1367,8 +1372,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
           verticalPosition: 'bottom',
           data: {
             message: 'Invalid Input',
-            isError: true,
-          },
+            isError: true
+          }
         });
       }
     }

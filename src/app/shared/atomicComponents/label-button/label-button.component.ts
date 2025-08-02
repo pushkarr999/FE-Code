@@ -3,7 +3,7 @@ import {
   EventEmitter,
   Input,
   Output,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -16,7 +16,7 @@ import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 @Component({
   selector: 'app-label-button',
   templateUrl: './label-button.component.html',
-  styleUrls: ['./label-button.component.scss'],
+  styleUrls: ['./label-button.component.scss']
 })
 export class LabelButtonComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
@@ -31,7 +31,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
@@ -62,17 +62,17 @@ export class LabelButtonComponent implements ControlValueAccessor {
           'font-family': 'poppins',
           'font-weight': '500',
           width: '32px !important',
-          'justify-content': 'space-around !important',
+          'justify-content': 'space-around !important'
         },
         // '1240': {
         isVisible: true,
         fIcon: this.element['1240'].fIcon + '',
         // },
-        valRepresentation: 2,
+        valRepresentation: 2
       },
       edit: {
-        isEditable: this.element.edit?.isEditable,
-      },
+        isEditable: this.element.edit?.isEditable
+      }
     };
   }
   ngOnChanges(changes: SimpleChanges) {
@@ -101,12 +101,12 @@ export class LabelButtonComponent implements ControlValueAccessor {
         apiData: {
           _id: this.selectedElement._id,
           fieldKey: this.selectedElement.key,
-          collectionKey: this.selectedElement.dbConfig?.source,
+          collectionKey: this.selectedElement.dbConfig?.source
         },
         valueType: valueType,
         title: this.selectedElement?.name,
-        inMagicModal: this.inMagicModal,
-      },
+        inMagicModal: this.inMagicModal
+      }
     });
   }
   onClickAction() {
@@ -120,7 +120,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
           const updatedArray = newCode.map((item: { label: any; key: any }) => {
             return {
               label: item.label,
-              key: item.key,
+              key: item.key
             };
           });
           // this.selectedElement.valueOptions = updatedArray;
@@ -128,7 +128,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
           this.valOptions = updatedArray;
 
           this.dataEmitted.emit({
-            value: this.element.fValue,
+            value: this.element.fValue
           });
           this.onChange(this.element.fValue);
           this.newDataSubscription && this.newDataSubscription.unsubscribe();
@@ -153,11 +153,11 @@ export class LabelButtonComponent implements ControlValueAccessor {
       'font-family': 'poppins',
       'font-weight': '500',
       width: '70px !important',
-      'justify-content': 'space-around !important',
+      'justify-content': 'space-around !important'
     },
     '1240': { isVisible: true },
     fIcon: '',
-    valRepresentation: 2,
+    valRepresentation: 2
     // label: 'edit',
     // key: 'edit',
     // theme: {

@@ -11,7 +11,7 @@ import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-c
     CommonModule,
     DetailViewRoutingModule,
     AtomicComponentsModule,
-    MainModule,
-  ],
+    MainModule
+  ]
 })
 export class DetailViewModule {}

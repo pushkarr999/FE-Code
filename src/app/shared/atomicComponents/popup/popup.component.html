@@ -2,10 +2,7 @@
 cdkDragLockAxis="y"
 (cdkDragEnded)="onDragEnd($event)" -->
 <!-- *ngIf="isMobile" -->
-<div
-#popupBox
-  [ngClass]="isMobile? 'mobile-drag-wrapper':''"
-  >
+<div #popupBox [ngClass]="isMobile ? 'mobile-drag-wrapper' : ''">
   <!-- (cdkDragMoved)="onDragMove($event)"
 
   [ngStyle]="{ transform: translateY }" -->

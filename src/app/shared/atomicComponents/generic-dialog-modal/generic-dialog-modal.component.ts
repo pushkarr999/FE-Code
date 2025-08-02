@@ -8,7 +8,7 @@ import { isNotPresent, isPresent } from 'src/app/utilities/helpers';
 @Component({
   selector: 'app-generic-dialog-modal',
   templateUrl: './generic-dialog-modal.component.html',
-  styleUrls: ['./generic-dialog-modal.component.scss'],
+  styleUrls: ['./generic-dialog-modal.component.scss']
 })
 export class GenericDialogModalComponent {
   constructor(
@@ -39,7 +39,7 @@ export class GenericDialogModalComponent {
         '--button-click-color': '#E9ECEF',
         '--button-disabled-color': '#000000',
         'font-family': 'poppins',
-        'font-weight': '400',
+        'font-weight': '400'
       },
       fIcon: 'saveBlue',
       valRepresentation: 69,
@@ -48,11 +48,11 @@ export class GenericDialogModalComponent {
           //softcode cta later
           type: 0,
           detail: {
-            url: 'saveDashboard',
-          },
-        },
-      },
-    },
+            url: 'saveDashboard'
+          }
+        }
+      }
+    }
   };
 
   ngOnInit() {
@@ -86,7 +86,7 @@ export class GenericDialogModalComponent {
 
     let obj = {
       action: 'delete',
-      element: this.data,
+      element: this.data
     };
 
     this.commonService.setDashboardChanged(false);

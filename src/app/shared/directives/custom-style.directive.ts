@@ -1,7 +1,7 @@
 import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
 
 @Directive({
-  selector: '[customStyle]',
+  selector: '[customStyle]'
 })
 
 /**
@@ -16,7 +16,7 @@ export class CustomStyleDirectives implements OnInit {
   }
   constructor(
     private elRef: ElementRef,
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {

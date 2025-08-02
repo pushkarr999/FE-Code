@@ -8,7 +8,7 @@ describe('FlowViewComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FlowViewComponent],
+      declarations: [FlowViewComponent]
     });
     fixture = TestBed.createComponent(FlowViewComponent);
     component = fixture.componentInstance;

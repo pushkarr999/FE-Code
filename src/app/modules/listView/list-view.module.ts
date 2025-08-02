@@ -14,7 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
     ListViewRoutingModule,
     AtomicComponentsModule,
     MainModule,
-    MatIconModule,
-  ],
+    MatIconModule
+  ]
 })
 export class ListViewModule {}

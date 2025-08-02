@@ -8,7 +8,7 @@ describe('ChangeOrgModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ChangeOrgModalComponent],
+      declarations: [ChangeOrgModalComponent]
     });
     fixture = TestBed.createComponent(ChangeOrgModalComponent);
     component = fixture.componentInstance;

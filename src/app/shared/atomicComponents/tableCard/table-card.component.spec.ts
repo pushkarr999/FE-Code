@@ -8,7 +8,7 @@ describe('TableCardComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TableCardComponent],
+      declarations: [TableCardComponent]
     });
     fixture = TestBed.createComponent(TableCardComponent);
     component = fixture.componentInstance;

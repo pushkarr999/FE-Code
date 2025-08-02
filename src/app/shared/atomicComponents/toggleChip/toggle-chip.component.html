@@ -105,14 +105,16 @@
     <div
       class="form-field-overlay"
       [customToolTip]="
-        element?.edit?.isEditable || magicModeEnabled
+        magicModeEnabled
           ? ''
-          : element.disabled_tooltip ?? 'This is non-editable'
+          : element?.edit?.isEditable
+            ? ''
+            : (element.disabled_tooltip ?? 'This is non-editable')
       "
       [ngClass]="{
         disabled:
           (element.edit && !element.edit?.isEditable) ||
-          (magicModeEnabled && !inMagicModal),
+          (magicModeEnabled && !inMagicModal)
       }"
     >
       <div
@@ -120,7 +122,7 @@
         class="custom-boolean-chip"
         [ngClass]="{
           disabled:
-            magicModeEnabled || (element.edit && !element.edit.isEditable),
+            magicModeEnabled || (element.edit && !element.edit.isEditable)
         }"
         False
         (click)="toggleChip(element)"

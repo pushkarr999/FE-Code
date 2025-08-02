@@ -6,7 +6,7 @@ import {
   Output,
   EventEmitter,
   SimpleChanges,
-  OnDestroy,
+  OnDestroy
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -19,7 +19,7 @@ import {
   formatStrDateandTime,
   isPresent,
   showAPIStatus,
-  updateJSON,
+  updateJSON
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
@@ -33,9 +33,9 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: DateTimePickerComponent,
-    },
-  ],
+      useExisting: DateTimePickerComponent
+    }
+  ]
 })
 export class DateTimePickerComponent
   implements ControlValueAccessor, OnDestroy
@@ -72,10 +72,10 @@ export class DateTimePickerComponent
     1240: {
       valRepresentation: 18,
       visibility: 3,
-      isVisible: true,
+      isVisible: true
     },
     edit: { isEditable: true },
-    fValue: 0,
+    fValue: 0
   };
   public dateTimeInput!: Date | null;
   public dateTimePicker!: Date | null;
@@ -86,17 +86,17 @@ export class DateTimePickerComponent
   timePicker: FieldInterface = {
     valRepresentation: 18,
     visible: {
-      isVisible: true,
+      isVisible: true
     },
     layout: {
       x: 15,
       y: 10,
       rows: 15,
-      cols: 15,
+      cols: 15
     },
     fValue: 'ABC',
     name: 'placeholder123',
-    key: 'DATE123',
+    key: 'DATE123'
   };
 
   selectedTime: any;
@@ -168,24 +168,11 @@ export class DateTimePickerComponent
           this.element.fValue.includes(':'))
       ) {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
-        console.log(
-          'This is the fvalue before passing to formaStrDateandTime',
-          this.element.fValue,
-          this.dateTimeInput
-        );
       } else {
         dateIntermediate = this.epochToUtc(this.element.fValue);
         this.dateTimeInput = this.utcToLocal(structuredClone(dateIntermediate));
       }
 
-      console.log(
-        'time element set',
-        this.timeElement,
-        this.element.key,
-        'asdasd',
-        this.formattedDateTime,
-        this.dateTimeInput
-      );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
 
       let date = this.formattedDateTime;
@@ -267,8 +254,8 @@ export class DateTimePickerComponent
           data: {
             isError: true,
             title: 'Error',
-            message: 'Invalid or Empty Date/Time',
-          },
+            message: 'Invalid or Empty Date/Time'
+          }
         });
       } else {
         if (this.timePickerData) {
@@ -317,11 +304,6 @@ export class DateTimePickerComponent
     ) {
       if (typeof this.element.fValue === 'string') {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
-        console.log(
-          'This is the fvalue before passing to formaStrDateandTime',
-          this.element.fValue,
-          this.dateTimeInput
-        );
       } else {
         this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
       }
@@ -420,7 +402,7 @@ export class DateTimePickerComponent
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
-      hour12: true,
+      hour12: true
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
@@ -542,7 +524,6 @@ export class DateTimePickerComponent
 
   //frontend to ui (utc to local)
   utcToLocal(utcDateString: string): Date {
-    console.log('We are in this function', utcDateString);
     const utcDate = new Date(utcDateString);
     const localTime = new Date(utcDate.getTime());
     return localTime;

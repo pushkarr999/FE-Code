@@ -8,7 +8,7 @@ describe('MagicNavbarComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MagicNavbarComponent],
+      declarations: [MagicNavbarComponent]
     });
     fixture = TestBed.createComponent(MagicNavbarComponent);
     component = fixture.componentInstance;

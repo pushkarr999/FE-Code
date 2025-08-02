@@ -8,14 +8,14 @@ import {
   EMAIL_PATTERN,
   MOBILE_NUM_PATTERN,
   NAME_PATTERN,
-  ORG_PATTERN,
+  ORG_PATTERN
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-onboarding',
   templateUrl: './onboarding.component.html',
-  styleUrls: ['./onboarding.component.scss'],
+  styleUrls: ['./onboarding.component.scss']
 })
 export class OnboardingComponent {
   constructor(
@@ -32,58 +32,58 @@ export class OnboardingComponent {
     placeholder: 'Enter E-mail',
     fValue: '',
     edit: {
-      isEditable: false,
+      isEditable: false
     },
     disabled: true,
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
-    status: '',
+    status: ''
   };
   unameElement: any = {
     name: 'Name',
     placeholder: 'Enter Full Name',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     pattern: NAME_PATTERN,
     error: 'Invalid User Name',
-    status: '',
+    status: ''
   };
   cnameElement: any = {
     name: 'Organisation Name ',
     placeholder: 'Enter Organisation Name',
     fValue: '',
     edit: {
-      isEditable: false,
+      isEditable: false
     },
     pattern: ORG_PATTERN,
     error: 'Invalid Email Format',
-    status: '',
+    status: ''
   };
   pnumElement: any = {
     name: 'Mobile Number',
     placeholder: 'Enter Mobile Number',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     pattern: MOBILE_NUM_PATTERN,
     error: 'Invalid Mobile Number ',
-    status: '',
+    status: ''
   };
   createPassElement: any = {
     name: 'Password',
     placeholder: 'Min 6 chars, incl. A-Z, a-z, 0-9, special char',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     type: 'password',
     // pattern: '^$',
     error: 'Invalid Password',
     status: '',
-    autoComplete: false,
+    autoComplete: false
   };
 
   isEmailInvalid: boolean = false;
@@ -175,7 +175,7 @@ export class OnboardingComponent {
       email: this.verifyData[0].body.result.email,
       type: 'invitation',
       password: password,
-      orgs_id: this.verifyData[0].body.result.orgs[0].orgs_id,
+      orgs_id: this.verifyData[0].body.result.orgs[0].orgs_id
     };
 
     if (
@@ -200,10 +200,10 @@ export class OnboardingComponent {
                 'white-space': 'pre-line',
                 width: '20rem !important',
                 'line-height': '8px',
-                'padding-top': '0.5rem',
-              },
-            },
-          },
+                'padding-top': '0.5rem'
+              }
+            }
+          }
         });
         return;
       }
@@ -231,7 +231,7 @@ export class OnboardingComponent {
       // Add the element to the array if it doesn't exist
       this.formData.push({
         name: element.name,
-        value: newValue,
+        value: newValue
       });
     }
   }

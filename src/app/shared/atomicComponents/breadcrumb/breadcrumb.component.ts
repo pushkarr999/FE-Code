@@ -5,14 +5,14 @@ import {
   OnChanges,
   OnInit,
   SimpleChanges,
-  ViewEncapsulation,
+  ViewEncapsulation
 } from '@angular/core';
 import { BreadcrumbService } from './breadcrumb.service';
 import {
   ActivatedRoute,
   NavigationEnd,
   NavigationStart,
-  Router,
+  Router
 } from '@angular/router';
 import { Event as NavigationEvent } from '@angular/router';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -21,7 +21,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import {
   areObjectsEqual,
-  compareUrlAndObject,
+  compareUrlAndObject
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -37,7 +37,7 @@ export interface BreadCrumb {
   selector: 'app-breadcrumb',
   templateUrl: './breadcrumb.component.html',
   styleUrls: ['./breadcrumb.component.scss'],
-  encapsulation: ViewEncapsulation.None, //! should not be used, figure out some other way to apply css
+  encapsulation: ViewEncapsulation.None //! should not be used, figure out some other way to apply css
 })
 export class BreadcrumbComponent implements OnInit, OnChanges {
   breadCrumbSubscription!: Subscription;
@@ -46,7 +46,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     private dialog: MatDialog,
     private commonService: CommonService,
     private router: Router,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
 
   currentUrl = this.router.url;
@@ -136,7 +136,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     if (
       compareUrlAndObject(
         this.currentUrl,
-        this.breadcrumb[this.breadcrumb.length - 2],
+        this.breadcrumb[this.breadcrumb.length - 2]
       ) &&
       structuredClone(this.poppedItems)
     ) {
@@ -157,13 +157,13 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       if (
         compareUrlAndObject(
           this.currentUrl,
-          this.poppedItems[this.poppedItems.length - 1],
+          this.poppedItems[this.poppedItems.length - 1]
         )
       ) {
         // let itemToAdd = this.poppedItems[this.poppedItems.length - 1];
         this.poppedItems = this.poppedItems.slice(
           0,
-          this.poppedItems.length - 1,
+          this.poppedItems.length - 1
         );
         // this.breadcrumb.push(itemToAdd);
         this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
@@ -239,7 +239,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
 
         const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
           height: '10rem',
-          width: '25rem',
+          width: '25rem'
           // data: element,
         });
         unsavedDialog.afterClosed().subscribe((result: any) => {
@@ -254,7 +254,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         if (type == 'visible')
           this.breadcrumb = this.breadcrumb.slice(
             0,
-            this.hiddenCrumbs.length + i + 1,
+            this.hiddenCrumbs.length + i + 1
           );
         else if (type == 'hidden')
           this.breadcrumb = this.breadcrumb.slice(0, i + 2);

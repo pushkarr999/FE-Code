@@ -11,7 +11,7 @@ import { MaterialModule } from 'src/app/core/modules/material/material.module';
     CommonModule,
     AtomicComponentsModule,
     MaterialModule,
-    GraphicalViewRoutingModule,
-  ],
+    GraphicalViewRoutingModule
+  ]
 })
 export class GraphicalViewModule {}

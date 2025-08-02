@@ -55,7 +55,7 @@
                       10 +
                     5 +
                     'px',
-                  'max-width': '15ch',
+                  'max-width': '15ch'
                 }"
               >
                 <!-- (input)="chipInput($event)" -->
@@ -69,7 +69,7 @@
                       (chip.editableValue.length > 0
                         ? chip.editableValue.length + 1
                         : 1) + 'ch',
-                    'max-width': '15ch',
+                    'max-width': '15ch'
                   }"
                   (ngModelChange)="changedNgModel($event)"
                   (click)="stopPropogation($event)"
@@ -107,6 +107,7 @@
             (click)="stopPropogation($event)"
             (input)="onInput($event)"
             (keydown.enter)="enterPressed($event)"
+            (keydown.backspace)="backspacePressed($event)"
           />
           <!-- [autofocus]="true"  -->
         </mat-chip-grid>

@@ -21,14 +21,14 @@
       #groupByPanel
       [ngClass]="{
         'transform-0deg': group.opened,
-        'transform-270deg': !group.opened,
+        'transform-270deg': !group.opened
       }"
     >
       <mat-expansion-panel-header
         class="groupByHeader"
         [ngStyle]="{
           'padding-left':
-            group.groupId == 0 ? '' : group.groupId * 40 + 10 + 'px',
+            group.groupId == 0 ? '' : group.groupId * 40 + 10 + 'px'
         }"
         (click)="openPanel($event, group, i)"
       >
@@ -96,14 +96,14 @@
             #groupByPanel
             [ngClass]="{
               'transform-0deg': ch.opened,
-              'transform-270deg': !ch.opened,
+              'transform-270deg': !ch.opened
             }"
           >
             <mat-expansion-panel-header
               class="groupByHeader"
               [ngStyle]="{
                 'padding-left':
-                  ch.groupId == 0 ? '' : ch.groupId * 40 + 10 + 'px',
+                  ch.groupId == 0 ? '' : ch.groupId * 40 + 10 + 'px'
               }"
               (click)="openPanel($event, ch, i)"
             >
@@ -181,10 +181,10 @@
                     clickedRow:
                       (clickedRowIndex === row._id ||
                         clickedCheckBoxes.includes(row._id)) &&
-                      !magicModeEnabled,
+                      !magicModeEnabled
                   }"
                   [ngStyle]="{
-                    cursor: magicModeEnabled ? 'default' : 'pointer',
+                    cursor: magicModeEnabled ? 'default' : 'pointer'
                   }"
                   (mouseover)="hoveredRowIndex = row._id"
                   (mouseout)="hoveredRowIndex = null"
@@ -195,8 +195,7 @@
                     class="width-100"
                     [ngClass]="{
                       check: column.value['1240'].valRepresentation == 12,
-                      checkBoxTable:
-                        column.value['1240'].valRepresentation == 7,
+                      checkBoxTable: column.value['1240'].valRepresentation == 7
                     }"
                   >
                     <span
@@ -439,7 +438,7 @@
                             ] === 'DROPDOWN'
                           "
                           [ngStyle]="{
-                            'max-width': '80%',
+                            'max-width': '80%'
                           }"
                         >
                           <!-- [tableInput]="

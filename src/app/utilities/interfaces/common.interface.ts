@@ -1,6 +1,6 @@
 import {
   MatSnackBarHorizontalPosition,
-  MatSnackBarVerticalPosition,
+  MatSnackBarVerticalPosition
 } from '@angular/material/snack-bar';
 
 export interface EnumInterface {

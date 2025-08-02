@@ -6,18 +6,18 @@ import {
   ViewChild,
   ElementRef,
   inject,
-  HostListener,
+  HostListener
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   REV_VALUETYPE_ENUM,
-  VAL_REPRESENTATION,
+  VAL_REPRESENTATION
 } from 'src/app/utilities/constants/constants';
 import {
   arraysAreDifferent,
   isNotPresent,
-  showAPIStatus,
+  showAPIStatus
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -32,7 +32,7 @@ import { SocketService } from 'src/app/core/realTimeService/socketService';
 @Component({
   selector: 'app-valOptions',
   templateUrl: './valOptions.component.html',
-  styleUrls: ['./valOptions.component.scss'],
+  styleUrls: ['./valOptions.component.scss']
 })
 export class ValOptionsComponent implements OnInit, AfterViewInit {
   constructor(
@@ -42,7 +42,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   labels: {
@@ -113,7 +113,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     placeholder: 'Enter Label',
     fValue: '',
     edit: { isEditable: true },
-    visibility: 3,
+    visibility: 3
   };
   keyTextboxElement = {
     key: 'key',
@@ -123,7 +123,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     fValue: '' as any,
     edit: { isEditable: true },
     visibility: 3,
-    small: true,
+    small: true
   };
 
   @ViewChild('popupContainer') popupContainer!: ElementRef;
@@ -133,17 +133,17 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       x: 0,
       y: 0,
       rows: 20,
-      cols: 20,
+      cols: 20
     },
     theme: {
-      color: 'red',
+      color: 'red'
     },
     visible: {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     valRepresentation: 28,
     fIcon: 'edit theme',
@@ -156,25 +156,25 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           view: '',
           data: {
             params: {
-              collection: '',
-            },
-          },
-        },
-      },
+              collection: ''
+            }
+          }
+        }
+      }
     },
     visibility: 1,
     edit: { isEditable: false },
     key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
-    stroke: false,
+    stroke: false
   };
   footerPolicy: { [key: string]: any } = {
     layout: {
       x: 0,
       y: 4,
       rows: 2,
-      cols: 1,
+      cols: 1
     },
     theme: this.elementData.buttonStyle,
     // theme: {
@@ -186,8 +186,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     valRepresentation: 2,
     fIcon: this.buttonIcon,
@@ -197,16 +197,16 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         type: 0,
         detail: {
           url: '',
-          view: '',
-        },
-      },
+          view: ''
+        }
+      }
     },
     visibility: 1,
     edit: { isEditable: false },
     key: 'reportsSidebarLink',
     _id: '00000302',
     fieldviews_id: '00001302',
-    stroke: false,
+    stroke: false
   };
 
   ngOnInit(): void {
@@ -252,7 +252,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             key: this.elementData.valOptions[valOpt].key, // Keep the existing key
             edit: false, // Add the edit property with value false
             isKeyError: false,
-            isLabelError: false,
+            isLabelError: false
           });
         }
       }
@@ -273,7 +273,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         key: true,
         edit: false,
         isKeyError: false,
-        isLabelError: false,
+        isLabelError: false
       });
       this.labels.push({
         id: 2,
@@ -281,7 +281,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         key: false,
         edit: false,
         isKeyError: false,
-        isLabelError: false,
+        isLabelError: false
       });
     }
 
@@ -296,7 +296,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     console.log(
       'element data in pop up component',
       exisitingLabels,
-      this.labels,
+      this.labels
     );
     //setting visibility for devMode button
     let developerMode = this.commonService.getDeveloperMode();
@@ -328,7 +328,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           this.currentEditLabel.label != this.labelEdit)
       ) {
         console.log(
-          'changes present without pressing the tickmark button, editing',
+          'changes present without pressing the tickmark button, editing'
         );
 
         this.addLabel(this.currentEditLabel);
@@ -373,20 +373,20 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           key: autogeneratedKey,
           edit: false,
           isKeyError: false,
-          isLabelError: false,
+          isLabelError: false
         };
         this.labels.push(newLabel);
         this.label = '';
       } else if (duplicateFlag == 'key') {
         this.showToaster(
           'Duplicate Key',
-          'This name is already exists as a Key in an option, Try giving the option a different name.',
+          'This name is already exists as a Key in an option, Try giving the option a different name.'
         );
         return;
       } else if (duplicateFlag == 'label') {
         this.showToaster(
           'Duplicate Label',
-          'This name is already exists as a Label in an option, Try giving the option a different name.',
+          'This name is already exists as a Label in an option, Try giving the option a different name.'
         );
         return;
       }
@@ -402,10 +402,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidDevKey = false;
 
         let checkingDuplicateLabel = this.checkDuplicates(
-          this.labelTextboxElement.fValue,
+          this.labelTextboxElement.fValue
         );
         let checkingDuplicateKey = this.checkDuplicates(
-          this.keyTextboxElement.fValue,
+          this.keyTextboxElement.fValue
         );
         //checking for duplicate labels and keys when adding
         if (checkingDuplicateKey || checkingDuplicateLabel) {
@@ -413,13 +413,13 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             this.invalidDevLabel = true;
             this.showToaster(
               'Duplicate Label',
-              'This name is already exists as a Label in an option, Try giving the option a different name.',
+              'This name is already exists as a Label in an option, Try giving the option a different name.'
             );
           } else if (checkingDuplicateLabel == 'key') {
             this.invalidDevLabel = true;
             this.showToaster(
               'Duplicate Label',
-              'This name is already exists as a Key in an option, Try giving the option a different name.',
+              'This name is already exists as a Key in an option, Try giving the option a different name.'
             );
           }
 
@@ -427,13 +427,13 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             this.invalidDevKey = true;
             this.showToaster(
               'Duplicate Key',
-              'This key is already exists as a Label in an option, Try giving the option a different key.',
+              'This key is already exists as a Label in an option, Try giving the option a different key.'
             );
           } else if (checkingDuplicateKey == 'key') {
             this.invalidDevKey = true;
             this.showToaster(
               'Duplicate Key',
-              'This key is already exists as a Key in an option, Try giving the option a different key.',
+              'This key is already exists as a Key in an option, Try giving the option a different key.'
             );
           }
           return;
@@ -470,7 +470,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             key: this.keyTextboxElement.fValue,
             edit: false,
             isKeyError: false,
-            isLabelError: false,
+            isLabelError: false
           };
           this.labels.push(newValOption);
 
@@ -507,11 +507,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             change.newLabel &&
             tempLabelsCopy.some(
               (item) =>
-                item.label === change.newLabel && item.id !== tempItem.id,
+                item.label === change.newLabel && item.id !== tempItem.id
             )
           ) {
             itemErrors.push(
-              `Duplicate label "${change.newLabel}" detected for item with ID ${tempItem.id}.`,
+              `Duplicate label "${change.newLabel}" detected for item with ID ${tempItem.id}.`
             );
             tempItem.isLabelError = true; // Mark the item as having an error
           }
@@ -520,11 +520,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           if (
             change.newKey &&
             tempLabelsCopy.some(
-              (item) => item.key == change.newKey && item.id !== tempItem.id,
+              (item) => item.key == change.newKey && item.id !== tempItem.id
             )
           ) {
             itemErrors.push(
-              `Duplicate key "${change.newKey}" detected for item with ID ${tempItem.id}.`,
+              `Duplicate key "${change.newKey}" detected for item with ID ${tempItem.id}.`
             );
             tempItem.isKeyError = true; // Mark the item as having an error
           }
@@ -537,7 +537,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             !this.checkNumber(String(change.newKey))
           ) {
             itemErrors.push(
-              `Invalid key "${change.newKey}" detected for item with ID ${tempItem.id}. Only integer values are allowed.`,
+              `Invalid key "${change.newKey}" detected for item with ID ${tempItem.id}. Only integer values are allowed.`
             );
             tempItem.isKeyError = true; // Mark the item as having an error
           }
@@ -548,7 +548,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             !this.checkFloat(String(change.newKey))
           ) {
             itemErrors.push(
-              `Invalid label "${change.newKey}" detected for item with ID ${tempItem.id}. Only float values are allowed.`,
+              `Invalid label "${change.newKey}" detected for item with ID ${tempItem.id}. Only float values are allowed.`
             );
             tempItem.isKeyError = true; // Mark the item as having an error
           }
@@ -650,7 +650,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             'elementData ',
             this.elementData,
             this.elementData.apiData._id,
-            id,
+            id
           );
           if (this.elementData.apiData.fieldKey.includes('magicModal')) {
             id = this.commonService.getMagicModalData().resourceId;
@@ -662,8 +662,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
               _id:
                 this.magicModeEnabled && !this.elementData.inMagicModal
                   ? this.elementData.apiData._id
-                  : id,
-            },
+                  : id
+            }
           ];
           let data: any = {
             orgs_id: userCredentials.orgId,
@@ -672,7 +672,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             roles_id: userCredentials.roleId,
             data: newData,
             collection: this.elementData.apiData.collectionKey,
-            action: 1,
+            action: 1
           };
           let valOpts;
           if (this.magicModeEnabled) {
@@ -689,16 +689,16 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             data,
             newValOpts,
             arraysDIff,
-            valOpts,
+            valOpts
           );
           if (this.elementData.viewmapId != null) {
             data = {
               ...data,
               viewMapId: parseInt(
-                this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
+                this.elementData?.viewmapId ? this.elementData?.viewmapId : ''
               )
                 .toString()
-                .padStart(8, '0'),
+                .padStart(8, '0')
             };
           }
           if (arraysDIff) {
@@ -708,24 +708,24 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
                 this.socketService.emitData(
                   (newData = {
                     [this.elementData.apiData.fieldKey]: newValOpts,
-                    _id: this.elementData.apiData._id,
-                  }),
+                    _id: this.elementData.apiData._id
+                  })
                 );
 
                 if (!this.magicModeEnabled) {
                   this.commonService.mergeNewValueIntoGlobalForm(
                     this.elementData.apiData.fieldKey,
-                    newValOpts,
+                    newValOpts
                   );
                 }
 
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(response.data, response.message, 'update'),
+                  showAPIStatus(response.data, response.message, 'update')
                 );
                 this.dialogRef.close({
                   labels: this.labels,
-                  action: this.elementData.action,
+                  action: this.elementData.action
                 });
               },
               (error: any) => {
@@ -733,14 +733,14 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], error.error.message, 'Update'),
+                  showAPIStatus([], error.error.message, 'Update')
                 );
-              },
+              }
             );
           } else {
             this.dialogRef.close({
               labels: this.labels,
-              action: this.elementData.action,
+              action: this.elementData.action
             });
           }
         } else {
@@ -748,7 +748,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           this.commonService.setCodeUpdate(this.labels);
           this.dialogRef.close({
             labels: this.labels,
-            action: this.elementData.action,
+            action: this.elementData.action
           });
         }
     } else {
@@ -756,13 +756,13 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       console.log('Modal cant be empty!!');
       this.showToaster(
         'Empty Label',
-        'You need to enter a label in the field or else it cannot be added in the selection.',
+        'You need to enter a label in the field or else it cannot be added in the selection.'
       );
     }
     console.log('>>>>>>>>', this.bodyPolicy);
   }
   extractKeyValue(
-    data: { label: string; key: string; oldKey: string }[],
+    data: { label: string; key: string; oldKey: string }[]
   ): { label: string; key: string }[] {
     return data.map(({ label, key }) => ({ label, key }));
   }
@@ -774,7 +774,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       const newLabel = {
         id: this.labels.length + 1,
         label: this.label,
-        key: this.label,
+        key: this.label
       };
       const index = this.labels.findIndex((e) => e.id === label.id);
       console.log('hello' + this.labels[index].label);
@@ -798,11 +798,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidEditKey = false;
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel,
+          this.invalidEditLabel
         );
         this.showToaster(
           'Name already exists',
-          'This name is already used by a option. Try giving the option a different name.',
+          'This name is already used by a option. Try giving the option a different name.'
         );
       } else if (
         excludingSelf.some((item) => {
@@ -822,7 +822,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidEditLabel = false;
         this.showToaster(
           'Key already exists',
-          'This key is already used by a option. Try giving the option a different key.',
+          'This key is already used by a option. Try giving the option a different key.'
         );
       } else if (
         this.valueType == REV_VALUETYPE_ENUM['BOOLEAN'] &&
@@ -855,7 +855,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           ...label,
           label: this.labelEdit,
           key: this.keyEdit,
-          edit: false,
+          edit: false
         };
         // edit logic
         console.log(label);
@@ -884,7 +884,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidLabel = true;
         this.showToaster(
           'Name already exists',
-          'This name is already used by a option. Try giving the option a different name.',
+          'This name is already used by a option. Try giving the option a different name.'
         );
       } else if (
         this.labels.some((item) => {
@@ -896,7 +896,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidLabel = true;
         this.showToaster(
           'Invalid Input',
-          'This key is already used by a option. Try giving the option a different key.',
+          'This key is already used by a option. Try giving the option a different key.'
         );
       }
       // else if (this.valueType == 0 && !this.checkBoolean(this.label)) {
@@ -942,7 +942,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           key: autogeneratedKey,
           edit: false,
           isKeyError: false,
-          isLabelError: false,
+          isLabelError: false
         };
         this.labels.push(newLabel);
         this.label = ''; // Clear input field after adding label
@@ -1000,7 +1000,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         isKeyError: boolean;
         isLabelError: boolean;
       }[]
-    >,
+    >
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }
@@ -1120,7 +1120,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     console.log(
       'inaddvaloption',
       this.keyTextboxElement,
-      this.labelTextboxElement,
+      this.labelTextboxElement
     );
 
     if (
@@ -1131,10 +1131,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       this.invalidDevKey = false;
 
       let checkingDuplicateLabel = this.checkDuplicates(
-        this.labelTextboxElement.fValue,
+        this.labelTextboxElement.fValue
       );
       let checkingDuplicateKey = this.checkDuplicates(
-        this.keyTextboxElement.fValue,
+        this.keyTextboxElement.fValue
       );
       //checking for duplicate labels and keys when adding
       if (checkingDuplicateKey || checkingDuplicateLabel) {
@@ -1142,13 +1142,13 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           this.invalidDevLabel = true;
           this.showToaster(
             'Duplicate Label',
-            'This name is already exists as a Label in an option, Try giving the option a different name.',
+            'This name is already exists as a Label in an option, Try giving the option a different name.'
           );
         } else if (checkingDuplicateLabel == 'key') {
           this.invalidDevLabel = true;
           this.showToaster(
             'Duplicate Label',
-            'This name is already exists as a Key in an option, Try giving the option a different name.',
+            'This name is already exists as a Key in an option, Try giving the option a different name.'
           );
         }
 
@@ -1156,13 +1156,13 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           this.invalidDevKey = true;
           this.showToaster(
             'Duplicate Key',
-            'This key is already exists as a Label in an option, Try giving the option a different key.',
+            'This key is already exists as a Label in an option, Try giving the option a different key.'
           );
         } else if (checkingDuplicateKey == 'key') {
           this.invalidDevKey = true;
           this.showToaster(
             'Duplicate Key',
-            'This key is already exists as a Key in an option, Try giving the option a different key.',
+            'This key is already exists as a Key in an option, Try giving the option a different key.'
           );
         }
       } else if (0) {
@@ -1198,7 +1198,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           key: this.keyTextboxElement.fValue,
           edit: false,
           isKeyError: false,
-          isLabelError: false,
+          isLabelError: false
         };
         this.labels.push(newValOption);
 
@@ -1229,7 +1229,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   //function to save the edited field on press of tick mark button
   editField(id: number) {
     const changeIndex = this.changesStore.findIndex(
-      (change) => change.id === id,
+      (change) => change.id === id
     );
     if (changeIndex !== -1) {
       const change = this.changesStore[changeIndex];
@@ -1254,14 +1254,14 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             item.isLabelError = true;
             this.showToaster(
               'Duplicate Label',
-              'This name is already exists as a Label in an option, Try giving the option a different name.',
+              'This name is already exists as a Label in an option, Try giving the option a different name.'
             );
           } else if (checkingDuplicateLabel == 'key') {
             // this.invalidDevLabel = true
             item.isLabelError = true;
             this.showToaster(
               'Duplicate Label',
-              'This name is already exists as a Key in an option, Try giving the option a different name.',
+              'This name is already exists as a Key in an option, Try giving the option a different name.'
             );
           }
 
@@ -1270,14 +1270,14 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             item.isKeyError = true;
             this.showToaster(
               'Duplicate Key',
-              'This key is already exists as a Label in an option, Try giving the option a different key.',
+              'This key is already exists as a Label in an option, Try giving the option a different key.'
             );
           } else if (checkingDuplicateKey == 'key') {
             // this.invalidDevKey = true
             item.isKeyError = true;
             this.showToaster(
               'Duplicate Key',
-              'This key is already exists as a Key in an option, Try giving the option a different key.',
+              'This key is already exists as a Key in an option, Try giving the option a different key.'
             );
           }
         } else if (0) {
@@ -1402,11 +1402,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         if (
           change.newLabel &&
           tempLabelsCopy.some(
-            (item) => item.label === change.newLabel && item.id !== tempItem.id,
+            (item) => item.label === change.newLabel && item.id !== tempItem.id
           )
         ) {
           itemErrors.push(
-            `Duplicate label "${change.newLabel}" detected for item with ID ${tempItem.id}.`,
+            `Duplicate label "${change.newLabel}" detected for item with ID ${tempItem.id}.`
           );
           tempItem.isLabelError = true; // Mark the item as having an error
         }
@@ -1415,11 +1415,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         if (
           change.newKey &&
           tempLabelsCopy.some(
-            (item) => item.key === change.newKey && item.id !== tempItem.id,
+            (item) => item.key === change.newKey && item.id !== tempItem.id
           )
         ) {
           itemErrors.push(
-            `Duplicate key "${change.newKey}" detected for item with ID ${tempItem.id}.`,
+            `Duplicate key "${change.newKey}" detected for item with ID ${tempItem.id}.`
           );
           tempItem.isKeyError = true; // Mark the item as having an error
         }
@@ -1432,7 +1432,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           !this.checkNumber(String(change.newKey))
         ) {
           itemErrors.push(
-            `Invalid key "${change.newKey}" detected for item with ID ${tempItem.id}. Only integer values are allowed.`,
+            `Invalid key "${change.newKey}" detected for item with ID ${tempItem.id}. Only integer values are allowed.`
           );
           tempItem.isKeyError = true; // Mark the item as having an error
         }
@@ -1443,7 +1443,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           !this.checkFloat(String(change.newKey))
         ) {
           itemErrors.push(
-            `Invalid label "${change.newKey}" detected for item with ID ${tempItem.id}. Only float values are allowed.`,
+            `Invalid label "${change.newKey}" detected for item with ID ${tempItem.id}. Only float values are allowed.`
           );
           tempItem.isKeyError = true; // Mark the item as having an error
         }
@@ -1557,8 +1557,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         isError: true,
         title: title,
         message: message,
-        source: 'valOptions',
-      },
+        source: 'valOptions'
+      }
     });
   }
 }

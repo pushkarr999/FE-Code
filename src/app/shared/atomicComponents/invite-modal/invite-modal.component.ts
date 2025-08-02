@@ -14,13 +14,13 @@ import {
   INTERNAL_SERVER_ERROR,
   NOT_FOUND,
   SUCCESSFUL,
-  UNAUTHORIZED,
+  UNAUTHORIZED
 } from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-invite-modal',
   templateUrl: './invite-modal.component.html',
-  styleUrls: ['./invite-modal.component.scss'],
+  styleUrls: ['./invite-modal.component.scss']
 })
 export class InviteModalComponent {
   chips: string[] = [];
@@ -29,12 +29,13 @@ export class InviteModalComponent {
   selectedRole: string = '';
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   magicModeEnabled: boolean = false;
+  isLoading: boolean = false;
   constructor(
     private router: Router,
     private commonService: CommonService,
     private backendService: BackendService,
     public dialogRef: MatDialogRef<InviteModalComponent>,
-    private snackbar: MatSnackBar,
+    private snackbar: MatSnackBar
   ) {}
   ngOnInit(): void {
     if (
@@ -47,7 +48,7 @@ export class InviteModalComponent {
     }
     setTimeout(() => {
       const inputElement = document.getElementById(
-        '.input-span',
+        '.input-span'
       ) as HTMLInputElement;
       inputElement?.focus(); // Focus the input field when the modal opens
     }, 0);
@@ -69,7 +70,7 @@ export class InviteModalComponent {
         fields: {},
         // collection: this.element.relation?.source,
         collection: 'roles',
-        showHidden: false,
+        showHidden: false
       };
 
       apiInput.fields['listTable'] = {};
@@ -93,7 +94,7 @@ export class InviteModalComponent {
             } else {
               return item;
             }
-          },
+          }
         );
         this.element.valueOptions = result.result.data.listTable;
         // this.ids = result.result.data.listTable.map((item: { key: any }) => {
@@ -118,7 +119,7 @@ export class InviteModalComponent {
         this.inputValue = ''; // Clear input after adding valid email
         this.emailValid = true; // Email is valid
         const textareaElement = document.querySelector(
-          '.textArea',
+          '.textArea'
         ) as HTMLTextAreaElement;
         if (textareaElement) {
           textareaElement.scrollTop = textareaElement.scrollHeight;
@@ -147,10 +148,10 @@ export class InviteModalComponent {
         x: 0,
         y: 0,
         rows: 3,
-        cols: 3,
+        cols: 3
       },
       theme: {
-        width: '100%',
+        width: '100%'
       },
 
       visibility: 3,
@@ -161,14 +162,14 @@ export class InviteModalComponent {
       relation: {
         source: 'roles',
         projectionKey: 'name',
-        queryKey: '_id',
+        queryKey: '_id'
       },
       edit: {
-        isEditable: true,
+        isEditable: true
       },
       'edit.isEditable': true,
       fType: 7,
-      placeHolder: 'Select a role',
+      placeHolder: 'Select a role'
     },
     visibility: 3,
     valueType: 3,
@@ -178,15 +179,15 @@ export class InviteModalComponent {
     relation: {
       source: 'roles',
       projectionKey: 'name',
-      queryKey: '_id',
+      queryKey: '_id'
     },
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     'edit.isEditable': true,
     fType: 7,
     placeHolder: 'Select a role',
-    valueOptions: [],
+    valueOptions: []
   };
   inviteBtn = {
     edit: { isEditable: true },
@@ -203,12 +204,12 @@ export class InviteModalComponent {
         '--button-click-color': '#E9ECEF',
         '--button-disabled-color': '#000000',
         'font-family': 'poppins',
-        'font-weight': '400',
+        'font-weight': '400'
       },
       edit: { isEditable: true },
       isVisible: true,
-      valRepresentation: 2,
-    },
+      valRepresentation: 2
+    }
   };
   inviteClicked() {
     //adding chip if invite clicked but not converted to chip
@@ -224,7 +225,7 @@ export class InviteModalComponent {
         this.inputValue = ''; // Clear input after adding valid email
         this.emailValid = true; // Email is valid
         const textareaElement = document.querySelector(
-          '.textArea',
+          '.textArea'
         ) as HTMLTextAreaElement;
         if (textareaElement) {
           textareaElement.scrollTop = textareaElement.scrollHeight;
@@ -266,8 +267,8 @@ export class InviteModalComponent {
       invites: this.chips.map((email) => ({
         email: email,
         orgs_id: userCredentials.orgId,
-        roles_id: this.selectedRole,
-      })),
+        roles_id: this.selectedRole
+      }))
     };
 
     if (Object.keys(apiInput.invites).length == 0 || this.selectedRole == '') {
@@ -279,8 +280,8 @@ export class InviteModalComponent {
           data: {
             isError: true,
             message: 'Please select role',
-            title: 'Error',
-          },
+            title: 'Error'
+          }
         });
       } else if (
         this.selectedRole != '' &&
@@ -293,8 +294,8 @@ export class InviteModalComponent {
           data: {
             isError: true,
             message: 'Please enter mails',
-            title: 'Error',
-          },
+            title: 'Error'
+          }
         });
       } else {
         this.snackbar.openFromComponent(ToasterComponent, {
@@ -304,16 +305,17 @@ export class InviteModalComponent {
           data: {
             isError: true,
             message: 'Please enter all information',
-            title: 'Error',
-          },
+            title: 'Error'
+          }
         });
       }
     } else {
+      this.isLoading = true;
       this.backendService.sendLink(apiInput).subscribe((data: any) => {
         for (let key in data.body.data) {
           const statuses = data.body.data.map((item: any) => item.status);
           const allSuccess = statuses.every(
-            (status: any) => status === SUCCESSFUL || status === CREATED,
+            (status: any) => status === SUCCESSFUL || status === CREATED
           );
           const allFailure = statuses.every(
             (status: any) =>
@@ -321,10 +323,10 @@ export class InviteModalComponent {
               status === UNAUTHORIZED ||
               status === FORBIDDEN ||
               status === NOT_FOUND ||
-              status === INTERNAL_SERVER_ERROR,
+              status === INTERNAL_SERVER_ERROR
           );
           const failedCount = statuses.filter(
-            (status: any) => status !== SUCCESSFUL && status !== CREATED,
+            (status: any) => status !== SUCCESSFUL && status !== CREATED
           ).length;
           const totalCount = data.body.data.length;
 
@@ -337,8 +339,8 @@ export class InviteModalComponent {
               data: {
                 isSuccess: true,
                 message: 'E-Mails Sent Successfully',
-                title: 'Success!',
-              },
+                title: 'Success!'
+              }
             });
             this.close(data);
             return;
@@ -351,8 +353,8 @@ export class InviteModalComponent {
               data: {
                 isError: true,
                 message: 'Failed to send emails',
-                title: 'Error!',
-              },
+                title: 'Error!'
+              }
             });
             return;
           } else {
@@ -366,12 +368,13 @@ export class InviteModalComponent {
                 title: 'Success',
                 message: `${
                   totalCount - failedCount
-                } out of the ${totalCount} emails were sent successfully`,
-              },
+                } out of the ${totalCount} emails were sent successfully`
+              }
             });
             this.close(data);
             return;
           }
+          this.isLoading = false;
         }
       });
     }

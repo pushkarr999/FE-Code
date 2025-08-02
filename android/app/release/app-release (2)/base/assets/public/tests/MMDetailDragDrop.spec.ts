@@ -87,7 +87,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -99,7 +99,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -199,7 +199,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -211,7 +211,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -299,7 +299,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -311,7 +311,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -399,7 +399,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -411,7 +411,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -499,7 +499,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -511,7 +511,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -609,7 +609,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -621,7 +621,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -713,7 +713,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -725,7 +725,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -846,7 +846,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -858,7 +858,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -952,7 +952,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -964,7 +964,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1055,7 +1055,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1067,7 +1067,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1186,7 +1186,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1198,7 +1198,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1296,7 +1296,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1308,7 +1308,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1406,7 +1406,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1418,7 +1418,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1506,7 +1506,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1518,7 +1518,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1606,7 +1606,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1618,7 +1618,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1724,7 +1724,7 @@ test.describe('New Component Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1736,7 +1736,7 @@ test.describe('New Component Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1841,7 +1841,7 @@ test.describe('New Component Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1853,7 +1853,7 @@ test.describe('New Component Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1942,7 +1942,7 @@ test.describe('Dropping Existing Field', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinForm,
+          fieldviewDroppedinForm
         );
       }
     });
@@ -1954,7 +1954,7 @@ test.describe('Dropping Existing Field', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1994,7 +1994,7 @@ async function dragAndDropAtCenter(
   typeOfFeildItem: Locator,
   destination: Locator,
   offsetHeight: number,
-  offsetWidth: number,
+  offsetWidth: number
 ): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
@@ -2019,7 +2019,7 @@ async function dragAndDropAtCenter(
         updatedDestinationArea.y +
           updatedDestinationArea.height / 2 +
           offsetHeight,
-        { steps: 30 }, // Adding steps for smooth drag
+        { steps: 30 } // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
@@ -2036,7 +2036,7 @@ async function dragAndDropOnTop(
   typeOfFeildItem: Locator,
   destination: Locator,
   offsetHeight: number,
-  offsetWidth: number,
+  offsetWidth: number
 ): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
@@ -2057,7 +2057,7 @@ async function dragAndDropOnTop(
       await page.mouse.move(
         updatedDestinationArea.x + offsetWidth,
         updatedDestinationArea.y + offsetHeight,
-        { steps: 30 }, // Adding steps for smooth drag
+        { steps: 30 } // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
@@ -2099,7 +2099,7 @@ async function dropField(page: Page, type: string): Promise<Locator> {
   const container = await page.locator('app-container');
 
   const formBuilders = await container.locator(
-    'app-form-builder:not(:has-text("MetaData"))',
+    'app-form-builder:not(:has-text("MetaData"))'
   );
   await formBuilders.last().waitFor({ state: 'visible' });
 
@@ -2110,7 +2110,7 @@ async function dropField(page: Page, type: string): Promise<Locator> {
 
   // select a random form to drop the field
   const randomForm = await formBuilders.nth(
-    Math.floor(Math.random() * countOfForms),
+    Math.floor(Math.random() * countOfForms)
   );
   // const randomForm = await formBuilders.nth(3);
   await randomForm.waitFor({ state: 'visible' });
@@ -2217,6 +2217,6 @@ function generateRandomLowercaseString(length: number = 5): string {
   const characters = 'abcdefghijklmnopqrstuvwxyz';
   return Array.from(
     { length },
-    () => characters[Math.floor(Math.random() * characters.length)],
+    () => characters[Math.floor(Math.random() * characters.length)]
   ).join('');
 }

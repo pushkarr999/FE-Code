@@ -4,14 +4,14 @@ import {
   ViewChild,
   AfterViewInit,
   ElementRef,
-  OnDestroy,
+  OnDestroy
 } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { TimepickerComponent } from '../timepicker/timepicker.component';
 import {
   DaterangepickerDirective,
-  NgxDaterangepickerMd,
+  NgxDaterangepickerMd
 } from 'ngx-daterangepicker-material';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import dayjs from 'dayjs/esm';
@@ -31,9 +31,9 @@ import { Subscription } from 'rxjs';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: TimeDropdownComponent,
-    },
-  ],
+      useExisting: TimeDropdownComponent
+    }
+  ]
 })
 export class TimeDropdownComponent
   implements ControlValueAccessor, AfterViewInit, OnDestroy
@@ -43,18 +43,18 @@ export class TimeDropdownComponent
     public dialogRef: MatDialogRef<TimeDropdownComponent>,
     private commonService: CommonService,
     private cdr: ChangeDetectorRef,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {
     const devicePixelRatio = window.devicePixelRatio;
     if (devicePixelRatio >= 1.5) {
       document.documentElement.style.setProperty(
         '--device-pixel-right',
-        '-3px',
+        '-3px'
       );
     }
     this.selected = {
       startDate: dayjs(),
-      endDate: dayjs(),
+      endDate: dayjs()
     };
   }
   @Input() inMagicModal!: boolean;
@@ -83,6 +83,10 @@ export class TimeDropdownComponent
   duration: number | null = null;
   unitOfTime: string | null = null;
   fValueCalculated!: string;
+
+  timeMin: any = 1734436397; //declare minimum selectable date time here (declared in oninit)
+  timeMax: any = 1765972397; //declare maximum selectable date time here (declared in oninit)
+
   closeButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
     name: 'Apply',
@@ -97,7 +101,7 @@ export class TimeDropdownComponent
         '--button-click-color': '#E9ECEF',
         '--button-disabled-color': '#000000',
         'font-family': 'poppins',
-        'font-weight': '400',
+        'font-weight': '400'
       },
       edit: { isEditable: true },
       valRepresentation: 68,
@@ -107,12 +111,12 @@ export class TimeDropdownComponent
           click: {
             type: 0,
             detail: {
-              url: 'changeTimeRange',
-            },
-          },
-        },
-      },
-    },
+              url: 'changeTimeRange'
+            }
+          }
+        }
+      }
+    }
   };
   cancelButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
@@ -128,11 +132,11 @@ export class TimeDropdownComponent
         '--button-click-color': '#E9ECEF',
         '--button-disabled-color': '#000000',
         'font-family': 'poppins',
-        'font-weight': '400',
+        'font-weight': '400'
       },
       edit: { isEditable: true },
       valRepresentation: 69,
-      isVisible: true,
+      isVisible: true
       // '1240': {
       //   cta: {
       //     click: {
@@ -143,7 +147,7 @@ export class TimeDropdownComponent
       //     },
       //   },
       // },
-    },
+    }
   };
 
   ngOnDestroy(): void {
@@ -197,20 +201,20 @@ export class TimeDropdownComponent
     '1240': {
       valRepresentation: 18,
       visibility: 3,
-      isVisible: true,
+      isVisible: true
     },
     edit: { isEditable: true },
     name: 'Start Time',
-    fValue: 0,
+    fValue: 0
   };
   timeElement2: any = {
     '1240': {
       valRepresentation: 18,
       visibility: 3,
-      isVisible: true,
+      isVisible: true
     },
     edit: { isEditable: true },
-    fValue: 86399,
+    fValue: 86399
   };
   // Handles changes to the duration input
   onDurationChange(value: number): void {
@@ -219,7 +223,7 @@ export class TimeDropdownComponent
   convertUnixToDates(fValue: number[]): string {
     if (!Array.isArray(fValue) || fValue.length < 3) {
       throw new Error(
-        'Invalid input: fValue must be an array with at least three elements.',
+        'Invalid input: fValue must be an array with at least three elements.'
       );
     }
 
@@ -232,7 +236,7 @@ export class TimeDropdownComponent
       day: '2-digit',
       hour: 'numeric',
       minute: '2-digit',
-      hour12: true,
+      hour12: true
     };
 
     const formatter = new Intl.DateTimeFormat('en-GB', formatOptions);
@@ -271,6 +275,20 @@ export class TimeDropdownComponent
     // if (this.pickerDirective) {
     //   this.pickerDirective.open(); // Automatically opens the datepicker
     // }
+
+    // Get current date
+    const currentDate = new Date();
+    // Get current epoch time (milliseconds since Jan 1, 1970)
+    const currentEpochTime = currentDate.getTime() / 1000;
+    // Subtract 1 year from the current date
+    currentDate.setFullYear(currentDate.getFullYear() - 1);
+    // Get epoch time for one year before
+    const oneYearBeforeEpochTime = currentDate.getTime() / 1000;
+
+    //set max and min time
+    this.timeMin = oneYearBeforeEpochTime;
+    this.timeMax = currentEpochTime;
+
     this.fullScreenSubscription = this.commonService
       .getFullScreenSubscription()
       .subscribe((value: boolean) => {
@@ -283,8 +301,12 @@ export class TimeDropdownComponent
       const endDate = dayjs.unix(this.element.fValue[2]);
       this.selected = {
         startDate: startDate,
-        endDate: endDate,
+        endDate: endDate
       };
+
+      this.timeElement1.fValue = this.extractTimeFromEpoch(startDate);
+      this.timeElement2.fValue = this.extractTimeFromEpoch(endDate);
+
       this.startDate = this.selected.startDate;
       this.endDate = this.selected.endDate;
       // this.startDate=this.convertUnixToDates(this.element.fValue)[1]
@@ -296,13 +318,13 @@ export class TimeDropdownComponent
       console.log('Relative date range picker');
       this.fValueCalculated = this.getMatchingLabel(
         this.element.valueOptions,
-        this.element.fValue,
+        this.element.fValue
       );
     }
     if (this.element['1240'] && this.resourceId) {
       this.element['1240'] = {
         ...this.element['1240'],
-        resourceId: this.resourceId,
+        resourceId: this.resourceId
       };
     }
   }
@@ -345,7 +367,7 @@ export class TimeDropdownComponent
       this.timepicker1,
       this.timepicker2,
       this.event?.startDate,
-      this.event?.endDate,
+      this.event?.endDate
     );
 
     if (this.event?.endDate == undefined && !this.isRelative) {
@@ -355,8 +377,8 @@ export class TimeDropdownComponent
         verticalPosition: 'bottom',
         data: {
           isError: true,
-          title: 'Please Select End Date',
-        },
+          title: 'Please Select End Date'
+        }
       });
       return;
     }
@@ -367,29 +389,47 @@ export class TimeDropdownComponent
         parseInt(this.timepicker1.hours),
         parseInt(this.timepicker1.minutes),
         parseInt(this.timepicker1.secs),
-        this.timepicker1.meridian,
+        this.timepicker1.meridian
       );
       const endDateTime = this.convertTo24HrFormat(
         parseInt(this.timepicker2.hours),
         parseInt(this.timepicker2.minutes),
         parseInt(this.timepicker2.secs),
-        this.timepicker2.meridian,
+        this.timepicker2.meridian
       );
 
       // Replace the time portion in event.startDate and event.endDate with the new times
       const updatedStartDate = dayjs(
         this.event?.startDate?.format('YYYY-MM-DD') +
           ' ' +
-          startDateTime.split(' ')[1],
+          startDateTime.split(' ')[1]
       );
       const updatedEndDate = dayjs(
         this.event?.endDate?.format('YYYY-MM-DD') +
           ' ' +
-          endDateTime.split(' ')[1],
+          endDateTime.split(' ')[1]
       );
 
       const timepicker1Unix = updatedStartDate.unix();
       const timepicker2Unix = updatedEndDate.unix();
+
+      console.log('finaltimevalues', timepicker1Unix, timepicker2Unix);
+
+      if (timepicker1Unix < this.timeMin || timepicker2Unix > this.timeMax) {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Min/Max Time Limit Exceeded',
+            // title: `${timepicker1Unix < this.timeMin ? 'Min' : timepicker2Unix > this.timeMax? 'Max' : '' } Time Limit Exceeded`,
+            message: `Please select Time Range between \n
+            Today and One Year from Today`
+          }
+        });
+        return;
+      }
 
       // Check if the new values differ from the current fValue
       if (
@@ -427,7 +467,7 @@ export class TimeDropdownComponent
       }
       this.fValueCalculated = this.getMatchingLabel(
         this.element.valueOptions,
-        this.element.fValue,
+        this.element.fValue
       );
 
       this.onChange(this.element.fValue);
@@ -460,7 +500,7 @@ export class TimeDropdownComponent
   }
   ngAfterViewChecked() {
     const activeTabContent = document.querySelector(
-      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content',
+      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content'
     );
     if (activeTabContent) {
       const contentElement = activeTabContent as HTMLElement;
@@ -472,7 +512,7 @@ export class TimeDropdownComponent
     hours: number,
     minutes: number,
     seconds: number,
-    meridian: string,
+    meridian: string
   ): string {
     let hourIn24Format = hours;
 
@@ -494,6 +534,13 @@ export class TimeDropdownComponent
   }
   valueChanged(event: any): void {
     this.onChange(event);
+  }
+  extractTimeFromEpoch(epoch: any) {
+    const date = new Date(epoch);
+
+    const secondsSinceMidnight =
+      date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds();
+    return secondsSinceMidnight;
   }
   writeValue(input: any) {
     if (input && input != null) this.element.fValue = input;

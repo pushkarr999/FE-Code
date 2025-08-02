@@ -4,10 +4,8 @@ import {
   ElementRef,
   Inject,
   Input,
-  Optional,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
-import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import * as ace from 'ace-builds';
 import { Subscription } from 'rxjs';
@@ -16,19 +14,14 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 @Component({
   selector: 'app-code-editor',
   templateUrl: './code-editor.component.html',
-  styleUrls: ['./code-editor.component.scss'],
+  styleUrls: ['./code-editor.component.scss']
 })
 export class CodeEditorComponent implements AfterViewInit {
-  data: any;
   constructor(
     private commonService: CommonService,
-    // public dialogRef: MatDialogRef<CodeEditorComponent>,
-
-    @Optional() @Inject(MAT_DIALOG_DATA) private dialogData: any,
-    @Optional() @Inject(MAT_BOTTOM_SHEET_DATA) private sheetData: any // @Inject(MAT_DIALOG_DATA) public data: any
-  ) {
-    this.data = dialogData || sheetData;
-  }
+    public dialogRef: MatDialogRef<CodeEditorComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any
+  ) {}
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
   @Input() element!: any;
@@ -44,13 +37,6 @@ export class CodeEditorComponent implements AfterViewInit {
     // this.inputValue = '{height:"2rem", width: "2rem",}'
     this.type = this.data.aceType;
     if (typeof this.inputValue == 'string') {
-      console.log(
-        '$codeEditor ',
-        structuredClone(this.inputValue),
-        typeof this.inputValue,
-        this.inputValue.includes('\n')
-      );
-
       this.inputValue = JSON.parse(this.inputValue);
     }
     if (this.type == 'json') {
@@ -58,13 +44,6 @@ export class CodeEditorComponent implements AfterViewInit {
     } else {
       this.inputValue = this.convertObjectToCssString(this.inputValue);
     }
-    console.log(
-      '$codeEditor ',
-      this.element,
-      this.inMagicModal,
-      this.inputValue,
-      this.type
-    );
     // this.inputValue = JSON.stringify(this.inputValue, null, 3);
   }
   convertObjectToCssString(cssObject: { [key: string]: string }): string {

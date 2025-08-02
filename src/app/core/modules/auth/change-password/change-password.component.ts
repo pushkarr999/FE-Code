@@ -12,14 +12,14 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
-  styleUrls: ['./change-password.component.scss'],
+  styleUrls: ['./change-password.component.scss']
 })
 export class ChangePasswordComponent implements OnInit {
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
 
   newPassword: any = {
@@ -27,10 +27,10 @@ export class ChangePasswordComponent implements OnInit {
     placeholder: '*****',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     type: 'password',
-    error: 'Password can’t be empty',
+    error: 'Password can’t be empty'
   };
 
   confirmPassword: any = {
@@ -38,11 +38,11 @@ export class ChangePasswordComponent implements OnInit {
     placeholder: '*****',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     type: 'password',
     error: 'Password can’t be empty',
-    passType: 'change',
+    passType: 'change'
   };
 
   isPasswordValid: boolean = true;
@@ -56,7 +56,7 @@ export class ChangePasswordComponent implements OnInit {
   onValueChanged(
     event: any,
     newPassword: FieldInterface,
-    confirmPassword: FieldInterface,
+    confirmPassword: FieldInterface
   ) {
     if (newPassword.fValue !== confirmPassword.fValue) {
       this.arePasswordsDifferent = true;
@@ -82,7 +82,7 @@ export class ChangePasswordComponent implements OnInit {
         confirmPassword: confirmPassword.fValue,
         token: this.commonService.getLoginToken(),
         email: authData.email,
-        type: authData.type,
+        type: authData.type
       };
 
       if (!this.validatePassword(confirmPassword.fValue)) {
@@ -103,10 +103,10 @@ export class ChangePasswordComponent implements OnInit {
                 'white-space': 'pre-line',
                 width: '20rem !important',
                 'line-height': '8px',
-                'padding-top': '0.5rem',
-              },
-            },
-          },
+                'padding-top': '0.5rem'
+              }
+            }
+          }
         });
         return;
       }
@@ -121,8 +121,8 @@ export class ChangePasswordComponent implements OnInit {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'changePassword',
-            ),
+              'changePassword'
+            )
           );
           this.router.navigateByUrl('/login');
         },
@@ -137,9 +137,9 @@ export class ChangePasswordComponent implements OnInit {
           }
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'changePassword'),
+            showAPIStatus([], error.error.message, 'changePassword')
           );
-        },
+        }
       );
     }
   }

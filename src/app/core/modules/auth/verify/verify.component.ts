@@ -7,7 +7,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   LINK_EXPIRY_TIME,
-  ONE_SECS_IN_MS,
+  ONE_SECS_IN_MS
 } from 'src/app/utilities/constants/constants';
 import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -15,7 +15,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-verify',
   templateUrl: './verify.component.html',
-  styleUrls: ['./verify.component.scss'],
+  styleUrls: ['./verify.component.scss']
 })
 export class VerifyComponent implements OnInit {
   verifyType!: string;
@@ -35,8 +35,8 @@ export class VerifyComponent implements OnInit {
   resendButton: FieldInterface = {
     name: 'Resend mail',
     edit: {
-      isEditable: false,
-    },
+      isEditable: false
+    }
   };
   navigationTimeLeft: number = 5;
   navigationTimeout!: ReturnType<typeof setTimeout>;
@@ -46,7 +46,7 @@ export class VerifyComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -76,7 +76,7 @@ export class VerifyComponent implements OnInit {
         if (this.verifyToken != undefined && this.verifyType != undefined) {
           this.callVerifyToken(this.verifyToken, this.verifyType);
         }
-      },
+      }
     );
     this.startResendTimer();
     this.startExpiryTimer();
@@ -130,7 +130,7 @@ export class VerifyComponent implements OnInit {
   callVerifyToken(token: string, type: string) {
     const data = {
       token: token,
-      type: type,
+      type: type
     };
     this.backendService.verifyLink(data).subscribe(
       (result: any) => {
@@ -142,7 +142,7 @@ export class VerifyComponent implements OnInit {
         if (type == 'forgot') {
           this.commonService.setAuthDetail({
             email: result.body.result.email,
-            type: 'forgot',
+            type: 'forgot'
           });
           link = 'changePassword';
           this.router
@@ -154,7 +154,7 @@ export class VerifyComponent implements OnInit {
           this.commonService.setAuthDetail({
             // email: result.body.result.email,
             type: 'register',
-            ...result.body.result,
+            ...result.body.result
           });
           link = 'register';
           this.router
@@ -211,7 +211,7 @@ export class VerifyComponent implements OnInit {
             } else if (result.body.result.state == 1) {
               this.commonService.setVerifyData(
                 result,
-                this.paramsForOnboarding,
+                this.paramsForOnboarding
               );
               this.router.navigateByUrl('onboarding'); //!UNCOMMENT ONCE VERIFYPAGE IS DONE
             }
@@ -221,12 +221,12 @@ export class VerifyComponent implements OnInit {
                 result.headers.get('linkLogin'),
                 'linkLogin',
                 orgs[0].orgs_id,
-                orgs[0].departments_id,
+                orgs[0].departments_id
               );
             } else {
               this.commonService.setLoginToken(
                 result.headers.get('linkLogin'),
-                'linkLogin',
+                'linkLogin'
               );
               this.commonService.setOrgList(orgs);
               this.router.navigateByUrl('chooseOrg');
@@ -251,7 +251,7 @@ export class VerifyComponent implements OnInit {
         } else {
           this.router.navigate(['login']);
         }
-      },
+      }
     );
   }
   resendMail() {
@@ -277,8 +277,8 @@ export class VerifyComponent implements OnInit {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'sendMail',
-            ),
+              'sendMail'
+            )
           );
           this.router.navigateByUrl('/verifyMail');
         },
@@ -287,9 +287,9 @@ export class VerifyComponent implements OnInit {
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'sendMail'),
+            showAPIStatus([], error.error.message, 'sendMail')
           );
-        },
+        }
       );
     }
   }
@@ -301,12 +301,12 @@ export class VerifyComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string,
+    departments_id: string
   ) {
     const tokenData = {
       token: token,
       type: type,
-      orgs_id: orgs_id,
+      orgs_id: orgs_id
     };
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
@@ -353,7 +353,7 @@ export class VerifyComponent implements OnInit {
             roleId: roleId,
             emailId: email,
             userName: userName,
-            orgName: orgName,
+            orgName: orgName
           };
           this.commonService.setUserCredentials(data);
         }
@@ -367,9 +367,9 @@ export class VerifyComponent implements OnInit {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg'),
+          showAPIStatus([], error.error.message, 'chooseOrg')
         );
-      },
+      }
     );
   }
   navigate(url: string) {

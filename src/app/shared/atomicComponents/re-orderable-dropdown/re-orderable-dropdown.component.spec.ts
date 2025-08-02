@@ -8,7 +8,7 @@ describe('ReOrderableDropdownComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ReOrderableDropdownComponent],
+      declarations: [ReOrderableDropdownComponent]
     });
     fixture = TestBed.createComponent(ReOrderableDropdownComponent);
     component = fixture.componentInstance;

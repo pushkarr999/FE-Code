@@ -7,7 +7,7 @@ describe('GraphicalViewComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [GraphicalViewComponent],
+      declarations: [GraphicalViewComponent]
     });
     fixture = TestBed.createComponent(GraphicalViewComponent);
     component = fixture.componentInstance;

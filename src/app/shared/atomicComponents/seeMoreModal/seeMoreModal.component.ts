@@ -6,7 +6,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   ADD_SIDEBAR_PER_VIEW,
-  GETPARAMS_API,
+  GETPARAMS_API
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
@@ -16,7 +16,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 @Component({
   selector: 'app-see-more-modal',
   templateUrl: './seeMoreModal.component.html',
-  styleUrls: ['./seeMoreModal.component.scss'],
+  styleUrls: ['./seeMoreModal.component.scss']
 })
 export class SeeMoreModalComponent {
   @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component
@@ -32,7 +32,7 @@ export class SeeMoreModalComponent {
     public dialogRef: MatDialogRef<SeeMoreModalComponent>,
     private activatedRoute: ActivatedRoute,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -64,22 +64,22 @@ export class SeeMoreModalComponent {
     // fValue: 1,
     // itemPerPage: this.itemsPerpage,
     // pageNumber: this.activepage,
-    page_type: 'modal',
+    page_type: 'modal'
   };
 
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
     placeHolder: 'Fields',
     page_type: 'modal',
-    fValue: '',
+    fValue: ''
   };
 
   chipElement: FieldInterface = {
     fValue: '0 Selected',
     valRepresentation: 8,
     1240: {
-      visibility: 2,
-    },
+      visibility: 2
+    }
   };
 
   closeButtonPolicy: { [key: string]: any } = {
@@ -88,7 +88,7 @@ export class SeeMoreModalComponent {
         width: '22px !important',
         height: '22px !important',
         color: '#6C757D',
-        '--button-background-color': 'var(--modal-header-color)',
+        '--button-background-color': 'var(--modal-header-color)'
         // '--button-hover-color': '#DEE2E6',
         // '--button-click-color': '#CED4DA',
       },
@@ -105,9 +105,9 @@ export class SeeMoreModalComponent {
       edit: { isEditable: true },
       stroke: false,
       white: true,
-      elementType: 11,
+      elementType: 11
     },
-    edit: { isEditable: true },
+    edit: { isEditable: true }
     // name: '',
   };
 
@@ -130,8 +130,8 @@ export class SeeMoreModalComponent {
         'font-family': 'Poppins',
         stroke: '#fff !important',
         color: '#fff !important',
-        background: 'var(--primary-color) !important',
-      },
+        background: 'var(--primary-color) !important'
+      }
       // name: 'Select',
     },
     name: 'Select',
@@ -153,7 +153,7 @@ export class SeeMoreModalComponent {
     edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
-    fieldviews_id: '00000000',
+    fieldviews_id: '00000000'
   };
   dataSource: any = [];
 
@@ -250,8 +250,8 @@ export class SeeMoreModalComponent {
     this.collectionTitle = this.data?.apiInput?.['collection']
       ? this.data?.apiInput?.['collection']
       : this.data?.['collection']
-        ? this.data?.apiInput?.['collection']
-        : 'Options';
+      ? this.data?.apiInput?.['collection']
+      : 'Options';
 
     if (this.collectionTitle)
       this.collectionTitle =
@@ -278,7 +278,7 @@ export class SeeMoreModalComponent {
             _id: key,
             name: value,
             key: key,
-            check: this.data?.fValue?.map(String)?.includes(key.toString()),
+            check: this.data?.fValue?.map(String)?.includes(key.toString())
           };
           if (item.check) {
             trueItems.push(item);
@@ -304,7 +304,7 @@ export class SeeMoreModalComponent {
         if (this.shouldCallApi <= this.activepage) {
           this.dataSource = this.dataSource.slice(
             skipForSelection,
-            falseItems.length + this.fValueCount,
+            falseItems.length + this.fValueCount
           );
         }
       } else if (this.data.fType == 4) {
@@ -316,7 +316,7 @@ export class SeeMoreModalComponent {
             _id: key,
             key: key,
             name: value,
-            check: this.data?.fValue == key,
+            check: this.data?.fValue == key
           };
           if (item.check) {
             trueItems.push(item);
@@ -341,7 +341,7 @@ export class SeeMoreModalComponent {
         if (this.shouldCallApi <= this.activepage) {
           this.dataSource = this.dataSource.slice(
             skipForSelection,
-            falseItems.length + this.fValueCount,
+            falseItems.length + this.fValueCount
           );
         }
       }
@@ -357,29 +357,29 @@ export class SeeMoreModalComponent {
         //as datasource contains skipped items, adding all values back from valueoptions
         this.dataSource = Object.keys(this.data.fValueMap).map((key) => {
           const existingCheckData = this.dataSource.find(
-            (item: any) => item._id == key,
+            (item: any) => item._id == key
           );
           return {
             _id: key,
             name: this.data.fValueMap[key],
-            check: existingCheckData ? existingCheckData.check : false,
+            check: existingCheckData ? existingCheckData.check : false
           };
         });
         //search results
         this.dataSource = this.dataSource.filter((item: any) =>
-          item.name.toLowerCase().includes(this.searchText.toLowerCase()),
+          item.name.toLowerCase().includes(this.searchText.toLowerCase())
         );
 
         this.page_element = {
           fValue: this.dataSource.length,
           pageNumber: this.activepage,
           itemPerPage: this.itemsPerpage,
-          page_type: 'modal',
+          page_type: 'modal'
         };
         //adding limit and skip for search results
         this.dataSource = this.dataSource.slice(
           skipForSelection,
-          skipForSelection + this.itemsPerpage,
+          skipForSelection + this.itemsPerpage
         );
         this.dataSource = this.dataSource.slice(0, this.itemsPerpage);
       } else {
@@ -389,7 +389,7 @@ export class SeeMoreModalComponent {
           fValue: this.data.valueOptions.length,
           itemPerPage: this.itemsPerpage,
           pageNumber: this.activepage,
-          page_type: 'modal',
+          page_type: 'modal'
         };
       }
       // this.searchText = ''
@@ -411,12 +411,12 @@ export class SeeMoreModalComponent {
             .filter(([key, value]) =>
               this.data.fValue.key
                 ? key == this.data.fValue.key
-                : key == this.data.fValue._id,
+                : key == this.data.fValue._id
             ) // checking for both key or _id
             .map(([key, value]) => ({
               [this.data?.queryKey == 'key' ? 'key' : '_id']: key,
               name: value,
-              check: true,
+              check: true
             }));
 
           //removing older query and setting proper query for changed fvalue
@@ -443,7 +443,7 @@ export class SeeMoreModalComponent {
           let key = this.dataSource.push({
             [this.data?.queryKey == 'key' ? 'key' : '_id']: this.data.fValue,
             name: this.data.fValueMap[this.data.fValue],
-            check: true,
+            check: true
           });
 
           //removing older query and setting proper query for changed fvalue
@@ -484,11 +484,11 @@ export class SeeMoreModalComponent {
             .map(([key, value]) => ({
               _id: key,
               name: value,
-              check: true,
+              check: true
             }));
           console.log(
             'This is the data in seemoremodal',
-            structuredClone(this.data),
+            structuredClone(this.data)
           );
           //removing older query and setting proper query for changed fvalue
           if (!isGetParam) {
@@ -509,22 +509,22 @@ export class SeeMoreModalComponent {
               this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
                 (id: any) => {
                   return `'${id}'`;
-                },
+                }
               )}] `;
           }
         } else {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) =>
-              this.data?.fValue.some((fValueObj: any) => fValueObj._id == key),
+              this.data?.fValue.some((fValueObj: any) => fValueObj._id == key)
             )
             .map(([key, value]) => ({
               _id: key, // You can keep `key` as a string or convert it if needed
               name: value,
-              check: true,
+              check: true
             }));
           console.log(
             'This is the data in seemoremodal',
-            structuredClone(this.data),
+            structuredClone(this.data)
           );
           //removing older query and setting proper query for changed fvalue
           if (!isGetParam) {
@@ -548,7 +548,7 @@ export class SeeMoreModalComponent {
               this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
                 (item: any) => {
                   return `'${item._id}'`;
-                },
+                }
               )}] `;
           }
         }
@@ -575,7 +575,7 @@ export class SeeMoreModalComponent {
           this.itemsPerpage;
         this.dataSource = this.dataSource.slice(
           skipForSelectedItems,
-          skipForSelectedItems + this.itemsPerpage,
+          skipForSelectedItems + this.itemsPerpage
         );
 
         //limiting selected items to itemsPerPage
@@ -589,7 +589,7 @@ export class SeeMoreModalComponent {
         fValue: this.data.totalCount,
         itemPerPage: this.itemsPerpage,
         pageNumber: this.activepage,
-        page_type: 'modal',
+        page_type: 'modal'
       };
 
       console.log('checking fvaluecount', this.data);
@@ -601,10 +601,10 @@ export class SeeMoreModalComponent {
       //filtering datasource for selected items based on search text
       if (this.searchText && this.searchText.length > 0) {
         this.dataSource = this.dataSource.filter((item: any) =>
-          item.name?.toLowerCase().includes(this.searchText.toLowerCase()),
+          item.name?.toLowerCase().includes(this.searchText.toLowerCase())
         );
         this.selectedCountAfterSearch = this.dataSource.filter(
-          (item: any) => item.check == true,
+          (item: any) => item.check == true
         ).length;
       }
 
@@ -639,8 +639,9 @@ export class SeeMoreModalComponent {
 
         if (this.searchText && this.searchText.length > 0) {
           // this.dataSource = []
-          this.data.apiInput.fields.listTable['search'] =
-            `name regex '${this.searchText}'`;
+          this.data.apiInput.fields.listTable[
+            'search'
+          ] = `name regex '${this.searchText}'`;
 
           //resetting active page to 1 and removing skip from api input
           // this.activepage = 1
@@ -679,7 +680,7 @@ export class SeeMoreModalComponent {
                   key: element[keyToMap],
                   _id: element[keyToMap],
                   oldKey: element['key'],
-                  label: element.name,
+                  label: element.name
                 });
               });
               if (
@@ -702,7 +703,7 @@ export class SeeMoreModalComponent {
                 result.result.data.paginator + (this.data?.fValueCount ?? 0),
               itemPerPage: this.itemsPerpage,
               pageNumber: this.activepage,
-              page_type: 'modal',
+              page_type: 'modal'
             };
             // this.element.fValue = result.result.data.listTable.length;
 
@@ -718,7 +719,7 @@ export class SeeMoreModalComponent {
             //check for selected items and set check true if present
             this.calculateCheckboxValue();
           },
-          (error: any) => {},
+          (error: any) => {}
         );
       } else {
         this.getParams();
@@ -785,7 +786,7 @@ export class SeeMoreModalComponent {
               key: element[keyToMap],
               _id: element[keyToMap],
               oldKey: element['key'],
-              label: element.name,
+              label: element.name
             });
           });
           if (this.apiCallCount == 0 || this.shouldCallApi >= this.activepage) {
@@ -804,7 +805,7 @@ export class SeeMoreModalComponent {
           fValue: result.body.data[0].paginator + (this.data?.fValueCount ?? 0),
           itemPerPage: this.itemsPerpage,
           pageNumber: this.activepage,
-          page_type: 'modal',
+          page_type: 'modal'
         };
         // this.element.fValue = result.result.data.listTable.length;
 
@@ -819,7 +820,7 @@ export class SeeMoreModalComponent {
         //check for selected items and set check true if present
         this.calculateCheckboxValue();
       },
-      (error: any) => {},
+      (error: any) => {}
     );
   }
   globalCheckboxClicked() {
@@ -830,7 +831,7 @@ export class SeeMoreModalComponent {
       'This is the data source now',
       structuredClone(this.dataSource),
       'New state:',
-      newCheckState,
+      newCheckState
     );
 
     // Update all checkboxes in dataSource with the NEW state
@@ -842,19 +843,19 @@ export class SeeMoreModalComponent {
     if (newCheckState) {
       // Add current page items (avoid duplicates)
       const currentPageIds = new Set(
-        this.dataSource.map((item: { _id: any }) => item._id),
+        this.dataSource.map((item: { _id: any }) => item._id)
       );
       this.selectedItems = [
         ...this.selectedItems.filter((item) => !currentPageIds.has(item._id)),
-        ...this.dataSource,
+        ...this.dataSource
       ];
     } else {
       // Remove only current page items
       const currentPageIds = new Set(
-        this.dataSource.map((item: { _id: any }) => item._id),
+        this.dataSource.map((item: { _id: any }) => item._id)
       );
       this.selectedItems = this.selectedItems.filter(
-        (item) => !currentPageIds.has(item._id),
+        (item) => !currentPageIds.has(item._id)
       );
     }
 
@@ -897,7 +898,7 @@ export class SeeMoreModalComponent {
     else if (this.isMultiple) {
       if (element['check']) {
         const index = this.selectedItems.findIndex(
-          (option) => option._id == element._id,
+          (option) => option._id == element._id
         );
         if (index !== -1) {
           // Remove the element at that index
@@ -918,33 +919,33 @@ export class SeeMoreModalComponent {
   calculateCheckboxValue() {
     console.log(
       'These are the selectedItems',
-      structuredClone(this.selectedItems),
+      structuredClone(this.selectedItems)
     );
     const selectedIds = new Set(
-      this.selectedItems.map((itemB: any) => itemB._id),
+      this.selectedItems.map((itemB: any) => itemB._id)
     );
     this.dataSource = this.dataSource.map((itemA: any) => ({
       ...itemA,
-      check: selectedIds.has(itemA._id),
+      check: selectedIds.has(itemA._id)
     }));
     if (this.isMultiple) {
       // this.globalCheckboxValue=true
       console.log(
         'These are the selected elements array on init',
         structuredClone(this.selectedItems),
-        structuredClone(this.dataSource),
+        structuredClone(this.dataSource)
       );
       if (
         structuredClone(this.selectedItems).length > 0 &&
         this.dataSource.length > 0
       ) {
         const parentIds = new Set(
-          this.selectedItems.map((item: any) => item._id),
+          this.selectedItems.map((item: any) => item._id)
         );
 
         // Step 2: Check if every child _id exists in parentIds
         const allChildIdsExist = structuredClone(this.dataSource).every(
-          (child: any) => parentIds.has(child._id),
+          (child: any) => parentIds.has(child._id)
         );
 
         console.log(
@@ -952,7 +953,7 @@ export class SeeMoreModalComponent {
           allChildIdsExist,
           structuredClone(this.dataSource),
           structuredClone(this.selectedItems),
-          parentIds,
+          parentIds
         );
         // Step 3: Log result
         if (allChildIdsExist) {
@@ -987,7 +988,7 @@ export class SeeMoreModalComponent {
     }
     let finalData: any = {
       returnData: returnData,
-      valueOptions: this.valueopt,
+      valueOptions: this.valueopt
     };
     if (this.data.fType == 7) {
       finalData = { ...finalData, key: this.selectedItems[0]['key'] };

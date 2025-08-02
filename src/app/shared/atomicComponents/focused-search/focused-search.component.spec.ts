@@ -8,7 +8,7 @@ describe('FocusedSearchComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FocusedSearchComponent],
+      declarations: [FocusedSearchComponent]
     });
     fixture = TestBed.createComponent(FocusedSearchComponent);
     component = fixture.componentInstance;

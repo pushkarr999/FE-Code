@@ -7,7 +7,7 @@ import {
   Output,
   Renderer2,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -16,7 +16,7 @@ import {
   GridItemHTMLElement,
   GridStack,
   GridStackNode,
-  GridStackOptions,
+  GridStackOptions
 } from 'gridstack';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -29,7 +29,7 @@ import {
   NEW_FIELDS_DATA,
   NOT_ALLOWED_PLACEHOLDER,
   VAL_REPRESENTATION,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import {
   insertIntoViewMap,
@@ -40,7 +40,7 @@ import {
   unflattenObject,
   removeFromViewMap,
   findFieldInPolicy,
-  showAPIStatus,
+  showAPIStatus
 } from 'src/app/utilities/helpers';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -49,7 +49,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import ViewMapInterface, {
-  viewMapHelperInterface,
+  viewMapHelperInterface
 } from 'src/app/utilities/interfaces/viewMap.interface';
 import { Subscription } from 'rxjs';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
@@ -58,7 +58,7 @@ import { NavBarModalComponent } from '../navBarModal/navBarModal.component';
 @Component({
   selector: 'app-nav-list-button',
   templateUrl: './nav-list-button.component.html',
-  styleUrls: ['./nav-list-button.component.scss'],
+  styleUrls: ['./nav-list-button.component.scss']
 })
 export class NavListButtonComponent {
   @Input() element!: FieldInterface;
@@ -68,6 +68,7 @@ export class NavListButtonComponent {
   @Input() gridKey!: string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
+  @Input() isFirstItem!: boolean;
 
   itemCount: number = 0;
   //sample data
@@ -388,8 +389,8 @@ export class NavListButtonComponent {
     },
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
     // resizable: {
     //   handles: 'e, se, s, sw, w',
     // },
@@ -405,15 +406,15 @@ export class NavListButtonComponent {
         height: '10px',
         width: '10px',
         display: 'flex',
-        'align-items': 'center',
-      },
-    },
+        'align-items': 'center'
+      }
+    }
   };
   rows: number = 1;
   item = [
     { x: 0, y: 1, w: 12, h: 1, name: 'hello' },
     { x: 0, y: 2, w: 12, h: 1, name: 'hi' },
-    { x: 0, y: 3, w: 12, h: 1, name: 'Sayonara' },
+    { x: 0, y: 3, w: 12, h: 1, name: 'Sayonara' }
   ];
   magicModeEnabled: boolean = true;
   listeningGridEvents: boolean = false;
@@ -450,7 +451,7 @@ export class NavListButtonComponent {
     private dialog: MatDialog,
     private router: Router,
     private ngZone: NgZone,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   private eventHandlers = new Map<
@@ -476,13 +477,13 @@ export class NavListButtonComponent {
           isDisabled: 1,
           sort: 'name sort 1',
           limit: 'listTable limit 20',
-          skip: 'listTable skip 0',
+          skip: 'listTable skip 0'
         },
-        paginator: 1,
+        paginator: 1
       },
       // fieldViews: fieldviews_id,
       collection: this.element.key,
-      showHidden: false,
+      showHidden: false
     };
 
     // this.commonService.setDeleteTableItems([]);
@@ -505,7 +506,7 @@ export class NavListButtonComponent {
         console.log(
           '!!ctas ',
           this.element?.cta?.['click']?.detail?.view,
-          this.element.cta,
+          this.element.cta
         );
 
         dataItems?.forEach((item: any) => {
@@ -531,19 +532,19 @@ export class NavListButtonComponent {
                         collection: {
                           key: this.element.key,
                           _id: this.element._id,
-                          resourceId: item._id,
-                        },
+                          resourceId: item._id
+                        }
                         // url:"",
                         // view:this.element?.cta?.['click']?.detail?.data?.view,
-                      },
-                    },
-                  },
-                },
-              },
+                      }
+                    }
+                  }
+                }
+              }
             },
             edit: { isEditable: true },
             _id: item._id,
-            name: item.name ? item.name : '--',
+            name: item.name ? item.name : '--'
           });
           this.child[item._id] = {
             '1240': {
@@ -567,18 +568,18 @@ export class NavListButtonComponent {
                         collection: {
                           key: this.element.key,
                           _id: this.element._id,
-                          resourceId: item._id,
-                        },
+                          resourceId: item._id
+                        }
                         // url:"",
                         // view:this.element?.cta?.['click']?.detail?.data?.view,
-                      },
-                    },
-                  },
-                },
-              },
+                      }
+                    }
+                  }
+                }
+              }
             },
             _id: item._id,
-            name: item.name ? item.name : '--',
+            name: item.name ? item.name : '--'
           };
         });
 
@@ -607,7 +608,7 @@ export class NavListButtonComponent {
       },
       (err: any) => {
         this.commonService.setGridInitialized('navlist');
-      },
+      }
     );
   }
 
@@ -669,13 +670,13 @@ export class NavListButtonComponent {
           this.commonService.handleSelect({
             parentGrid: 'accordion',
             field: this.child[elementKey.key],
-            action: 'edit',
+            action: 'edit'
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'accordion',
+            elementKey.key + this.gridKey + 'accordion'
           );
           // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
@@ -690,7 +691,7 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion',
+            preSelectedElement.key + this.gridKey + 'accordion'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -705,7 +706,7 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion',
+            preSelectedElement.key + this.gridKey + 'accordion'
           );
 
           console.log('Inside third if', element);
@@ -721,17 +722,17 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion',
+            preSelectedElement.key + this.gridKey + 'accordion'
           );
           this.commonService.handleSelect({
             field: this.child[elementKey.key],
-            action: 'deselect',
+            action: 'deselect'
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
-              gridKey: '',
+              gridKey: ''
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -748,7 +749,7 @@ export class NavListButtonComponent {
           elementKey.key == 'addTab'
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion',
+            preSelectedElement.key + this.gridKey + 'accordion'
           );
           // console.log('add tab if', element);
           if (element !== undefined && element !== null)
@@ -777,7 +778,7 @@ export class NavListButtonComponent {
             eachChild['1240']['selected'] = false;
           }
         }
-      },
+      }
     );
 
     // this.widgetDragStopSubscription = this.commonService
@@ -1117,12 +1118,12 @@ export class NavListButtonComponent {
         fValue: this.element.fIcon,
         theme: {
           height: '16px',
-          width: '16px',
+          width: '16px'
           // stroke:'#495057 !important',
           // fill:'#495057 !important',
-        },
+        }
       },
-      key: 'icon' + this.element.key,
+      key: 'icon' + this.element.key
     };
   }
 
@@ -2051,7 +2052,7 @@ export class NavListButtonComponent {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[7],
-          gridKey: this.gridKey,
+          gridKey: this.gridKey
         });
     }
   }
@@ -2142,7 +2143,7 @@ export class NavListButtonComponent {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
+      showAPIStatus([], message)
     );
   }
   // createExistingFieldViews(itemComponent: any, item: any) {

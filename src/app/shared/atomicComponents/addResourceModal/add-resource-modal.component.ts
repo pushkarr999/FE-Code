@@ -2,7 +2,7 @@ import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
-  MatDialogRef,
+  MatDialogRef
 } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -14,7 +14,7 @@ import { FilterComponent } from '../filter/filter.component';
 import {
   isPresent,
   returnAPIStatus,
-  showAPIStatus,
+  showAPIStatus
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -23,7 +23,7 @@ import { DetailViewModalComponent } from '../detail-view-modal/detail-view-modal
 @Component({
   selector: 'app-add-resource-modal',
   templateUrl: './add-resource-modal.component.html',
-  styleUrls: ['./add-resource-modal.component.scss'],
+  styleUrls: ['./add-resource-modal.component.scss']
 })
 export class AddRecourceModalComponent {
   @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component
@@ -39,7 +39,7 @@ export class AddRecourceModalComponent {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -62,7 +62,7 @@ export class AddRecourceModalComponent {
     const openDialog = this.dialog.open(DetailViewModalComponent, {
       height: '75vh',
       width: '60vw',
-      data: element,
+      data: element
     });
     openDialog.afterOpened().subscribe(() => {
       this.dialogRef.close();
@@ -90,20 +90,20 @@ export class AddRecourceModalComponent {
     valRepresentation: 10,
     placeHolder: 'Fields',
     page_type: 'modal',
-    fValue: '',
+    fValue: ''
   };
   chipElement: FieldInterface = {
     fValue: 0,
     valRepresentation: 8,
     1240: {
-      visibility: 2,
-    },
+      visibility: 2
+    }
   };
   ffilterElement: FieldInterface & { page_type: string } = {
     edit: { isEditable: true },
     fIcon: 'search',
     placeholder: 'Search',
-    page_type: 'modal',
+    page_type: 'modal'
   };
 
   closeButtonPolicy: { [key: string]: any } = {
@@ -115,7 +115,7 @@ export class AddRecourceModalComponent {
         color: '#6C757D',
         '--button-background-color': 'var(--modal-header-color)',
         '--button-hover-color': '#DEE2E6',
-        '--button-click-color': '#CED4DA',
+        '--button-click-color': '#CED4DA'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -130,8 +130,8 @@ export class AddRecourceModalComponent {
       isVisible: true,
       stroke: false,
       white: true,
-      elementType: 11,
-    },
+      elementType: 11
+    }
   };
 
   sample = {
@@ -140,8 +140,8 @@ export class AddRecourceModalComponent {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     valRepresentation: 24,
     visibility: 1,
@@ -149,7 +149,7 @@ export class AddRecourceModalComponent {
       x: 10,
       y: 3,
       rows: 2,
-      cols: 2,
+      cols: 2
     },
     name: 'Devices',
     itemCount: 150,
@@ -159,7 +159,7 @@ export class AddRecourceModalComponent {
     edit: { isEditable: false },
     key: 'paginator',
     _id: '00002106',
-    fieldviews_id: '00002230',
+    fieldviews_id: '00002230'
   };
 
   addBtn = {
@@ -176,7 +176,7 @@ export class AddRecourceModalComponent {
         'font-family': 'Poppins',
         stroke: 'var(--navbar-modal-button-color) !important',
         color: 'var(--navbar-modal-button-color) !important',
-        background: 'var(--primary-color) !important',
+        background: 'var(--primary-color) !important'
       },
       name: 'Add',
       // cta: {
@@ -197,10 +197,10 @@ export class AddRecourceModalComponent {
       edit: { isEditable: true },
       key: 'fields.addResource',
       _id: '00000000',
-      fieldviews_id: '00000000',
+      fieldviews_id: '00000000'
     },
     edit: { isEditable: true },
-    name: 'Add',
+    name: 'Add'
   };
   dataSource: any = [
     // {
@@ -277,12 +277,12 @@ export class AddRecourceModalComponent {
         'This is the data for filter element',
         structuredClone(this.collectionTitle),
         this.data,
-        this.typeCollection,
+        this.typeCollection
       );
       if (this.collectionTitle.endsWith('s')) {
         this.collectionTitle = this.collectionTitle.slice(
           0,
-          this.collectionTitle.length - 1,
+          this.collectionTitle.length - 1
         );
       }
       this.collectionTitle += ' Type';
@@ -300,7 +300,7 @@ export class AddRecourceModalComponent {
       'Collection for add-resource',
       this.typeCollection,
       this.collectionTitle,
-      this.data['collection'],
+      this.data['collection']
     );
     // this.collectionTitle = this.typeCollection;
 
@@ -323,11 +323,11 @@ export class AddRecourceModalComponent {
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
-          }`,
+          }`
         },
         paginator: {
-          sort: 'state sort -1',
-        },
+          sort: 'state sort -1'
+        }
         // query: '',
       },
       fieldViews: [],
@@ -335,7 +335,7 @@ export class AddRecourceModalComponent {
         this.data['collection'] == 'workflows'
           ? 'workflows'
           : this.typeCollection,
-      showHidden: false,
+      showHidden: false
     };
 
     if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
@@ -386,12 +386,12 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['query'] +=
           ` and ${this.data.element.relation.expr.replace(
             '$resourceId',
-            `['${this.data.resourceId}']`,
+            `['${this.data.resourceId}']`
           )}`;
         listPayload.fields.paginator['query'] +=
           ` and ${this.data.element.relation.expr.replace(
             '$resourceId',
-            `['${this.data.resourceId}']`,
+            `['${this.data.resourceId}']`
           )}`;
       }
     } else {
@@ -401,7 +401,7 @@ export class AddRecourceModalComponent {
       console.log(
         'existing ids to be pushed in navbar array',
         existingIds,
-        existingNavbarFields,
+        existingNavbarFields
       );
       // for (let ids in existingIds) {
       //   idsForQuery.push(existingIds[ids]);
@@ -541,7 +541,7 @@ export class AddRecourceModalComponent {
             fValue: result.result.data.paginator,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
           // this.element.fValue = result.result.data.listTable.length;
 
@@ -557,7 +557,7 @@ export class AddRecourceModalComponent {
           this.dataSource = [];
 
           this.isLoading = false;
-        },
+        }
       );
     } else {
       this.backendService.readv4(listPayload).subscribe(
@@ -594,7 +594,7 @@ export class AddRecourceModalComponent {
             fValue: result.result.data.paginator,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
           // this.element.fValue = result.result.data.listTable.length;
 
@@ -608,7 +608,7 @@ export class AddRecourceModalComponent {
           this.dataSource = [];
 
           this.isLoading = false;
-        },
+        }
       );
     }
   }
@@ -624,7 +624,7 @@ export class AddRecourceModalComponent {
           ? 'workflows'
           : this.typeCollection,
       unique_id: uniqueCode,
-      version: version,
+      version: version
     };
     this.isApiCalled = true;
     this.backendService.importResourceType(importApiPayload).subscribe(
@@ -633,11 +633,8 @@ export class AddRecourceModalComponent {
         // if (apiResponse.success) {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([{ isSuccess: true }], result.body.message, 'Import'),
+          showAPIStatus([{ isSuccess: true }], result.body.message, 'Import')
         );
-
-        console.log('RESULT AFTER IMPORT', result);
-
         this.singleSelectedID = result.body.data[0]._id;
         this.singleSelectedElement['_id'] = result.body.data[0]._id;
         if (this.data.openInModal && this.singleSelectedElement) {
@@ -663,11 +660,11 @@ export class AddRecourceModalComponent {
                     resourceId: result.body.data[0]._id,
                     collection: qParams['collection'],
                     collectionId: qParams['collectionId'],
-                    tabId: qParams['tabId'],
-                  },
-                },
-              },
-            },
+                    tabId: qParams['tabId']
+                  }
+                }
+              }
+            }
           };
 
           this.commonService.callCta(addBtn);
@@ -682,9 +679,9 @@ export class AddRecourceModalComponent {
         this.isApiCalled = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], err.error.message, 'Import'),
+          showAPIStatus([], err.error.message, 'Import')
         );
-      },
+      }
     );
   }
 
@@ -704,6 +701,13 @@ export class AddRecourceModalComponent {
         this.singleSelectedID = element._id;
         element['check'] = true;
         this.singleSelectedElement = element;
+
+        //setting checkboxes false once something else is selected
+        this.dataSource.forEach((element: any) => {
+          if (element._id != this.singleSelectedElement._id) {
+            element['check'] = false;
+          }
+        });
       }
       this.commonService.setselectElementForAddResource(
         this.singleSelectedElement != null
@@ -711,9 +715,9 @@ export class AddRecourceModalComponent {
               // key: this.singleSelectedElement.key,
               _id: this.singleSelectedElement._id,
               name: this.singleSelectedElement.name,
-              uniquecode: this.singleSelectedElement.uniqueCode,
+              uniquecode: this.singleSelectedElement.uniqueCode
             }
-          : null,
+          : null
       );
     } else if (this.isAddExistingModal && this.data.collection != 'navbars') {
       // console.log('SINGLE SELECTED ELEMENT', this.singleSelectedElement);
@@ -730,7 +734,7 @@ export class AddRecourceModalComponent {
           this.singleSelectedID.splice(index, 1); // 2nd parameter means remove one item only
         }
         this.singleSelectedElement = this.singleSelectedElement.filter(
-          (obj: any) => obj._id !== element._id,
+          (obj: any) => obj._id !== element._id
         );
         element['check'] = false;
         //write a condition here
@@ -748,7 +752,7 @@ export class AddRecourceModalComponent {
             'THIS IS THE NOW',
             maxSelectable,
             currentLength,
-            this.singleSelectedElement,
+            this.singleSelectedElement
           );
 
           if (currentLength <= maxSelectable) {
@@ -763,7 +767,7 @@ export class AddRecourceModalComponent {
               if (this.data['gridType'] == 'table') {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], 'Table is full'),
+                  showAPIStatus([], 'Table is full')
                 );
               } else if (
                 this.data['gridType'] == 'form' ||
@@ -773,8 +777,8 @@ export class AddRecourceModalComponent {
                   ToasterComponent,
                   showAPIStatus(
                     [],
-                    `Cannot add more than ${maxSelectable} at a time`,
-                  ),
+                    `Cannot add more than ${maxSelectable} at a time`
+                  )
                 );
               }
             }
@@ -785,7 +789,7 @@ export class AddRecourceModalComponent {
             if (this.data['gridType'] == 'table') {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'Table is full'),
+                showAPIStatus([], 'Table is full')
               );
             } else if (
               this.data['gridType'] == 'form' ||
@@ -795,8 +799,8 @@ export class AddRecourceModalComponent {
                 ToasterComponent,
                 showAPIStatus(
                   [],
-                  `Cannot add more than ${maxSelectable} at a time`,
-                ),
+                  `Cannot add more than ${maxSelectable} at a time`
+                )
               );
             }
             console.log('TABLE FULL');
@@ -839,7 +843,7 @@ export class AddRecourceModalComponent {
         this.importResourceType(
           this.singleSelectedElement.uniqueCode,
           addBtn,
-          this.singleSelectedElement?.version,
+          this.singleSelectedElement?.version
         );
         return;
       } else if (this.data.openInModal && this.singleSelectedElement) {
@@ -867,11 +871,11 @@ export class AddRecourceModalComponent {
                     resourceId: 'addResource',
                     collection: qParams['collection'],
                     collectionId: qParams['collectionId'],
-                    tabId: qParams['tabId'],
-                  },
-                },
-              },
-            },
+                    tabId: qParams['tabId']
+                  }
+                }
+              }
+            }
           };
         } else if (
           this.data['isFieldList'] &&
@@ -884,9 +888,9 @@ export class AddRecourceModalComponent {
                 url: 'addExistingField',
                 data: this.singleSelectedElement,
                 gridKey: this.data['gridKey'],
-                layout: this.data['layout'],
-              },
-            },
+                layout: this.data['layout']
+              }
+            }
           };
         }
 
@@ -895,7 +899,7 @@ export class AddRecourceModalComponent {
         if (addBtn.cta['click'].detail?.data?.params?.collection) {
           addBtn.cta['click'].detail.data.params.collection = {
             _id: qParams['collectionId'],
-            key: qParams['collection'],
+            key: qParams['collection']
           };
         }
 
@@ -914,8 +918,8 @@ export class AddRecourceModalComponent {
         data: {
           isError: true,
           title: 'Error',
-          message: 'Please select one resource',
-        },
+          message: 'Please select one resource'
+        }
       });
     }
   }

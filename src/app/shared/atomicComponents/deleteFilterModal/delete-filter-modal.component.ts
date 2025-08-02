@@ -6,14 +6,14 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-delete-filter-modal',
   templateUrl: './delete-filter-modal.component.html',
-  styleUrls: ['./delete-filter-modal.component.scss'],
+  styleUrls: ['./delete-filter-modal.component.scss']
 })
 export class DeleteFilterModalComponent {
   constructor(
     public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
   // @Input() element!:any;
   modalType!: string;
@@ -35,11 +35,11 @@ export class DeleteFilterModalComponent {
         '--button-click-color': '#E9ECEF',
         '--button-disabled-color': '#000000',
         'font-family': 'poppins',
-        'font-weight': '400',
+        'font-weight': '400'
       },
       fIcon: 'magicDelete',
-      valRepresentation: 2,
-    },
+      valRepresentation: 2
+    }
   };
 
   ngOnInit() {
@@ -53,7 +53,7 @@ export class DeleteFilterModalComponent {
           this.collection = params['collection'];
           // this.viewMapKey =
         }
-      },
+      }
     );
   }
 
@@ -68,7 +68,7 @@ export class DeleteFilterModalComponent {
 
     let obj = {
       action: 'delete',
-      element: this.data,
+      element: this.data
     };
 
     this.dialogRef.close(obj);

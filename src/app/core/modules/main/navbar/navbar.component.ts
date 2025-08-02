@@ -5,13 +5,13 @@ import {
   ElementRef,
   HostListener,
   Input,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import {
   CompactType,
   DisplayGrid,
   GridType,
-  GridsterConfig,
+  GridsterConfig
 } from 'angular-gridster2';
 import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -24,7 +24,7 @@ import { applyAffectedv2, isNotPresent } from 'src/app/utilities/helpers';
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss'],
+  styleUrls: ['./navbar.component.scss']
 })
 export class NavbarComponent {
   getMagicToggleSubscription!: Subscription;
@@ -35,7 +35,7 @@ export class NavbarComponent {
   constructor(
     private commonService: CommonService,
     private router: Router,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
@@ -47,6 +47,8 @@ export class NavbarComponent {
         }
       });
   }
+
+  isDarkMode = false;
 
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
@@ -70,8 +72,8 @@ export class NavbarComponent {
     acceptWidgets: true,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   gridstackHeaderOptions: GridStackOptions = {
     staticGrid: true,
@@ -86,8 +88,8 @@ export class NavbarComponent {
     acceptWidgets: true,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   gridstackFooterOptions: GridStackOptions = {
     staticGrid: true,
@@ -102,8 +104,8 @@ export class NavbarComponent {
     acceptWidgets: true,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   activatedRouteSubscription!: Subscription;
   // @Input() policy: any;
@@ -151,7 +153,7 @@ export class NavbarComponent {
 
           this.fixNavbarLayout(navPolicyBody);
         }
-      },
+      }
     );
 
     if (
@@ -292,7 +294,7 @@ export class NavbarComponent {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
       )
       .join('&');
   }

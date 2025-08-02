@@ -4,14 +4,14 @@ import {
   Input,
   OnChanges,
   OnInit,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   GridItemHTMLElement,
   GridStack,
   GridStackNode,
-  GridStackOptions,
+  GridStackOptions
 } from 'gridstack';
 import { Subscribable, Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -22,7 +22,7 @@ import {
   REV_GRID_TYPES,
   REV_TYPE_ENUM,
   REV_VALUETYPE_ENUM,
-  VIEW_MAP_TYPE,
+  VIEW_MAP_TYPE
 } from 'src/app/utilities/constants/constants';
 import { isNotPresent, isPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -30,7 +30,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-magic-accordions',
   templateUrl: './magic-accordions.component.html',
-  styleUrls: ['./magic-accordions.component.scss'],
+  styleUrls: ['./magic-accordions.component.scss']
 })
 export class MagicAccordionsComponent implements OnInit, OnChanges {
   @Input() label!: string;
@@ -50,7 +50,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   searchField: FieldInterface = {
     placeholder: 'Search',
     edit: { isEditable: true },
-    fIcon: 'search',
+    fIcon: 'search'
   };
 
   //array of all possible valreps
@@ -64,7 +64,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeHolder: 'Edit Visualization',
     edit: { isEditable: true },
     disabled: false,
-    valueOptions: [],
+    valueOptions: []
   };
 
   commonVisualisationDropdown: any = {
@@ -73,7 +73,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [],
     canEdit: true,
-    disabled: false,
+    disabled: false
   };
   //magic dropdown Element for Read Visualization type
   readVisualizationDropdown: any = {
@@ -82,7 +82,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeHolder: 'Read Visualization',
     edit: { isEditable: true },
     disabled: false,
-    valueOptions: [],
+    valueOptions: []
   };
 
   //magic dropdown Element for visibility
@@ -95,25 +95,25 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 1,
-        label: 'Label',
+        label: 'Label'
       },
       {
         key: 2,
-        label: 'Label with Colon and Value',
+        label: 'Label with Colon and Value'
       },
       {
         key: 3,
-        label: 'Value',
+        label: 'Value'
       },
       {
         key: 4,
-        label: 'Label with Value and Caption',
+        label: 'Label with Value and Caption'
       },
       {
         key: 5,
-        label: 'Value with Caption',
-      },
-    ],
+        label: 'Value with Caption'
+      }
+    ]
   };
 
   //STRING
@@ -126,47 +126,47 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 11,
         label: 'Text Box',
         valRepresentation: 11,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 8,
         label: 'Chip',
         valRepresentation: 8,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Text Area',
         valRepresentation: 12,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   stringDropdown900: any = {
@@ -177,48 +177,48 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 11,
         label: 'Text Box',
         valRepresentation: 11,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
 
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 8,
         label: 'Chip',
         valRepresentation: 8,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Text Area',
         valRepresentation: 12,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   stringDropdown600: any = {
@@ -229,48 +229,48 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 11,
         label: 'Text Box',
         valRepresentation: 11,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
 
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 8,
         label: 'Chip',
         valRepresentation: 8,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Text Area',
         valRepresentation: 12,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   stringDropdown500: any = {
@@ -281,48 +281,48 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 11,
         label: 'Text Box',
         valRepresentation: 11,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
 
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 8,
         label: 'Chip',
         valRepresentation: 8,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Text Area',
         valRepresentation: 12,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //MULTI SELECTION
@@ -334,17 +334,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 39,
         label: 'Dropdown',
         valRepresentation: 39,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 38,
         label: 'Check Box',
         valRepresentation: 38,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   multiSelectionDropdown900: any = {
@@ -355,17 +355,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 39,
         label: 'Dropdown',
         valRepresentation: 39,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 38,
         label: 'Check Box',
         valRepresentation: 38,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   multiSelectionDropdown600: any = {
@@ -376,17 +376,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 39,
         label: 'Dropdown',
         valRepresentation: 39,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 38,
         label: 'Check Box',
         valRepresentation: 38,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   multiSelectionDropdown500: any = {
@@ -397,17 +397,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 39,
         label: 'Dropdown',
         valRepresentation: 39,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 38,
         label: 'Check Box',
         valRepresentation: 38,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //SELECTION
@@ -419,17 +419,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   selectionDropdown900: any = {
@@ -440,17 +440,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   selectionDropdown600: any = {
@@ -461,17 +461,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   selectionDropdown500: any = {
@@ -482,17 +482,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //INT FLOAT
@@ -504,42 +504,42 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 11,
         label: 'Text Box',
         valRepresentation: 11,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
 
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 8,
         label: 'Chip',
         valRepresentation: 8,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Text Area',
         valRepresentation: 12,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   intFloatDropdown900: any = {
@@ -550,42 +550,42 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 11,
         label: 'Text Box',
         valRepresentation: 11,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
 
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 8,
         label: 'Chip',
         valRepresentation: 8,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Text Area',
         valRepresentation: 12,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   intFloatDropdown600: any = {
@@ -596,42 +596,42 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 11,
         label: 'Text Box',
         valRepresentation: 11,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
 
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 8,
         label: 'Chip',
         valRepresentation: 8,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Text Area',
         valRepresentation: 12,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   intFloatDropdown500: any = {
@@ -642,42 +642,42 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 11,
         label: 'Text Box',
         valRepresentation: 11,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
 
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 8,
         label: 'Chip',
         valRepresentation: 8,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Text Area',
         valRepresentation: 12,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //BOOLEAN
@@ -689,35 +689,35 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 6,
         label: 'Check Box',
         valRepresentation: 6,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 19,
         label: 'Toggle Button',
         valRepresentation: 19,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 9,
         label: 'Switchable Chip',
         valRepresentation: 9,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   booleanDropdown900: any = {
@@ -728,35 +728,35 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 6,
         label: 'Check Box',
         valRepresentation: 6,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 19,
         label: 'Toggle Button',
         valRepresentation: 19,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 9,
         label: 'Switchable Chip',
         valRepresentation: 9,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   booleanDropdown600: any = {
@@ -767,35 +767,35 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 6,
         label: 'Check Box',
         valRepresentation: 6,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 19,
         label: 'Toggle Button',
         valRepresentation: 19,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 9,
         label: 'Switchable Chip',
         valRepresentation: 9,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   booleanDropdown500: any = {
@@ -806,35 +806,35 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 6,
         label: 'Check Box',
         valRepresentation: 6,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 19,
         label: 'Toggle Button',
         valRepresentation: 19,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 9,
         label: 'Switchable Chip',
         valRepresentation: 9,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //DATE TIME
@@ -846,17 +846,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 18,
         label: 'Date and Time Picker',
         valRepresentation: 18,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   dateTimeDropdown900: any = {
@@ -867,17 +867,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 18,
         label: 'Date and Time Picker',
         valRepresentation: 18,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   dateTimeDropdown600: any = {
@@ -888,17 +888,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 18,
         label: 'Date and Time Picker',
         valRepresentation: 18,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   dateTimeDropdown500: any = {
@@ -909,17 +909,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 18,
         label: 'Date and Time Picker',
         valRepresentation: 18,
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 0,
         label: 'Text',
         valRepresentation: 0,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //ONE TO MANY MANY TO MANY
@@ -932,11 +932,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 49,
         label: 'JSON Viewer',
         valRepresentation: 49,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   oneToManyDropdown900: any = {
@@ -947,11 +947,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 49,
         label: 'JSON Viewer',
         valRepresentation: 49,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   oneToManyDropdown600: any = {
@@ -962,11 +962,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 49,
         label: 'JSON Viewer',
         valRepresentation: 49,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   oneToManyDropdown500: any = {
@@ -977,11 +977,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 49,
         label: 'JSON Viewer',
         valRepresentation: 49,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   manyToManyDropdown1440: any = {
@@ -992,11 +992,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 39,
         label: 'Dropdown',
         valRepresentation: 39,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   manyToManyDropdown900: any = {
@@ -1007,11 +1007,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 39,
         label: 'Dropdown',
         valRepresentation: 39,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   manyToManyDropdown600: any = {
@@ -1022,11 +1022,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 39,
         label: 'Dropdown',
         valRepresentation: 39,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   manyToManyDropdown500: any = {
@@ -1037,11 +1037,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 39,
         label: 'Dropdown',
         valRepresentation: 39,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //ONE TO MANY, MANY TO ONE, MANY TO MANY
@@ -1053,11 +1053,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   manyToOneDropdown900: any = {
@@ -1068,11 +1068,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   manyToOneDropdown600: any = {
@@ -1083,11 +1083,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   manyToOneDropdown500: any = {
@@ -1098,11 +1098,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //RELATED
@@ -1113,41 +1113,41 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       {
         key: 0,
         label: 'Text',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 11,
         label: 'Textbox',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Textarea',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 18,
         label: 'Date and Time Picker',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 19,
         label: 'Toggle',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 20,
         label: 'Dropdown',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 39,
         label: 'Multiselect Dropdown',
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   relatedDropdown900: any = {
@@ -1157,41 +1157,41 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       {
         key: 0,
         label: 'Text',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 11,
         label: 'Textbox',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Textarea',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 18,
         label: 'Date and Time Picker',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 19,
         label: 'Toggle',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 20,
         label: 'Dropdown',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 39,
         label: 'Multiselect Dropdown',
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   relatedDropdown600: any = {
@@ -1201,41 +1201,41 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       {
         key: 0,
         label: 'Text',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 11,
         label: 'Textbox',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Textarea',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 18,
         label: 'Date and Time Picker',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 19,
         label: 'Toggle',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 20,
         label: 'Dropdown',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 39,
         label: 'Multiselect Dropdown',
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   relatedDropdown500: any = {
@@ -1245,41 +1245,41 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       {
         key: 0,
         label: 'Text',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 11,
         label: 'Textbox',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 12,
         label: 'Textarea',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 18,
         label: 'Date and Time Picker',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 19,
         label: 'Toggle',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 20,
         label: 'Dropdown',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 39,
         label: 'Multiselect Dropdown',
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   valRepresentationDropdown1240: any = {
@@ -1290,11 +1290,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       {
         key: 1,
         label: 'valrep',
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //DATE
@@ -1306,16 +1306,16 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       {
         key: 16,
         label: 'Date Picker',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 58,
         label: 'Text (Date Time)',
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //TIME
@@ -1327,16 +1327,16 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       {
         key: 17,
         label: 'Time Picker',
-        edit: { isEditable: true },
+        edit: { isEditable: true }
       },
       {
         key: 58,
         label: 'Text (Date Time)',
-        edit: { isEditable: true },
-      },
+        edit: { isEditable: true }
+      }
     ],
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   //DEFAULT VIEW
@@ -1346,7 +1346,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [],
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
   unixFormat: any = {
     name: 'Format',
@@ -1354,7 +1354,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [],
     placeholder: 'Choose a format',
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
   unixFormatValOptions = [
     { key: 'MM/DD/YYYY', label: '02/19/2025', visibleTypes: [5, 17, 1] },
@@ -1362,12 +1362,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     {
       key: 'DDD, DD MMM, YYYY',
       label: 'Wed, 19 Feb, 2025',
-      visibleTypes: [5, 17, 1],
+      visibleTypes: [5, 17, 1]
     },
     {
       key: 'DDDD, DD MMMM , YYYY',
       label: 'Wednesday, 19 February, 2025',
-      visibleTypes: [5, 17, 1],
+      visibleTypes: [5, 17, 1]
     },
     { key: 'YYYY-MM-DD', label: '2025-02-19', visibleTypes: [5, 17, 1] },
     { key: 'DD/MM/YYYY', label: '19/02/2025', visibleTypes: [5, 17, 1] },
@@ -1381,32 +1381,32 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     {
       key: 'MM/DD/YYYY hh:mm A',
       label: '2/19/2025 2:30 PM',
-      visibleTypes: [5, 1],
+      visibleTypes: [5, 1]
     },
     {
       key: 'MM/DD/YYYY hh:mm A',
       label: '02/19/2025 02:30 PM',
-      visibleTypes: [5, 1],
+      visibleTypes: [5, 1]
     },
     {
       key: 'YYYY-MM-DD HH:mm:SS',
       label: '2025-02-19 14:30:45',
-      visibleTypes: [5, 1],
+      visibleTypes: [5, 1]
     },
     {
       key: 'DD-MMM-YYYY hh:mm A',
       label: '19-Feb-2025 2:30 PM',
-      visibleTypes: [5, 1],
+      visibleTypes: [5, 1]
     },
     {
       key: 'DD MMM HH:mm:SS a',
       label: '19 Feb 03:14:19 pm',
-      visibleTypes: [5, 1],
+      visibleTypes: [5, 1]
     },
     {
       key: 'DDD,DD MMM, YYYY h:mm A',
       label: 'Wed, 19 Feb, 2025 2:30 PM',
-      visibleTypes: [5, 1],
+      visibleTypes: [5, 1]
     },
     { key: 'hh A', label: '02 PM', visibleTypes: [5, 18, 1] },
     { key: 'HH:mm', label: '14:30', visibleTypes: [5, 18, 1] },
@@ -1424,7 +1424,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     { key: 'MMMM', label: 'February', visibleTypes: [5, 17, 1] },
     { key: 'YY', label: '25', visibleTypes: [5, 17, 1] },
     { key: 'YYYY', label: '2025', visibleTypes: [5, 17, 1] },
-    { key: 'hh', label: '02', visibleTypes: [5, 18, 1] },
+    { key: 'hh', label: '02', visibleTypes: [5, 18, 1] }
   ];
 
   defaultViewDropdown1240: any = {
@@ -1433,7 +1433,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [],
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   defaultViewDropdown900: any = {
@@ -1442,7 +1442,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [],
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   defaultViewDropdown600: any = {
@@ -1451,7 +1451,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [],
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   defaultViewDropdown500: any = {
@@ -1460,7 +1460,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [],
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
-    disabled: false,
+    disabled: false
   };
 
   gridExistingFields!: GridStack;
@@ -1477,15 +1477,15 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
-      scroll: true,
-    },
+      scroll: true
+    }
   };
   isSubView = false;
 
   constructor(
     private commonService: CommonService,
     public router: Router,
-    public location: Location,
+    public location: Location
   ) {
     this.isSubView =
       this.router.url.includes('list?') &&
@@ -1515,7 +1515,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           if (
             visibleParentGridsForFType &&
             visibleParentGridsForFType.includes(
-              REV_GRID_TYPES[this.gridElement?.parentGrid],
+              REV_GRID_TYPES[this.gridElement?.parentGrid]
             )
           ) {
             // Check for visibleValueTypes condition (if present)
@@ -1534,11 +1534,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valueoptions,
         this.allValReps,
         this.gridElement?.parentGrid,
-        this.element.fType,
+        this.element.fType
       );
-      //Handling exceptional case for m2o and dbType influx
+      //Handling exceptional case for m2o and dbType influx (also for influx dbType int and float fields)
       if (
-        this.element.fType === 7 &&
+        (this.element.fType === 7 ||
+          this.element.fType === 1 ||
+          this.element.fType === 2) &&
         // this.element['dbConfig.dbType'] === 1 &&
         this.gridElement?.parentGrid == 'form'
       ) {
@@ -1550,14 +1552,18 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             return field;
           }
         });
-        if (relatedModal.dbConfig.dbType == 1) {
+        if (
+          relatedModal?.dbConfig?.dbType == 1 ||
+          this.element?.['dbConfig.dbType'] == 1
+        ) {
+          // console.log('pusing',relatedModal,this.element,this.element?.['dbConfig.dbType'] == 1)
           valueoptions.push({
             key: 60,
             label: 'Text (Timeseries)',
             valRepresentation: 60,
             canEdit: true,
-            visibleTypes: [7],
-            visibleParentGrids: [1],
+            visibleTypes: [7, 1, 2],
+            visibleParentGrids: [1]
           });
         }
       }
@@ -1569,7 +1575,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.element,
         this.gridElement,
         valueoptions,
-        this.commonVisualisationDropdown,
+        this.commonVisualisationDropdown
       );
       readValReps.push(
         {
@@ -1577,20 +1583,20 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           label: 'Text',
           valRepresentation: 0,
           edit: { isEditable: true },
-          visibleTypes: [1, 2, 3, 9],
+          visibleTypes: [1, 2, 3, 9]
         },
         {
           key: 46,
           label: 'Related Text',
           valRepresentation: 46,
           edit: { isEditable: true },
-          visibleTypes: [6, 7, 8, 16],
-        },
+          visibleTypes: [6, 7, 8, 16]
+        }
       );
       this.readVisualizationDropdown.valueOptions = readValReps;
       this.editVisualizationDropdown.valueOptions = valueoptions;
       let unixValueOptions = this.unixFormatValOptions.filter((item) =>
-        item.visibleTypes.includes(this.element.fType),
+        item.visibleTypes.includes(this.element.fType)
       );
       this.unixFormat.valueOptions = unixValueOptions;
       //setting fvalue for visibility
@@ -1850,18 +1856,18 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       {
         key: 1,
         edit: { isEditable: true },
-        label: 'List View',
+        label: 'List View'
       },
       {
         key: 2,
         edit: { isEditable: true },
-        label: 'Detail View',
+        label: 'Detail View'
       },
       {
         key: 3,
         edit: { isEditable: true },
-        label: 'Search View',
-      },
+        label: 'Search View'
+      }
     ];
     const defaultViewOption: any[] = [];
     // this.selectedViews?.forEach((view: any) => {
@@ -1877,13 +1883,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       if (this.selectedViews?.includes(view.key)) {
         defaultViewOption.push({
           key: view.key,
-          label: view.label,
+          label: view.label
         });
       }
     });
 
     if (this.element) {
-      ((this.defaultViewDropdown1440.fValue =
+      (this.defaultViewDropdown1440.fValue =
         this.element['1440.defaultView'] == undefined
           ? ''
           : this.element['1440.defaultView']),
@@ -1902,7 +1908,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         (this.defaultViewDropdown500.fValue = this.element['500.defaultView']
           ? this.element['500.defaultView']
           : ''),
-        (this.defaultViewDropdown1440.valueOptions = defaultViewOption));
+        (this.defaultViewDropdown1440.valueOptions = defaultViewOption);
       this.defaultViewDropdown1240.valueOptions = defaultViewOption;
       this.defaultViewDropdown900.valueOptions = defaultViewOption;
       this.defaultViewDropdown600.valueOptions = defaultViewOption;
@@ -1965,13 +1971,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       tempList = this.existingFieldList;
     }
 
-    let hashmapResult = tempList.reduce(
-      (acc, item) => {
-        acc[item._id] = item;
-        return acc;
-      },
-      {} as { [key: string]: any },
-    );
+    let hashmapResult = tempList.reduce((acc, item) => {
+      acc[item._id] = item;
+      return acc;
+    }, {} as { [key: string]: any });
 
     this.gridExistingFields.batchUpdate(true);
     tempList.forEach((item: any, index) => {
@@ -2012,17 +2015,14 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
       let previousState = this.gridExistingFields.getGridItems();
 
-      this.hashmap = previousState.reduce(
-        (acc, item) => {
-          let contentElement = item.querySelector('.grid-stack-content');
-          let id: string = contentElement
-            ? contentElement.id.substring(0, 8)
-            : '';
-          acc[id] = item;
-          return acc;
-        },
-        {} as { [key: string]: any },
-      );
+      this.hashmap = previousState.reduce((acc, item) => {
+        let contentElement = item.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        acc[id] = item;
+        return acc;
+      }, {} as { [key: string]: any });
 
       this.gridExistingFields.on(
         'dragstart',
@@ -2032,7 +2032,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             x: node.x,
             y: node.y,
             w: node.w,
-            h: node.h,
+            h: node.h
           };
 
           let contentElement = el?.querySelector('.grid-stack-content');
@@ -2064,7 +2064,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           }
 
           this.commonService.setWidgetDragStart(event, el);
-        },
+        }
       );
 
       this.gridExistingFields.on(
@@ -2074,10 +2074,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             w: 12,
             x: 0,
             y: this.draggedItem.y,
-            h: 1,
+            h: 1
           });
           this.commonService.setWidgetDragStop(event, el);
-        },
+        }
       );
     }
   }

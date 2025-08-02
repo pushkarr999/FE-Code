@@ -10,7 +10,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 @Component({
   selector: 'app-search-view-component',
   templateUrl: './search-view-component.component.html',
-  styleUrls: ['./search-view-component.component.scss'],
+  styleUrls: ['./search-view-component.component.scss']
 })
 export class SearchViewComponent {
   magicModeToggleSubscription!: Subscription;
@@ -19,7 +19,7 @@ export class SearchViewComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
-    private route: Router,
+    private route: Router
   ) {}
   isMagicModeEnabled: boolean = false;
   viewMap!: ViewMapInterface;
@@ -48,7 +48,7 @@ export class SearchViewComponent {
     this.commonService.setSelectedElementKey({
       key: '',
       grid: '',
-      gridKey: '',
+      gridKey: ''
     });
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();

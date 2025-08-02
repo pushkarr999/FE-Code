@@ -5,7 +5,7 @@ import { REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 @Component({
   selector: 'app-table-widget',
   templateUrl: './table-widget.component.html',
-  styleUrls: ['./table-widget.component.scss'],
+  styleUrls: ['./table-widget.component.scss']
 })
 export class TableWidgetComponent implements OnInit {
   @Input() data: any = [];
@@ -18,7 +18,7 @@ export class TableWidgetComponent implements OnInit {
   element: any = {
     name: 'List Table',
     childs: {},
-    fValue: [],
+    fValue: []
   };
   fieldview = {
     view: {
@@ -28,23 +28,23 @@ export class TableWidgetComponent implements OnInit {
           x: 0,
           y: 0,
           rows: 1,
-          cols: 16,
+          cols: 16
         },
         visible: {
           isVisible: true,
           condition: {
             dependentField: [],
-            expr: '',
-          },
-        },
-      },
-    },
+            expr: ''
+          }
+        }
+      }
+    }
   };
   isTableLoaded: boolean = false;
   ngOnInit(): void {
     this.element.fValue = this.data;
     const downloadFieldIdx = this.fields.findIndex(
-      (field: FieldInterface) => field.key === 'download',
+      (field: FieldInterface) => field.key === 'download'
     );
     if (downloadFieldIdx != -1) {
       const downloadField = this.fields[downloadFieldIdx];
@@ -65,30 +65,30 @@ export class TableWidgetComponent implements OnInit {
         let maxLength = this.clampNumber(
           this.getMaxKeyLength(this.data, field?.key + ''),
           15,
-          20,
+          20
         );
 
         field = structuredClone({
           ...field,
-          1240: { ...this.fieldview['view']['1240'], name: field.name },
+          1240: { ...this.fieldview['view']['1240'], name: field.name }
         });
 
         if (field.key === 'download') {
           field['1240']['valRepresentation'] = REV_VAL_REPRESENTATION['ICON'];
           field['1240']['fIcon'] = 'download';
           field['1240']['edit'] = {
-            isEditable: true,
+            isEditable: true
           };
           field['1240']['cta'] = {
             click: {
               type: 0,
               detail: {
-                url: 'download',
-              },
-            },
+                url: 'download'
+              }
+            }
           };
           field['1240']['theme'] = {
-            'justify-content': 'unset !important',
+            'justify-content': 'unset !important'
           };
           field['1240']['edit']['isEditable'] = true;
           field.edit!.isEditable = true;

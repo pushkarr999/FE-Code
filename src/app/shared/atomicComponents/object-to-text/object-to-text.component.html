@@ -6,7 +6,7 @@
       savedlabelIcon: element.key === 'saved',
       chipsWidthTo0:
         element.key === 'filterChipsContainer' ||
-        element.key === 'groupByChipsContainer',
+        element.key === 'groupByChipsContainer'
     }"
     *ngIf="
       (element &&
@@ -39,7 +39,7 @@
         savelabel: visibility === 0 && element.key === 'saved',
         chipsLabel:
           element.key === 'filterChipsContainer' ||
-          element.key === 'groupByChipsContainer',
+          element.key === 'groupByChipsContainer'
       }"
       [ngStyle]="{ overflow: element.skipValidation ? 'visible' : 'hidden' }"
       *ngIf="
@@ -133,7 +133,7 @@
         element.edit &&
         !element.edit.isEditable &&
         element.fType &&
-        element.fType == 0,
+        element.fType == 0
     }"
     >{{ element?.fValue?.value }}</label
   >

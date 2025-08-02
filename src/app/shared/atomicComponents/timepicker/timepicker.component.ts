@@ -6,7 +6,7 @@ import {
   OnDestroy,
   Output,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -18,7 +18,7 @@ import {
   isPresent,
   localToUtc,
   updateJSON,
-  utcToLocal,
+  utcToLocal
 } from 'src/app/utilities/helpers';
 
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -31,9 +31,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: TimepickerComponent,
-    },
-  ],
+      useExisting: TimepickerComponent
+    }
+  ]
 })
 export class TimepickerComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
@@ -66,7 +66,7 @@ export class TimepickerComponent implements ControlValueAccessor, OnDestroy {
       hours: this.hours,
       minutes: this.minutes,
       seconds: this.secs,
-      meridian: this.meridian,
+      meridian: this.meridian
     };
   }
 
@@ -347,7 +347,7 @@ export class TimepickerComponent implements ControlValueAccessor, OnDestroy {
 
     this.valueChange.emit({
       value: formattedTimestring,
-      key: this.element.key,
+      key: this.element.key
     });
     this.onChange(formattedTimestring);
   }

@@ -1,4 +1,13 @@
-<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="40" cy="40" r="40" fill="#EA3939"/>
-<path d="M42.828 40L56 26.828L53.172 24L40 37.172L26.828 24L24 26.828L37.172 40L24 53.172L26.828 56L40 42.828L53.172 56L56 53.172L42.828 40Z" fill="white"/>
+<svg
+  width="80"
+  height="80"
+  viewBox="0 0 80 80"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+<circle cx="40" cy="40" r="40" fill="#EA3939" />
+<path
+    d="M42.828 40L56 26.828L53.172 24L40 37.172L26.828 24L24 26.828L37.172 40L24 53.172L26.828 56L40 42.828L53.172 56L56 53.172L42.828 40Z"
+    fill="white"
+  />
 </svg>

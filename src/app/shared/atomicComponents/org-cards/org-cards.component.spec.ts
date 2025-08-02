@@ -8,7 +8,7 @@ describe('OrgCardsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [OrgCardsComponent],
+      declarations: [OrgCardsComponent]
     });
     fixture = TestBed.createComponent(OrgCardsComponent);
     component = fixture.componentInstance;

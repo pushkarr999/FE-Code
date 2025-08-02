@@ -3,7 +3,7 @@ import {
   NavigationEnd,
   NavigationStart,
   Router,
-  RoutesRecognized,
+  RoutesRecognized
 } from '@angular/router';
 import { filter, pairwise } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -11,13 +11,10 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 @Component({
   selector: 'app-auth',
   templateUrl: './auth.component.html',
-  styleUrls: ['./auth.component.scss'],
+  styleUrls: ['./auth.component.scss']
 })
 export class AuthComponent implements OnInit {
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {
+  constructor(private commonService: CommonService, private router: Router) {
     this.currentUrl = this.router.url;
     router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -33,7 +30,7 @@ export class AuthComponent implements OnInit {
 
   ngOnInit(): void {
     this.commonService.setDbConfigDetails({
-      btnColor: 'red',
+      btnColor: 'red'
     });
 
     // used to handle reload

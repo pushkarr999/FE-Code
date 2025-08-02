@@ -8,23 +8,23 @@ export const LISTVIEW_FIELDVIEW: any = {
         'line-height': '20.8px !important',
         color: 'var(--text-body-1-color) !important',
         'margin-right': '1.5rem !important',
-        'margin-left': '1.5rem !important',
+        'margin-left': '1.5rem !important'
       },
-      isVisible: true,
+      isVisible: true
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   searchBox: {
     page_type: '',
     '1240': {
       visibility: 1,
       theme: {
-        'background-color': 'blue',
+        'background-color': 'blue'
       },
 
-      fIcon: 'filter',
+      fIcon: 'filter'
     },
 
     fIcon: 'filter',
@@ -32,12 +32,12 @@ export const LISTVIEW_FIELDVIEW: any = {
       isVisible: true,
       condition: {
         dependentField: [],
-        expr: '',
-      },
+        expr: ''
+      }
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   addButton: {
     '1240': {
@@ -51,7 +51,7 @@ export const LISTVIEW_FIELDVIEW: any = {
         'border-radius': '4px !important',
         color: '#326EE9',
         'font-family': 'Poppins',
-        stroke: '#326EE9 !important',
+        stroke: '#326EE9 !important'
       },
       isVisible: true,
       cta: {
@@ -65,13 +65,13 @@ export const LISTVIEW_FIELDVIEW: any = {
                 resourceId: 'addRecord',
                 collection: {
                   key: 'roleaccess',
-                  _id: '00070022',
-                },
-              },
-            },
-          },
-        },
-      },
+                  _id: '00070022'
+                }
+              }
+            }
+          }
+        }
+      }
     },
     name: 'Add',
     cta: {
@@ -85,26 +85,27 @@ export const LISTVIEW_FIELDVIEW: any = {
               resourceId: 'addRecord',
               collection: {
                 key: 'roleaccess',
-                _id: '00070022',
-              },
-            },
-          },
-        },
-      },
+                _id: '00070022'
+              }
+            }
+          }
+        }
+      }
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   actionButton: {
     access_view: true,
     name: 'Action',
+    fieldviews_id: 'actionButton',
     // valRepresentation: 68,
     '1240': {
       valRepresentation: 69,
       fIcon: 'settings',
       visible: {
-        isVisible: true,
+        isVisible: true
       },
       theme: {
         border: '#6C757D 1px solid !important',
@@ -113,28 +114,28 @@ export const LISTVIEW_FIELDVIEW: any = {
         'border-radius': '4px !important',
         color: '#6C757D',
         'font-family': 'Poppins',
-        stroke: '#6C757D !important',
+        stroke: '#6C757D !important'
       },
-      isVisible: true,
+      isVisible: true
     },
     cta: {
       click: {
         type: 0,
         detail: {
-          url: '',
-        },
-      },
+          url: ''
+        }
+      }
     },
     affected: [
       {
         action: [0, 2],
         dependentFields: ['00055657', '00055666'],
-        expr: "function editable(data) {\n    let isVisible = false;\n   const checkChilds = (item) => {\n        if (item.check !== undefined) {\n            return item.check;\n        }\n        if (item.childs && item.childs.data) {\n            for (let child of item.childs.data) {\n                if (checkChilds(child)) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    };\n\n    if (data.listTable) {\n        isVisible = data.listTable.some(row => checkChilds(row));\n    }\n\n    const returnValue = { '1240.isVisible': isVisible };\n    console.log('$actionButtonHide', data, returnValue);\n    return returnValue;\n}\n",
-      },
+        expr: "function editable(data) {\n    let isVisible = false;\n   const checkChilds = (item) => {\n        if (item.check !== undefined) {\n            return item.check;\n        }\n        if (item.childs && item.childs.data) {\n            for (let child of item.childs.data) {\n                if (checkChilds(child)) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    };\n\n    if (data.listTable) {\n        isVisible = data.listTable.some(row => checkChilds(row));\n    }\n\n    const returnValue = { '1240.isVisible': isVisible };\n    console.log('$actionButtonHide', data, returnValue);\n    return returnValue;\n}\n"
+      }
     ],
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   removeButton: {
     name: 'Remove',
@@ -145,42 +146,42 @@ export const LISTVIEW_FIELDVIEW: any = {
         color: 'var(--body-regular)',
         display: 'flex',
         'justify-items': 'flex-start',
-        'justify-content': 'flex-start !important',
+        'justify-content': 'flex-start !important'
       },
       layout: {
         x: 0,
         y: 0,
         cols: 1,
-        rows: 1,
+        rows: 1
       },
       cta: {
         click: {
           type: 0,
           detail: {
-            url: 'remove',
-          },
-        },
+            url: 'remove'
+          }
+        }
       },
       visible: {
-        isVisible: true,
+        isVisible: true
       },
       valRepresentation: 2,
       fIcon: '',
-      isVisible: true,
+      isVisible: true
     },
     cta: {
       click: {
         type: 0,
         detail: {
           url: 'remove',
-          view: '',
-        },
-      },
+          view: ''
+        }
+      }
     },
     edit: {
-      isEditable: true,
-    },
-  },
+      isEditable: true
+    }
+  }
 };
 
 export const GRAPHICAL_FIELVIEW: any = {
@@ -196,46 +197,46 @@ export const GRAPHICAL_FIELVIEW: any = {
         'margin-left': '1.5rem !important',
         height: '100%',
         display: 'flex',
-        'align-items': 'end',
+        'align-items': 'end'
       },
-      isVisible: true,
+      isVisible: true
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   toggleEditMode: {
     cta: {
       click: {
         type: 0,
         detail: {
-          url: 'toggleEditWidget',
-        },
-      },
+          url: 'toggleEditWidget'
+        }
+      }
     },
     '1240': {
       theme: {
         'margin-left': '20px',
-        'margin-right': '-18px',
+        'margin-right': '-18px'
       },
       edit: {
-        isEditable: true,
+        isEditable: true
       },
       isVisible: true,
       cta: {
         click: {
           type: 0,
           detail: {
-            url: 'toggleEditWidget',
-          },
-        },
+            url: 'toggleEditWidget'
+          }
+        }
       },
 
-      visibility: 3,
+      visibility: 3
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   saveDashboard: {
     '1240': {
@@ -251,22 +252,22 @@ export const GRAPHICAL_FIELVIEW: any = {
         'border-radius': '4px !important',
         color: '#326EE9',
         'font-family': 'Poppins',
-        stroke: '#326EE9 !important',
+        stroke: '#326EE9 !important'
       },
       isVisible: false,
       cta: {
         click: {
           type: 0,
           detail: {
-            url: 'saveDashboard',
-          },
-        },
-      },
+            url: 'saveDashboard'
+          }
+        }
+      }
     },
     name: 'Save',
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   addWidget: {
     '1240': {
@@ -282,23 +283,23 @@ export const GRAPHICAL_FIELVIEW: any = {
         color: '#326EE9',
         'font-family': 'Poppins',
         stroke: '#326EE9 !important',
-        gap: '8px',
+        gap: '8px'
       },
       isVisible: true,
       cta: {
         click: {
           type: 0,
           detail: {
-            url: 'fullScreen',
-          },
-        },
-      },
+            url: 'fullScreen'
+          }
+        }
+      }
     },
     name: 'Full Screen',
     edit: {
-      isEditable: true,
-    },
-  },
+      isEditable: true
+    }
+  }
 };
 
 export const DETAIL_FIELDVIEW: any = {
@@ -314,14 +315,14 @@ export const DETAIL_FIELDVIEW: any = {
         'margin-left': '1.5rem !important',
         height: '100%',
         display: 'flex',
-        'align-items': 'end',
+        'align-items': 'end'
       },
       isVisible: true,
-      name: 'Device Name',
+      name: 'Device Name'
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   save: {
     name: 'Save',
@@ -338,7 +339,7 @@ export const DETAIL_FIELDVIEW: any = {
         'font-family': 'Poppins',
         stroke: '#326EE9 !important',
         'margin-left': '1.5rem',
-        'margin-right': '1.5rem',
+        'margin-right': '1.5rem'
       },
       valRepresentation: 68,
       isVisible: true,
@@ -347,14 +348,14 @@ export const DETAIL_FIELDVIEW: any = {
         click: {
           type: 0,
           detail: {
-            url: 'addResource',
-          },
-        },
-      },
+            url: 'addResource'
+          }
+        }
+      }
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   changePassword: {
     name: 'Change Password',
@@ -362,7 +363,7 @@ export const DETAIL_FIELDVIEW: any = {
       valRepresentation: 2,
       fIcon: 'changePassword',
       visible: {
-        isVisible: true,
+        isVisible: true
       },
 
       theme: {
@@ -371,40 +372,39 @@ export const DETAIL_FIELDVIEW: any = {
         color: '#326EE9',
         'font-family': 'Poppins',
         fill: '#326EE9 !important',
-        gap: '3px',
+        gap: '3px'
       },
       isVisible: true,
 
       cta: {
         click: {
           detail: {
-            url: 'changePassword',
+            url: 'changePassword'
           },
-          type: 0,
-        },
-      },
+          type: 0
+        }
+      }
     },
 
     cta: {
       click: {
         detail: {
-          url: 'changePassword',
+          url: 'changePassword'
         },
-        type: 0,
-      },
+        type: 0
+      }
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
 
   export: {
     name: 'Export',
     '1240': {
       valRepresentation: 69,
-      fIcon: 'export',
       visible: {
-        isVisible: true,
+        isVisible: true
       },
       theme: {
         height: '32px !important',
@@ -412,21 +412,21 @@ export const DETAIL_FIELDVIEW: any = {
         'font-family': 'Poppins',
         stroke: '#326EE9 !important',
         'margin-left': '12px',
-        gap: '3px',
+        gap: '3px'
       },
       isVisible: true,
       cta: {
         click: {
           detail: {
-            url: 'exportDetail',
+            url: 'exportDetail'
           },
-          type: 0,
-        },
-      },
+          type: 0
+        }
+      }
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   fetch: {
     name: 'Update',
@@ -434,15 +434,15 @@ export const DETAIL_FIELDVIEW: any = {
       cta: {
         click: {
           detail: {
-            url: 'updateAsset',
+            url: 'updateAsset'
           },
-          type: 0,
-        },
+          type: 0
+        }
       },
       valRepresentation: 69,
       fIcon: 'update',
       visible: {
-        isVisible: true,
+        isVisible: true
       },
       theme: {
         height: '32px !important',
@@ -450,13 +450,13 @@ export const DETAIL_FIELDVIEW: any = {
         'font-family': 'Poppins',
         stroke: '#326EE9 !important',
         'margin-left': '12px',
-        gap: '3px',
+        gap: '3px'
       },
-      isVisible: true,
+      isVisible: true
     },
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   publishAsset: {
     name: 'Publish',
@@ -467,9 +467,9 @@ export const DETAIL_FIELDVIEW: any = {
         click: {
           type: 0,
           detail: {
-            url: 'publishAsset',
-          },
-        },
+            url: 'publishAsset'
+          }
+        }
       },
       theme: {
         width: '87px !important',
@@ -477,39 +477,39 @@ export const DETAIL_FIELDVIEW: any = {
         'border-radius': '4px !important',
         color: '#326EE9',
         'font-family': 'Poppins',
-        stroke: '#326EE9 !important',
+        stroke: '#326EE9 !important'
       },
       visible: {
-        isVisible: true,
+        isVisible: true
       },
-      isVisible: true,
+      isVisible: true
     },
     affected: [
       {
         action: [0],
         dependentFields: ['00022631'],
-        expr: 'function editable(data){\n   let isEdit = true;\n    if(data[\'_id\'] == null){\n        isEdit = false\n    }\n  const returnValue={"edit.isEditable": isEdit,"1240.isVisible": isEdit};  console.log(\'$tabHIDE\',data,returnValue);  return returnValue \n}',
-      },
+        expr: 'function editable(data){\n   let isEdit = true;\n    if(data[\'_id\'] == null){\n        isEdit = false\n    }\n  const returnValue={"edit.isEditable": isEdit,"1240.isVisible": isEdit};  console.log(\'$tabHIDE\',data,returnValue);  return returnValue \n}'
+      }
     ],
     edit: {
-      isEditable: true,
-    },
+      isEditable: true
+    }
   },
   navigatetoDetail: {
     name: 'Detail',
     '1240': {
       valRepresentation: 69,
       visible: {
-        isVisible: true,
+        isVisible: true
       },
-      fIcon: 'detailview',
+
       cta: {
         click: {
           type: 0,
           detail: {
-            url: 'navigateToDeviceDetailPage',
-          },
-        },
+            url: 'navigateToDeviceDetailPage'
+          }
+        }
       },
       theme: {
         height: '32px !important',
@@ -518,11 +518,12 @@ export const DETAIL_FIELDVIEW: any = {
         'font-family': 'Poppins',
         stroke: '#326EE9 !important',
         'margin-right': '1.5rem',
+        width: '96px !important'
       },
-      isVisible: true,
+      isVisible: true
     },
     edit: {
-      isEditable: true,
-    },
-  },
+      isEditable: true
+    }
+  }
 };

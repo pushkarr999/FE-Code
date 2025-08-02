@@ -2,13 +2,13 @@ import { viewMapHelperInterface } from './../../../utilities/interfaces/viewMap.
 import { DataInterface } from './../../../utilities/interfaces/common.interface';
 import {
   CONTAINER_BREAKPOINT,
-  DEFAULT_WIDGET_DIMENSIONS,
+  DEFAULT_WIDGET_DIMENSIONS
 } from './../../../utilities/constants/constants';
 import { Component, Inject } from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
-  MatDialogRef,
+  MatDialogRef
 } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -16,7 +16,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   insertRectangles,
   isNotPresent,
-  returnAPIStatus,
+  returnAPIStatus
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -26,7 +26,7 @@ import { AddRecourceModalComponent } from '../addResourceModal/add-resource-moda
 @Component({
   selector: 'app-add-widget-modal',
   templateUrl: './add-widget-modal.component.html',
-  styleUrls: ['./add-widget-modal.component.scss'],
+  styleUrls: ['./add-widget-modal.component.scss']
 })
 export class AddWidgetModalComponent {
   groupByPaginationSubscription!: Subscription;
@@ -52,7 +52,7 @@ export class AddWidgetModalComponent {
     valRepresentation: 10,
     placeHolder: 'Search Widgets',
     page_type: 'modal',
-    fValue: '',
+    fValue: ''
   };
 
   displayedColumns: string[] = ['check', 'name'];
@@ -71,7 +71,7 @@ export class AddWidgetModalComponent {
       color: '#fff !important',
       background: 'var(--primary-color) !important',
       '--button-hover-color': '#DEE2E6 !important',
-      '--button-click-color': '#CED4DA !important',
+      '--button-click-color': '#CED4DA !important'
     },
     name: 'Add',
     // cta: {
@@ -92,7 +92,7 @@ export class AddWidgetModalComponent {
     edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
-    fieldviews_id: '00000000',
+    fieldviews_id: '00000000'
   };
   createNew = {
     valRepresentation: 2,
@@ -103,7 +103,7 @@ export class AddWidgetModalComponent {
       'border-radius': '4px !important',
       color: '#326EE9',
       'font-family': 'Poppins',
-      stroke: '#326EE9 !important',
+      stroke: '#326EE9 !important'
     },
     name: 'Create New Widget',
     cta: {
@@ -115,16 +115,16 @@ export class AddWidgetModalComponent {
           data: {
             params: {
               resourceId: 'addResource',
-              collection: 'devices',
-            },
-          },
-        },
-      },
+              collection: 'devices'
+            }
+          }
+        }
+      }
     },
     edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
-    fieldviews_id: '00000000',
+    fieldviews_id: '00000000'
   };
 
   closeButtonPolicy: { [key: string]: any } = {
@@ -137,7 +137,7 @@ export class AddWidgetModalComponent {
         color: '#6C757D',
         '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
-        '--button-click-color': '#CED4DA',
+        '--button-click-color': '#CED4DA'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -151,8 +151,8 @@ export class AddWidgetModalComponent {
       edit: { isEditable: true },
       stroke: false,
       white: true,
-      elementType: 11,
-    },
+      elementType: 11
+    }
   };
 
   isLoading: boolean = true;
@@ -167,7 +167,7 @@ export class AddWidgetModalComponent {
     widgetViewMaps: [],
     resourceViewMapView: {},
     fields: [],
-    fieldViews: [],
+    fieldViews: []
   };
   collection = '';
 
@@ -223,16 +223,16 @@ export class AddWidgetModalComponent {
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
-          }`,
+          }`
         },
         paginator: {
-          query: query,
+          query: query
         },
-        query: '',
+        query: ''
       },
       fieldViews: [],
       collection: 'widgets',
-      showHidden: false,
+      showHidden: false
     };
     if (this.searchText && this.searchText.length > 0) {
       listPayload.fields.listTable[
@@ -250,7 +250,7 @@ export class AddWidgetModalComponent {
           fValue: result.result.data.paginator,
           itemPerPage: this.itemsPerpage,
           pageNumber: this.activepage,
-          page_type: 'modal',
+          page_type: 'modal'
         };
         // this.filterElement.fValue = this.searchText;
         if (tableData && tableData.length > 0) {
@@ -325,7 +325,7 @@ export class AddWidgetModalComponent {
         data: [data],
         collection: this.collection,
         viewMapId: dashboardData.viewMapId,
-        action: 1,
+        action: 1
       };
 
       if (this.data.typeId !== undefined && this.data.typeId !== '') {
@@ -362,8 +362,8 @@ export class AddWidgetModalComponent {
         data: {
           isError: true,
           title: 'Error',
-          message: 'Please select one widget',
-        },
+          message: 'Please select one widget'
+        }
       });
     }
   }
@@ -384,7 +384,7 @@ export class AddWidgetModalComponent {
       autoFocus: false,
       position: isVertical ? { bottom: '0' } : undefined,
       panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
-      data: element,
+      data: element
     });
     openDialog.afterOpened().subscribe(() => {
       this.dialogRef.close();
@@ -420,7 +420,7 @@ export class AddWidgetModalComponent {
         roles_id: userCredentials.roleId,
         source: source,
         resourceId: widgetId,
-        viewType: 4,
+        viewType: 4
       };
 
       this.backendService.getViewMap(viewMapData).subscribe(
@@ -453,8 +453,8 @@ export class AddWidgetModalComponent {
         source: this.collection,
         idex: false,
         dbType: 0,
-        primaryKey: '_id',
-      },
+        primaryKey: '_id'
+      }
     };
     const data: any = {
       orgs_id: userCredentials.orgId,
@@ -463,7 +463,7 @@ export class AddWidgetModalComponent {
       roles_id: userCredentials.roleId,
       data: [],
       collection: 'fields',
-      action: 1,
+      action: 1
     };
 
     let widgetKeys = Object.keys(viewMaps);
@@ -508,7 +508,7 @@ export class AddWidgetModalComponent {
           this.showToaster({ isError: true }, result.data[0].message);
           this.commonService.setGraphicData({
             isLoading: false,
-            data: null,
+            data: null
           });
         }
       },
@@ -519,7 +519,7 @@ export class AddWidgetModalComponent {
         );
         this.commonService.setGraphicData({
           isLoading: false,
-          data: null,
+          data: null
         });
       }
     );
@@ -538,11 +538,11 @@ export class AddWidgetModalComponent {
             rows: 1,
             cols: 1,
             x: 0,
-            y: 0,
+            y: 0
           },
-          isVisible: true,
-        },
-      },
+          isVisible: true
+        }
+      }
     };
     let data = {
       orgs_id: userCredentials.orgId,
@@ -550,7 +550,7 @@ export class AddWidgetModalComponent {
       roles_id: userCredentials.roleId,
       data: [],
       collection: 'fieldviews',
-      action: 1,
+      action: 1
     };
 
     let fieldViewsData: any = [];
@@ -583,7 +583,7 @@ export class AddWidgetModalComponent {
 
         //construct the object to be inserted in viewMap
         viewMapObjects[currentField._id] = {
-          key: currentField.key,
+          key: currentField.key
         };
       }
     });
@@ -620,7 +620,7 @@ export class AddWidgetModalComponent {
         );
         this.commonService.setGraphicData({
           isLoading: false,
-          data: null,
+          data: null
         });
         console.log('!! error from write', error);
       }
@@ -643,12 +643,12 @@ export class AddWidgetModalComponent {
       data: [
         {
           view: viewMapUpdated,
-          _id: this.data.dashboard.viewMap['_id'],
-        },
+          _id: this.data.dashboard.viewMap['_id']
+        }
       ],
       collection: 'viewmaps',
       viewMapId: this.data.dashboard.viewMap['_id'],
-      action: 1,
+      action: 1
     };
 
     this.backendService.updateAPI(viewMapData).subscribe(
@@ -659,7 +659,7 @@ export class AddWidgetModalComponent {
           this.dataToBeUpdated['resourceViewMapView'] = viewMapUpdated;
           this.commonService.setGraphicData({
             isLoading: false,
-            data: this.dataToBeUpdated,
+            data: this.dataToBeUpdated
           });
           this.showToaster({ isSuccess: true }, 'Widget added successfully!');
         } else {
@@ -685,8 +685,8 @@ export class AddWidgetModalComponent {
       verticalPosition: 'bottom',
       data: {
         title: title,
-        ...toasterData,
-      },
+        ...toasterData
+      }
     });
   }
   viewMapHelperFunction(viewMap: any, canvasKey: string, viewObj: any) {

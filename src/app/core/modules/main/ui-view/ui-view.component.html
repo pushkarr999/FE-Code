@@ -99,5 +99,62 @@
         </div>
       </div>
     </ng-container>
+    <!--  <app-label-text
+        *ngIf="item.value.key == 'textTitle' || item.value.key == 'name'"
+        [showToolTip]="true"
+        style="grid-area: name"
+        [item]="item.value"
+      ></app-label-text>
+      <app-toggle
+        *ngIf="item.value.key == 'toggleEditMode'"
+        [showToolTip]="true"
+        style="grid-area: toggle"
+        [element]="item.value"
+      ></app-toggle>
+      <app-filter
+        *ngIf="item.value.key?.includes('searchBox')"
+        class="filterHeight"
+        style="grid-area: searchBox; margin-left: 1.5rem"
+        [element]="item.value"
+        [policy]="item.value"
+        [sourceFieldView]="sourceFieldView"
+      ></app-filter>
+      <app-paginator
+        style="grid-area: paginator"
+        *ngIf="item.value.key?.includes('paginator')"
+        [element]="item.value"
+      ></app-paginator>
+      <app-button
+        style="
+          grid-area: addButton;
+          display: flex;
+          justify-content: end;
+          margin-right: 1.5rem;
+        "
+        *ngIf="item.value.key?.includes('add') && item.value.key != 'addWidget'"
+        [element]="item.value"
+      ></app-button>
+      <app-button
+        style="grid-area: actionButton; width: 180px"
+        *ngIf="item.value.key?.includes('actionButton')"
+        [element]="item.value"
+      ></app-button>
+      <app-button
+        style="grid-area: addWidget"
+        *ngIf="item.value.key?.includes('addWidget')"
+        [element]="item.value"
+      ></app-button>
+      <app-button
+        style="grid-area: save"
+        *ngIf="item.value.key == 'save'"
+        [element]="item.value"
+      ></app-button>
+      <app-button
+        style="grid-area: fetch"
+        *ngIf="item.value.key == 'fetch'"
+        [element]="item.value"
+      ></app-button> -->
+
+    <!-- </ng-container> -->
   </div>
 </div>

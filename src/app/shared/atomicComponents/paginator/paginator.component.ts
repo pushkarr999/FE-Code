@@ -4,7 +4,7 @@ import {
   EventEmitter,
   Input,
   Output,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -13,7 +13,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-paginator',
   templateUrl: './paginator.component.html',
-  styleUrls: ['./paginator.component.scss'],
+  styleUrls: ['./paginator.component.scss']
 })
 export class PaginatorComponent implements AfterViewInit {
   @Input() element!: FieldInterface & { page_type: string };
@@ -45,7 +45,7 @@ export class PaginatorComponent implements AfterViewInit {
         console.log(
           'Received data for pagination from table',
           data,
-          this.element,
+          this.element
         );
         if (
           this.element &&
@@ -92,7 +92,7 @@ export class PaginatorComponent implements AfterViewInit {
       } else if (this.element.page_type == 'table_card') {
         this.commonService.changePage({
           page: this.pageNumber + 1,
-          parentGridKey: this.element.parentGridKey,
+          parentGridKey: this.element.parentGridKey
         });
       } else {
         this.commonService.changePage(this.pageNumber + 1);
@@ -119,7 +119,7 @@ export class PaginatorComponent implements AfterViewInit {
       } else if (this.element.page_type == 'table_card') {
         this.commonService.changePage({
           page: this.pageNumber - 1,
-          parentGridKey: this.element.parentGridKey,
+          parentGridKey: this.element.parentGridKey
         });
       } else {
         this.commonService.changePage(this.pageNumber - 1);

@@ -29,10 +29,10 @@ import { UiViewComponent } from './ui-view/ui-view.component';
     AtomicComponentsModule,
     MagicModule,
     RouterModule,
-    NavbarModule,
+    NavbarModule
     // AuthModule,
   ],
 
-  exports: [AtomicComponentsModule],
+  exports: [AtomicComponentsModule]
 })
 export class MainModule {}

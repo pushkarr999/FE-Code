@@ -8,7 +8,7 @@ describe('NewFieldModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [NewFieldModalComponent],
+      declarations: [NewFieldModalComponent]
     });
     fixture = TestBed.createComponent(NewFieldModalComponent);
     component = fixture.componentInstance;

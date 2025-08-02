@@ -8,7 +8,7 @@ import {
   OnDestroy,
   Output,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
@@ -21,7 +21,7 @@ import {
   isPresent,
   localToUtc,
   updateJSON,
-  utcToLocal,
+  utcToLocal
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -33,9 +33,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: DatePickerComponent,
-    },
-  ],
+      useExisting: DatePickerComponent
+    }
+  ]
 })
 export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
@@ -279,7 +279,7 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
       // hour: '2-digit',
       // minute: '2-digit',
       // second: '2-digit',
-      hour12: true,
+      hour12: true
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(

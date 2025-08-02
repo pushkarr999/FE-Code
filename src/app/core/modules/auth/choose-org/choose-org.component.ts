@@ -9,7 +9,7 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
 @Component({
   selector: 'app-choose-org',
   templateUrl: './choose-org.component.html',
-  styleUrls: ['./choose-org.component.scss'],
+  styleUrls: ['./choose-org.component.scss']
 })
 export class ChooseOrgComponent implements OnInit {
   @Input() isChangeOrgModal: boolean = false;
@@ -17,117 +17,117 @@ export class ChooseOrgComponent implements OnInit {
   orgList: Array<any> = [
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
+      icon: 'magicAdd'
     },
     {
       title: 'Org 1',
-      icon: 'delete',
+      icon: 'delete'
     },
     {
       title: 'Org 2',
-      icon: 'magicAdd',
-    },
+      icon: 'magicAdd'
+    }
   ];
   filteredOrgList: Array<any> = [];
   searchOrgElement = {
     placeholder: 'Search',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
-    prefixIcon: 'search',
+    prefixIcon: 'search'
   };
   isLoading: boolean = false;
   constructor(
@@ -155,15 +155,15 @@ export class ChooseOrgComponent implements OnInit {
         collection: 'users',
         fields: {
           nameOfOrgs: 1,
-          query: `_id eq '${userCredentials.userId}'`,
-        },
+          query: `_id eq '${userCredentials.userId}'`
+        }
       };
       this.backendService.readv4(data).subscribe((result: any) => {
         if (result.result.data.nameOfOrgs) {
           orgs = result.result.data.nameOfOrgs.map((org: any) => ({
             title: name,
             orgs_id: org._id,
-            orgs_name: org.name,
+            orgs_name: org.name
           }));
 
           orgs?.forEach((org) => {
@@ -175,7 +175,7 @@ export class ChooseOrgComponent implements OnInit {
                 title: org.orgs_name,
                 orgs_id: org.orgs_id,
                 departments_id: org.departments_id,
-                icon: 'magicAdd',
+                icon: 'magicAdd'
               });
             }
           });
@@ -192,7 +192,7 @@ export class ChooseOrgComponent implements OnInit {
           title: org.orgs_name,
           orgs_id: org.orgs_id,
           departments_id: org.departments_id,
-          icon: 'magicAdd',
+          icon: 'magicAdd'
         });
       }
     });
@@ -229,12 +229,13 @@ export class ChooseOrgComponent implements OnInit {
     const tokenData = {
       token: token,
       type: type,
-      orgs_id: orgs_id,
+      orgs_id: orgs_id
       // departments_id: departments_id,
     };
     this.isLoading = true;
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
+        this.commonService.setLoginGetTokenCalled(true);
         this.isLoading = false;
         this.commonService.setOrgList([]);
         const accessToken = getTokenResult.headers.get('access-token');
@@ -275,7 +276,7 @@ export class ChooseOrgComponent implements OnInit {
             roleId: roleId,
             emailId: emailId,
             orgName: orgName,
-            userName: userName,
+            userName: userName
           };
           this.commonService.setUserCredentials(data);
         }

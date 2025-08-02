@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, forwardRef } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -6,13 +7,44 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   selector: 'app-object-to-text',
   templateUrl: './object-to-text.component.html',
   styleUrls: ['./object-to-text.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => ObjectToTextComponent),
+      multi: true
+    }
+  ]
 })
-export class ObjectToTextComponent {
+export class ObjectToTextComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() inMagicModal!: boolean;
+
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   visibility: any;
   tooltipText: any;
   headerTooltipText: any;
+
+  private internalValue: any;
+  private onChange = (value: any) => {};
+  private onTouched = () => {};
+
+  writeValue(value: any): void {
+    this.internalValue = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  // You must call this when value changes from the template
+  onInputChange(value: any): void {
+    this.internalValue = value;
+    this.onChange(value);
+    this.onTouched();
+  }
 }

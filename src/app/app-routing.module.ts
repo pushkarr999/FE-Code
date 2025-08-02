@@ -7,18 +7,18 @@ const routes: Routes = [
     path: '',
     canActivate: [AuthGuard],
     loadChildren: () =>
-      import('./core/modules/main/main.module').then((m) => m.MainModule),
+      import('./core/modules/main/main.module').then((m) => m.MainModule)
   },
   {
     path: '',
     canActivate: [AuthGuard],
     loadChildren: () =>
-      import('./core/modules/auth/auth.module').then((m) => m.AuthModule),
-  },
+      import('./core/modules/auth/auth.module').then((m) => m.AuthModule)
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes), RouterModule],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class AppRoutingModule {}

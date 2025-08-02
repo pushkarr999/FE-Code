@@ -3,13 +3,21 @@
   [id]="element.key + 'form'"
   [customStyle]="element"
   [ngStyle]="{
+    'background-color':
+      isMagic && !inMagicModal && !element['1240'].isVisible ? '' : '#fff',
     'padding-bottom': numberOfChilds == 0 && !magicModeEnabled ? '4px' : null,
-    'align-content': !(
+    'align-items': !(
       element !== undefined &&
       (formType?.length !== 0 || formType == undefined)
     )
       ? 'center'
       : null,
+    display: !(
+      element !== undefined &&
+      (formType?.length !== 0 || formType == undefined)
+    )
+      ? 'flex'
+      : null
   }"
 >
   <div
@@ -64,7 +72,7 @@
                 !inMagicModal) ||
               noAccess
                 ? 'var(--form-disabled-color)'
-                : 'var(--form-header-color)',
+                : 'var(--form-header-color)'
           }"
           style="border-radius: 4px"
           [svgIcon]="
@@ -125,7 +133,7 @@
                   noAccess
                   ? 'var(--form-disabled-color)'
                   : 'var(--form-header-color)'
-                : '',
+                : ''
           }"
           [svgIcon]="
             element.readSource === FORM_READ_SOURCE['HARDWARE']
@@ -161,13 +169,13 @@
     [ngClass]="{
       formBuilderGridster: !dontHandleSelect,
       formbuilderFloatingWindow: dontHandleSelect,
-      emptyForm: numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle,
+      emptyForm: numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle
     }"
     [id]="element.key + (element._id || '')"
     class="grid-stack formClass"
     [ngStyle]="{
       'background-color': bgColor,
-      visibility: gridInitialized ? 'visible' : 'hidden',
+      visibility: gridInitialized ? 'visible' : 'hidden'
     }"
   >
     <ng-container
@@ -206,7 +214,7 @@
           [id]="item._id + gridKey + 'form'"
           [ngClass]="{
             invisibleFieldGradient:
-              magicModeEnabled && !inMagicModal && !item['1240'].isVisible,
+              magicModeEnabled && !inMagicModal && !item['1240'].isVisible
           }"
         >
           <!-- [ngStyle]="{
@@ -304,11 +312,13 @@
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
               [inMagicModal]="inMagicModal"
+              [formControlName]="item.key"
             ></app-object-to-text>
             <!-- [element]="item"
             [magicModeEnabled]="magicModeEnabled"
             [formControlName]="item.key" -->
             <app-chips
+              [formControlName]="item.key"
               *ngIf="
                 item['1240'].key &&
                 item['1240'].valRepresentation &&
@@ -316,6 +326,7 @@
                   item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHIP'
               "
+              [isForm]="true"
               [element]="item"
             ></app-chips>
 
@@ -570,6 +581,7 @@
             ></app-radio-button>
 
             <app-label-text
+              [formControlName]="item.key"
               *ngIf="
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
@@ -593,6 +605,7 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'READABLE_DATE_TIME'
               "
+              [formControlName]="item.key"
               [item]="item"
               [format]="item['1240'].unixFormat"
             ></app-readable-date-time>
@@ -607,6 +620,7 @@
               "
               [element]="item"
               [inMagicModal]="inMagicModal"
+              [formControlName]="item.key"
             ></app-icon>
             <app-font-awesome-icon
               *ngIf="
@@ -619,6 +633,7 @@
               "
               [element]="item"
               [inMagicModal]="inMagicModal"
+              [formControlName]="item.key"
             ></app-font-awesome-icon>
 
             <app-button
@@ -642,6 +657,7 @@
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
               [inMagicModal]="inMagicModal"
+              [formControlName]="item.key"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&

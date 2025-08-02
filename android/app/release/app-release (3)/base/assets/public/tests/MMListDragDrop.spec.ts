@@ -87,7 +87,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -99,7 +99,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -112,7 +112,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -189,7 +189,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -201,7 +201,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -214,7 +214,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -291,7 +291,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -303,7 +303,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -316,7 +316,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -393,7 +393,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -405,7 +405,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -418,7 +418,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -495,7 +495,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -507,7 +507,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -520,7 +520,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -607,7 +607,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -619,7 +619,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -632,7 +632,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -715,7 +715,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -727,7 +727,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -740,7 +740,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -820,7 +820,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -832,7 +832,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -845,7 +845,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -932,7 +932,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -944,7 +944,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -957,7 +957,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -1034,7 +1034,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -1046,7 +1046,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1059,7 +1059,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -1136,7 +1136,7 @@ test.describe('New Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -1148,7 +1148,7 @@ test.describe('New Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1161,7 +1161,7 @@ test.describe('New Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -1197,7 +1197,7 @@ test.describe('Existing Field Drop', () => {
     // await typeOfFeildItem.click();
 
     const tableColumns = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
 
     await tableColumns.last().waitFor({ state: 'visible' });
@@ -1209,7 +1209,7 @@ test.describe('Existing Field Drop', () => {
 
     // select a random column to drop the field
     const randomColumn = await tableColumns.nth(
-      Math.floor(Math.random() * countOfColumns),
+      Math.floor(Math.random() * countOfColumns)
     );
     // const randomColumn = await formBuilders.nth(3);
     await randomColumn.waitFor({ state: 'visible' });
@@ -1267,7 +1267,7 @@ test.describe('Existing Field Drop', () => {
           apiCallCount,
           successfulStatuses,
           responseData,
-          fieldviewDroppedinTable,
+          fieldviewDroppedinTable
         );
       }
     });
@@ -1279,7 +1279,7 @@ test.describe('Existing Field Drop', () => {
     const hasErrorClass = await toasterDiv.evaluate(
       (element) =>
         element.classList.contains('errorMessage') ||
-        element.classList.contains('errorsMessage'),
+        element.classList.contains('errorsMessage')
     );
 
     expect(hasErrorClass).toBe(false);
@@ -1292,7 +1292,7 @@ test.describe('Existing Field Drop', () => {
 
     // Verify visibility
     const columnItems = await page.locator(
-      '.grid-stack-item.tableColumns.hoverClass',
+      '.grid-stack-item.tableColumns.hoverClass'
     );
     let element: any;
 
@@ -1321,7 +1321,7 @@ async function dragAndDropAtCenter(
   typeOfFeildItem: Locator,
   destination: Locator,
   offsetHeight: number,
-  offsetWidth: number,
+  offsetWidth: number
 ): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
@@ -1346,7 +1346,7 @@ async function dragAndDropAtCenter(
         updatedDestinationArea.y +
           updatedDestinationArea.height / 2 +
           offsetHeight,
-        { steps: 60 }, // Adding steps for smooth drag
+        { steps: 60 } // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
@@ -1363,7 +1363,7 @@ async function dragAndDropOnTop(
   typeOfFeildItem: Locator,
   destination: Locator,
   offsetHeight: number,
-  offsetWidth: number,
+  offsetWidth: number
 ): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
@@ -1384,7 +1384,7 @@ async function dragAndDropOnTop(
       await page.mouse.move(
         updatedDestinationArea.x + offsetWidth,
         updatedDestinationArea.y + offsetHeight,
-        { steps: 60 }, // Adding steps for smooth drag
+        { steps: 60 } // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
@@ -1424,7 +1424,7 @@ async function dropField(page: Page, type: string) {
 
   //get all needed columns from the table
   const tableColumns = await page.locator(
-    '.grid-stack-item.tableColumns.hoverClass',
+    '.grid-stack-item.tableColumns.hoverClass'
   );
 
   await tableColumns.last().waitFor({ state: 'visible' });
@@ -1436,7 +1436,7 @@ async function dropField(page: Page, type: string) {
 
   // select a random column to drop the field
   const randomColumn = await tableColumns.nth(
-    Math.floor(Math.random() * countOfColumns),
+    Math.floor(Math.random() * countOfColumns)
   );
   // const randomColumn = await formBuilders.nth(3);
   await randomColumn.waitFor({ state: 'visible' });
@@ -1488,7 +1488,7 @@ async function checkApiToasterVisibility(page: Page, onDroppedForm: Locator) {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinForm,
+        fieldviewDroppedinForm
       );
     }
   });
@@ -1502,7 +1502,7 @@ async function checkApiToasterVisibility(page: Page, onDroppedForm: Locator) {
   const hasErrorClass = await toasterDiv.evaluate(
     (element) =>
       element.classList.contains('errorMessage') ||
-      element.classList.contains('errorsMessage'),
+      element.classList.contains('errorsMessage')
   );
   expect(hasErrorClass).toBe(false); // Assert that one of the error classes is present
   // Optionally, check the content inside the toaster
@@ -1554,6 +1554,6 @@ function generateRandomLowercaseString(length: number = 5): string {
   const characters = 'abcdefghijklmnopqrstuvwxyz';
   return Array.from(
     { length },
-    () => characters[Math.floor(Math.random() * characters.length)],
+    () => characters[Math.floor(Math.random() * characters.length)]
   ).join('');
 }

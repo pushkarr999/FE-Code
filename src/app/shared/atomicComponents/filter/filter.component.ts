@@ -7,7 +7,7 @@ import {
   Input,
   Renderer2,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
@@ -18,7 +18,7 @@ import {
   GridItemHTMLElement,
   GridStack,
   GridStackNode,
-  GridStackOptions,
+  GridStackOptions
 } from 'gridstack';
 import { GridstackComponent } from 'gridstack/dist/angular';
 import { BehaviorSubject, Subject, Subscription, filter } from 'rxjs';
@@ -26,7 +26,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   CONTAINER_BREAKPOINT,
-  VAL_REPRESENTATION,
+  VAL_REPRESENTATION
 } from 'src/app/utilities/constants/constants';
 import { NOT_FOUND } from 'src/app/utilities/constants/statusCode';
 import {
@@ -34,11 +34,11 @@ import {
   makeGridsterPolicy,
   newGETFormat,
   redirectToMainIfCollectionAbsent,
-  unflattenObject,
+  unflattenObject
 } from 'src/app/utilities/helpers';
 import {
   EnumInterface,
-  IFilter,
+  IFilter
 } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -48,7 +48,7 @@ import { Overlay } from '@angular/cdk/overlay';
 @Component({
   selector: 'app-filter',
   templateUrl: './filter.component.html',
-  styleUrls: ['./filter.component.scss'],
+  styleUrls: ['./filter.component.scss']
 })
 export class FilterComponent {
   collection: any;
@@ -78,13 +78,13 @@ export class FilterComponent {
     valRepresentation: 10,
     page_type: '',
     isVisible: {
-      '1400': true,
+      '1400': true
     },
     layout: {
       x: 41,
       y: 1,
       rows: 4,
-      cols: 15,
+      cols: 15
     },
     name: 'Filter',
     key: 'FILTER123',
@@ -93,16 +93,16 @@ export class FilterComponent {
     fValue: [
       {
         key: 'Filter',
-        data: [],
+        data: []
       },
       {
         key: 'GroupBy',
-        data: ['Group1', 'Group2'],
+        data: ['Group1', 'Group2']
       },
       {
         key: 'Query',
-        data: ['query1'],
-      },
+        data: ['query1']
+      }
     ],
     childs: {
       Filter: {
@@ -113,25 +113,25 @@ export class FilterComponent {
         childs: {
           filter1: {
             key: 'filter1',
-            name: 'Filter 1',
+            name: 'Filter 1'
           },
           filter2: {
             key: 'filter2',
-            name: 'Filter 2',
+            name: 'Filter 2'
           },
           filter3: {
             key: 'filter3',
-            name: 'Filter 3',
+            name: 'Filter 3'
           },
           filter4: {
             key: 'filter4',
-            name: 'Filter 1',
+            name: 'Filter 1'
           },
           filter5: {
             key: 'filter5',
-            name: 'Filter 2',
-          },
-        },
+            name: 'Filter 2'
+          }
+        }
       },
       GroupBy: {
         name: 'Group By',
@@ -141,21 +141,21 @@ export class FilterComponent {
         childs: {
           Group1: {
             key: 'Group1',
-            name: 'Group 1',
+            name: 'Group 1'
           },
           Group2: {
             key: 'Group2',
-            name: 'Group 2',
+            name: 'Group 2'
           },
           Group3: {
             key: 'Group3',
-            name: 'Group 3',
+            name: 'Group 3'
           },
           Group4: {
             key: 'Group4',
-            name: 'Group 1',
-          },
-        },
+            name: 'Group 1'
+          }
+        }
       },
       Query: {
         name: 'Query',
@@ -169,18 +169,18 @@ export class FilterComponent {
             data: [
               {
                 key: 'Filter',
-                data: [],
+                data: []
               },
               {
                 key: 'GroupBy',
-                data: [],
+                data: []
               },
               {
                 key: 'Query',
-                data: ['query1'],
-              },
+                data: ['query1']
+              }
             ],
-            fValue: false,
+            fValue: false
           },
           query2: {
             name: 'Query 2',
@@ -190,85 +190,85 @@ export class FilterComponent {
                 data: [
                   {
                     key: 'filter1',
-                    name: 'Filter 1',
+                    name: 'Filter 1'
                   },
                   {
                     key: 'toggleElement1234',
                     fValue: '&',
                     name: '&',
-                    data: ['&', '||', '!'],
+                    data: ['&', '||', '!']
                   },
                   {
                     key: 'filter2',
-                    name: 'Filter 2',
+                    name: 'Filter 2'
                   },
                   {
                     key: 'toggleElement2345',
                     fValue: '&',
                     name: '&',
-                    data: ['&', '||', '!'],
+                    data: ['&', '||', '!']
                   },
                   {
                     key: 'filter3',
-                    name: 'Filter 3',
-                  },
-                ],
+                    name: 'Filter 3'
+                  }
+                ]
               },
               {
                 key: 'GroupBy',
                 data: [
                   {
                     key: 'Group1',
-                    name: 'Group 1',
+                    name: 'Group 1'
                   },
                   {
                     key: 'Group2',
-                    name: 'Group 2',
-                  },
-                ],
+                    name: 'Group 2'
+                  }
+                ]
               },
               {
                 key: 'Query',
-                data: ['query2'],
-              },
+                data: ['query2']
+              }
             ],
             key: 'query2',
-            fValue: false,
+            fValue: false
           },
           query3: {
             name: 'Query 3',
             data: [
               {
                 key: 'Filter',
-                data: [],
+                data: []
               },
               {
                 key: 'GroupBy',
                 data: [
                   {
                     key: 'Group1',
-                    name: 'Group 1',
+                    name: 'Group 1'
                   },
                   {
                     key: 'Group2',
-                    name: 'Group 2',
-                  },
-                ],
+                    name: 'Group 2'
+                  }
+                ]
               },
               {
                 key: 'Query',
-                data: ['query3'],
-              },
+                data: ['query3']
+              }
             ],
             key: 'query3',
-            fValue: false,
-          },
-        },
-      },
+            fValue: false
+          }
+        }
+      }
     },
     theme: {
-      'background-color': 'blue',
-    },
+      'background-color': 'blue'
+    }
   };
   @Input() isMagicModeEnabled: boolean = false;
   @Input() isInsideTableCard: boolean = false;
@@ -296,8 +296,8 @@ export class FilterComponent {
     filterPolicy: {
       header: {},
       body: {},
-      footer: {},
-    },
+      footer: {}
+    }
   };
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   fieldData: any;
@@ -307,13 +307,13 @@ export class FilterComponent {
     key: 'toggleElement',
     fValue: '&',
     name: '&',
-    data: ['&', '||', '!'],
+    data: ['&', '||', '!']
   };
 
   filterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
-    footer: {},
+    footer: {}
   };
 
   headerGrid!: GridStack;
@@ -507,7 +507,7 @@ export class FilterComponent {
     // You can dynamically adjust the position based on requirements
     this.dropdownPosition = {
       top: '200px', // Example value; adjust according to your layout
-      left: '300px',
+      left: '300px'
     };
   }
   seeMoreClicked(event: Event) {
@@ -516,7 +516,7 @@ export class FilterComponent {
     this.apiData = {
       ...this.apiData,
       eventType: this.event,
-      selectedOption: this.selectedOptions,
+      selectedOption: this.selectedOptions
     };
     if (this.policy && this.policy.expr && this.policy.expr.user) {
       this.apiData['expr_user'] = this.policy.expr.user;
@@ -525,8 +525,8 @@ export class FilterComponent {
       height: '80vh',
       width: '60vw',
       data: {
-        data: this.apiData,
-      },
+        data: this.apiData
+      }
     });
     // this.stopPropagation(event)
   }
@@ -546,14 +546,15 @@ export class FilterComponent {
           name: 1,
           key: 1,
           _id: 1,
+          valueType: 1,
           limit: 'listTable limit 20',
           skip: 'listTable skip 0',
-          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`
         },
         paginator: {
-          _id: 1,
-        },
-      },
+          _id: 1
+        }
+      }
     };
     if (this.policy && this.policy.expr && this.policy.expr.user) {
       data['fields']['listTable']['query'] += ` and ${this.policy.expr.user}`;
@@ -582,6 +583,7 @@ export class FilterComponent {
             .map((item: any) => ({
               name: item.name,
               key: item.key,
+              valueType: item.valueType
             }));
           console.log('options in listTable', this.options);
         } else {
@@ -590,7 +592,7 @@ export class FilterComponent {
             .slice(0, 6)
             .map((item: any) => ({
               name: item.name,
-              key: item.key,
+              key: item.key
             }));
         }
         this.isLoading = false;
@@ -616,13 +618,7 @@ export class FilterComponent {
     // this.commonService.setDataForChip(options);
   }
   ngOnInit() {
-    console.log(
-      'on init of filter',
-      this.route.url,
-      this.chips,
-      this.element,
-      this.filter
-    );
+    console.log('on init of filter', this.route.url, this.chips, this.element);
     // this.commonService.setChipsForFilter=([])
     this.tempChips = this.commonService.getChipsForFilter();
     if (this.tempChips && this.tempChips.length > 0) {
@@ -869,7 +865,7 @@ export class FilterComponent {
           this.filterPolicy = {
             header: {},
             body: {},
-            footer: {},
+            footer: {}
           };
         }
       });
@@ -993,8 +989,8 @@ export class FilterComponent {
       acceptWidgets: false,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
 
     this.bodyOptions = {
@@ -1010,8 +1006,8 @@ export class FilterComponent {
       acceptWidgets: true,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
     this.unitOptions = {
       animate: true,
@@ -1026,8 +1022,8 @@ export class FilterComponent {
       acceptWidgets: true,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
     this.footerOptions = {
       animate: false,
@@ -1042,8 +1038,8 @@ export class FilterComponent {
       acceptWidgets: false,
       draggable: {
         handle: '.drag',
-        scroll: true,
-      },
+        scroll: true
+      }
     };
   }
   private updateOverlayZIndex() {
@@ -1134,7 +1130,7 @@ export class FilterComponent {
         searchText: this.searchText,
         query: this.savedFilter?.query || '',
         groupBy: this.savedFilter?.groupBy || '',
-        parameters: this.chips || [],
+        parameters: this.chips || []
       }
     );
     this.searchText = searchElement.fValue;
@@ -1161,8 +1157,8 @@ export class FilterComponent {
           searchText: this.searchText,
           query: this.savedFilter?.query || '',
           groupBy: this.savedFilter?.groupBy || '',
-          parameters: this.chips || [],
-        },
+          parameters: this.chips || []
+        }
       });
       this.commonService.setChipsForFilter(this.chips);
     }
@@ -1189,7 +1185,7 @@ export class FilterComponent {
       roles_id: userCredentials.roleId,
       tabId: this.tabId,
       source: this.collectionId,
-      viewType: 3,
+      viewType: 3
     };
     this.loading = true;
     this.gridsInit = 0;
@@ -1211,7 +1207,7 @@ export class FilterComponent {
           fieldViewIDs,
           tableKeys,
           tableViewIDs,
-          tableProjection,
+          tableProjection
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
         let query: any = '';
@@ -1258,7 +1254,7 @@ export class FilterComponent {
       roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
-      collection: this.collection,
+      collection: this.collection
     };
 
     this.backendService.readv4(data).subscribe(
@@ -1327,9 +1323,9 @@ export class FilterComponent {
                 footer[button].key
               );
               if (
-                footer[button].key == 'saveCurrentFilter' ||
-                footer[button].key == 'clearFilter' ||
-                footer[button].key == 'applyFilter'
+                footer[button].key.includes('saveCurrentFilter') ||
+                footer[button].key.includes('clearFilter') ||
+                footer[button].key.includes('applyFilter')
               ) {
                 footer[button].edit.isEditable = false;
               }

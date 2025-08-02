@@ -50,7 +50,7 @@ import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more
     ValOptionsComponent,
     MagicModalComponent,
     MagicSeeMoreComponent,
-    FileUploaderModalComponent,
+    FileUploaderModalComponent
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
   // exports: [
@@ -65,13 +65,13 @@ import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more
     FormsModule,
     GridstackModule,
     AtomicComponentsModule, // ! importing for datepicker component should be removed when magic datepicker created
-    FileUploadModule,
+    FileUploadModule
   ],
   exports: [
     MagicNavbarComponent,
     MagicNavigationComponent,
     MagicExpressionBuilderComponent,
-    MagicToggleComponent,
-  ],
+    MagicToggleComponent
+  ]
 })
 export class MagicModule {}

@@ -37,7 +37,7 @@
             element.visibility != VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{
-        'disabled-label': element.edit && !element.edit?.isEditable,
+        'disabled-label': element.edit && !element.edit?.isEditable
       }"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
@@ -93,14 +93,16 @@
   <div
     class="form-field-overlay"
     [customToolTip]="
-      element?.edit?.isEditable || magicModeEnabled
+      magicModeEnabled
         ? ''
-        : element.disabled_tooltip ?? 'This is non-editable'
+        : element?.edit?.isEditable
+          ? ''
+          : (element.disabled_tooltip ?? 'This is non-editable')
     "
     [ngClass]="{
       disabled:
         (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal),
+        (magicModeEnabled && !inMagicModal)
     }"
   >
     <mat-form-field
@@ -118,7 +120,7 @@
         cursor:
           element.edit && element.edit?.isEditable && !magicModeEnabled
             ? 'text'
-            : 'not-allowed',
+            : 'not-allowed'
       }"
       class="inputBoxDate small"
       appearance="outline"
@@ -138,7 +140,7 @@
           cursor:
             magicModeEnabled || (element.edit && !element.edit?.isEditable)
               ? 'not-allowed'
-              : '',
+              : ''
         }"
       />
       <!-- [ngClass]="{ inputBoxValueExpr: expression }" -->
@@ -152,7 +154,7 @@
         [ngClass]="{
           disabled:
             magicModeEnabled || (element.edit && !element.edit?.isEditable),
-          'disable-icon': !validatedDate,
+          'disable-icon': !validatedDate
         }"
         [matMenuTriggerFor]="validatedDate ? dateDialog : null"
       ></mat-icon>

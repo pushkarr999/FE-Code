@@ -19,7 +19,7 @@
         style="gap: 8px"
         [ngClass]="element.selected ? 'strokeClass' : 'iconRegular'"
       >
-        <app-icon [element]="appIcon"></app-icon>
+        <app-icon [element]="appIcon" style="padding-top: 6px"></app-icon>
         <!-- (click)="callCta(element)" -->
         <p
           class="panelTitle"
@@ -27,7 +27,7 @@
             color: element.selected
               ? 'var(--primary-color)'
               : 'var(--global-label-color)',
-            'font-weight': '500',
+            'font-weight': '500'
           }"
           [ngClass]="element.selected ? 'expanded' : ''"
         >
@@ -94,7 +94,7 @@
                     (click)="selectItem(i.key, $event)"
                     [ngClass]="{
                       invisibleFieldGradient:
-                        magicModeEnabled && !i['1240'].isVisible,
+                        magicModeEnabled && !i['1240'].isVisible
                     }"
                   >
                     <app-button
@@ -220,7 +220,7 @@
                     (click)="selectItem(i.key, $event)"
                     [ngClass]="{
                       invisibleFieldGradient:
-                        magicModeEnabled && !i.value['1240'].isVisible,
+                        magicModeEnabled && !i.value['1240'].isVisible
                     }"
                   >
                     <app-button

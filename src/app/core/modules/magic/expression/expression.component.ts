@@ -5,7 +5,7 @@ import {
   OnInit,
   Output,
   SimpleChange,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription, groupBy } from 'rxjs';
@@ -14,7 +14,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION,
   REV_TYPE_ENUM,
-  REV_VAL_REPRESENTATION,
+  REV_VAL_REPRESENTATION
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { formatStrDateandTime, isPresent } from 'src/app/utilities/helpers';
@@ -22,7 +22,7 @@ import { formatStrDateandTime, isPresent } from 'src/app/utilities/helpers';
 @Component({
   selector: 'app-expression',
   templateUrl: './expression.component.html',
-  styleUrls: ['./expression.component.scss'],
+  styleUrls: ['./expression.component.scss']
 })
 export class ExpressionComponent implements OnInit {
   // @Input() fieldELement!: FieldInterface;
@@ -44,148 +44,148 @@ export class ExpressionComponent implements OnInit {
     name: 'And / &',
     data: [
       { label: 'And / &', value: 'and' },
-      { label: 'Or / ||', value: 'or' },
+      { label: 'Or / ||', value: 'or' }
     ],
-    value: 'and',
+    value: 'and'
   };
 
   fieldELement: any = {
     name: 'Field',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     key: 'exprfields',
     fType: 7,
     '1240': {
-      visibility: 1,
+      visibility: 1
     },
     relation: {
-      source: null,
+      source: null
     },
     valueOptions: [
       {
         key: 'activity',
-        label: 'Activity',
+        label: 'Activity'
       },
       {
         key: 'location',
-        label: 'Location',
+        label: 'Location'
       },
       {
         key: 'state',
-        label: 'State',
-      },
+        label: 'State'
+      }
     ],
-    placeHolder: 'Select Field',
+    placeHolder: 'Select Field'
   };
   operatorElement: any = {
     name: 'Operator',
     key: 'exproperator',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     fType: 4,
     '1240': {
-      visibility: 1,
+      visibility: 1
     },
     valueOptions: [
       {
         key: 'eq',
         label: 'Equal',
         types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 17, 18],
-        valueTypes: [0, 1, 2, 3],
+        valueTypes: [0, 1, 2, 3]
       },
       {
         key: 'ne',
         label: 'Not Equal to',
         types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 17, 18],
-        valueTypes: [0, 1, 2, 3],
+        valueTypes: [0, 1, 2, 3]
       },
       {
         key: 'gt',
         label: 'Greater than',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
-        valueTypes: [1, 2],
+        valueTypes: [1, 2]
       },
       {
         key: 'lt',
         label: 'Lower than',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
-        valueTypes: [1, 2],
+        valueTypes: [1, 2]
       },
       {
         key: 'gte',
         label: 'Greater than Equal to',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
-        valueTypes: [1, 2],
+        valueTypes: [1, 2]
       },
       {
         key: 'lte',
         label: 'Lower than Equal to',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
-        valueTypes: [1, 2],
+        valueTypes: [1, 2]
       },
       {
         key: 'in',
         label: 'Contain',
         types: [6, 7, 8],
-        valueTypes: [0, 1, 2, 3, 4],
+        valueTypes: [0, 1, 2, 3, 4]
       },
       {
         key: 'nin',
         label: 'Not Contain',
         types: [6, 7, 8],
-        valueTypes: [0, 1, 2, 3, 4],
-      },
+        valueTypes: [0, 1, 2, 3, 4]
+      }
     ],
-    placeHolder: 'Select Operator',
+    placeHolder: 'Select Operator'
   };
   valueElement: any = {
     name: 'Value',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     key: 'exprvalue',
     '1240': {
-      visibility: 1,
+      visibility: 1
     },
-    placeholder: 'Enter Value',
+    placeholder: 'Enter Value'
   };
   relationalValueElement = {
     name: 'Value',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     key: 'exprvalue',
     valueOptions: [],
     '1240': {
-      visibility: 1,
+      visibility: 1
     },
-    placeHolder: 'Select Value',
+    placeHolder: 'Select Value'
   };
   booleanElement: any = {
     name: 'Value',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     key: 'exprvalue',
     '1240': {
-      visibility: 1,
+      visibility: 1
     },
     valueOptions: [],
-    placeHolder: 'Select Value',
+    placeHolder: 'Select Value'
   };
   selectionElement: any = {
     name: 'Value',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     key: 'exprvalue',
     '1240': {
-      visibility: 1,
+      visibility: 1
     },
     valueOptions: [],
-    placeHolder: 'Select Value',
+    placeHolder: 'Select Value'
   };
   REV_TYPE_ENUM = REV_TYPE_ENUM;
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
@@ -206,7 +206,7 @@ export class ExpressionComponent implements OnInit {
         if (exp.expression == undefined)
           this.changeValue(
             {
-              value: exp.field,
+              value: exp.field
             },
             exp,
             'field',
@@ -216,7 +216,7 @@ export class ExpressionComponent implements OnInit {
     } else {
       this.changeValue(
         {
-          value: this.expression.field,
+          value: this.expression.field
         },
         this.expression,
         'field',
@@ -261,7 +261,7 @@ export class ExpressionComponent implements OnInit {
         if (exp.expression == undefined)
           this.changeValue(
             {
-              value: exp.field,
+              value: exp.field
             },
             exp,
             'field',
@@ -271,7 +271,7 @@ export class ExpressionComponent implements OnInit {
     } else {
       this.changeValue(
         {
-          value: this.expression.field,
+          value: this.expression.field
         },
         this.expression,
         'field',
@@ -437,12 +437,12 @@ export class ExpressionComponent implements OnInit {
                       valueOption = getValueOptions.apiValue.map((aV: any) => ({
                         ...aV,
                         key: aV.key,
-                        label: aV.name,
+                        label: aV.name
                       }));
                     } else {
                       valueOption = getValueOptions.apiValue.map((aV: any) => ({
                         ...aV,
-                        label: aV.name,
+                        label: aV.name
                       }));
                     }
                   } else if (item.value === getValueOptions.apiValue[0].key) {
@@ -450,12 +450,12 @@ export class ExpressionComponent implements OnInit {
                       valueOption = getValueOptions.apiValue.map((aV: any) => ({
                         ...aV,
                         key: aV.key,
-                        label: aV.name,
+                        label: aV.name
                       }));
                     } else {
                       valueOption = getValueOptions.apiValue.map((aV: any) => ({
                         ...aV,
-                        label: aV.name,
+                        label: aV.name
                       }));
                     }
                   }
@@ -478,7 +478,7 @@ export class ExpressionComponent implements OnInit {
       visibility: 2,
       theme: this.dropdownStyle,
       key: field.key,
-      item: item,
+      item: item
     };
     if (fValueObj != undefined) {
       returnField = { ...returnField, fValueObj: fValueObj };
@@ -487,7 +487,7 @@ export class ExpressionComponent implements OnInit {
     return returnField;
   }
   dropdownStyle: any = {
-    'flex-direction': 'column',
+    'flex-direction': 'column'
     // gap: '0.5rem',
   };
 
@@ -596,7 +596,7 @@ export class ExpressionComponent implements OnInit {
           REV_TYPE_ENUM['ONE2MANY'],
           REV_TYPE_ENUM['MANY2ONE'],
           REV_TYPE_ENUM['MANY2MANY'],
-          REV_TYPE_ENUM['LINK'],
+          REV_TYPE_ENUM['LINK']
         ].includes(field.fType)
       ) {
         // console.log("Field value has been changed!!!!!")
@@ -608,7 +608,7 @@ export class ExpressionComponent implements OnInit {
         if (key !== 'operator')
           item.operator = field.valueType === 4 ? 'in' : 'eq';
         this.commonService.setupdateMagicDropdownValueOptions({
-          item: { ...item },
+          item: { ...item }
         });
       }
       if (
@@ -634,16 +634,16 @@ export class ExpressionComponent implements OnInit {
           listTable: {
             _id: 1,
             name: 1,
-            query: 'state eq 0 and fType in [0,1,2,3,4,5,6,7,8]',
+            query: 'state eq 0 and fType in [0,1,2,3,4,5,6,7,8]'
             // groupList: `${value.field} groupList ''`,
             //  [[value.field, 'groupList', '']],
           },
-          query: '',
+          query: ''
           // },
         },
         // fieldViews: ['00002103'],
         // conditionSource: ['getSource', 'eq', 0],
-        collection: this.collection,
+        collection: this.collection
       };
       value.isLoading = true;
       this.backendService.readv4(apitInput).subscribe((result: any) => {
@@ -651,7 +651,7 @@ export class ExpressionComponent implements OnInit {
         result.result.data.listTable.forEach((option: any) => {
           const data = {
             key: option._id,
-            label: option.name,
+            label: option.name
           };
           valueOptions.push(data);
         });
@@ -669,12 +669,12 @@ export class ExpressionComponent implements OnInit {
       field: '',
       operator: '',
       value: '',
-      valRepresentation: 11,
+      valRepresentation: 11
     };
     if (index == -1) {
       const expression = {
         operator: 'and',
-        expression: [this.expression, init_item],
+        expression: [this.expression, init_item]
       };
       this.expression = structuredClone(expression);
       this.expressionChanged.emit(this.expression);
@@ -684,7 +684,7 @@ export class ExpressionComponent implements OnInit {
       this.expression.expression = [
         ...this.expression.expression.slice(0, index + 1),
         newExpression,
-        ...this.expression.expression.slice(index + 1),
+        ...this.expression.expression.slice(index + 1)
       ];
     }
   }
@@ -739,14 +739,14 @@ export class ExpressionComponent implements OnInit {
       field: '',
       operator: '',
       value: '',
-      valRepresentation: 11,
+      valRepresentation: 11
     };
     if (this.operator.value == 'or') {
       operator = 'and';
     }
     const childExpression = {
       operator: operator,
-      expression: [structuredClone(init_item), structuredClone(init_item)],
+      expression: [structuredClone(init_item), structuredClone(init_item)]
     };
     if (this.expression.expression == undefined) {
       const tempExpression = { operator: 'and', expression: [this.expression] };
@@ -757,7 +757,7 @@ export class ExpressionComponent implements OnInit {
     this.expression.expression = [
       ...this.expression.expression.slice(0, index + 1),
       childExpression,
-      ...this.expression.expression.slice(index + 1),
+      ...this.expression.expression.slice(index + 1)
     ];
     this.expressionChanged.emit(this.expression);
   }

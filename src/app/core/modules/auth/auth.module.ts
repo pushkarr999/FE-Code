@@ -37,7 +37,7 @@ import { RegisterComponent } from './register/register.component';
     ChooseOrgComponent,
     OnboardingComponent,
     SignupComponent,
-    RegisterComponent,
+    RegisterComponent
   ],
   imports: [
     CommonModule,
@@ -47,8 +47,8 @@ import { RegisterComponent } from './register/register.component';
     AuthRoutingModule,
     MatButtonModule,
     MaterialModule,
-    MatInputModule,
+    MatInputModule
   ],
-  exports: [ChooseOrgComponent],
+  exports: [ChooseOrgComponent]
 })
 export class AuthModule {}

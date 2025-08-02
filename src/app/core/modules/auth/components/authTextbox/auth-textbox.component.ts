@@ -3,7 +3,7 @@ import {
   AbstractControl,
   FormControl,
   ValidationErrors,
-  Validators,
+  Validators
 } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -14,21 +14,21 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-auth-textbox',
   templateUrl: './auth-textbox.component.html',
-  styleUrls: ['./auth-textbox.component.scss'],
+  styleUrls: ['./auth-textbox.component.scss']
 })
 export class AuthTextboxComponent {
   constructor(
     private backendService: BackendService,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   @Input() element: any = {
     autoComplete: true,
     name: 'Label 1',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
-    placeholder: 'Placeholder',
+    placeholder: 'Placeholder'
   };
   @Input() newPassword: string = '';
   // @Input() setError!: Observable<any>;
@@ -55,9 +55,9 @@ export class AuthTextboxComponent {
       this.textboxFormField = new FormControl(
         {
           value: this.element.fValue,
-          disabled: this.element.edit && !this.element.edit.isEditable,
+          disabled: this.element.edit && !this.element.edit.isEditable
         },
-        [Validators.required, this.equalValidator.bind(this)],
+        [Validators.required, this.equalValidator.bind(this)]
       );
       this.textboxFormField.statusChanges.subscribe((status: any) => {
         this.element.status = status;
@@ -66,9 +66,9 @@ export class AuthTextboxComponent {
       this.textboxFormField = new FormControl(
         {
           value: this.element.fValue,
-          disabled: this.element.edit && !this.element.edit.isEditable,
+          disabled: this.element.edit && !this.element.edit.isEditable
         },
-        [Validators.required, Validators.pattern(this.element.pattern)],
+        [Validators.required, Validators.pattern(this.element.pattern)]
       );
       // this.textboxFormField.markAsTouched()
 

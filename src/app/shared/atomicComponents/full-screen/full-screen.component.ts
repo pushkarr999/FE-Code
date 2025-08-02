@@ -5,7 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 @Component({
   selector: 'app-full-screen',
   templateUrl: './full-screen.component.html',
-  styleUrls: ['./full-screen.component.scss'],
+  styleUrls: ['./full-screen.component.scss']
 })
 export class FullScreenComponent {
   widgetCardFields: any;
@@ -17,7 +17,7 @@ export class FullScreenComponent {
   constructor(
     private dialogRef: MatDialogRef<FullScreenComponent>,
     @Inject(MAT_DIALOG_DATA) public dialogData: any,
-    @Inject(DOCUMENT) private document: any,
+    @Inject(DOCUMENT) private document: any
   ) {}
 
   ngOnInit() {
@@ -38,7 +38,7 @@ export class FullScreenComponent {
                 bodyChildId
               ].key =
                 `${this.dashBoardViewMap.view.body[bodyId]['childs'][bodyChildId].key}fullScreen`;
-            },
+            }
           );
         }
       }

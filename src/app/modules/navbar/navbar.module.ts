@@ -8,6 +8,6 @@ import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-c
 @NgModule({
   declarations: [NavbarViewComponent, NavbarComponent],
   imports: [CommonModule, AtomicComponentsModule, NavbarRoutingModule],
-  exports: [NavbarComponent],
+  exports: [NavbarComponent]
 })
 export class NavbarModule {}

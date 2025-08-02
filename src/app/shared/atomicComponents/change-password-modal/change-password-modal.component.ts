@@ -8,13 +8,13 @@ import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {
   BAD_REQUEST,
-  UNAUTHORIZED,
+  UNAUTHORIZED
 } from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-change-password-modal',
   templateUrl: './change-password-modal.component.html',
-  styleUrls: ['./change-password-modal.component.scss'],
+  styleUrls: ['./change-password-modal.component.scss']
 })
 export class ChangePasswordModalComponent {
   constructor(
@@ -22,14 +22,14 @@ export class ChangePasswordModalComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     private router: Router,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   updateClicked($event: Event) {
     let isNewPassProper = this.checkPasswordRegex();
     console.log(
       'Update clicked',
       this.newPasswordElement.fValue,
-      isNewPassProper,
+      isNewPassProper
     );
     if (!isNewPassProper) {
       this.snackBar.openFromComponent(ToasterComponent, {
@@ -49,10 +49,10 @@ export class ChangePasswordModalComponent {
               'white-space': 'pre-line',
               width: '20rem !important',
               'line-height': '8px',
-              'padding-top': '0.5rem',
-            },
-          },
-        },
+              'padding-top': '0.5rem'
+            }
+          }
+        }
       });
       return;
     } else if (
@@ -63,8 +63,8 @@ export class ChangePasswordModalComponent {
         ToasterComponent,
         showAPIStatus(
           [],
-          'Please enter password that is not matching with the current password',
-        ),
+          'Please enter password that is not matching with the current password'
+        )
       );
       return;
     } else if (isNewPassProper && this.currentPasswordElement.fValue != '') {
@@ -75,7 +75,7 @@ export class ChangePasswordModalComponent {
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         oldPass: this.currentPasswordElement.fValue,
-        newPass: this.newPasswordElement.fValue,
+        newPass: this.newPasswordElement.fValue
       };
       //Waiting for API payload and endpoint
 
@@ -92,8 +92,8 @@ export class ChangePasswordModalComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'changePassword',
-            ),
+              'changePassword'
+            )
           );
           this.dialogRef.close();
           localStorage.clear();
@@ -112,9 +112,9 @@ export class ChangePasswordModalComponent {
           // }
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'changePassword'),
+            showAPIStatus([], error.error.message, 'changePassword')
           );
-        },
+        }
       );
 
       // this.snackBar.openFromComponent(
@@ -131,7 +131,7 @@ export class ChangePasswordModalComponent {
     } else if (this.currentPasswordElement.fValue == '') {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'Current Password field is mandatory.'),
+        showAPIStatus([], 'Current Password field is mandatory.')
       );
       return;
     }
@@ -146,7 +146,7 @@ export class ChangePasswordModalComponent {
     console.log('forgot Clicked', userCredentials.emailId);
     const data = {
       email: userCredentials.emailId,
-      type: 'forgot',
+      type: 'forgot'
     };
     this.backendService.sendLink(data).subscribe(
       (result: any) => {
@@ -156,8 +156,8 @@ export class ChangePasswordModalComponent {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.body.message,
-            'mail',
-          ),
+            'mail'
+          )
         );
         this.dialogRef.close();
         this.router.navigateByUrl('/verifyMail');
@@ -165,9 +165,9 @@ export class ChangePasswordModalComponent {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'mail'),
+          showAPIStatus([], error.error.message, 'mail')
         );
-      },
+      }
     );
   }
   forgotPassBtn = {
@@ -185,11 +185,11 @@ export class ChangePasswordModalComponent {
         '--button-click-color': '#E9ECEF',
         '--button-disabled-color': '#000000',
         'font-family': 'poppins',
-        'font-weight': '400',
+        'font-weight': '400'
       },
       edit: { isEditable: true },
-      valRepresentation: 2,
-    },
+      valRepresentation: 2
+    }
   };
   currentPasswordElement = {
     '1240': {
@@ -199,17 +199,17 @@ export class ChangePasswordModalComponent {
         rows: 1,
         cols: 1,
         x: 0,
-        y: 10,
+        y: 10
       },
       theme: {
         'min-width': '92% !important',
         // "max-width": '50% !important'
-        'justify-content': 'start !important',
+        'justify-content': 'start !important'
         // color: '#212529 !important',
       },
       edit: { isEditable: true },
       visibility: 2,
-      name: 'Current Password',
+      name: 'Current Password'
     },
     key: 'trpkqhocfr',
     name: 'Current Password',
@@ -217,7 +217,7 @@ export class ChangePasswordModalComponent {
     edit: { isEditable: true },
     isVisible: true,
     tempfValue: '',
-    fValue: '',
+    fValue: ''
   };
   newPasswordElement = {
     '1240': {
@@ -227,17 +227,17 @@ export class ChangePasswordModalComponent {
         rows: 1,
         cols: 1,
         x: 0,
-        y: 10,
+        y: 10
       },
       theme: {
         'min-width': '92% !important',
         // "max-width": '50% !important'
-        'justify-content': 'start !important',
+        'justify-content': 'start !important'
         // color: '#212529 !important',
       },
       edit: { isEditable: true },
       visibility: 2,
-      name: 'New Password',
+      name: 'New Password'
     },
     key: 'trpkqhocfr',
     name: 'New Password',
@@ -248,7 +248,7 @@ export class ChangePasswordModalComponent {
     edit: { isEditable: true },
     isVisible: true,
     tempfValue: '',
-    fValue: '',
+    fValue: ''
   };
   updateBtn = {
     edit: { isEditable: true },
@@ -266,11 +266,11 @@ export class ChangePasswordModalComponent {
         '--button-click-color': '#E9ECEF',
         '--button-disabled-color': '#000000',
         'font-family': 'poppins',
-        'font-weight': '400',
+        'font-weight': '400'
       },
       edit: { isEditable: true },
-      valRepresentation: 2,
-    },
+      valRepresentation: 2
+    }
   };
   close() {
     this.dialogRef.close();

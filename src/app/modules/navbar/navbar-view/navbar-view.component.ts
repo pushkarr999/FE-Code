@@ -9,7 +9,7 @@ import {
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
-  unflattenObject,
+  unflattenObject
 } from 'src/app/utilities/helpers';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -17,7 +17,7 @@ import { rowsBasedOnValRepresentation } from 'src/app/utilities/constants/consta
 @Component({
   selector: 'app-navbar-view',
   templateUrl: './navbar-view.component.html',
-  styleUrls: ['./navbar-view.component.scss'],
+  styleUrls: ['./navbar-view.component.scss']
 })
 export class NavbarViewComponent {
   sourceCollection!: string;
@@ -40,7 +40,7 @@ export class NavbarViewComponent {
   navbarPolicy: any = {
     header: {},
     body: {},
-    footer: {},
+    footer: {}
   };
   // { [key: string]: { [key: string]: FieldInterface; }; }
   viewMap!: ViewMapInterface;
@@ -49,7 +49,7 @@ export class NavbarViewComponent {
     this.commonService.setSelectedElementKey({
       key: '',
       grid: '',
-      gridKey: '',
+      gridKey: ''
     });
     if (this.updateDataInPolicySubscription)
       this.updateDataInPolicySubscription.unsubscribe();
@@ -238,7 +238,8 @@ export class NavbarViewComponent {
             0,
             this.commonService
           );
-
+          // console.log('setting navbar policy createnav');
+          this.commonService.setNavbarPolicy(this.navbarPolicy);
           // his.gridsterPolicy['body'],
           //     this.fields,
           //     this.fieldViews,
@@ -321,7 +322,7 @@ export class NavbarViewComponent {
       roles_id: userCredentials.roleId,
       source: 'viewmaps',
       // resourceId: '00000001',
-      viewType: 0,
+      viewType: 0
     };
     this.isLoading = true;
     this.backendService.getViewMap(data).subscribe(
@@ -341,7 +342,7 @@ export class NavbarViewComponent {
           fieldViewIDs,
           tableKeys,
           tableViewIDs,
-          tableProjection,
+          tableProjection
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
         let query: any = '';
@@ -396,7 +397,7 @@ export class NavbarViewComponent {
       roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
-      collection: 'navbars',
+      collection: 'navbars'
     };
 
     this.isLoading = true;

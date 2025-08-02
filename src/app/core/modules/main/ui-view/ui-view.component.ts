@@ -7,7 +7,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-ui-view',
   templateUrl: './ui-view.component.html',
-  styleUrls: ['./ui-view.component.scss'],
+  styleUrls: ['./ui-view.component.scss']
 })
 export class UiViewComponent implements OnChanges {
   @Input() gridsterPolicy: { [key: string]: FieldInterface & any } = {};
@@ -25,14 +25,14 @@ export class UiViewComponent implements OnChanges {
   secondaryButton: FieldInterface = {};
   goToDetailPage: FieldInterface = {};
   searchBoxField: (FieldInterface & { page_type: string }) | any = {
-    page_type: '',
+    page_type: ''
   };
 
   paginatorField: (FieldInterface & { page_type: string }) | any = {};
   collection: string | undefined;
   constructor(
     private activatedRoute: ActivatedRoute,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -43,12 +43,12 @@ export class UiViewComponent implements OnChanges {
 
           console.log(
             ' $UiViewComponent ',
-            this.gridsterPolicy,
+            this.gridsterPolicy
             // this.apiData,
             // this.activePage
           );
         }
-      },
+      }
     );
   }
 
@@ -110,7 +110,7 @@ export class UiViewComponent implements OnChanges {
       this.gridsterPolicy,
       this.saveButton,
       collectionName,
-      selectedModal,
+      selectedModal
     );
   }
 }

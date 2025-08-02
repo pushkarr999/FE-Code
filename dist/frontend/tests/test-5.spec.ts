@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 test.use({
-  headless: false, // This ensures the browser opens with the test
+  headless: false // This ensures the browser opens with the test
 });
 test('test', async ({ page }) => {
   await page.goto('http://localhost:4200/#/login');

@@ -7,7 +7,7 @@ import { ChangeDetectorRef } from '@angular/core';
 @Component({
   selector: 'app-flow-view',
   templateUrl: './flow-view.component.html',
-  styleUrls: ['./flow-view.component.scss'],
+  styleUrls: ['./flow-view.component.scss']
 })
 export class FlowViewComponent implements OnInit, OnDestroy {
   url: SafeResourceUrl = ''; // SafeResourceUrl to bind sanitized URLs
@@ -19,7 +19,7 @@ export class FlowViewComponent implements OnInit, OnDestroy {
   constructor(
     private sanitizer: DomSanitizer,
     private commonService: CommonService,
-    private cdr: ChangeDetectorRef, // Inject ChangeDetectorRef
+    private cdr: ChangeDetectorRef // Inject ChangeDetectorRef
   ) {}
 
   // Function to sanitize the URL

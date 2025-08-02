@@ -8,7 +8,7 @@ describe('ToggleChipComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ToggleChipComponent],
+      declarations: [ToggleChipComponent]
     });
     fixture = TestBed.createComponent(ToggleChipComponent);
     component = fixture.componentInstance;

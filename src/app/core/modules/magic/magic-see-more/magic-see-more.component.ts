@@ -12,7 +12,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-magic-see-more',
   templateUrl: './magic-see-more.component.html',
-  styleUrls: ['./magic-see-more.component.scss'],
+  styleUrls: ['./magic-see-more.component.scss']
 })
 export class MagicSeeMoreComponent {
   displayedColumns = ['check'];
@@ -29,7 +29,7 @@ export class MagicSeeMoreComponent {
   selectedItems: any[] = [];
   closeButtonPolicy: { [key: string]: any } = {
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     '1240': {
       theme: {
@@ -38,7 +38,7 @@ export class MagicSeeMoreComponent {
         color: '#6C757D',
         '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
-        '--button-click-color': '#CED4DA',
+        '--button-click-color': '#CED4DA'
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -50,19 +50,19 @@ export class MagicSeeMoreComponent {
       name: '',
       visibility: 1,
       edit: {
-        isEditable: false,
+        isEditable: false
       },
       stroke: false,
       white: true,
       isVisible: true,
-      elementType: 11,
-    },
+      elementType: 11
+    }
   };
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
     placeHolder: 'Fields',
     page_type: 'modal',
-    fValue: '',
+    fValue: ''
   };
   dataSource: any = [];
   tempDataSource: any = [];
@@ -78,15 +78,15 @@ export class MagicSeeMoreComponent {
     fValue: '0 Selected',
     valRepresentation: 8,
     1240: {
-      visibility: 2,
-    },
+      visibility: 2
+    }
   };
 
   page_element: FieldInterface & { page_type: string } = {
     // fValue: 1,
     // itemPerPage: this.itemsPerpage,
     // pageNumber: this.activepage,
-    page_type: 'modal',
+    page_type: 'modal'
   };
 
   addBtn = {
@@ -101,7 +101,7 @@ export class MagicSeeMoreComponent {
       'font-family': 'Poppins',
       stroke: '#fff !important',
       color: '#fff !important',
-      background: 'var(--primary-color) !important',
+      background: 'var(--primary-color) !important'
     },
     name: 'Select',
     // cta: {
@@ -120,11 +120,11 @@ export class MagicSeeMoreComponent {
     //   },
     // },
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     key: 'fields.addResource',
     _id: '00000000',
-    fieldviews_id: '00000000',
+    fieldviews_id: '00000000'
   };
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -234,7 +234,7 @@ export class MagicSeeMoreComponent {
             '1240.readRepresentation',
             '1240.editRepresentation',
             'flow',
-            '1240.unixFormat',
+            '1240.unixFormat'
           ].includes(this.data.element.key)
         ) {
           console.log('Getting search on frontend');
@@ -248,7 +248,7 @@ export class MagicSeeMoreComponent {
           this.page_element = {
             ...this.page_element,
             pageNumber: this.activepage,
-            fValue: this.dataSource.length,
+            fValue: this.dataSource.length
           };
           this.activepage = 1;
 
@@ -282,7 +282,7 @@ export class MagicSeeMoreComponent {
             '1240.readRepresentation',
             '1240.editRepresentation',
             'flow',
-            '1240.unixFormat',
+            '1240.unixFormat'
           ].includes(this.data.element.key)
         ) {
           if (this.searchText) {
@@ -305,7 +305,7 @@ export class MagicSeeMoreComponent {
           }
           this.page_element = {
             ...this.page_element,
-            pageNumber: this.activepage,
+            pageNumber: this.activepage
           };
         } else {
           this.callFunctions();
@@ -343,7 +343,7 @@ export class MagicSeeMoreComponent {
       [
         REV_TYPE_ENUM['ONE2MANY'],
         REV_TYPE_ENUM['MANY2ONE'],
-        REV_TYPE_ENUM['MANY2MANY'],
+        REV_TYPE_ENUM['MANY2MANY']
       ].includes(this.data.element.fType)
     ) {
       this.getExpressionValue();
@@ -352,7 +352,7 @@ export class MagicSeeMoreComponent {
         fValue: this.tempDataSource.length,
         itemPerPage: this.itemsPerpage,
         pageNumber: this.activepage,
-        page_type: 'modal',
+        page_type: 'modal'
       };
     }
     this.calculateCheckboxValue();
@@ -376,12 +376,12 @@ export class MagicSeeMoreComponent {
           name: 1,
           query: 'state eq 0',
           limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${skip}`,
+          skip: `listTable skip ${skip}`
           // type: 1,
           // valueOptions: 1,
           // 'dbConfig.source': 1,
         },
-        paginator: { _id: 1 },
+        paginator: { _id: 1 }
         // },
       },
       // query: '',
@@ -404,7 +404,7 @@ export class MagicSeeMoreComponent {
         // '00001730',
       ],
       // },
-      collection: 'roles',
+      collection: 'roles'
     };
     if (this.searchText) {
       data.fields.listTable['search'] = `name regex '${this.searchText}'`;
@@ -424,8 +424,8 @@ export class MagicSeeMoreComponent {
             ...result.result.data.listTable.map((lT: any) => ({
               ...lT,
               key: lT._id,
-              label: lT.name,
-            })),
+              label: lT.name
+            }))
           ];
 
           for (let valOp of this.data.valueOptions) {
@@ -450,7 +450,7 @@ export class MagicSeeMoreComponent {
             fValue: result.result.data.paginator,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
         } else {
           this.dataSource = [];
@@ -458,7 +458,7 @@ export class MagicSeeMoreComponent {
             fValue: 0,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
         }
         // this.element.valueOptions = result.result.data.listTable.map((lT: any) => ({...lT, key: lT._id, label: lT.name}))
@@ -493,16 +493,16 @@ export class MagicSeeMoreComponent {
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${(this.activepage - 1) * this.itemsPerpage}`,
           // query: "state eq 0 and _id ne '00000000'",
-          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`
           // query: ``,
         },
         paginator: {
           _id: 1,
-          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`
         },
-        query: '',
+        query: ''
       },
-      collection: 'fields',
+      collection: 'fields'
     };
     if (this.searchText) {
       apiInput.fields.listTable['search'] = `name regex '${this.searchText}'`;
@@ -520,7 +520,7 @@ export class MagicSeeMoreComponent {
           result.result.data.listTable.forEach((value: any) => {
             options.push({
               key: value._id,
-              label: value.name,
+              label: value.name
             });
           });
         }
@@ -531,7 +531,7 @@ export class MagicSeeMoreComponent {
             : 0,
           itemPerPage: this.itemsPerpage,
           pageNumber: this.activepage,
-          page_type: 'modal',
+          page_type: 'modal'
         };
         this.isLoading = false;
         this.calculateCheckboxValue();
@@ -566,12 +566,12 @@ export class MagicSeeMoreComponent {
           vType: 1,
           source: 1,
           viewType: 1,
-          tabId: 1,
+          tabId: 1
         },
-        paginator: { _id: 1 },
+        paginator: { _id: 1 }
       },
       // fieldViews: fieldviews_id,
-      collection: 'viewmaps',
+      collection: 'viewmaps'
       // showHidden: this.showHiddenElement,
     };
     if (this.searchText) {
@@ -589,8 +589,8 @@ export class MagicSeeMoreComponent {
             ...result.result.data.listTable.map((lT: any) => ({
               ...lT,
               key: lT._id,
-              label: lT.name,
-            })),
+              label: lT.name
+            }))
           ];
 
           for (let valOp of this.data.valueOptions) {
@@ -608,7 +608,7 @@ export class MagicSeeMoreComponent {
             fValue: result.result.data.paginator,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
         } else {
           this.dataSource = [];
@@ -616,7 +616,7 @@ export class MagicSeeMoreComponent {
             fValue: 0,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
         }
         this.calculateCheckboxValue();
@@ -738,7 +738,7 @@ export class MagicSeeMoreComponent {
       // }
       let finalData: any = {
         returnData: returnData,
-        valueoptions: valueoptions,
+        valueoptions: valueoptions
       };
       this.dialogRef.close(finalData);
     } else {
@@ -749,8 +749,8 @@ export class MagicSeeMoreComponent {
         data: {
           isError: true,
           title: 'Error',
-          message: 'Please select one option',
-        },
+          message: 'Please select one option'
+        }
       });
     }
 
@@ -821,7 +821,7 @@ export class MagicSeeMoreComponent {
       );
       this.selectedItems = [
         ...this.selectedItems.filter((item) => !currentPageIds.has(item._id)),
-        ...this.dataSource,
+        ...this.dataSource
       ];
     } else {
       // Remove only current page items
@@ -860,7 +860,7 @@ export class MagicSeeMoreComponent {
       // itemA._id ? itemA._id :
       return {
         ...itemA,
-        check: selectedIds.has(itemA.key),
+        check: selectedIds.has(itemA.key)
       };
     });
     if (this.isMultiple) {
@@ -945,11 +945,11 @@ export class MagicSeeMoreComponent {
             `${dbConfigExpr}  and create.canStore eq true  and state eq 0 and ` +
             fTypeQuery,
           limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${(this.activepage - 1) * this.itemsPerpage}`,
+          skip: `listTable skip ${(this.activepage - 1) * this.itemsPerpage}`
 
           // query: `dbConfig.source eq ${this.collection}`,
         },
-        paginator: { _id: 1 },
+        paginator: { _id: 1 }
       },
       fieldViews: [
         // '00000125',
@@ -960,7 +960,7 @@ export class MagicSeeMoreComponent {
         // '00000212',
       ],
       // },
-      collection: 'fields',
+      collection: 'fields'
     };
     if (this.searchText) {
       data.fields.listTable['search'] = `name regex '${this.searchText}'`;
@@ -974,8 +974,8 @@ export class MagicSeeMoreComponent {
             ...this.data.valueOptions,
             ...result.result.data.listTable.map((lT: any) => ({
               ...lT,
-              label: lT.name,
-            })),
+              label: lT.name
+            }))
           ];
 
           for (let valOp of this.data.valueOptions) {
@@ -992,7 +992,7 @@ export class MagicSeeMoreComponent {
             fValue: result.result.data.paginator,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
         } else {
           this.dataSource = [];
@@ -1000,7 +1000,7 @@ export class MagicSeeMoreComponent {
             fValue: 0,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
         }
         this.isLoading = false;
@@ -1035,11 +1035,11 @@ export class MagicSeeMoreComponent {
           name: 1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${(this.activepage - 1) * this.itemsPerpage}`,
-          [(this.data.element as any)['relation.queryKey'].key]: 1,
+          [(this.data.element as any)['relation.queryKey'].key]: 1
         },
-        paginator: { _id: 1 },
+        paginator: { _id: 1 }
       },
-      collection: (this.data.element as any)['relation.source'].key,
+      collection: (this.data.element as any)['relation.source'].key
     };
     let query = `state eq 0`;
 
@@ -1116,7 +1116,7 @@ export class MagicSeeMoreComponent {
           );
           let mergeValOptions = [
             ...this.data.valueOptions,
-            ...listTableUpdated,
+            ...listTableUpdated
           ];
 
           for (let valOp of this.data.valueOptions) {
@@ -1133,7 +1133,7 @@ export class MagicSeeMoreComponent {
             fValue: result.result.data.paginator,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
         } else {
           this.dataSource = [];
@@ -1141,7 +1141,7 @@ export class MagicSeeMoreComponent {
             fValue: 0,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
-            page_type: 'modal',
+            page_type: 'modal'
           };
         }
         this.isLoading = false;

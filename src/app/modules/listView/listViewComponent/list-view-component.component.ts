@@ -3,7 +3,7 @@ import {
   ChangeDetectorRef,
   Component,
   OnInit,
-  SimpleChange,
+  SimpleChange
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -25,7 +25,7 @@ import {
   showAPIStatus,
   findObjectByKey,
   makeHeaderPolicy,
-  redirectToMainIfCollectionAbsent,
+  redirectToMainIfCollectionAbsent
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -42,11 +42,11 @@ import {
   CONTAINER_BREAKPOINT,
   LOADER_FALLBACK_TIMEOUT,
   REV_TYPE_ENUM,
-  REV_VAL_REPRESENTATION,
+  REV_VAL_REPRESENTATION
 } from 'src/app/utilities/constants/constants';
 import {
   IFilter,
-  IToaster,
+  IToaster
 } from 'src/app/utilities/interfaces/common.interface';
 import { Location } from '@angular/common';
 import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFilterModal/save-filter-modal.component';
@@ -55,7 +55,7 @@ import { LISTVIEW_FIELDVIEW } from 'src/app/utilities/constants/headerConstants'
 @Component({
   selector: 'app-list-view-component',
   templateUrl: './list-view-component.component.html',
-  styleUrls: ['./list-view-component.component.scss'],
+  styleUrls: ['./list-view-component.component.scss']
 })
 export class ListViewComponent implements OnInit {
   headerGrid: string =
@@ -96,31 +96,32 @@ export class ListViewComponent implements OnInit {
   timeoutId!: ReturnType<typeof setTimeout>;
   listViewData: { [key: string]: any } = {
     type: 'list',
-    data: [{ sId: '001', name: 'DEVICE 1' }],
+    data: [{ sId: '001', name: 'DEVICE 1' }]
   };
 
   groupByData: { [key: string]: any } = {};
 
   sfgData: any = {
-    sfg_type: 'list', // 'list' 'group'
+    sfg_type: 'list' // 'list' 'group'
   };
 
   groupBy: Array<FieldInterface> = [];
 
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
-    body: {},
+    body: {}
   };
   gridstackHeaderOptions: any = {
     float: true,
     cellHeight: 16,
-    acceptWidgets: false,
+    acceptWidgets: false
   };
 
   isPageChange = false;
   groupResourceCount: any;
   tableLoading = false;
   applyAffecteeSubscription!: Subscription;
+  tableCardValueChangesSubscription!: Subscription;
   selectedNavbarField: any;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   isNavigateData = false;
@@ -200,7 +201,7 @@ export class ListViewComponent implements OnInit {
   filterObj = {
     search: '',
     query: '',
-    groupBy: '',
+    groupBy: ''
   };
   groupByApplied: boolean = false;
   applyFilterObj!: any;
@@ -227,10 +228,12 @@ export class ListViewComponent implements OnInit {
       this.location.path()
     );
 
-    this.commonService.getTableCardValueChanges().subscribe((row: any) => {
-      console.log('$socket receiveed in list');
-      this.applyAffecteeInTable();
-    });
+    this.tableCardValueChangesSubscription = this.commonService
+      .getTableCardValueChanges()
+      .subscribe((row: any) => {
+        // console.log('$socket receiveed in list');
+        this.applyAffecteeInTable();
+      });
 
     if (
       this.location.path().includes('magic=true') &&
@@ -317,8 +320,8 @@ export class ListViewComponent implements OnInit {
                 saved_section: '',
                 searchText: '',
                 query: '',
-                groupBy: '',
-              },
+                groupBy: ''
+              }
             });
             this.commonService.setChipsForFilter([]);
           }
@@ -357,7 +360,7 @@ export class ListViewComponent implements OnInit {
             : (this.sfgData.sfg_type = 'list');
           // this.isListViewLoading = true;
           this.commonService.setFilter({
-            [this.sourceFieldView as string]: { ...this.filterObj, ...obj },
+            [this.sourceFieldView as string]: { ...this.filterObj, ...obj }
           });
           this.filterObject = obj;
           if (this.isMagicModeEnabled) {
@@ -593,8 +596,9 @@ export class ListViewComponent implements OnInit {
 
     this.ctaSubscription = this.commonService
       .getCtaListener()
-      .pipe(debounceTime(300))
+      // .pipe(debounceTime(100)) //!WHY DO WE HAVE THIS DEBOUNCE? IT MESSES UP THE ADDRESOURCEMODAL OPENING TIME
       .subscribe((element: FieldInterface) => {
+        // console.log('list view loading, cta called');
         if (element.cta) {
           if (element.cta['click']?.type == 0) {
             this.ctaFunctionCaller(element);
@@ -605,7 +609,7 @@ export class ListViewComponent implements OnInit {
             console.log(
               'navbar policy in list view',
               this.navbarPolicy,
-              this.selectedNavbarField.expr.user
+              this.selectedNavbarField?.expr?.user
             );
           }
         }
@@ -652,9 +656,12 @@ export class ListViewComponent implements OnInit {
     this.commonService.setSelectedElementKey({
       key: '',
       grid: '',
-      gridKey: '',
+      gridKey: ''
     });
 
+    if (this.tableCardValueChangesSubscription) {
+      this.tableCardValueChangesSubscription.unsubscribe();
+    }
     this.updateDataInPolicySubscription &&
       this.updateDataInPolicySubscription.unsubscribe();
     this.activatedRouteSubscription &&
@@ -690,7 +697,7 @@ export class ListViewComponent implements OnInit {
       roles_id: userCredentials.roleId,
       tabId: this.tabId,
       source: this.collectionId,
-      viewType: 1,
+      viewType: 1
     };
 
     this.backendService.getViewMap(data).subscribe(
@@ -715,7 +722,7 @@ export class ListViewComponent implements OnInit {
         //remember source of the viewMap
         let passObj = {
           isMagicEnabled: this.isMagicModeEnabled,
-          source: this.sourceCollection,
+          source: this.sourceCollection
         };
         const filterbySaveSearch: Record<string, any> = {};
         if (saveSearch && !this.isMagicModeEnabled) {
@@ -767,7 +774,7 @@ export class ListViewComponent implements OnInit {
             if (Object.keys(filterbySaveSearch).length !== 0) {
               this.filterObj = { ...this.filterObj, ...filterbySaveSearch };
               this.commonService.setFilter({
-                [this.sourceFieldView]: this.filterObj as any,
+                [this.sourceFieldView]: this.filterObj as any
               });
             }
             console.log(
@@ -783,7 +790,7 @@ export class ListViewComponent implements OnInit {
           fieldViewIDs,
           tableKeys,
           tableViewIDs,
-          tableProjection,
+          tableProjection
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
         let query: any = [];
@@ -880,11 +887,14 @@ export class ListViewComponent implements OnInit {
         }
       },
       (error) => {
-        console.log('!! error from read');
+        console.log('!! error from read', error, data);
         this.isListViewLoading = false;
         this.tableLoading = false;
         clearTimeout(this.timeoutId);
         this.viewApiSuccess = false;
+        console.log('Error in getting view map', error, data);
+        this.commonService.setNotFoundId(data.tabId);
+
         redirectToMainIfCollectionAbsent(error, this.route, this.snackBar);
       }
     );
@@ -1004,6 +1014,8 @@ export class ListViewComponent implements OnInit {
       }
     }
 
+    fieldviews_id = fieldviews_id.filter((_id: string) => _id != '');
+
     const data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -1011,7 +1023,7 @@ export class ListViewComponent implements OnInit {
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
       collection: this.collection,
-      showHidden: this.showHiddenElement,
+      showHidden: this.showHiddenElement
     };
 
     this.commonService.setDeleteTableItems([]);
@@ -1102,7 +1114,7 @@ export class ListViewComponent implements OnInit {
                 this.gridsterPolicy['header'][headerKey]['1240'].pageNumber =
                   this.activePage;
                 this.gridsterPolicy['header'][headerKey] = {
-                  ...this.gridsterPolicy['header'][headerKey],
+                  ...this.gridsterPolicy['header'][headerKey]
                 };
               } else {
                 let key: any = this.gridsterPolicy['header'][headerKey].key;
@@ -1127,7 +1139,7 @@ export class ListViewComponent implements OnInit {
         // Global field and fieldviews
         this.commonService.setTempFieldsAndFieldViews({
           fields: result.result.fields,
-          fieldViews: result.result.fieldView,
+          fieldViews: result.result.fieldView
         });
         // }
         makeGridsterPolicy(
@@ -1214,7 +1226,7 @@ export class ListViewComponent implements OnInit {
               this.setBreadCrumb(this.selectedElement, 'list', {
                 tabId: this.tabId,
                 collection: this.collection,
-                collectionId: this.collectionId,
+                collectionId: this.collectionId
               });
             }
           }
@@ -1249,16 +1261,16 @@ export class ListViewComponent implements OnInit {
     );
   }
   applyAffecteeInTable() {
-    console.log('$tablecard applyAffecteeInTable', this.gridsterPolicy['body']);
+    // console.log('$tablecard applyAffecteeInTable', this.gridsterPolicy['body']);
     for (let table in this.gridsterPolicy['body']) {
-      console.log('$tablecard perPOl ', table);
+      // console.log('$tablecard perPOl ', table);
 
       for (let pol in this.gridsterPolicy['body'][table].childs) {
         if (this.gridsterPolicy['body'][table].childs) {
           const perPol = (this.gridsterPolicy['body'][table].childs as any)[
             pol
           ];
-          console.log('$tablecard perPOl ', perPol);
+          // console.log('$tablecard perPOl ', perPol);
           if (
             (!!perPol.affectee && perPol.affectee.length != 0) ||
             (!!perPol['1240'] &&
@@ -1266,20 +1278,20 @@ export class ListViewComponent implements OnInit {
               perPol['1240'].affectee.length != 0)
           ) {
             const affectee: any = perPol.affectee;
-            console.log(
-              '$tablecard Per pol affectee is here $tablecard',
-              affectee
-            );
+            // console.log(
+            //   '$tablecard Per pol affectee is here $tablecard',
+            //   affectee
+            // );
             for (let aff of affectee) {
               if (
                 !!aff.action &&
                 aff.action.includes(AFFECTED_ACTION['onLoad'])
               ) {
-                console.log(
-                  'Logging the state of componentPolicy listview',
-                  this.gridsterPolicy,
-                  aff
-                );
+                // console.log(
+                //   'Logging the state of componentPolicy listview',
+                //   this.gridsterPolicy,
+                //   aff
+                // );
                 const tableField = structuredClone(
                   findObjectByKey(
                     this.gridsterPolicy['body'],
@@ -1307,18 +1319,18 @@ export class ListViewComponent implements OnInit {
                           rowValue.idx === undefined &&
                           row._id === rowValue._id)
                       ) {
-                        console.log(
-                          '$changing row due to affected ',
-                          row,
-                          rowValue,
-                          row.idx == rowValue.idx,
-                          row._id == rowValue._id
-                        );
+                        // console.log(
+                        //   '$changing row due to affected ',
+                        //   row,
+                        //   rowValue,
+                        //   row.idx == rowValue.idx,
+                        //   row._id == rowValue._id
+                        // );
                         row = rowValue;
                       }
                       return row;
                     });
-                    console.log('$tablecard $rowID ', tableField._id, rowValue);
+                    // console.log('$tablecard $rowID ', tableField._id, rowValue);
 
                     this.commonService.setTableCardAffectedChanges(tableField);
                     // }, 5000);
@@ -1392,14 +1404,14 @@ export class ListViewComponent implements OnInit {
               'font-family': 'poppins',
               '--btn-hover-color': '#F8F9FA',
               '--btn-click-color': '#E9ECEF',
-              '--button-disabled-color': 'yellow  ',
+              '--button-disabled-color': 'yellow  '
             },
             isVisible: true,
             // fIcon: 'publish',
-            valRepresentation: 69,
-          },
-        },
-      },
+            valRepresentation: 69
+          }
+        }
+      }
     });
     publishDialog.afterClosed().subscribe((result) => {
       if (isNotPresent(result)) {
@@ -1412,7 +1424,7 @@ export class ListViewComponent implements OnInit {
           roles_id: userCredentials.roleId,
           unique_id: value.uniqueCode,
           source: this.collection,
-          version: value.version,
+          version: value.version
         };
         this.isListViewLoading = true;
         this.tableLoading = true;
@@ -1428,9 +1440,9 @@ export class ListViewComponent implements OnInit {
                 verticalPosition: 'bottom',
                 data: {
                   isInfo: true,
-                  title: `${collectionName} is not published yet `,
+                  title: `${collectionName} is not published yet `
                   // message: 'Org created successfully',
-                },
+                }
               });
             } else {
               this.snackBar.openFromComponent(ToasterComponent, {
@@ -1439,8 +1451,8 @@ export class ListViewComponent implements OnInit {
                 verticalPosition: 'bottom',
                 data: {
                   isSuccess: true,
-                  title: `${collectionName} Updated Successfully`,
-                },
+                  title: `${collectionName} Updated Successfully`
+                }
               });
 
               this.activePage = 0;
@@ -1476,7 +1488,7 @@ export class ListViewComponent implements OnInit {
       reportId: data.cta.click.detail.data.params.resourceId,
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
+      roles_id: userCredentials.roleId
     };
     console.log('reportData', reportData);
     this.backendService.export(reportData).subscribe(
@@ -1507,9 +1519,9 @@ export class ListViewComponent implements OnInit {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: `Data Exported Successfully`,
+            title: `Data Exported Successfully`
             // message: 'Org created successfully',
-          },
+          }
         });
       },
       (err) => {
@@ -1532,8 +1544,8 @@ export class ListViewComponent implements OnInit {
           data: {
             isError: true,
             title: `Something went wrong`,
-            message: errorJson.message || 'Error',
-          },
+            message: errorJson.message || 'Error'
+          }
         });
       } catch (e) {
         console.error('Error parsing the error response:', e);
@@ -1589,20 +1601,20 @@ export class ListViewComponent implements OnInit {
       }
       secondLevelObj = {
         ...secondLevelObj,
-        query: queryToBeExtended,
+        query: queryToBeExtended
       };
 
       if (this.grpArr && this.grpArr.length > 0) {
         secondLevelObj = {
           ...secondLevelObj,
-          groupBy: this.grpArr.join(' '),
+          groupBy: this.grpArr.join(' ')
         };
       }
       // if(this.grpArr && this.grpArr.length > 0) {}
       else {
         secondLevelObj = {
           ...secondLevelObj,
-          groupBy: '',
+          groupBy: ''
         };
         this.filterObj.groupBy = '';
       }
@@ -1625,7 +1637,7 @@ export class ListViewComponent implements OnInit {
         autoFocus: false,
         position: isVertical ? { bottom: '0' } : undefined,
         panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
-        data: element,
+        data: element
       });
     }
   }
@@ -1646,7 +1658,7 @@ export class ListViewComponent implements OnInit {
         autoFocus: false,
         position: isVertical ? { bottom: '0' } : undefined,
         panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
-        data: element,
+        data: element
       });
     }
   }
@@ -1658,7 +1670,7 @@ export class ListViewComponent implements OnInit {
       const inviteDialog = this.dialog.open(InviteModalComponent, {
         height: '265px',
         width: isVertical ? '80vw' : '250px',
-        data: element,
+        data: element
       });
 
       inviteDialog.afterClosed().subscribe((result: any) => {
@@ -1680,7 +1692,7 @@ export class ListViewComponent implements OnInit {
       const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
         height: '10rem',
         width: '25rem',
-        data: element,
+        data: element
       });
 
       deleteDialog.afterClosed().subscribe((result: any) => {
@@ -1694,7 +1706,7 @@ export class ListViewComponent implements OnInit {
               users_id: userCredentials.userId,
               roles_id: userCredentials.roleId,
               collection: this.collection,
-              resourceIds: resourceIds,
+              resourceIds: resourceIds
             };
             this.isListViewLoading = true;
             this.tableLoading = true;
@@ -1706,7 +1718,7 @@ export class ListViewComponent implements OnInit {
                   duration: 5000,
                   horizontalPosition: 'start',
                   verticalPosition: 'bottom',
-                  data: {},
+                  data: {}
                 };
                 deleteResult.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {
@@ -1756,15 +1768,15 @@ export class ListViewComponent implements OnInit {
                   duration: 5000,
                   horizontalPosition: 'start',
                   verticalPosition: 'bottom',
-                  data: {},
+                  data: {}
                 };
                 this.snackBar.openFromComponent(ToasterComponent, {
                   ...toasterData,
                   data: {
                     ...toasterData.data,
                     isError: true,
-                    title: error.error.message,
-                  },
+                    title: error.error.message
+                  }
                 });
               }
             );
@@ -1772,7 +1784,7 @@ export class ListViewComponent implements OnInit {
             const selectedElementDbConfig = this.commonService.getDbConfig();
             const updateData = resourceIds.map((resourceId) => ({
               state: 4,
-              _id: resourceId,
+              _id: resourceId
             }));
 
             const tableItemstobeArchived: any = {
@@ -1781,7 +1793,7 @@ export class ListViewComponent implements OnInit {
               users_id: userCredentials.userId,
               roles_id: userCredentials.roleId,
               data: updateData,
-              collection: this.collection,
+              collection: this.collection
             };
 
             if (
@@ -1812,7 +1824,7 @@ export class ListViewComponent implements OnInit {
                     duration: 5000,
                     horizontalPosition: 'start',
                     verticalPosition: 'bottom',
-                    data: {},
+                    data: {}
                   };
                   archiveResult.data.forEach((d: any) => {
                     if (!API_SUCCESS.includes(d)) {
@@ -1847,7 +1859,7 @@ export class ListViewComponent implements OnInit {
                     duration: 5000,
                     horizontalPosition: 'start',
                     verticalPosition: 'bottom',
-                    data: {},
+                    data: {}
                   };
                   this.snackBar.openFromComponent(ToasterComponent, {
                     ...toasterData,
@@ -1855,8 +1867,8 @@ export class ListViewComponent implements OnInit {
                       ...toasterData.data,
                       isError: true,
                       title:
-                        'Failed to archive records. Please check the status of the records.',
-                    },
+                        'Failed to archive records. Please check the status of the records.'
+                    }
                   });
                 }
               },
@@ -1868,15 +1880,15 @@ export class ListViewComponent implements OnInit {
                   duration: 5000,
                   horizontalPosition: 'start',
                   verticalPosition: 'bottom',
-                  data: {},
+                  data: {}
                 };
                 this.snackBar.openFromComponent(ToasterComponent, {
                   ...toasterData,
                   data: {
                     ...toasterData.data,
                     isError: true,
-                    title: error.error.message,
-                  },
+                    title: error.error.message
+                  }
                 });
               }
             );
@@ -2007,7 +2019,7 @@ export class ListViewComponent implements OnInit {
         key: match[1],
         operator: match[2],
         value: match[3],
-        original: match[0],
+        original: match[0]
       });
     }
 
@@ -2053,10 +2065,10 @@ export class ListViewComponent implements OnInit {
                 'white-space': 'pre-line',
                 width: '20rem !important',
                 'line-height': '8px',
-                'padding-top': '0.5rem',
-              },
-            },
-          },
+                'padding-top': '0.5rem'
+              }
+            }
+          }
         });
         this.tableLoading = false;
       }

@@ -28,7 +28,7 @@
       [ngClass]="{
         'disabled-label':
           (element.edit && !element.edit.isEditable) ||
-          (magicModeEnabled && !inMagicModal),
+          (magicModeEnabled && !inMagicModal)
       }"
       >{{ element.name }}</label
     >
@@ -80,14 +80,16 @@
     <div
       class="form-field-overlay"
       [customToolTip]="
-        element?.edit?.isEditable
+        magicModeEnabled
           ? ''
-          : element.disabled_tooltip ?? 'This is non-editable'
+          : hasAccess() && element?.edit?.isEditable
+            ? ''
+            : (element.disabled_tooltip ?? 'This is non-editable')
       "
       [ngClass]="{
         disabled:
           (element.edit && !element.edit?.isEditable) ||
-          (magicModeEnabled && !inMagicModal),
+          (magicModeEnabled && !inMagicModal)
       }"
     >
       <mat-form-field
@@ -107,7 +109,7 @@
             (element.edit && !element.edit?.isEditable) ||
             (magicModeEnabled && !inMagicModal)
               ? 'not-allowed'
-              : 'pointer',
+              : 'pointer'
         }"
         [ngClass]="{
           disabled:
@@ -120,7 +122,7 @@
               element[1240].visibility !== undefined &&
               element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
               (element.visibility !== undefined &&
-                element.visibility != VISIBILITY_ENUM['VALUE'])),
+                element.visibility != VISIBILITY_ENUM['VALUE']))
         }"
       >
         <!-- <div *ngFor="let data of element.valueOptions"> -->
@@ -241,8 +243,8 @@
                         (isDropdownValueArray
                           ? dropdownValue?.length
                           : dropdownValue != null
-                          ? 1
-                          : 0)
+                            ? 1
+                            : 0)
                   "
                 >
                   {{ data.label || data.name || "--" }}
@@ -273,7 +275,7 @@
             class="dropdownIcon"
             [ngClass]="{
               dropDownOpen: !dropdown.panelOpen,
-              dropDownClose: dropdown.panelOpen,
+              dropDownClose: dropdown.panelOpen
             }"
             [svgIcon]="'down'"
           ></mat-icon>
@@ -291,7 +293,7 @@
           isEditable() ||
           !hasAccess()
             ? '1px solid var(--global-outline-color-disabled)'
-            : null,
+            : null
       }"
     >
       <div
@@ -318,7 +320,7 @@
             cdkDrag
             [ngStyle]="{ cursor: magicModeEnabled ? 'not-allowed' : 'move' }"
             [ngClass]="{
-              'highlight-row': hoveredRow === selectedKey && !magicModeEnabled,
+              'highlight-row': hoveredRow === selectedKey && !magicModeEnabled
             }"
             (mouseenter)="hoveredRow = selectedKey"
             (mouseleave)="hoveredRow = null"

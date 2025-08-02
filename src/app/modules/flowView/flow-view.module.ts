@@ -5,6 +5,6 @@ import { FlowViewRoutingModule } from './flow-view-routing.module';
 
 @NgModule({
   declarations: [FlowViewComponent],
-  imports: [CommonModule, FlowViewRoutingModule],
+  imports: [CommonModule, FlowViewRoutingModule]
 })
 export class FlowViewModule {}

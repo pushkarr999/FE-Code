@@ -21,7 +21,7 @@
   align-items: center;
   background: transparent;
   justify-content: space-between;
-  padding: 0px 16px 0 0;
+  padding: 0px 0 0 0;
 }
 .widgetBuilder {
   width: 100%;
@@ -268,8 +268,9 @@
   // border-radius: 4px;
 }
 .widgetContainer .kebabMenu {
-  display: none;
+  display: block;
   margin-right: 8px;
+  pointer-events: auto !important;
   // margin-top: 8px;
 }
 

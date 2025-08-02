@@ -8,7 +8,7 @@ describe('CameraStreamComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [CameraStreamComponent],
+      declarations: [CameraStreamComponent]
     });
     fixture = TestBed.createComponent(CameraStreamComponent);
     component = fixture.componentInstance;

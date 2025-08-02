@@ -8,7 +8,7 @@ describe('WidgetRendererComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [WidgetRendererComponent],
+      declarations: [WidgetRendererComponent]
     });
     fixture = TestBed.createComponent(WidgetRendererComponent);
     component = fixture.componentInstance;

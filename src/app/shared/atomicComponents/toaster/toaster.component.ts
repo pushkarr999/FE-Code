@@ -2,17 +2,17 @@ import { Component, Inject, Input, OnInit } from '@angular/core';
 import {
   MatSnackBarRef,
   MAT_SNACK_BAR_DATA,
-  MatSnackBar,
+  MatSnackBar
 } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-toaster',
   templateUrl: './toaster.component.html',
-  styleUrls: ['./toaster.component.scss'],
+  styleUrls: ['./toaster.component.scss']
 })
 export class ToasterComponent implements OnInit {
   constructor(
     @Inject(MAT_SNACK_BAR_DATA) public data: any,
-    private snackBarRef: MatSnackBar,
+    private snackBarRef: MatSnackBar
   ) {}
   ngOnInit(): void {
     if (this.data?.textElipsis) {

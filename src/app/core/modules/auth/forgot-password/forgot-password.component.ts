@@ -11,14 +11,14 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-forgot-password',
   templateUrl: './forgot-password.component.html',
-  styleUrls: ['./forgot-password.component.scss'],
+  styleUrls: ['./forgot-password.component.scss']
 })
 export class ForgotPasswordComponent {
   constructor(
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   emailElement: any = {
@@ -26,11 +26,11 @@ export class ForgotPasswordComponent {
     placeholder: 'user@domain.com',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
-    status: '',
+    status: ''
   };
 
   isEmailInvalid: boolean = false;
@@ -57,7 +57,7 @@ export class ForgotPasswordComponent {
 
       const data = {
         email: emailElement.fValue,
-        type: 'forgot',
+        type: 'forgot'
       };
 
       this.backendService.sendLink(data).subscribe(
@@ -70,8 +70,8 @@ export class ForgotPasswordComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'mail',
-            ),
+              'mail'
+            )
           );
           this.router.navigateByUrl('/verifyMail');
         },
@@ -80,9 +80,9 @@ export class ForgotPasswordComponent {
 
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'mail'),
+            showAPIStatus([], error.error.message, 'mail')
           );
-        },
+        }
       );
     }
   }

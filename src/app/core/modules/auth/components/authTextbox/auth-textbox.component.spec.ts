@@ -8,7 +8,7 @@ describe('AuthTextboxComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AuthTextboxComponent],
+      declarations: [AuthTextboxComponent]
     });
     fixture = TestBed.createComponent(AuthTextboxComponent);
     component = fixture.componentInstance;

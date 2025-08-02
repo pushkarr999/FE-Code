@@ -8,7 +8,7 @@ describe('CronInputComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [CronInputComponent],
+      declarations: [CronInputComponent]
     });
     fixture = TestBed.createComponent(CronInputComponent);
     component = fixture.componentInstance;

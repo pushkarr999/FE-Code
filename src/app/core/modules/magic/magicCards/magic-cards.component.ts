@@ -4,7 +4,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-magic-cards',
   templateUrl: './magic-cards.component.html',
-  styleUrls: ['./magic-cards.component.scss'],
+  styleUrls: ['./magic-cards.component.scss']
 })
 export class MagicCardsComponent {
   @Input() element!: {

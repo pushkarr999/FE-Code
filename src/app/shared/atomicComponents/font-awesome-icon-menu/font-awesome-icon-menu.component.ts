@@ -2,7 +2,7 @@ import { Component, Input, SimpleChanges } from '@angular/core';
 import {
   HARDCODE_AFFECTED,
   REV_VAL_REPRESENTATION,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -20,9 +20,9 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: FontAwesomeIconMenuComponent,
-    },
-  ],
+      useExisting: FontAwesomeIconMenuComponent
+    }
+  ]
 })
 export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
   @Input() element!: any;
@@ -172,14 +172,14 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
         // Set the 'hidden' property to true for non-matching options
         return {
           ...option,
-          hidden: !matches,
+          hidden: !matches
         };
       });
     } else if (this.searchQuery == '') {
       this.filteredOptions = this.filteredOptions.map((option: any) => {
         return {
           ...option,
-          hidden: false,
+          hidden: false
         };
       });
     }
@@ -197,7 +197,7 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
     this.filteredOptions = this.filteredOptions.map((option: any) => {
       return {
         ...option,
-        hidden: false,
+        hidden: false
       };
     });
     console.log(
@@ -300,7 +300,7 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
           changed: this.element.key,
           type: this.element.type,
           value: null,
-          action: 'change',
+          action: 'change'
         });
       }
     }

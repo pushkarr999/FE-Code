@@ -5,7 +5,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
@@ -16,7 +16,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-magic-label-button',
   templateUrl: './magic-label-button.component.html',
-  styleUrls: ['./magic-label-button.component.scss'],
+  styleUrls: ['./magic-label-button.component.scss']
 })
 export class MagicLabelButtonComponent implements OnInit, OnDestroy {
   @Input() element!: FieldInterface;
@@ -26,7 +26,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
 
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
@@ -52,7 +52,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
     if (this.selectedElement.valueType == 0 && valOptions.length == 0) {
       valOptions = [
         { key: true, label: 'True' },
-        { key: false, label: 'False' },
+        { key: false, label: 'False' }
       ];
     }
 
@@ -66,11 +66,11 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
         apiData: {
           _id: this.selectedElement._id,
           fieldKey: 'valueOptions',
-          collectionKey: 'fields',
+          collectionKey: 'fields'
         },
         valueType: this.selectedElement.valueType,
-        title: this.selectedElement.name,
-      },
+        title: this.selectedElement.name
+      }
     });
   }
   onClickAction() {
@@ -89,9 +89,9 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
               (item: { label: any; key: any }) => {
                 return {
                   label: item.label,
-                  key: item.key,
+                  key: item.key
                 };
-              },
+              }
             );
             // this.selectedElement.valueOptions = updatedArray;
             this.element.fValue = updatedArray;

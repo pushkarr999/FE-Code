@@ -16,7 +16,7 @@ const UPLOAD_URL = 'http://localhost:3000/upload';
 @Component({
   selector: 'app-file-uploader-modal',
   templateUrl: './file-uploader-modal.component.html',
-  styleUrls: ['./file-uploader-modal.component.scss'],
+  styleUrls: ['./file-uploader-modal.component.scss']
 })
 export class FileUploaderModalComponent {
   activatedRouteSubscription: any;
@@ -30,7 +30,7 @@ export class FileUploaderModalComponent {
     // private route: Router,
     private activatedRoute: ActivatedRoute,
     private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   closePolicyUC: { [key: string]: any } = {
@@ -42,7 +42,7 @@ export class FileUploaderModalComponent {
         '--button-background-color': '#EAF1F8',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
-        '--button-disabled-color': '#636363',
+        '--button-disabled-color': '#636363'
       },
       valRepresentation: 2,
       fIcon: 'modalcross',
@@ -50,8 +50,8 @@ export class FileUploaderModalComponent {
       visibility: 1,
       edit: { isEditable: true },
       stroke: false,
-      elementType: 11,
-    },
+      elementType: 11
+    }
   };
 
   REV_TYPE_ENUM = REV_TYPE_ENUM;
@@ -90,7 +90,7 @@ export class FileUploaderModalComponent {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
   }
 
@@ -134,7 +134,7 @@ export class FileUploaderModalComponent {
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
             action: 0,
-            data: fileData,
+            data: fileData
           };
 
           this.backendService.fileHandler(payload).subscribe(
@@ -144,14 +144,14 @@ export class FileUploaderModalComponent {
             (error) => {
               this.showErrorToaster('Error', error.error?.name);
               console.log('error', error);
-            },
+            }
           );
 
           console.log('final data', payload);
         } else {
           this.showInfoToaster(
             'Try Again',
-            'Some Uploads were Failed. Please try again after closing this modal',
+            'Some Uploads were Failed. Please try again after closing this modal'
           );
         }
       } else {
@@ -166,7 +166,7 @@ export class FileUploaderModalComponent {
 
         this.removedFiles.forEach((file: any) => {
           fileData.push({
-            key: file.key,
+            key: file.key
           });
         });
         const userCredentials = this.commonService.getUserCredentials();
@@ -176,7 +176,7 @@ export class FileUploaderModalComponent {
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
           action: 2,
-          data: fileData,
+          data: fileData
         };
 
         console.log('final data', payload);
@@ -188,12 +188,12 @@ export class FileUploaderModalComponent {
 
             // Convert result.result to a Set of keys for fast lookup
             const resultKeys = new Set(
-              result.result.map((res: any) => res.key),
+              result.result.map((res: any) => res.key)
             );
 
             if (this.data.element.fValue) {
               filteredData = this.data.element.fValue.filter(
-                (element: any) => !resultKeys.has(element.key),
+                (element: any) => !resultKeys.has(element.key)
               );
             }
 
@@ -210,7 +210,7 @@ export class FileUploaderModalComponent {
               data: [fields],
               collection: this.collection,
               viewMapId: this.data.viewmapId.substring(0, 8),
-              action: 1,
+              action: 1
             };
 
             console.log('final update data', fieldData);
@@ -220,7 +220,7 @@ export class FileUploaderModalComponent {
                 console.log('sucessfuly deleted', result);
                 this.showSuccessToaster(
                   'Success',
-                  'Successfully Deleted Files',
+                  'Successfully Deleted Files'
                 );
                 this.returnData = filteredData;
                 this.dialogRef.close(this.returnData);
@@ -228,13 +228,13 @@ export class FileUploaderModalComponent {
               (error: any) => {
                 this.showErrorToaster('Error', 'Failed to upload Files');
                 console.log('error', error);
-              },
+              }
             );
           },
           (error) => {
             this.showErrorToaster('Error', 'Failed to remove Files');
             console.log('error deleting', error);
-          },
+          }
         );
       } else {
         this.showInfoToaster('No Changes', 'No Changes to Save');
@@ -246,7 +246,7 @@ export class FileUploaderModalComponent {
   download(file: any) {
     let fileData: any = {
       name: file.name,
-      key: file.key,
+      key: file.key
     };
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -255,7 +255,7 @@ export class FileUploaderModalComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       action: 1,
-      data: [fileData],
+      data: [fileData]
     };
     console.log('final data', payload);
 
@@ -264,13 +264,13 @@ export class FileUploaderModalComponent {
         this.http
           .get(result.result[0].url, {
             observe: 'response', // Make sure to observe the full response including headers
-            responseType: 'blob', // Ensure the response is of type blob (file content)
+            responseType: 'blob' // Ensure the response is of type blob (file content)
           })
           .subscribe((response: any) => {
             console.log('result', response);
             // Extract the Content-Disposition header
             const contentDisposition = response.headers.get(
-              'Content-Disposition',
+              'Content-Disposition'
             );
 
             let filename = result.result[0].name; // Fallback to the name from your result if the header isn't present
@@ -292,7 +292,7 @@ export class FileUploaderModalComponent {
       (error) => {
         this.showErrorToaster('Error', 'Failed to download Files');
         console.log('error downloading', error);
-      },
+      }
     );
   }
 
@@ -300,7 +300,7 @@ export class FileUploaderModalComponent {
     if (this.files?.length >= this.maxFiles) {
       this.showErrorToaster(
         'File Limit Exceeded',
-        'Cannot Add More Than 10 Files',
+        'Cannot Add More Than 10 Files'
       );
     } else {
       this.addItems = true;
@@ -349,15 +349,15 @@ export class FileUploaderModalComponent {
             size: fileItem.file.size,
             type: presigned.fields['Content-Type'],
             key: presigned.fields.key,
-            createdAt: new Date().toISOString(),
+            createdAt: new Date().toISOString()
           });
         } else {
           this.uploader.queue[index].isError = true;
           this.errorOccured = true;
           reject(
             new Error(
-              `Failed to upload ${fileItem.file.name} key: ${presigned.key}`,
-            ),
+              `Failed to upload ${fileItem.file.name} key: ${presigned.key}`
+            )
           );
         }
       };
@@ -365,9 +365,7 @@ export class FileUploaderModalComponent {
         this.uploader.queue[index].isError = true;
         this.errorOccured = true;
         reject(
-          new Error(
-            `XHR error for ${fileItem.file.name} key: ${presigned.key}`,
-          ),
+          new Error(`XHR error for ${fileItem.file.name} key: ${presigned.key}`)
         );
       };
       xhr.open('POST', presigned.url, true);
@@ -390,7 +388,7 @@ export class FileUploaderModalComponent {
 
       const successfulUploads = results
         .filter(
-          (r): r is PromiseFulfilledResult<any> => r.status === 'fulfilled',
+          (r): r is PromiseFulfilledResult<any> => r.status === 'fulfilled'
         )
         .map((r) => r.value);
 
@@ -406,7 +404,7 @@ export class FileUploaderModalComponent {
       if (this.data.element.fValue) {
         fields[this.data.element.key] = [
           ...this.data.element.fValue,
-          ...successfulUploads,
+          ...successfulUploads
         ];
       } else {
         fields[this.data.element.key] = successfulUploads;
@@ -422,7 +420,7 @@ export class FileUploaderModalComponent {
         data: [fields],
         collection: this.collection,
         viewMapId: this.data.viewmapId.substring(0, 8),
-        action: 1,
+        action: 1
       };
 
       console.log('final update data', fieldData);
@@ -433,7 +431,7 @@ export class FileUploaderModalComponent {
             'sucess',
             result,
             successfulUploads.length,
-            failedUploads.length,
+            failedUploads.length
           );
           this.returnData = fields[this.data.element.key];
           if (failedUploads?.length === 0 && successfulUploads?.length > 0) {
@@ -446,7 +444,7 @@ export class FileUploaderModalComponent {
             this.showSuccessToaster(
               'Partial Success',
               `${successfulUploads?.length} successful \n ${failedUploads?.length} unsuccessful`,
-              true,
+              true
             );
           } else if (
             failedUploads?.length > 0 &&
@@ -460,7 +458,7 @@ export class FileUploaderModalComponent {
         (error: any) => {
           console.log('error', error);
           this.showErrorToaster('Error', 'Failed to upload Files');
-        },
+        }
       );
     });
   }
@@ -473,8 +471,8 @@ export class FileUploaderModalComponent {
       data: {
         [warn ? 'isWarn' : 'isSuccess']: true,
         title: title,
-        message: message,
-      },
+        message: message
+      }
     });
   }
   showErrorToaster(title: string, message: string) {
@@ -485,8 +483,8 @@ export class FileUploaderModalComponent {
       data: {
         isError: true,
         title: title,
-        message: message,
-      },
+        message: message
+      }
     });
   }
   showInfoToaster(title: string, message: string) {
@@ -497,8 +495,8 @@ export class FileUploaderModalComponent {
       data: {
         isInfo: true,
         title: title,
-        message: message,
-      },
+        message: message
+      }
     });
   }
 
@@ -514,11 +512,11 @@ export class FileUploaderModalComponent {
         'image/svg+xml', // .svg
         'text/csv', // .csv
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // .xlsx
-        'application/octet-stream', // .hex (generic binary file)
+        'application/octet-stream' // .hex (generic binary file)
       ],
       maxFileSize: 10 * 1024 * 1024, // 10MB
       queueLimit: this.allowMultiple ? undefined : 1,
-      removeAfterUpload: true,
+      removeAfterUpload: true
     });
 
     this.uploader.onAfterAddingFile = (fileItem) => {
@@ -543,7 +541,7 @@ export class FileUploaderModalComponent {
         for (let i = 0; i < excessFiles; i++) {
           // Instead of using an invalid index, remove the last added file if the queue is full
           this.uploader.removeFromQueue(
-            this.uploader.queue[this.uploader.queue.length - 1],
+            this.uploader.queue[this.uploader.queue.length - 1]
           );
         }
 
@@ -551,19 +549,19 @@ export class FileUploaderModalComponent {
         if (this.files != null && this.files.length > 0) {
           this.showErrorToaster(
             'File Limit Exceeded',
-            `Max ${this.maxFiles} Files can be Uploaded. You can add only ${this.maxFiles - (this.files ? this.files.length : 0)} more files.`,
+            `Max ${this.maxFiles} Files can be Uploaded. You can add only ${this.maxFiles - (this.files ? this.files.length : 0)} more files.`
           );
         } else {
           this.showErrorToaster(
             'File Limit Exceeded',
-            `Max ${this.maxFiles} Files can be Uploaded.`,
+            `Max ${this.maxFiles} Files can be Uploaded.`
           );
         }
       }
 
       // Log the file type and name for debugging purposes
       console.log(
-        `File added: ${fileItem.file.name}, Type: ${fileItem.file.type}`,
+        `File added: ${fileItem.file.name}, Type: ${fileItem.file.type}`
       );
     };
 
@@ -574,7 +572,7 @@ export class FileUploaderModalComponent {
         options,
         item,
         this.queueLimitExceeded,
-        this.allowMultiple,
+        this.allowMultiple
       );
       let errorMessage = 'Invalid file!';
 
@@ -611,7 +609,7 @@ export class FileUploaderModalComponent {
       item: FileItem,
       response: string,
       status: number,
-      headers: ParsedResponseHeaders,
+      headers: ParsedResponseHeaders
     ) => {
       console.log('Upload success:', item, response);
       // Save metadata here if needed

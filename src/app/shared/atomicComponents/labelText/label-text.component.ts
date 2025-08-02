@@ -5,7 +5,7 @@ import {
   ViewChild,
   ElementRef,
   SimpleChanges,
-  OnDestroy,
+  OnDestroy
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ClipboardModule } from '@angular/cdk/clipboard';
@@ -13,7 +13,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
 import {
   REV_TYPE_ENUM,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -22,13 +22,13 @@ import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
 @Component({
   selector: 'app-label-text',
   templateUrl: './label-text.component.html',
-  styleUrls: ['./label-text.component.scss'],
+  styleUrls: ['./label-text.component.scss']
 })
 export class LabelTextComponent implements OnInit, OnDestroy {
   headerTooltipText: string | undefined;
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() item!: FieldInterface;
   @Input() isUiView!: boolean;
@@ -92,6 +92,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
+          // console.log('$tablecard affected changes in label text', table,structuredClone(table?.fValue?.[0]?.$affected?.[0]?.key))
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
               if (
@@ -245,8 +246,8 @@ export class LabelTextComponent implements OnInit, OnDestroy {
       verticalPosition: 'top',
       data: {
         isSuccess: true,
-        title: name + ' copied to clipboard!!',
-      },
+        title: name + ' copied to clipboard!!'
+      }
     });
   }
 }

@@ -21,7 +21,12 @@
     .roleTableBody {
       height: calc(100% - 48px); /* Full height minus the header */
       width: 100%; /* Ensure full width */
-      overflow-y: auto; /* Enable scroll if necessary */
+      overflow-y: auto; /* Enab
+      .noData{
+      display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;}le scroll if necessary */
       display: flex;
       flex-direction: column;
     }
@@ -169,4 +174,11 @@
   100% {
     transform: rotate(1turn);
   }
+}
+
+.noData {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
 }

@@ -8,7 +8,7 @@ describe('PaginatorComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [PaginatorComponent],
+      declarations: [PaginatorComponent]
     });
     fixture = TestBed.createComponent(PaginatorComponent);
     component = fixture.componentInstance;

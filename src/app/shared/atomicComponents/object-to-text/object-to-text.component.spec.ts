@@ -8,7 +8,7 @@ describe('ObjectToTextComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ObjectToTextComponent],
+      declarations: [ObjectToTextComponent]
     });
     fixture = TestBed.createComponent(ObjectToTextComponent);
     component = fixture.componentInstance;

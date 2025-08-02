@@ -7,7 +7,7 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import {
   EMAIL_PATTERN,
   MOBILE_NUM_PATTERN,
-  PASSWORD_PATTERN,
+  PASSWORD_PATTERN
 } from 'src/app/utilities/constants/constants';
 import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -15,7 +15,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-signup',
   templateUrl: './signup.component.html',
-  styleUrls: ['./signup.component.scss'],
+  styleUrls: ['./signup.component.scss']
 })
 export class SignupComponent {
   // signUpElements: FieldInterface[] | any[] =
@@ -26,11 +26,11 @@ export class SignupComponent {
     placeholder: 'Enter Email-ID',
     fValue: '',
     edit: {
-      isEditable: true,
+      isEditable: true
     },
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
-    status: '',
+    status: ''
   };
 
   @HostListener('window:keydown.enter', ['$event'])
@@ -42,7 +42,7 @@ export class SignupComponent {
     private router: Router,
     private _backendService: BackendService,
     private _snackbar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   navigate(link: string) {
     this.router.navigateByUrl(link);
@@ -68,8 +68,8 @@ export class SignupComponent {
           showAPIStatus(
             sendLinkResult.data || [{ isSuccess: true }],
             sendLinkResult.body.message,
-            'sendMail',
-          ),
+            'sendMail'
+          )
         );
 
         this.commonService.setAuthDetail(sendLinkData);
@@ -79,9 +79,9 @@ export class SignupComponent {
       (error) => {
         this._snackbar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'sendMail'),
+          showAPIStatus([], error.error.message, 'sendMail')
         );
-      },
+      }
     );
   }
 }

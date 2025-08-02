@@ -12,7 +12,7 @@ label: visibility != 0, -->
       savedlabelIcon: item.key === 'saved',
       chipsWidthTo0:
         item.key === 'filterChipsContainer' ||
-        item.key === 'groupByChipsContainer',
+        item.key === 'groupByChipsContainer'
     }"
     *ngIf="
       (item &&
@@ -41,7 +41,7 @@ label: visibility != 0, -->
         savelabel: visibility === 0 && item.key === 'saved',
         chipsLabel:
           item.key === 'filterChipsContainer' ||
-          item.key === 'groupByChipsContainer',
+          item.key === 'groupByChipsContainer'
       }"
       [ngStyle]="{ overflow: item.skipValidation ? 'visible' : 'hidden' }"
       *ngIf="
@@ -126,7 +126,7 @@ label: visibility != 0, -->
       labelWithIcon: visibility == 0,
       value: visibility != 0,
       'disabled-label':
-        item.edit && !item.edit?.isEditable && item.fType && item.fType == 0,
+        item.edit && !item.edit?.isEditable && item.fType && item.fType == 0
     }"
     [customToolTip]="item.fValue && item.fValue.length > 25 ? item.fValue : ''"
   >

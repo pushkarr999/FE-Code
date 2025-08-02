@@ -8,7 +8,7 @@ describe('TextareaComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TextareaComponent],
+      declarations: [TextareaComponent]
     });
     fixture = TestBed.createComponent(TextareaComponent);
     component = fixture.componentInstance;

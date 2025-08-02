@@ -5,7 +5,7 @@ import {
   Input,
   OnChanges,
   Output,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -18,7 +18,7 @@ import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more
 import {
   CONTAINER_BREAKPOINT,
   REV_TYPE_ENUM,
-  TYPE_ENUM_ICON,
+  TYPE_ENUM_ICON
 } from 'src/app/utilities/constants/constants';
 import { formatUnixTimestamp } from 'src/app/utilities/helpers';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
@@ -27,7 +27,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-magic-dropdown',
   templateUrl: './magic-dropdown.component.html',
-  styleUrls: ['./magic-dropdown.component.scss'],
+  styleUrls: ['./magic-dropdown.component.scss']
 })
 export class MagicDropdownComponent implements OnChanges {
   constructor(
@@ -213,7 +213,7 @@ export class MagicDropdownComponent implements OnChanges {
       [
         REV_TYPE_ENUM['MANY2MANY'],
         REV_TYPE_ENUM['MANY2ONE'],
-        REV_TYPE_ENUM['ONE2MANY'],
+        REV_TYPE_ENUM['ONE2MANY']
       ].includes(this.element.fType as number)
     ) {
       // this.getExpressionValue();
@@ -326,7 +326,7 @@ export class MagicDropdownComponent implements OnChanges {
       [
         REV_TYPE_ENUM['MANY2MANY'],
         REV_TYPE_ENUM['MANY2ONE'],
-        REV_TYPE_ENUM['ONE2MANY'],
+        REV_TYPE_ENUM['ONE2MANY']
       ].includes(this.element.fType as number)
     ) {
       this.getExpressionValue();
@@ -351,16 +351,16 @@ export class MagicDropdownComponent implements OnChanges {
             limit: 'listTable limit 6',
             skip: 'listTable skip 0',
             // query: "state eq 0 and _id ne '00000000'",
-            query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`,
+            query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`
             // query: ``,
           },
           paginator: {
             _id: 1,
-            query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`,
+            query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`
           },
-          query: '',
+          query: ''
         },
-        collection: 'fields',
+        collection: 'fields'
       };
       this.isLoading = true;
       this.backendService.readv4(apitInput).subscribe(
@@ -373,7 +373,7 @@ export class MagicDropdownComponent implements OnChanges {
             result.result.data.listTable.forEach((value: any) => {
               options.push({
                 key: value._id,
-                label: value.name,
+                label: value.name
               });
             });
           }
@@ -420,12 +420,12 @@ export class MagicDropdownComponent implements OnChanges {
           name: 1,
           query: query,
           limit: `listTable limit ${limit}`,
-          skip: 'listTable skip 0',
+          skip: 'listTable skip 0'
           // type: 1,
           // valueOptions: 1,
           // 'dbConfig.source': 1,
         },
-        paginator: { _id: 1, query: 'state eq 0' },
+        paginator: { _id: 1, query: 'state eq 0' }
         // },
       },
       // query: '',
@@ -448,7 +448,7 @@ export class MagicDropdownComponent implements OnChanges {
         // '00001730',
       ],
       // },
-      collection: 'roles',
+      collection: 'roles'
     };
     // this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
@@ -485,7 +485,7 @@ export class MagicDropdownComponent implements OnChanges {
                 return {
                   key: data._id,
                   label: data.name,
-                  ...data,
+                  ...data
                 };
               }
             );
@@ -546,12 +546,12 @@ export class MagicDropdownComponent implements OnChanges {
           vType: 1,
           source: 1,
           viewType: 1,
-          tabId: 1,
+          tabId: 1
         },
-        paginator: { _id: 1 },
+        paginator: { _id: 1 }
       },
       // fieldViews: fieldviews_id,
-      collection: 'viewmaps',
+      collection: 'viewmaps'
       // showHidden: this.showHiddenElement,
     };
 
@@ -568,7 +568,7 @@ export class MagicDropdownComponent implements OnChanges {
               this.element.valueOptions?.push({
                 ...lT,
                 key: lT._id,
-                label: lT.name,
+                label: lT.name
               });
             });
             if (this.element.valueOptions.length > 6) {
@@ -583,7 +583,7 @@ export class MagicDropdownComponent implements OnChanges {
                 return {
                   key: data._id,
                   label: data.name,
-                  ...data,
+                  ...data
                 };
               }
             );
@@ -636,7 +636,7 @@ export class MagicDropdownComponent implements OnChanges {
       fValue: this.element.fValue,
       element: this.element,
       fieldKey: this.fieldKey,
-      item: (this.element as any).item,
+      item: (this.element as any).item
     };
 
     const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
@@ -650,7 +650,7 @@ export class MagicDropdownComponent implements OnChanges {
       autoFocus: false,
       position: isVertical ? { bottom: '0' } : undefined,
       panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
-      data: data,
+      data: data
     });
 
     seeMore.afterClosed().subscribe((result) => {
@@ -682,7 +682,7 @@ export class MagicDropdownComponent implements OnChanges {
         ) {
           this.element.valueOptions = [
             ...result.valueoptions,
-            ...this.element.valueOptions,
+            ...this.element.valueOptions
           ];
         }
         // else if(this.element.key === 'exprfields' && result.valueoptions.length != 0){
@@ -782,7 +782,7 @@ export class MagicDropdownComponent implements OnChanges {
           newValOptions.push({
             label: 'See More',
             key: 'see_more',
-            field_id: 'see_more',
+            field_id: 'see_more'
           });
         }
         console.log(
@@ -883,7 +883,9 @@ export class MagicDropdownComponent implements OnChanges {
   }
 
   onSelectClick(isOpen: boolean, event: Event) {
-    if (!isOpen) this.isLoading = true;
+    // console.log('checking for open',isOpen, ' event ', event);
+    // if (!isOpen) this.isLoading = true;
+    this.isLoading = true;
   }
 
   getFields() {
@@ -912,11 +914,11 @@ export class MagicDropdownComponent implements OnChanges {
           'relation.queryKey': 1,
           query: `${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18]`,
           limit: `listTable limit 6`,
-          skip: 'listTable skip 0',
+          skip: 'listTable skip 0'
 
           // query: `dbConfig.source eq ${this.collection}`,
         },
-        paginator: { _id: 1 },
+        paginator: { _id: 1 }
       },
       fieldViews: [
         // '00000125',
@@ -927,7 +929,7 @@ export class MagicDropdownComponent implements OnChanges {
         // '00000212',
       ],
       // },
-      collection: 'fields',
+      collection: 'fields'
     };
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
@@ -957,7 +959,7 @@ export class MagicDropdownComponent implements OnChanges {
                 return {
                   key: data._id,
                   label: data.name,
-                  ...data,
+                  ...data
                 };
               }
             );
@@ -1003,11 +1005,11 @@ export class MagicDropdownComponent implements OnChanges {
           name: 1,
           limit: 'listTable limit 6',
           skip: 'listTable skip 0',
-          [(this.element as any)['relation.queryKey'].key]: 1,
+          [(this.element as any)['relation.queryKey'].key]: 1
         },
-        paginator: { _id: 1 },
+        paginator: { _id: 1 }
       },
-      collection: (this.element as any)['relation.source'].key,
+      collection: (this.element as any)['relation.source'].key
     };
     let query = `state eq 0`;
 
@@ -1082,8 +1084,8 @@ export class MagicDropdownComponent implements OnChanges {
         data: {
           isError: true,
           title: 'An error has occurred',
-          message: `You do not  have access to ${relatedModal.name} collection`,
-        },
+          message: `You do not  have access to ${relatedModal.name} collection`
+        }
       });
       return;
     }

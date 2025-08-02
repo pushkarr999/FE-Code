@@ -5,13 +5,13 @@ import {
   ElementRef,
   ViewChild,
   OnChanges,
-  SimpleChanges,
+  SimpleChanges
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   REV_TYPE_ENUM,
   TYPE_ENUM_ICON,
-  VISIBILITY_ENUM,
+  VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -23,9 +23,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: MultiCheckboxComponent,
-    },
-  ],
+      useExisting: MultiCheckboxComponent
+    }
+  ]
 })
 export class MultiCheckboxComponent
   implements ControlValueAccessor, OnInit, OnChanges
@@ -57,7 +57,7 @@ export class MultiCheckboxComponent
       this.element.valueOptions
     ) {
       this.checkboxStatus = this.element?.valueOptions.map((item) =>
-        this.element.fValue.includes(item.key),
+        this.element.fValue.includes(item.key)
       );
     }
     this.element = structuredClone(this.element);

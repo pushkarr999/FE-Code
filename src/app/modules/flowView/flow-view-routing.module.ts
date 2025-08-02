@@ -5,12 +5,12 @@ import { FlowViewComponent } from './flowView/flow-view.component';
 const routes: Routes = [
   {
     path: '',
-    component: FlowViewComponent,
-  },
+    component: FlowViewComponent
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class FlowViewRoutingModule {}

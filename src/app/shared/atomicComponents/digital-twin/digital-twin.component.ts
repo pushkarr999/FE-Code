@@ -3,14 +3,14 @@ import {
   Component,
   ElementRef,
   Input,
-  Renderer2,
+  Renderer2
 } from '@angular/core';
 import { GridStack, GridStackOptions } from 'gridstack';
 
 @Component({
   selector: 'app-digital-twin',
   templateUrl: './digital-twin.component.html',
-  styleUrls: ['./digital-twin.component.scss'],
+  styleUrls: ['./digital-twin.component.scss']
 })
 export class DigitalTwinComponent implements AfterViewInit {
   grid!: GridStack;
@@ -22,13 +22,13 @@ export class DigitalTwinComponent implements AfterViewInit {
   }
   constructor(
     private renderer: Renderer2,
-    private el: ElementRef,
+    private el: ElementRef
   ) {}
   private initializeGridStack(): void {
     console.log('initializeGridStack in canvas ');
     // if (this.element.key !== undefined) {
     let gridELement = document.getElementById(
-      this.element._id + (this.isMagicModal ? 'fullScreen' : ''),
+      this.element._id + (this.isMagicModal ? 'fullScreen' : '')
     );
 
     if (gridELement) {
@@ -56,11 +56,11 @@ export class DigitalTwinComponent implements AfterViewInit {
         },
         draggable: {
           handle: '.drag',
-          scroll: true,
+          scroll: true
         },
         resizable: {
           // handles: 'se',
-        },
+        }
       };
 
       this.grid = GridStack.init(this.rowOptions, gridELement);
