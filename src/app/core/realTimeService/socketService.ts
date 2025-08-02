@@ -38,7 +38,7 @@ export class SocketService {
     tableData: any = {},
     fValue: any = {},
     columnData: any = {},
-    realTimeUpdate: any = true
+    realTimeUpdate: any = true,
   ): any {
     // console.log(
     //   '$Socket CONNECTING  ',
@@ -136,7 +136,7 @@ export class SocketService {
             fValueUpdates[col.key] = parseTypeSelectionAndM2MField(
               col,
               tableData,
-              true
+              true,
             );
           }
 
@@ -167,19 +167,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data.data,
-                commonService
+                commonService,
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data.data,
-                commonService
+                commonService,
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data.data,
-                commonService
+                commonService,
               );
           }
           if (typeSpecificPolicy) {
@@ -187,20 +187,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data.data,
-                commonService
+                commonService,
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data.data,
-                commonService
+                commonService,
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data.data,
-                commonService
+                commonService,
               );
 
             // makeGridsterPolicy(
