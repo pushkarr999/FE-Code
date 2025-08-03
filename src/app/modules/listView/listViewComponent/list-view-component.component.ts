@@ -1013,7 +1013,9 @@ export class ListViewComponent implements OnInit {
       }
     }
 
-    fieldviews_id = fieldviews_id.filter((_id: string) => _id != '');
+    fieldviews_id = fieldviews_id.filter(
+      (_id: string) => _id != '' && _id != undefined,
+    );
 
     const data = {
       orgs_id: userCredentials.orgId,
@@ -1026,7 +1028,7 @@ export class ListViewComponent implements OnInit {
     };
 
     this.commonService.setDeleteTableItems([]);
-    this.commonService.setTableDataLoader(true); //save mat kar na bhai error aagayaaaa
+    this.commonService.setTableDataLoader(true);
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read');

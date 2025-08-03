@@ -99,7 +99,6 @@ export class SocketService {
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
         // Fast rejection first
-        // console.log('This is the socket data', message);
         if (!message.data?.data || message.data.data._id !== connectedRoom)
           return;
 
@@ -112,7 +111,6 @@ export class SocketService {
         let shouldRun = false;
         for (let i = 0; i < messageKeys.length; i++) {
           const key = messageKeys[i];
-
           if (!ignoreKeys[key] && tableKeys.includes(key)) {
             shouldRun = true;
             break; // Exit early if any relevant key found
@@ -155,7 +153,6 @@ export class SocketService {
       });
     } else {
       this.socket.on('commonServiceEmitter', (message) => {
-        // console.log('This is the socket data', message);
         // console.log('RECIVED SOCKET:', message);
         if (isNotPresent(message.data) || isNotPresent(message.data.data)) {
           return;

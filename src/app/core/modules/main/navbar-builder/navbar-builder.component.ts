@@ -3166,61 +3166,61 @@ export class NavbarBuilderComponent {
     };
 
     // this.isLoading = true;
-    // this.backendService.getToken(tokenData).subscribe(
-    //   (getTokenResult: any) => {
-    //     // this.isLoading = false;
-    //     this.commonService.setOrgList([]);
-    //     const accessToken = getTokenResult.headers.get('access-token');
-    //     const refreshToken = getTokenResult.headers.get('refresh-token');
-    //     const workflowToken = getTokenResult.headers.get('workflow-token');
-    //     this.commonService.setToken(accessToken, refreshToken);
-    //     this.commonService.setWorkflowToken(workflowToken);
+    this.backendService.getToken(tokenData).subscribe(
+      (getTokenResult: any) => {
+        // this.isLoading = false;
+        this.commonService.setOrgList([]);
+        const accessToken = getTokenResult.headers.get('access-token');
+        const refreshToken = getTokenResult.headers.get('refresh-token');
+        const workflowToken = getTokenResult.headers.get('workflow-token');
+        this.commonService.setToken(accessToken, refreshToken);
+        this.commonService.setWorkflowToken(workflowToken);
 
-    //     if (
-    //       getTokenResult.body.result &&
-    //       getTokenResult.body.result.orgs?.length > 0
-    //     ) {
-    //       const orgId = getTokenResult.body.result.orgs[0].orgs_id;
-    //       const userId = getTokenResult.body.result._id;
-    //       const roleId = getTokenResult.body.result.orgs[0].roles_id;
-    //       const emailId = getTokenResult.body.result.email;
-    //       const orgName = getTokenResult.body.result.orgs[0].orgs_name;
-    //       const userName = getTokenResult.body.result.name;
+        if (
+          getTokenResult.body.result &&
+          getTokenResult.body.result.orgs?.length > 0
+        ) {
+          const orgId = getTokenResult.body.result.orgs[0].orgs_id;
+          const userId = getTokenResult.body.result._id;
+          const roleId = getTokenResult.body.result.orgs[0].roles_id;
+          const emailId = getTokenResult.body.result.email;
+          const orgName = getTokenResult.body.result.orgs[0].orgs_name;
+          const userName = getTokenResult.body.result.name;
 
-    //       const hasDeveloperModeAccess =
-    //         getTokenResult.body.result.developermode;
-    //       const hasWorkflowAccess =
-    //         getTokenResult.body.result.hasWorkflowAccess;
-    //       const hasMagicModeAccess = getTokenResult.body.result.magicmode;
-    //       const rolelevel =
-    //         getTokenResult.body.result.roleDoc.rolelevel !== undefined
-    //           ? getTokenResult.body.result.roleDoc.rolelevel
-    //           : 10;
+          const hasDeveloperModeAccess =
+            getTokenResult.body.result.developermode;
+          const hasWorkflowAccess =
+            getTokenResult.body.result.hasWorkflowAccess;
+          const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+          const rolelevel =
+            getTokenResult.body.result.roleDoc.rolelevel !== undefined
+              ? getTokenResult.body.result.roleDoc.rolelevel
+              : 10;
 
-    //       this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
-    //       this.commonService.setWorkflowAccess(hasWorkflowAccess);
-    //       this.commonService.setMagicModeAccess(hasMagicModeAccess);
-    //       this.commonService.setRoleLevel(rolelevel);
+          this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
+          this.commonService.setWorkflowAccess(hasWorkflowAccess);
+          this.commonService.setMagicModeAccess(hasMagicModeAccess);
+          this.commonService.setRoleLevel(rolelevel);
 
-    //       const data = {
-    //         orgId: orgId,
-    //         userId: userId,
-    //         roleId: roleId,
-    //         emailId: emailId,
-    //         orgName: orgName,
-    //         userName: userName,
-    //       };
-    //       this.commonService.setUserCredentials(data);
-    //     }
-    //   },
-    //   (error: any) => {
-    //     // this.isLoading = false;
+          const data = {
+            orgId: orgId,
+            userId: userId,
+            roleId: roleId,
+            emailId: emailId,
+            orgName: orgName,
+            userName: userName,
+          };
+          this.commonService.setUserCredentials(data);
+        }
+      },
+      (error: any) => {
+        // this.isLoading = false;
 
-    //     this.snackBar.openFromComponent(
-    //       ToasterComponent,
-    //       showAPIStatus([], error.error.message, 'chooseOrg'),
-    //     );
-    //   },
-    // );
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'chooseOrg'),
+        );
+      },
+    );
   }
 }

@@ -1,4 +1,4 @@
-import { Component, Input, forwardRef } from '@angular/core';
+import { Component, Input, OnInit, forwardRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -24,6 +24,7 @@ export class ObjectToTextComponent implements ControlValueAccessor {
   visibility: any;
   tooltipText: any;
   headerTooltipText: any;
+  isObject: boolean = false;
 
   private internalValue: any;
   private onChange = (value: any) => {};
