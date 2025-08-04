@@ -1,5 +1,5 @@
-import { OverlayRef } from '@angular/cdk/overlay';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { OverlayRef } from '@angular/cdk/overlay'
+import { Component, Input, OnInit, TemplateRef } from '@angular/core'
 
 @Component({
   selector: 'app-custom-tooltip',
@@ -7,11 +7,11 @@ import { Component, Input, OnInit, TemplateRef } from '@angular/core';
   styleUrls: ['./custom-tooltip.component.scss'],
 })
 export class CustomTooltipComponent implements OnInit {
-  @Input() text!: string;
-  @Input() title!: string;
-  @Input() isLeft!: boolean;
-  @Input() description!: string;
-  @Input() overLayRef!: OverlayRef;
+  @Input() text!: string
+  @Input() title!: string
+  @Input() isLeft!: boolean
+  @Input() description!: string
+  @Input() overLayRef!: OverlayRef
   constructor() {}
 
   ngOnInit() {
@@ -19,10 +19,10 @@ export class CustomTooltipComponent implements OnInit {
       // this.text = this.text.slice(0, 60) + '...';
     }
     if (this.title?.length > 60) {
-      this.title = this.title.slice(0, 60) + '...';
+      this.title = this.title.slice(0, 60) + '...'
     }
     if (this.description?.length > 160) {
-      this.description = this.description.slice(0, 160) + '...';
+      this.description = this.description.slice(0, 160) + '...'
     }
 
     // setTimeout(() => {
@@ -31,7 +31,7 @@ export class CustomTooltipComponent implements OnInit {
   }
   closeTooltip() {
     if (this.overLayRef) {
-      this.overLayRef.detach();
+      this.overLayRef.detach()
     }
   }
 }

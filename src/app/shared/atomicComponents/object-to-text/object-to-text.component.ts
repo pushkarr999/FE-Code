@@ -1,7 +1,7 @@
-import { Component, Input, OnInit, forwardRef } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { Component, Input, OnInit, forwardRef } from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-object-to-text',
@@ -16,36 +16,36 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class ObjectToTextComponent implements ControlValueAccessor {
-  @Input() element!: FieldInterface;
-  @Input() magicModeEnabled!: boolean;
-  @Input() inMagicModal!: boolean;
+  @Input() element!: FieldInterface
+  @Input() magicModeEnabled!: boolean
+  @Input() inMagicModal!: boolean
 
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
-  visibility: any;
-  tooltipText: any;
-  headerTooltipText: any;
-  isObject: boolean = false;
+  VISIBILITY_ENUM = VISIBILITY_ENUM
+  visibility: any
+  tooltipText: any
+  headerTooltipText: any
+  isObject: boolean = false
 
-  private internalValue: any;
-  private onChange = (value: any) => {};
-  private onTouched = () => {};
+  private internalValue: any
+  private onChange = (value: any) => {}
+  private onTouched = () => {}
 
   writeValue(value: any): void {
-    this.internalValue = value;
+    this.internalValue = value
   }
 
   registerOnChange(fn: any): void {
-    this.onChange = fn;
+    this.onChange = fn
   }
 
   registerOnTouched(fn: any): void {
-    this.onTouched = fn;
+    this.onTouched = fn
   }
 
   // You must call this when value changes from the template
   onInputChange(value: any): void {
-    this.internalValue = value;
-    this.onChange(value);
-    this.onTouched();
+    this.internalValue = value
+    this.onChange(value)
+    this.onTouched()
   }
 }

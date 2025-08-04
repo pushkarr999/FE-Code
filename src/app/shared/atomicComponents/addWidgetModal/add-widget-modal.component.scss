@@ -100,7 +100,7 @@
   .mat-mdc-header-cell {
     border: none !important;
     font-size: var(--H3) !important;
-    font-family: "Poppins" !important;
+    font-family: 'Poppins' !important;
     font-weight: 500 !important;
   }
 
@@ -109,7 +109,7 @@
     font-size: var(--H3) !important;
     // color: #6c757d;
     color: var(--global-value-color);
-    font-family: "Poppins" !important;
+    font-family: 'Poppins' !important;
   }
 }
 
@@ -222,7 +222,7 @@ th.mat-header-cell mat-checkbox {
 
 .labelButton {
   margin: 0.25rem;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   color: inherit;
   display: flex;
   white-space: nowrap;

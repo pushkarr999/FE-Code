@@ -4,11 +4,11 @@ import {
   Input,
   SimpleChanges,
   ViewChild,
-} from '@angular/core';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+} from '@angular/core'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 
 @Component({
   selector: 'app-radio-button',
@@ -23,7 +23,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   ],
 })
 export class RadioButtonComponent implements ControlValueAccessor {
-  @Input() magicModeEnabled!: boolean;
+  @Input() magicModeEnabled!: boolean
   @Input() element: FieldInterface = {
     name: 'mainLabel',
     edit: { isEditable: true },
@@ -33,17 +33,17 @@ export class RadioButtonComponent implements ControlValueAccessor {
       { key: 'Label2', canEdit: true, label: 'Label 2' },
     ],
     visibility: 1,
-  };
+  }
 
-  @ViewChild('labelContent') labelContent!: ElementRef;
-  tooltipText: any = '';
+  @ViewChild('labelContent') labelContent!: ElementRef
+  tooltipText: any = ''
 
   constructor(private commonService: CommonService) {}
 
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
+  VISIBILITY_ENUM = VISIBILITY_ENUM
 
   valueChanged(event: any): void {
-    this.onChange(event);
+    this.onChange(event)
     // this.element.fValue = value;
 
     this.commonService.setHardCodeAffected({
@@ -51,16 +51,16 @@ export class RadioButtonComponent implements ControlValueAccessor {
       type: this.element.type,
       value: this.element.fValue,
       action: 'change',
-    });
+    })
   }
   writeValue(input: any) {
-    if (input && input != null) this.element.fValue = input;
+    if (input && input != null) this.element.fValue = input
   }
 
-  onChange = (input: any) => {};
+  onChange = (input: any) => {}
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
 
   registerOnTouched(onTouched: any) {}
@@ -76,11 +76,11 @@ export class RadioButtonComponent implements ControlValueAccessor {
 
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
-    return item.key;
+    return item.key
   }
 
   ngOnInit() {
-    this.magicModeEnabled = this.commonService.getMagicMode();
+    this.magicModeEnabled = this.commonService.getMagicMode()
 
     // if(this.element.valueType == 0 && this.element.fType == 0 && (this.element.fValue == null || this.element.fValue == undefined)){
     //   this.element.fValue = false
@@ -105,27 +105,27 @@ export class RadioButtonComponent implements ControlValueAccessor {
         this.labelContent?.nativeElement?.scrollWidth >
           this.labelContent?.nativeElement?.offsetWidth
       ) {
-        this.tooltipText = this.element.name;
+        this.tooltipText = this.element.name
       } else {
-        this.tooltipText = undefined;
+        this.tooltipText = undefined
       }
-    }, 1000);
+    }, 1000)
   }
-  runAffectedOnce = false;
+  runAffectedOnce = false
   ngOnChanges(changes: SimpleChanges) {
-    console.log('CHANGE HAS TRIGGERED');
+    console.log('CHANGE HAS TRIGGERED')
     if (changes['tableInput'] != undefined) {
-      this.element.fValue = changes['tableInput'].currentValue;
+      this.element.fValue = changes['tableInput'].currentValue
     } else {
-      this.element.fValue = this.element.fValue;
+      this.element.fValue = this.element.fValue
       if (!this.runAffectedOnce) {
-        this.runAffectedOnce = true;
+        this.runAffectedOnce = true
         this.commonService.setHardCodeAffected({
           changed: this.element.key,
           type: this.element.type,
           value: this.element.fValue,
           action: 'load',
-        });
+        })
       }
     }
   }

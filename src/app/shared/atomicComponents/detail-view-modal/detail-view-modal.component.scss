@@ -96,7 +96,7 @@
 }
 .overlayMagicModelLoader:before,
 .overlayMagicModelLoader:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -8px;
   border-radius: 50%;
@@ -160,7 +160,7 @@
 }
 .labelButton {
   margin: 0.25rem;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   color: inherit;
   font-size: var(--button-font-size);
   font-weight: var(--button-font-weight);
@@ -181,7 +181,7 @@
 }
 .overlayDetailLoader:before,
 .overlayDetailLoader:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -8px;
   border-radius: 50%;

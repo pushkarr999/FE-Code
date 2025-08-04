@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 
 @Component({
   selector: 'app-org-cards',
@@ -6,22 +6,22 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
   styleUrls: ['./org-cards.component.scss'],
 })
 export class OrgCardsComponent {
-  @Input() elementList: any[] = [];
-  @Input() orgId!: string;
-  @Output() emitClick: EventEmitter<any> = new EventEmitter<any>();
+  @Input() elementList: any[] = []
+  @Input() orgId!: string
+  @Output() emitClick: EventEmitter<any> = new EventEmitter<any>()
   iconBackgroundColorList: string[] = [
     '#FDE5E5',
     '#EAE5FD',
     '#E5FCFD',
     '#F3FDE5',
-  ];
+  ]
   ngOnInit(): void {
     this.elementList.forEach((item) => {
-      const index = Math.floor(Math.random() * 4);
-      item.bgColor = this.iconBackgroundColorList[index] || 'red';
-    });
+      const index = Math.floor(Math.random() * 4)
+      item.bgColor = this.iconBackgroundColorList[index] || 'red'
+    })
   }
   clickCard(org: any) {
-    this.emitClick.emit(org);
+    this.emitClick.emit(org)
   }
 }

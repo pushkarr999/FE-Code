@@ -222,7 +222,7 @@ td {
 .checkBoxInputDisabled {
   cursor: not-allowed;
 }
-input[type="checkbox"]:disabled {
+input[type='checkbox']:disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
 }
 
@@ -440,7 +440,7 @@ input[type="checkbox"]:disabled {
 }
 .overlayLoader:before,
 .overlayLoader:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -8px;
   border-radius: 50%;

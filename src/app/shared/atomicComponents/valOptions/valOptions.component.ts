@@ -7,27 +7,27 @@ import {
   ElementRef,
   inject,
   HostListener,
-} from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+} from '@angular/core'
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
+import { CommonService } from 'src/app/core/commonServices/common.service'
 import {
   REV_VALUETYPE_ENUM,
   VAL_REPRESENTATION,
-} from 'src/app/utilities/constants/constants';
+} from 'src/app/utilities/constants/constants'
 import {
   arraysAreDifferent,
   isNotPresent,
   showAPIStatus,
-} from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { MatSnackBar } from '@angular/material/snack-bar';
+} from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { MatSnackBar } from '@angular/material/snack-bar'
 
-import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-import { ToasterComponent } from '../toaster/toaster.component';
-import { Router } from '@angular/router';
-import { Subscription } from 'rxjs';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { SocketService } from 'src/app/core/realTimeService/socketService';
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop'
+import { ToasterComponent } from '../toaster/toaster.component'
+import { Router } from '@angular/router'
+import { Subscription } from 'rxjs'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { SocketService } from 'src/app/core/realTimeService/socketService'
 
 @Component({
   selector: 'app-valOptions',
@@ -42,43 +42,43 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   labels: {
-    id: number;
-    label: string;
-    key: any;
-    edit: boolean;
-    isKeyError: boolean;
-    isLabelError: boolean;
-  }[] = [];
+    id: number
+    label: string
+    key: any
+    edit: boolean
+    isKeyError: boolean
+    isLabelError: boolean
+  }[] = []
   // tempLabels: { id: number; label: string; key: string; edit: boolean }[] = [];
 
-  devMode: boolean = false;
-  valueType!: number;
-  isBodyLoading!: boolean;
-  isLoading: Boolean = true;
-  @ViewChild('scrollMe') private scrollMe!: ElementRef;
-  inputBar: boolean = false;
-  label: string = '';
-  labelEdit: string = '';
-  keyEdit: string = '';
-  editMode: boolean = false;
-  editCount = 0;
-  currentEditLabel: any = [];
-  isInvalidInput: boolean = false;
-  invalidLabel: boolean = false;
-  invalidEditLabel: boolean = false;
-  invalidEditKey: boolean = false;
-  magicModeEnabled: boolean = false;
+  devMode: boolean = false
+  valueType!: number
+  isBodyLoading!: boolean
+  isLoading: Boolean = true
+  @ViewChild('scrollMe') private scrollMe!: ElementRef
+  inputBar: boolean = false
+  label: string = ''
+  labelEdit: string = ''
+  keyEdit: string = ''
+  editMode: boolean = false
+  editCount = 0
+  currentEditLabel: any = []
+  isInvalidInput: boolean = false
+  invalidLabel: boolean = false
+  invalidEditLabel: boolean = false
+  invalidEditKey: boolean = false
+  magicModeEnabled: boolean = false
 
   // keyTextboxClick: boolean = false;
-  isDeveloperMode: boolean = false;
-  changesStore: { id: number; newLabel?: string; newKey?: string }[] = [];
-  invalidDevLabel: boolean = false;
-  invalidDevKey: boolean = false;
-  maxKeyValue!: any;
+  isDeveloperMode: boolean = false
+  changesStore: { id: number; newLabel?: string; newKey?: string }[] = []
+  invalidDevLabel: boolean = false
+  invalidDevKey: boolean = false
+  maxKeyValue!: any
 
   // @HostListener('window:keydown.enter', ['$event'])
   // onEnter() {
@@ -86,25 +86,25 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   // }
 
   getViewMap(_id: string) {
-    return;
+    return
   }
 
   // readonly dialogRef = inject(MatDialogRef<PopupComponent>);
   // readonly data = inject<DialogData>(MAT_DIALOG_DATA);
 
   onNoClick(): void {
-    this.dialogRef.close();
+    this.dialogRef.close()
   }
 
-  noOfColumns: number = 30;
-  fixedRowHeight: number = 16;
-  headerFooterRowHeight: number = 40;
+  noOfColumns: number = 30
+  fixedRowHeight: number = 16
+  headerFooterRowHeight: number = 40
 
-  inputValue = this.elementData.theme;
-  currentInputValue = structuredClone(this.inputValue);
-  title = this.elementData.key;
-  buttonLabel = this.elementData.buttonLabel;
-  buttonIcon = this.elementData.buttonIcon;
+  inputValue = this.elementData.theme
+  currentInputValue = structuredClone(this.inputValue)
+  title = this.elementData.key
+  buttonLabel = this.elementData.buttonLabel
+  buttonIcon = this.elementData.buttonIcon
 
   labelTextboxElement = {
     key: 'label',
@@ -114,7 +114,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     fValue: '',
     edit: { isEditable: true },
     visibility: 3,
-  };
+  }
   keyTextboxElement = {
     key: 'key',
     name: 'Key',
@@ -124,10 +124,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     edit: { isEditable: true },
     visibility: 3,
     small: true,
-  };
+  }
 
-  @ViewChild('popupContainer') popupContainer!: ElementRef;
-  bodyPolicy: { [key: string]: any } = this.elementData.modalPolicy;
+  @ViewChild('popupContainer') popupContainer!: ElementRef
+  bodyPolicy: { [key: string]: any } = this.elementData.modalPolicy
   headerPolicy: { [key: string]: any } = {
     layout: {
       x: 0,
@@ -168,7 +168,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     _id: '00000303',
     fieldviews_id: '00001303',
     stroke: false,
-  };
+  }
   footerPolicy: { [key: string]: any } = {
     layout: {
       x: 0,
@@ -207,33 +207,33 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     _id: '00000302',
     fieldviews_id: '00001302',
     stroke: false,
-  };
+  }
 
   ngOnInit(): void {
-    console.log('elementdata', this.elementData);
+    console.log('elementdata', this.elementData)
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
     ) {
-      this.magicModeEnabled = true;
+      this.magicModeEnabled = true
     } else {
-      this.magicModeEnabled = false;
+      this.magicModeEnabled = false
     }
     const exisitingLabels: Array<{
-      label: string;
-      id: number;
-      key: string;
-      edit: boolean;
-      isKeyError: false;
-      isLabelError: false;
-    }> = [];
+      label: string
+      id: number
+      key: string
+      edit: boolean
+      isKeyError: false
+      isLabelError: false
+    }> = []
 
     //store the value type in the variable for later use
     if (
       this.elementData != undefined &&
       this.elementData.valueType != undefined
     ) {
-      this.valueType = this.elementData.valueType;
+      this.valueType = this.elementData.valueType
     }
 
     if (
@@ -253,12 +253,12 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             edit: false, // Add the edit property with value false
             isKeyError: false,
             isLabelError: false,
-          });
+          })
         }
       }
     }
 
-    this.labels = exisitingLabels ? exisitingLabels : [];
+    this.labels = exisitingLabels ? exisitingLabels : []
 
     //for boolean valtype, if no valueOptions present(in case of new dropped field), inserting true and false value options
     if (
@@ -274,7 +274,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         edit: false,
         isKeyError: false,
         isLabelError: false,
-      });
+      })
       this.labels.push({
         id: 2,
         label: 'False',
@@ -282,39 +282,39 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         edit: false,
         isKeyError: false,
         isLabelError: false,
-      });
+      })
     }
 
     // //storing a copy of labels to check and save changes
     // this.tempLabels = JSON.parse(JSON.stringify(this.labels)); // Deep copy of the original array
 
     //calculating max key value
-    this.maxKeyValue = this.calculateMaxKeys();
+    this.maxKeyValue = this.calculateMaxKeys()
 
-    setTimeout(() => this.scrollToBottom(), 0);
+    setTimeout(() => this.scrollToBottom(), 0)
 
     console.log(
       'element data in pop up component',
       exisitingLabels,
-      this.labels,
-    );
+      this.labels
+    )
     //setting visibility for devMode button
-    let developerMode = this.commonService.getDeveloperMode();
-    let developerAccess = this.commonService.getDeveloperAccess();
+    let developerMode = this.commonService.getDeveloperMode()
+    let developerAccess = this.commonService.getDeveloperAccess()
     if (developerMode == true && developerAccess == false) {
-      developerMode = false;
-      this.isDeveloperMode = false;
-      this.commonService.setDeveloperModeSubscription(developerMode);
+      developerMode = false
+      this.isDeveloperMode = false
+      this.commonService.setDeveloperModeSubscription(developerMode)
     } else {
-      this.isDeveloperMode = developerMode;
+      this.isDeveloperMode = developerMode
     }
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
-      this.headerPolicy = structuredClone(this.headerPolicy);
-      this.bodyPolicy = structuredClone(this.bodyPolicy);
-      this.footerPolicy = structuredClone(this.footerPolicy);
-    }, 20);
+      this.headerPolicy = structuredClone(this.headerPolicy)
+      this.bodyPolicy = structuredClone(this.bodyPolicy)
+      this.footerPolicy = structuredClone(this.footerPolicy)
+    }, 20)
   }
 
   action(): void {
@@ -328,43 +328,43 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           this.currentEditLabel.label != this.labelEdit)
       ) {
         console.log(
-          'changes present without pressing the tickmark button, editing',
-        );
+          'changes present without pressing the tickmark button, editing'
+        )
 
-        this.addLabel(this.currentEditLabel);
+        this.addLabel(this.currentEditLabel)
       }
 
       if (!this.invalidEditKey && !this.invalidEditLabel) {
-        this.currentEditLabel.edit = false;
-        this.editMode = false;
-        this.editCount = 0;
+        this.currentEditLabel.edit = false
+        this.editMode = false
+        this.editCount = 0
       }
 
       //saving if already typed in input box and pressed save button
-      let duplicateFlag = this.checkDuplicates(this.label);
+      let duplicateFlag = this.checkDuplicates(this.label)
       if (
         this?.label != null &&
         this.label.length > 0 &&
         duplicateFlag == null
       ) {
         // autogenerate keys based on valuetype
-        let autogeneratedKey: any;
+        let autogeneratedKey: any
 
         if (
           this.valueType == REV_VALUETYPE_ENUM['INTEGER'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']
         ) {
-          autogeneratedKey = +this.maxKeyValue + 1;
+          autogeneratedKey = +this.maxKeyValue + 1
         } else if (
           this.valueType == REV_VALUETYPE_ENUM['FLOAT'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']
         ) {
-          autogeneratedKey = (+this.maxKeyValue + 1).toFixed(1);
+          autogeneratedKey = (+this.maxKeyValue + 1).toFixed(1)
         } else if (
           this.valueType == REV_VALUETYPE_ENUM['STRING'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_STRING']
         ) {
-          autogeneratedKey = this.label.replace(/\s/g, '').toLowerCase();
+          autogeneratedKey = this.label.replace(/\s/g, '').toLowerCase()
         }
 
         const newLabel = {
@@ -374,21 +374,21 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           edit: false,
           isKeyError: false,
           isLabelError: false,
-        };
-        this.labels.push(newLabel);
-        this.label = '';
+        }
+        this.labels.push(newLabel)
+        this.label = ''
       } else if (duplicateFlag == 'key') {
         this.showToaster(
           'Duplicate Key',
-          'This name is already exists as a Key in an option, Try giving the option a different name.',
-        );
-        return;
+          'This name is already exists as a Key in an option, Try giving the option a different name.'
+        )
+        return
       } else if (duplicateFlag == 'label') {
         this.showToaster(
           'Duplicate Label',
-          'This name is already exists as a Label in an option, Try giving the option a different name.',
-        );
-        return;
+          'This name is already exists as a Label in an option, Try giving the option a different name.'
+        )
+        return
       }
     } else if (this.devMode) {
       // saving and validations for dev mode
@@ -398,70 +398,70 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.labelTextboxElement.fValue.length > 0 &&
         String(this.keyTextboxElement.fValue).length > 0
       ) {
-        this.invalidDevLabel = false;
-        this.invalidDevKey = false;
+        this.invalidDevLabel = false
+        this.invalidDevKey = false
 
         let checkingDuplicateLabel = this.checkDuplicates(
-          this.labelTextboxElement.fValue,
-        );
+          this.labelTextboxElement.fValue
+        )
         let checkingDuplicateKey = this.checkDuplicates(
-          this.keyTextboxElement.fValue,
-        );
+          this.keyTextboxElement.fValue
+        )
         //checking for duplicate labels and keys when adding
         if (checkingDuplicateKey || checkingDuplicateLabel) {
           if (checkingDuplicateLabel == 'label') {
-            this.invalidDevLabel = true;
+            this.invalidDevLabel = true
             this.showToaster(
               'Duplicate Label',
-              'This name is already exists as a Label in an option, Try giving the option a different name.',
-            );
+              'This name is already exists as a Label in an option, Try giving the option a different name.'
+            )
           } else if (checkingDuplicateLabel == 'key') {
-            this.invalidDevLabel = true;
+            this.invalidDevLabel = true
             this.showToaster(
               'Duplicate Label',
-              'This name is already exists as a Key in an option, Try giving the option a different name.',
-            );
+              'This name is already exists as a Key in an option, Try giving the option a different name.'
+            )
           }
 
           if (checkingDuplicateKey == 'label') {
-            this.invalidDevKey = true;
+            this.invalidDevKey = true
             this.showToaster(
               'Duplicate Key',
-              'This key is already exists as a Label in an option, Try giving the option a different key.',
-            );
+              'This key is already exists as a Label in an option, Try giving the option a different key.'
+            )
           } else if (checkingDuplicateKey == 'key') {
-            this.invalidDevKey = true;
+            this.invalidDevKey = true
             this.showToaster(
               'Duplicate Key',
-              'This key is already exists as a Key in an option, Try giving the option a different key.',
-            );
+              'This key is already exists as a Key in an option, Try giving the option a different key.'
+            )
           }
-          return;
+          return
         } else if (
           this.valueType == REV_VALUETYPE_ENUM['BOOLEAN'] &&
           !this.checkBoolean(String(this.keyTextboxElement.fValue))
         ) {
           //check keys if they contain either true, false
-          this.invalidDevKey = true;
-          this.showToaster('Invalid Key', 'Please Enter Boolean values only ');
-          return;
+          this.invalidDevKey = true
+          this.showToaster('Invalid Key', 'Please Enter Boolean values only ')
+          return
         } else if (
           (this.valueType == REV_VALUETYPE_ENUM['INTEGER'] ||
             this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) &&
           !this.checkNumber(String(this.keyTextboxElement.fValue))
         ) {
           //check if label is integer
-          this.invalidDevKey = true;
-          this.showToaster('Invalid Key', 'Please Enter Integer values only ');
-          return;
+          this.invalidDevKey = true
+          this.showToaster('Invalid Key', 'Please Enter Integer values only ')
+          return
         } else if (
           (this.valueType == REV_VALUETYPE_ENUM['FLOAT'] ||
             this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) &&
           !this.checkFloat(String(this.keyTextboxElement.fValue))
         ) {
           //check if label is float
-          this.invalidDevKey = true;
-          this.showToaster('Invalid Key', 'Please Enter Float values only ');
+          this.invalidDevKey = true
+          this.showToaster('Invalid Key', 'Please Enter Float values only ')
         } else {
           //all conditions satisfied
           const newValOption = {
@@ -471,11 +471,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             edit: false,
             isKeyError: false,
             isLabelError: false,
-          };
-          this.labels.push(newValOption);
+          }
+          this.labels.push(newValOption)
 
-          this.labelTextboxElement.fValue = '';
-          this.keyTextboxElement.fValue = '';
+          this.labelTextboxElement.fValue = ''
+          this.keyTextboxElement.fValue = ''
           // const activeElement = document.activeElement as HTMLElement;
           // if (activeElement) {
           //   activeElement.blur();
@@ -485,48 +485,48 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       }
 
       // Step 1: Create a temporary copy of tempLabels to test changes without modifying the original array
-      const tempLabelsCopy = [...this.labels];
+      const tempLabelsCopy = [...this.labels]
 
       // Reset all .isError flags in tempLabels
       tempLabelsCopy.forEach((item) => {
-        item.isKeyError = false;
-        item.isLabelError = false;
-      });
+        item.isKeyError = false
+        item.isLabelError = false
+      })
 
-      const allErrors: string[] = []; // Collect errors for this save attempt
+      const allErrors: string[] = [] // Collect errors for this save attempt
 
       // Step 2: Process each change
       for (const change of this.changesStore) {
-        const tempItem = tempLabelsCopy.find((item) => item.id === change.id);
+        const tempItem = tempLabelsCopy.find((item) => item.id === change.id)
 
         if (tempItem) {
-          const itemErrors: string[] = []; // Collect errors for this specific item
+          const itemErrors: string[] = [] // Collect errors for this specific item
 
           // Check if the new label introduces a duplicate (excluding itself)
           if (
             change.newLabel &&
             tempLabelsCopy.some(
               (item) =>
-                item.label === change.newLabel && item.id !== tempItem.id,
+                item.label === change.newLabel && item.id !== tempItem.id
             )
           ) {
             itemErrors.push(
-              `Duplicate label "${change.newLabel}" detected for item with ID ${tempItem.id}.`,
-            );
-            tempItem.isLabelError = true; // Mark the item as having an error
+              `Duplicate label "${change.newLabel}" detected for item with ID ${tempItem.id}.`
+            )
+            tempItem.isLabelError = true // Mark the item as having an error
           }
 
           // Check if the new key introduces a duplicate (excluding itself)
           if (
             change.newKey &&
             tempLabelsCopy.some(
-              (item) => item.key == change.newKey && item.id !== tempItem.id,
+              (item) => item.key == change.newKey && item.id !== tempItem.id
             )
           ) {
             itemErrors.push(
-              `Duplicate key "${change.newKey}" detected for item with ID ${tempItem.id}.`,
-            );
-            tempItem.isKeyError = true; // Mark the item as having an error
+              `Duplicate key "${change.newKey}" detected for item with ID ${tempItem.id}.`
+            )
+            tempItem.isKeyError = true // Mark the item as having an error
           }
 
           //validations for valuetype
@@ -537,9 +537,9 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             !this.checkNumber(String(change.newKey))
           ) {
             itemErrors.push(
-              `Invalid key "${change.newKey}" detected for item with ID ${tempItem.id}. Only integer values are allowed.`,
-            );
-            tempItem.isKeyError = true; // Mark the item as having an error
+              `Invalid key "${change.newKey}" detected for item with ID ${tempItem.id}. Only integer values are allowed.`
+            )
+            tempItem.isKeyError = true // Mark the item as having an error
           }
           if (
             change.newKey &&
@@ -548,58 +548,58 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             !this.checkFloat(String(change.newKey))
           ) {
             itemErrors.push(
-              `Invalid label "${change.newKey}" detected for item with ID ${tempItem.id}. Only float values are allowed.`,
-            );
-            tempItem.isKeyError = true; // Mark the item as having an error
+              `Invalid label "${change.newKey}" detected for item with ID ${tempItem.id}. Only float values are allowed.`
+            )
+            tempItem.isKeyError = true // Mark the item as having an error
           }
 
           // Collect all errors for this item
-          allErrors.push(...itemErrors);
+          allErrors.push(...itemErrors)
         }
       }
 
       // Step 3: Display errors and abort save if any errors were found
       if (allErrors.length > 0) {
-        let keyError: boolean = false;
-        let labelError: boolean = false;
+        let keyError: boolean = false
+        let labelError: boolean = false
         // Set the errors back to the original tempLabels
         this.labels.forEach((item) => {
-          const copyItem = tempLabelsCopy.find((copy) => copy.id === item.id);
+          const copyItem = tempLabelsCopy.find((copy) => copy.id === item.id)
           if (copyItem) {
             // item.isError = copyItem.isError; // Update the isError flag
             if (copyItem.isKeyError) {
-              item.isKeyError = copyItem.isKeyError;
-              keyError = true;
+              item.isKeyError = copyItem.isKeyError
+              keyError = true
             }
             if (copyItem.isLabelError) {
-              item.isLabelError = copyItem.isLabelError;
-              labelError = true;
+              item.isLabelError = copyItem.isLabelError
+              labelError = true
             }
           }
-        });
+        })
 
         // let errorMessage = keyError && labelError ? 'Duplicate Keys and Labels present': keyError && !labelError ? 'Duplicate Keys present': !keyError && labelError? 'Duplicate labels present':''
-        let errorTitle = 'Error';
-        this.showToaster(errorTitle, allErrors[0]);
-        return; // Stop processing further changes for this save attempt
+        let errorTitle = 'Error'
+        this.showToaster(errorTitle, allErrors[0])
+        return // Stop processing further changes for this save attempt
       }
 
       // Step 4: Apply changes if no errors
       for (const change of this.changesStore) {
-        const tempItem = this.labels.find((item) => item.id === change.id);
+        const tempItem = this.labels.find((item) => item.id === change.id)
         if (tempItem) {
           if (change.newLabel) {
-            tempItem.label = change.newLabel;
+            tempItem.label = change.newLabel
           }
           if (change.newKey) {
-            tempItem.key = change.newKey;
+            tempItem.key = change.newKey
           }
         }
       }
 
       // Step 5: Clear the changes store
-      this.changesStore = [];
-      console.log('Changes saved to Labels:', this.labels);
+      this.changesStore = []
+      console.log('Changes saved to Labels:', this.labels)
     }
 
     //convert keys according to valueType
@@ -611,9 +611,9 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //code to update the keys of lables array to be converted to numbers
       this.labels.forEach((item, index) => {
         if (this.checkNumber(String(item.key))) {
-          this.labels[index].key = Number(item.key);
+          this.labels[index].key = Number(item.key)
         }
-      });
+      })
     } else if (
       this.valueType == REV_VALUETYPE_ENUM['FLOAT'] ||
       this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']
@@ -621,9 +621,9 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //code to update the keys of lables array to be converted to float point values
       this.labels.forEach((item, index) => {
         if (this.checkFloat(String(item.key))) {
-          this.labels[index].key = parseFloat(item.key);
+          this.labels[index].key = parseFloat(item.key)
         }
-      });
+      })
     } else if (this.valueType == REV_VALUETYPE_ENUM['BOOLEAN']) {
       //code to update the keys of lables array to be converted to boolean values
       // this.labels.forEach((item, index) => {
@@ -639,21 +639,21 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
       if (!this.invalidEditKey && !this.invalidEditLabel)
         if (this.elementData.apiData && this.elementData.apiData != undefined) {
-          const userCredentials = this.commonService.getUserCredentials();
-          let newValOpts = this.transformData(this.labels);
-          let newKey = this.elementData.apiData.fieldKey;
+          const userCredentials = this.commonService.getUserCredentials()
+          let newValOpts = this.transformData(this.labels)
+          let newKey = this.elementData.apiData.fieldKey
           if (newKey.includes('magicModal')) {
-            newKey = newKey.slice(10);
+            newKey = newKey.slice(10)
           }
-          let id = this.commonService.getResourceID();
+          let id = this.commonService.getResourceID()
           console.log(
             'elementData ',
             this.elementData,
             this.elementData.apiData._id,
-            id,
-          );
+            id
+          )
           if (this.elementData.apiData.fieldKey.includes('magicModal')) {
-            id = this.commonService.getMagicModalData().resourceId;
+            id = this.commonService.getMagicModalData().resourceId
           }
           let newData: any = [
             {
@@ -664,7 +664,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
                   ? this.elementData.apiData._id
                   : id,
             },
-          ];
+          ]
           let data: any = {
             orgs_id: userCredentials.orgId,
             // departments_id: '00000001',
@@ -673,15 +673,15 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             data: newData,
             collection: this.elementData.apiData.collectionKey,
             action: 1,
-          };
-          let valOpts;
+          }
+          let valOpts
           if (this.magicModeEnabled) {
             if (this.elementData.valOptions)
-              valOpts = this.extractKeyValue(this.elementData.valOptions);
+              valOpts = this.extractKeyValue(this.elementData.valOptions)
           } else {
-            valOpts = this.elementData.valOptions;
+            valOpts = this.elementData.valOptions
           }
-          let arraysDIff = arraysAreDifferent(newValOpts, valOpts);
+          let arraysDIff = arraysAreDifferent(newValOpts, valOpts)
           console.log(
             'Logging the labels for valoptions',
             this.labels,
@@ -689,85 +689,85 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             data,
             newValOpts,
             arraysDIff,
-            valOpts,
-          );
+            valOpts
+          )
           if (this.elementData.viewmapId != null) {
             data = {
               ...data,
               viewMapId: parseInt(
-                this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
+                this.elementData?.viewmapId ? this.elementData?.viewmapId : ''
               )
                 .toString()
                 .padStart(8, '0'),
-            };
+            }
           }
           if (arraysDIff) {
             this.backendService.updateAPI(data).subscribe(
               (response: any) => {
-                this.commonService.setCodeUpdate(this.labels);
+                this.commonService.setCodeUpdate(this.labels)
                 this.socketService.emitData(
                   (newData = {
                     [this.elementData.apiData.fieldKey]: newValOpts,
                     _id: this.elementData.apiData._id,
-                  }),
-                );
+                  })
+                )
 
                 if (!this.magicModeEnabled) {
                   this.commonService.mergeNewValueIntoGlobalForm(
                     this.elementData.apiData.fieldKey,
-                    newValOpts,
-                  );
+                    newValOpts
+                  )
                 }
 
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(response.data, response.message, 'update'),
-                );
+                  showAPIStatus(response.data, response.message, 'update')
+                )
                 this.dialogRef.close({
                   labels: this.labels,
                   action: this.elementData.action,
-                });
+                })
               },
               (error: any) => {
-                this.isLoading = false;
+                this.isLoading = false
 
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], error.error.message, 'Update'),
-                );
-              },
-            );
+                  showAPIStatus([], error.error.message, 'Update')
+                )
+              }
+            )
           } else {
             this.dialogRef.close({
               labels: this.labels,
               action: this.elementData.action,
-            });
+            })
           }
         } else {
           //Handling for create field logic
-          this.commonService.setCodeUpdate(this.labels);
+          this.commonService.setCodeUpdate(this.labels)
           this.dialogRef.close({
             labels: this.labels,
             action: this.elementData.action,
-          });
+          })
         }
     } else {
-      this.isInvalidInput = this.label.trim() === '' && this.labels.length == 0;
-      console.log('Modal cant be empty!!');
+      this.isInvalidInput = this.label.trim() === '' && this.labels.length == 0
+      console.log('Modal cant be empty!!')
       this.showToaster(
         'Empty Label',
-        'You need to enter a label in the field or else it cannot be added in the selection.',
-      );
+        'You need to enter a label in the field or else it cannot be added in the selection.'
+      )
     }
-    console.log('>>>>>>>>', this.bodyPolicy);
+    console.log('>>>>>>>>', this.bodyPolicy)
   }
   extractKeyValue(
-    data: { label: string; key: string; oldKey: string }[],
+    data: { label: string; key: string; oldKey: string }[]
   ): { label: string; key: string }[] {
-    return data.map(({ label, key }) => ({ label, key }));
+    return data.map(({ label, key }) => ({ label, key }))
   }
   transformData(inputArray: any[]): { label: string; key: string }[] {
-    return inputArray.map(({ label, key }) => ({ label, key }));
+    return inputArray.map(({ label, key }) => ({ label, key }))
   }
   addLabel(label: any) {
     if (label != null) {
@@ -775,94 +775,94 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         id: this.labels.length + 1,
         label: this.label,
         key: this.label,
-      };
-      const index = this.labels.findIndex((e) => e.id === label.id);
-      console.log('hello' + this.labels[index].label);
-      let excludingSelf = this.labels.filter((item) => item.key !== label.key);
+      }
+      const index = this.labels.findIndex((e) => e.id === label.id)
+      console.log('hello' + this.labels[index].label)
+      let excludingSelf = this.labels.filter((item) => item.key !== label.key)
 
       if (
         excludingSelf.some((item) => {
-          const labelString = item.label != null ? String(item.label) : '';
+          const labelString = item.label != null ? String(item.label) : ''
           return (
             labelString.toLowerCase() === String(this.labelEdit).toLowerCase()
-          );
+          )
         }) ||
         excludingSelf.some((item) => {
-          const keyString = item.key != null ? String(item.key) : '';
+          const keyString = item.key != null ? String(item.key) : ''
           return (
             keyString.toLowerCase() === String(this.labelEdit).toLowerCase()
-          );
+          )
         })
       ) {
-        this.invalidEditLabel = true;
-        this.invalidEditKey = false;
+        this.invalidEditLabel = true
+        this.invalidEditKey = false
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel,
-        );
+          this.invalidEditLabel
+        )
         this.showToaster(
           'Name already exists',
-          'This name is already used by a option. Try giving the option a different name.',
-        );
+          'This name is already used by a option. Try giving the option a different name.'
+        )
       } else if (
         excludingSelf.some((item) => {
-          const keyString = item.key != null ? String(item.key) : '';
-          return keyString.toLowerCase() === String(this.keyEdit).toLowerCase();
+          const keyString = item.key != null ? String(item.key) : ''
+          return keyString.toLowerCase() === String(this.keyEdit).toLowerCase()
         }) ||
         excludingSelf.some((item) => {
-          const labelString = item.label != null ? String(item.label) : '';
-          console.log('labelString', labelString);
+          const labelString = item.label != null ? String(item.label) : ''
+          console.log('labelString', labelString)
           return (
             labelString.toLowerCase() === String(this.keyEdit).toLowerCase()
-          );
+          )
         })
       ) {
-        console.log('duplicate edit key');
-        this.invalidEditKey = true;
-        this.invalidEditLabel = false;
+        console.log('duplicate edit key')
+        this.invalidEditKey = true
+        this.invalidEditLabel = false
         this.showToaster(
           'Key already exists',
-          'This key is already used by a option. Try giving the option a different key.',
-        );
+          'This key is already used by a option. Try giving the option a different key.'
+        )
       } else if (
         this.valueType == REV_VALUETYPE_ENUM['BOOLEAN'] &&
         !this.checkBoolean(String(this.keyEdit))
       ) {
         //check keys if they contain either true, false
-        this.invalidEditKey = true;
-        this.showToaster('Invalid Key', 'Please Enter Boolean values only ');
+        this.invalidEditKey = true
+        this.showToaster('Invalid Key', 'Please Enter Boolean values only ')
       } else if (
         (this.valueType == REV_VALUETYPE_ENUM['INTEGER'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) &&
         !this.checkNumber(String(this.keyEdit))
       ) {
         //check if label is integer
-        this.invalidEditKey = true;
-        this.showToaster('Invalid Key', 'Please Enter Integer values only ');
+        this.invalidEditKey = true
+        this.showToaster('Invalid Key', 'Please Enter Integer values only ')
       } else if (
         (this.valueType == REV_VALUETYPE_ENUM['FLOAT'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) &&
         !this.checkFloat(String(this.keyEdit))
       ) {
         //check if label is float
-        this.invalidEditKey = true;
-        this.showToaster('Invalid Key', 'Please Enter Float values only ');
+        this.invalidEditKey = true
+        this.showToaster('Invalid Key', 'Please Enter Float values only ')
       } else {
-        console.log('no duplicates found');
-        this.invalidEditLabel = false;
-        this.invalidEditKey = false;
+        console.log('no duplicates found')
+        this.invalidEditLabel = false
+        this.invalidEditKey = false
         this.labels[index] = {
           ...label,
           label: this.labelEdit,
           key: this.keyEdit,
           edit: false,
-        };
+        }
         // edit logic
-        console.log(label);
-        this.editCount = 0;
-        this.editMode = false;
-        label.edit = false;
-        this.maxKeyValue = this.calculateMaxKeys();
+        console.log(label)
+        this.editCount = 0
+        this.editMode = false
+        label.edit = false
+        this.maxKeyValue = this.calculateMaxKeys()
       }
     }
     if (this.label.trim() !== '') {
@@ -871,33 +871,33 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //     console.log(item.label,this.label)
       //   }
       // }
-      console.log('Labels on add Label ', this.labels);
-      console.log('Labels in some');
+      console.log('Labels on add Label ', this.labels)
+      console.log('Labels in some')
 
       if (
         this.labels.some((item) => {
-          const labelString = item.label != null ? String(item.label) : '';
-          return labelString.toLowerCase() === String(this.label).toLowerCase();
+          const labelString = item.label != null ? String(item.label) : ''
+          return labelString.toLowerCase() === String(this.label).toLowerCase()
         })
       ) {
-        console.log('duplicate inputlabel matching label');
-        this.invalidLabel = true;
+        console.log('duplicate inputlabel matching label')
+        this.invalidLabel = true
         this.showToaster(
           'Name already exists',
-          'This name is already used by a option. Try giving the option a different name.',
-        );
+          'This name is already used by a option. Try giving the option a different name.'
+        )
       } else if (
         this.labels.some((item) => {
-          const keyString = item.key != null ? String(item.key) : '';
-          return keyString.toLowerCase() === String(this.label).toLowerCase();
+          const keyString = item.key != null ? String(item.key) : ''
+          return keyString.toLowerCase() === String(this.label).toLowerCase()
         })
       ) {
-        console.log('duplicate inputlabel matching key');
-        this.invalidLabel = true;
+        console.log('duplicate inputlabel matching key')
+        this.invalidLabel = true
         this.showToaster(
           'Invalid Input',
-          'This key is already used by a option. Try giving the option a different key.',
-        );
+          'This key is already used by a option. Try giving the option a different key.'
+        )
       }
       // else if (this.valueType == 0 && !this.checkBoolean(this.label)) {
       //   //check keys if they contain either true, false
@@ -914,26 +914,26 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //   this.showToaster('Invalid Input','Please Enter Float values only ')
       // }
       else {
-        console.log('no duplicate labels or keys found while adding new label');
+        console.log('no duplicate labels or keys found while adding new label')
 
         // autogenerate keys based on valuetype
-        let autogeneratedKey: any;
+        let autogeneratedKey: any
 
         if (
           this.valueType == REV_VALUETYPE_ENUM['INTEGER'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']
         ) {
-          autogeneratedKey = +this.maxKeyValue + 1;
+          autogeneratedKey = +this.maxKeyValue + 1
         } else if (
           this.valueType == REV_VALUETYPE_ENUM['FLOAT'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']
         ) {
-          autogeneratedKey = (+this.maxKeyValue + 1).toFixed(1);
+          autogeneratedKey = (+this.maxKeyValue + 1).toFixed(1)
         } else if (
           this.valueType == REV_VALUETYPE_ENUM['STRING'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_STRING']
         ) {
-          autogeneratedKey = this.label.replace(/\s/g, '').toLowerCase();
+          autogeneratedKey = this.label.replace(/\s/g, '').toLowerCase()
         }
 
         const newLabel = {
@@ -943,148 +943,148 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           edit: false,
           isKeyError: false,
           isLabelError: false,
-        };
-        this.labels.push(newLabel);
-        this.label = ''; // Clear input field after adding label
-        this.isInvalidInput = false;
-        this.invalidLabel = false;
-        this.maxKeyValue = this.calculateMaxKeys();
+        }
+        this.labels.push(newLabel)
+        this.label = '' // Clear input field after adding label
+        this.isInvalidInput = false
+        this.invalidLabel = false
+        this.maxKeyValue = this.calculateMaxKeys()
 
-        setTimeout(() => this.scrollToBottom(), 0);
+        setTimeout(() => this.scrollToBottom(), 0)
       }
     }
   }
 
   deleteLabel(id: number) {
-    this.labels = this.labels.filter((label) => label.id !== id);
-    this.maxKeyValue = this.calculateMaxKeys();
+    this.labels = this.labels.filter((label) => label.id !== id)
+    this.maxKeyValue = this.calculateMaxKeys()
   }
 
   editLabel(label: any) {
-    console.log(this.editCount);
-    this.invalidEditKey = false;
-    this.invalidEditLabel = false;
-    this.label = '';
-    this.currentEditLabel = label;
-    label.edit = true;
-    this.editMode = true;
-    this.editCount++;
+    console.log(this.editCount)
+    this.invalidEditKey = false
+    this.invalidEditLabel = false
+    this.label = ''
+    this.currentEditLabel = label
+    label.edit = true
+    this.editMode = true
+    this.editCount++
     if (this.editCount > 1) {
-      this.labelEdit = label.label;
-      this.keyEdit = label.key;
+      this.labelEdit = label.label
+      this.keyEdit = label.key
       for (const item of this.labels) {
         if (item.edit && item.id != label.id) {
-          item.edit = false;
+          item.edit = false
         }
       }
-      label.edit = true;
-      this.editMode = true;
-      --this.editCount;
+      label.edit = true
+      this.editMode = true
+      --this.editCount
     }
     if (this.editCount > 1) {
-      label.edit = false;
+      label.edit = false
     } else {
-      this.labelEdit = label.label;
-      this.keyEdit = label.key;
-      this.maxKeyValue = this.calculateMaxKeys();
+      this.labelEdit = label.label
+      this.keyEdit = label.key
+      this.maxKeyValue = this.calculateMaxKeys()
     }
   }
 
   drop(
     event: CdkDragDrop<
       {
-        id: number;
-        label: string;
-        key: string;
-        edit: boolean;
-        isKeyError: boolean;
-        isLabelError: boolean;
+        id: number
+        label: string
+        key: string
+        edit: boolean
+        isKeyError: boolean
+        isLabelError: boolean
       }[]
-    >,
+    >
   ) {
-    moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
+    moveItemInArray(this.labels, event.previousIndex, event.currentIndex)
   }
 
   scrollToBottom() {
     try {
       // console.log(this.scrollMe.nativeElement.scrollTop,":top  height: ", this.scrollMe.nativeElement.scrollHeight)
       this.scrollMe.nativeElement.scrollTop =
-        this.scrollMe.nativeElement.scrollHeight;
+        this.scrollMe.nativeElement.scrollHeight
     } catch (err) {
-      console.error('Error scrolling to bottom:', err);
+      console.error('Error scrolling to bottom:', err)
     }
   }
   clickInput() {
-    this.inputBar = true;
-    this.currentEditLabel.edit = false;
-    this.editMode = false;
-    this.editCount = 0;
-    console.log('inputboxclicked!');
+    this.inputBar = true
+    this.currentEditLabel.edit = false
+    this.editMode = false
+    this.editCount = 0
+    console.log('inputboxclicked!')
   }
 
   close() {
-    console.log('close called..');
-    this.dialogRef.close();
+    console.log('close called..')
+    this.dialogRef.close()
   }
 
   cancel(label: any) {
     if (label == null) {
-      this.label = '';
+      this.label = ''
     } else {
-      label.edit = false;
-      this.editMode = false;
+      label.edit = false
+      this.editMode = false
     }
   }
 
   callCta(item: FieldInterface) {
     if (item['cta'] && item?.cta['click']) {
-      this.commonService.callCta(item);
+      this.commonService.callCta(item)
     }
 
     if (!isNotPresent(item.cta) && !this.magicModeEnabled) {
-      this.commonService.callCta(item);
+      this.commonService.callCta(item)
     }
   }
   //function that returns 'label' if input string is present as label, returns 'key' if input string is present as key, or returns null on no duplicates
   checkDuplicates(input: string): string | null {
     // Normalize the input to string (case-insensitive)
-    const normalizedInput = String(input).toLowerCase();
+    const normalizedInput = String(input).toLowerCase()
 
     for (const item of this.labels) {
       // Normalize label and key to string (case-insensitive)
-      const normalizedLabel = String(item.label).toLowerCase();
-      const normalizedKey = String(item.key).toLowerCase();
+      const normalizedLabel = String(item.label).toLowerCase()
+      const normalizedKey = String(item.key).toLowerCase()
 
       // Check if the input matches the label or key
       if (normalizedLabel === normalizedInput) {
-        return 'label';
+        return 'label'
       }
       if (normalizedKey === normalizedInput) {
-        return 'key';
+        return 'key'
       }
     }
 
-    return null; // Return null if no match is found
+    return null // Return null if no match is found
   }
 
   //fucntion to check if input is true or false and unique
   checkBoolean(inputStr: string): boolean {
-    const inputBool = inputStr.toLowerCase();
+    const inputBool = inputStr.toLowerCase()
     if (inputBool !== 'true' && inputBool !== 'false') {
-      return false;
+      return false
     }
     // Check if the inputBool already exists in the labels array
     for (const label of this.labels) {
       if (label.key === inputBool) {
-        return false; // Value already exists, return false
+        return false // Value already exists, return false
       }
     }
-    return true;
+    return true
   }
 
   checkNumber(str: string) {
-    const parsed = parseInt(str, 10);
-    return !isNaN(parsed) && parsed.toString() === str.trim();
+    const parsed = parseInt(str, 10)
+    return !isNaN(parsed) && parsed.toString() === str.trim()
   }
 
   // checkFloat(str: string) {
@@ -1093,26 +1093,26 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   //   return floatRegex.test(trimmed);
   // }
   checkFloat(str: string) {
-    const trimmed = str.trim();
+    const trimmed = str.trim()
     // Regex to match only floating-point numbers
-    const floatRegex = /^[+-]?\d*\.\d+$/;
-    return floatRegex.test(trimmed);
+    const floatRegex = /^[+-]?\d*\.\d+$/
+    return floatRegex.test(trimmed)
   }
 
   toggleDevMode() {
-    this.label = '';
-    this.isInvalidInput = false;
-    this.invalidLabel = false;
-    this.currentEditLabel.edit = false;
-    this.editMode = false;
-    this.editCount = 0;
-    this.devMode = !this.devMode;
-    setTimeout(() => this.scrollToBottom(), 0);
+    this.label = ''
+    this.isInvalidInput = false
+    this.invalidLabel = false
+    this.currentEditLabel.edit = false
+    this.editMode = false
+    this.editCount = 0
+    this.devMode = !this.devMode
+    setTimeout(() => this.scrollToBottom(), 0)
   }
 
   clearCreateFieldContent() {
-    this.labelTextboxElement.fValue = '';
-    this.keyTextboxElement.fValue = '';
+    this.labelTextboxElement.fValue = ''
+    this.keyTextboxElement.fValue = ''
   }
 
   //add new key and label for devmode
@@ -1120,50 +1120,50 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     console.log(
       'inaddvaloption',
       this.keyTextboxElement,
-      this.labelTextboxElement,
-    );
+      this.labelTextboxElement
+    )
 
     if (
       this.labelTextboxElement.fValue.length > 0 &&
       String(this.keyTextboxElement.fValue).length > 0
     ) {
-      this.invalidDevLabel = false;
-      this.invalidDevKey = false;
+      this.invalidDevLabel = false
+      this.invalidDevKey = false
 
       let checkingDuplicateLabel = this.checkDuplicates(
-        this.labelTextboxElement.fValue,
-      );
+        this.labelTextboxElement.fValue
+      )
       let checkingDuplicateKey = this.checkDuplicates(
-        this.keyTextboxElement.fValue,
-      );
+        this.keyTextboxElement.fValue
+      )
       //checking for duplicate labels and keys when adding
       if (checkingDuplicateKey || checkingDuplicateLabel) {
         if (checkingDuplicateLabel == 'label') {
-          this.invalidDevLabel = true;
+          this.invalidDevLabel = true
           this.showToaster(
             'Duplicate Label',
-            'This name is already exists as a Label in an option, Try giving the option a different name.',
-          );
+            'This name is already exists as a Label in an option, Try giving the option a different name.'
+          )
         } else if (checkingDuplicateLabel == 'key') {
-          this.invalidDevLabel = true;
+          this.invalidDevLabel = true
           this.showToaster(
             'Duplicate Label',
-            'This name is already exists as a Key in an option, Try giving the option a different name.',
-          );
+            'This name is already exists as a Key in an option, Try giving the option a different name.'
+          )
         }
 
         if (checkingDuplicateKey == 'label') {
-          this.invalidDevKey = true;
+          this.invalidDevKey = true
           this.showToaster(
             'Duplicate Key',
-            'This key is already exists as a Label in an option, Try giving the option a different key.',
-          );
+            'This key is already exists as a Label in an option, Try giving the option a different key.'
+          )
         } else if (checkingDuplicateKey == 'key') {
-          this.invalidDevKey = true;
+          this.invalidDevKey = true
           this.showToaster(
             'Duplicate Key',
-            'This key is already exists as a Key in an option, Try giving the option a different key.',
-          );
+            'This key is already exists as a Key in an option, Try giving the option a different key.'
+          )
         }
       } else if (0) {
         //checking for valueType
@@ -1172,24 +1172,24 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         !this.checkBoolean(String(this.keyTextboxElement.fValue))
       ) {
         //check keys if they contain either true, false
-        this.invalidDevKey = true;
-        this.showToaster('Invalid Key', 'Please Enter Boolean values only ');
+        this.invalidDevKey = true
+        this.showToaster('Invalid Key', 'Please Enter Boolean values only ')
       } else if (
         (this.valueType == REV_VALUETYPE_ENUM['INTEGER'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) &&
         !this.checkNumber(String(this.keyTextboxElement.fValue))
       ) {
         //check if label is integer
-        this.invalidDevKey = true;
-        this.showToaster('Invalid Key', 'Please Enter Integer values only ');
+        this.invalidDevKey = true
+        this.showToaster('Invalid Key', 'Please Enter Integer values only ')
       } else if (
         (this.valueType == REV_VALUETYPE_ENUM['FLOAT'] ||
           this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) &&
         !this.checkFloat(String(this.keyTextboxElement.fValue))
       ) {
         //check if label is float
-        this.invalidDevKey = true;
-        this.showToaster('Invalid Key', 'Please Enter Float values only ');
+        this.invalidDevKey = true
+        this.showToaster('Invalid Key', 'Please Enter Float values only ')
       } else {
         //all conditions satisfied
         const newValOption = {
@@ -1199,18 +1199,18 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           edit: false,
           isKeyError: false,
           isLabelError: false,
-        };
-        this.labels.push(newValOption);
-
-        this.labelTextboxElement.fValue = '';
-        this.keyTextboxElement.fValue = '';
-
-        const activeElement = document.activeElement as HTMLElement;
-        if (activeElement) {
-          activeElement.blur();
         }
-        this.maxKeyValue = this.calculateMaxKeys();
-        setTimeout(() => this.scrollToBottom(), 0);
+        this.labels.push(newValOption)
+
+        this.labelTextboxElement.fValue = ''
+        this.keyTextboxElement.fValue = ''
+
+        const activeElement = document.activeElement as HTMLElement
+        if (activeElement) {
+          activeElement.blur()
+        }
+        this.maxKeyValue = this.calculateMaxKeys()
+        setTimeout(() => this.scrollToBottom(), 0)
       }
 
       // //focusing on the label element again after adding valoption
@@ -1229,56 +1229,56 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   //function to save the edited field on press of tick mark button
   editField(id: number) {
     const changeIndex = this.changesStore.findIndex(
-      (change) => change.id === id,
-    );
+      (change) => change.id === id
+    )
     if (changeIndex !== -1) {
-      const change = this.changesStore[changeIndex];
+      const change = this.changesStore[changeIndex]
 
       // Find the corresponding label in labels
-      const item = this.labels.find((label) => label.id === id);
+      const item = this.labels.find((label) => label.id === id)
       if (item) {
-        let checkingDuplicateLabel: any;
-        let checkingDuplicateKey: any;
+        let checkingDuplicateLabel: any
+        let checkingDuplicateKey: any
         if (change.newLabel)
-          checkingDuplicateLabel = this.checkDuplicates(change.newLabel);
+          checkingDuplicateLabel = this.checkDuplicates(change.newLabel)
         if (change.newKey)
-          checkingDuplicateKey = this.checkDuplicates(change.newKey);
+          checkingDuplicateKey = this.checkDuplicates(change.newKey)
 
-        item.isKeyError = false;
-        item.isLabelError = false;
+        item.isKeyError = false
+        item.isLabelError = false
 
         //checking for duplicate labels and keys when adding
         if (checkingDuplicateKey || checkingDuplicateLabel) {
           if (checkingDuplicateLabel == 'label') {
             // this.invalidDevLabel = true
-            item.isLabelError = true;
+            item.isLabelError = true
             this.showToaster(
               'Duplicate Label',
-              'This name is already exists as a Label in an option, Try giving the option a different name.',
-            );
+              'This name is already exists as a Label in an option, Try giving the option a different name.'
+            )
           } else if (checkingDuplicateLabel == 'key') {
             // this.invalidDevLabel = true
-            item.isLabelError = true;
+            item.isLabelError = true
             this.showToaster(
               'Duplicate Label',
-              'This name is already exists as a Key in an option, Try giving the option a different name.',
-            );
+              'This name is already exists as a Key in an option, Try giving the option a different name.'
+            )
           }
 
           if (checkingDuplicateKey == 'label') {
             // this.invalidDevKey = true
-            item.isKeyError = true;
+            item.isKeyError = true
             this.showToaster(
               'Duplicate Key',
-              'This key is already exists as a Label in an option, Try giving the option a different key.',
-            );
+              'This key is already exists as a Label in an option, Try giving the option a different key.'
+            )
           } else if (checkingDuplicateKey == 'key') {
             // this.invalidDevKey = true
-            item.isKeyError = true;
+            item.isKeyError = true
             this.showToaster(
               'Duplicate Key',
-              'This key is already exists as a Key in an option, Try giving the option a different key.',
-            );
+              'This key is already exists as a Key in an option, Try giving the option a different key.'
+            )
           }
         } else if (0) {
           //checking for valueType
@@ -1289,8 +1289,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         ) {
           //check keys if they contain either true, false
           // this.invalidDevKey = true
-          item.isKeyError = true;
-          this.showToaster('Invalid Key', 'Please Enter Boolean values only ');
+          item.isKeyError = true
+          this.showToaster('Invalid Key', 'Please Enter Boolean values only ')
         } else if (
           (this.valueType == REV_VALUETYPE_ENUM['INTEGER'] ||
             this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) &&
@@ -1299,8 +1299,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         ) {
           //check if label is integer
           // this.invalidDevKey = true
-          item.isKeyError = true;
-          this.showToaster('Invalid Key', 'Please Enter Integer values only ');
+          item.isKeyError = true
+          this.showToaster('Invalid Key', 'Please Enter Integer values only ')
         } else if (
           (this.valueType == REV_VALUETYPE_ENUM['FLOAT'] ||
             this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) &&
@@ -1309,15 +1309,15 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         ) {
           //check if label is float
           // this.invalidDevKey = true
-          item.isKeyError = true;
-          this.showToaster('Invalid Key', 'Please Enter Float values only ');
+          item.isKeyError = true
+          this.showToaster('Invalid Key', 'Please Enter Float values only ')
         } else {
           // Apply updates
-          if (change.newLabel) item.label = change.newLabel;
-          if (change.newKey) item.key = change.newKey;
+          if (change.newLabel) item.label = change.newLabel
+          if (change.newKey) item.key = change.newKey
           // Remove the processed change from changeStore
-          this.changesStore.splice(changeIndex, 1);
-          this.maxKeyValue = this.calculateMaxKeys();
+          this.changesStore.splice(changeIndex, 1)
+          this.maxKeyValue = this.calculateMaxKeys()
         }
       }
     }
@@ -1325,36 +1325,36 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
   //to save changes in exisiting labels of valueoptions in an array of key and label changes
   labelInputChanged(changes: any, index: number, id: number) {
-    console.log('label input changed ', changes, id, index);
-    let change = changes.target.value;
+    console.log('label input changed ', changes, id, index)
+    let change = changes.target.value
 
     // Find the existing change entry for this id
-    const existingChange = this.changesStore.find((item) => item.id === id);
+    const existingChange = this.changesStore.find((item) => item.id === id)
     if (existingChange) {
       // Update the key if it exists
-      existingChange.newLabel = change;
+      existingChange.newLabel = change
     } else {
       // Add a new entry if no change exists for this id
-      this.changesStore.push({ id, newLabel: change });
+      this.changesStore.push({ id, newLabel: change })
     }
-    console.log('Stored label Changes:', this.changesStore);
+    console.log('Stored label Changes:', this.changesStore)
   }
 
   //to save changes in exisiting keys of valueoptions in an array of key and label changes
   keyInputChanged(changes: any, index: number, id: number) {
-    console.log('key input changed ', changes, id, index);
-    const change = changes.target.value;
+    console.log('key input changed ', changes, id, index)
+    const change = changes.target.value
 
     // Find the existing change entry for this id
-    const existingChange = this.changesStore.find((item) => item.id === id);
+    const existingChange = this.changesStore.find((item) => item.id === id)
     if (existingChange) {
       // Update the key if it exists
-      existingChange.newKey = change;
+      existingChange.newKey = change
     } else {
       // Add a new entry if no change exists for this id
-      this.changesStore.push({ id, newKey: change });
+      this.changesStore.push({ id, newKey: change })
     }
-    console.log('Stored Key Changes:', this.changesStore);
+    console.log('Stored Key Changes:', this.changesStore)
   }
 
   // saveChanges() {
@@ -1381,47 +1381,47 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
   saveChanges() {
     // Step 1: Create a temporary copy of tempLabels to test changes without modifying the original array
-    const tempLabelsCopy = [...this.labels];
+    const tempLabelsCopy = [...this.labels]
 
     // Reset all .isError flags in tempLabels
     tempLabelsCopy.forEach((item) => {
-      item.isKeyError = false;
-      item.isLabelError = false;
-    });
+      item.isKeyError = false
+      item.isLabelError = false
+    })
 
-    const allErrors: string[] = []; // Collect errors for this save attempt
+    const allErrors: string[] = [] // Collect errors for this save attempt
 
     // Step 2: Process each change
     for (const change of this.changesStore) {
-      const tempItem = tempLabelsCopy.find((item) => item.id === change.id);
+      const tempItem = tempLabelsCopy.find((item) => item.id === change.id)
 
       if (tempItem) {
-        const itemErrors: string[] = []; // Collect errors for this specific item
+        const itemErrors: string[] = [] // Collect errors for this specific item
 
         // Check if the new label introduces a duplicate (excluding itself)
         if (
           change.newLabel &&
           tempLabelsCopy.some(
-            (item) => item.label === change.newLabel && item.id !== tempItem.id,
+            (item) => item.label === change.newLabel && item.id !== tempItem.id
           )
         ) {
           itemErrors.push(
-            `Duplicate label "${change.newLabel}" detected for item with ID ${tempItem.id}.`,
-          );
-          tempItem.isLabelError = true; // Mark the item as having an error
+            `Duplicate label "${change.newLabel}" detected for item with ID ${tempItem.id}.`
+          )
+          tempItem.isLabelError = true // Mark the item as having an error
         }
 
         // Check if the new key introduces a duplicate (excluding itself)
         if (
           change.newKey &&
           tempLabelsCopy.some(
-            (item) => item.key === change.newKey && item.id !== tempItem.id,
+            (item) => item.key === change.newKey && item.id !== tempItem.id
           )
         ) {
           itemErrors.push(
-            `Duplicate key "${change.newKey}" detected for item with ID ${tempItem.id}.`,
-          );
-          tempItem.isKeyError = true; // Mark the item as having an error
+            `Duplicate key "${change.newKey}" detected for item with ID ${tempItem.id}.`
+          )
+          tempItem.isKeyError = true // Mark the item as having an error
         }
 
         //validations for valuetype
@@ -1432,9 +1432,9 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           !this.checkNumber(String(change.newKey))
         ) {
           itemErrors.push(
-            `Invalid key "${change.newKey}" detected for item with ID ${tempItem.id}. Only integer values are allowed.`,
-          );
-          tempItem.isKeyError = true; // Mark the item as having an error
+            `Invalid key "${change.newKey}" detected for item with ID ${tempItem.id}. Only integer values are allowed.`
+          )
+          tempItem.isKeyError = true // Mark the item as having an error
         }
         if (
           change.newKey &&
@@ -1443,64 +1443,64 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           !this.checkFloat(String(change.newKey))
         ) {
           itemErrors.push(
-            `Invalid label "${change.newKey}" detected for item with ID ${tempItem.id}. Only float values are allowed.`,
-          );
-          tempItem.isKeyError = true; // Mark the item as having an error
+            `Invalid label "${change.newKey}" detected for item with ID ${tempItem.id}. Only float values are allowed.`
+          )
+          tempItem.isKeyError = true // Mark the item as having an error
         }
 
         // Collect all errors for this item
-        allErrors.push(...itemErrors);
+        allErrors.push(...itemErrors)
       }
     }
 
     // Step 3: Display errors and abort save if any errors were found
     if (allErrors.length > 0) {
-      let keyError: boolean = false;
-      let labelError: boolean = false;
+      let keyError: boolean = false
+      let labelError: boolean = false
       // Set the errors back to the original tempLabels
       this.labels.forEach((item) => {
-        const copyItem = tempLabelsCopy.find((copy) => copy.id === item.id);
+        const copyItem = tempLabelsCopy.find((copy) => copy.id === item.id)
         if (copyItem) {
           // item.isError = copyItem.isError; // Update the isError flag
           if (copyItem.isKeyError) {
-            item.isKeyError = copyItem.isKeyError;
-            keyError = true;
+            item.isKeyError = copyItem.isKeyError
+            keyError = true
           }
           if (copyItem.isLabelError) {
-            item.isLabelError = copyItem.isLabelError;
-            labelError = true;
+            item.isLabelError = copyItem.isLabelError
+            labelError = true
           }
         }
-      });
+      })
 
       // let errorMessage = keyError && labelError ? 'Duplicate Keys and Labels present': keyError && !labelError ? 'Duplicate Keys present': !keyError && labelError? 'Duplicate labels present':''
-      let errorTitle = 'Error';
-      this.showToaster(errorTitle, allErrors[0]);
-      return; // Stop processing further changes for this save attempt
+      let errorTitle = 'Error'
+      this.showToaster(errorTitle, allErrors[0])
+      return // Stop processing further changes for this save attempt
     }
 
     // Step 4: Apply changes if no errors
     for (const change of this.changesStore) {
-      const tempItem = this.labels.find((item) => item.id === change.id);
+      const tempItem = this.labels.find((item) => item.id === change.id)
       if (tempItem) {
         if (change.newLabel) {
-          tempItem.label = change.newLabel;
+          tempItem.label = change.newLabel
         }
         if (change.newKey) {
-          tempItem.key = change.newKey;
+          tempItem.key = change.newKey
         }
       }
     }
 
     // Step 5: Clear the changes store
-    this.changesStore = [];
-    console.log('Changes saved to Labels:', this.labels);
+    this.changesStore = []
+    console.log('Changes saved to Labels:', this.labels)
   }
 
   enterPressed(event: any) {
-    this.addValOption();
+    this.addValOption()
     // this.saveChanges()
-    console.log('enterPressed', event);
+    console.log('enterPressed', event)
   }
 
   autoGenerateKeys(event: any) {
@@ -1510,21 +1510,21 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     ) {
       // this.keyTextboxElement.fValue = event.target.value
       // this.keyTextboxElement.fValue = this.labels.length + 1
-      this.keyTextboxElement.fValue = +this.maxKeyValue + 1;
+      this.keyTextboxElement.fValue = +this.maxKeyValue + 1
     } else if (
       this.valueType == REV_VALUETYPE_ENUM['FLOAT'] ||
       this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']
     ) {
       // this.keyTextboxElement.fValue = (this.labels.length+1).toFixed(1);  // Ensures 1 decimal place
-      this.keyTextboxElement.fValue = (+this.maxKeyValue + 1).toFixed(1); // Ensures 1 decimal place
+      this.keyTextboxElement.fValue = (+this.maxKeyValue + 1).toFixed(1) // Ensures 1 decimal place
     } else if (
       this.valueType == REV_VALUETYPE_ENUM['STRING'] ||
       this.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_STRING']
     ) {
       //formattting string to have no spaces and all lowercase
-      let formattedKey = event.target.value.replace(/\s/g, '').toLowerCase();
-      this.keyTextboxElement.fValue = formattedKey;
-      console.log('autogenerated', formattedKey);
+      let formattedKey = event.target.value.replace(/\s/g, '').toLowerCase()
+      this.keyTextboxElement.fValue = formattedKey
+      console.log('autogenerated', formattedKey)
     }
   }
 
@@ -1533,18 +1533,18 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       this.valueType === REV_VALUETYPE_ENUM['INTEGER'] ||
       this.valueType === REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']
     ) {
-      const maxKey = Math.max(...this.labels.map((item) => item.key));
+      const maxKey = Math.max(...this.labels.map((item) => item.key))
       // If maxKey is -Infinity, return 1 instead
-      return maxKey === -Infinity ? 0 : maxKey;
+      return maxKey === -Infinity ? 0 : maxKey
     } else if (
       this.valueType === REV_VALUETYPE_ENUM['FLOAT'] ||
       this.valueType === REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']
     ) {
-      const maxKey = Math.max(...this.labels.map((item) => item.key));
+      const maxKey = Math.max(...this.labels.map((item) => item.key))
       // If maxKey is -Infinity, return 1 instead, else return max with 1 decimal place
-      return maxKey === -Infinity ? '0' : maxKey.toFixed(1);
+      return maxKey === -Infinity ? '0' : maxKey.toFixed(1)
     } else {
-      return;
+      return
     }
   }
 
@@ -1559,6 +1559,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         message: message,
         source: 'valOptions',
       },
-    });
+    })
   }
 }

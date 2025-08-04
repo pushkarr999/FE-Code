@@ -182,7 +182,7 @@ export const LISTVIEW_FIELDVIEW: any = {
       isEditable: true,
     },
   },
-};
+}
 
 export const GRAPHICAL_FIELVIEW: any = {
   name: {
@@ -300,7 +300,7 @@ export const GRAPHICAL_FIELVIEW: any = {
       isEditable: true,
     },
   },
-};
+}
 
 export const DETAIL_FIELDVIEW: any = {
   name: {
@@ -526,4 +526,4 @@ export const DETAIL_FIELDVIEW: any = {
       isEditable: true,
     },
   },
-};
+}

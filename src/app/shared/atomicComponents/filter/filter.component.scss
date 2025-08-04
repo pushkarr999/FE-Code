@@ -202,7 +202,7 @@
   position: relative;
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background-color: #000000;
@@ -664,7 +664,7 @@
 }
 .overlayLoader:before,
 .overlayLoader:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -8px;
   border-radius: 50%;
@@ -771,7 +771,7 @@
   }
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background-color: #000000;

@@ -7,23 +7,23 @@ import {
   ElementRef,
   ViewChild,
   OnDestroy,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { Subscription } from 'rxjs';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { PopupComponent } from '../popup/popup.component';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { MagicExpressionBuilderComponent } from 'src/app/core/modules/magic/magic-expression-builder/magic-expression-builder.component';
-import { ValOptionsComponent } from '../valOptions/valOptions.component';
+} from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { MatDialog, MatDialogRef } from '@angular/material/dialog'
+import { Subscription } from 'rxjs'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { PopupComponent } from '../popup/popup.component'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { MagicExpressionBuilderComponent } from 'src/app/core/modules/magic/magic-expression-builder/magic-expression-builder.component'
+import { ValOptionsComponent } from '../valOptions/valOptions.component'
 import {
   HARDCODE_AFFECTED,
   REV_VALUETYPE_ENUM,
   REV_VAL_REPRESENTATION,
   VISIBILITY_ENUM,
-} from 'src/app/utilities/constants/constants';
-import { Router } from '@angular/router';
-import { isPresent, updateJSON } from 'src/app/utilities/helpers';
+} from 'src/app/utilities/constants/constants'
+import { Router } from '@angular/router'
+import { isPresent, updateJSON } from 'src/app/utilities/helpers'
 
 @Component({
   selector: 'app-textarea',
@@ -38,61 +38,61 @@ import { isPresent, updateJSON } from 'src/app/utilities/helpers';
   ],
 })
 export class TextareaComponent implements ControlValueAccessor, OnDestroy {
-  isObject: boolean = false;
+  isObject: boolean = false
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router,
+    private router: Router
   ) {}
-  @Input() magicModeEnabled: boolean = false;
-  @Input() element!: FieldInterface;
-  @Input() selectedElement!: any;
-  @Input() typeId!: any;
-  @Input() viewMapId!: string;
-  @Input() inMagicModal: boolean = false;
-  @Output() valueChange = new EventEmitter<any>();
-  @Input() tableInput!: any;
-  @ViewChild('labelContent') labelContent!: ElementRef;
-  @Input() parentComponent!: string;
-  @Input() insideTableCard: boolean = false;
-  @Input() rowId!: number;
-  @Input() tableId!: string;
-  @Input() isError: boolean = false;
-  tableCardAffectedChangesSubscription!: Subscription;
-  tooltipText: any = '';
+  @Input() magicModeEnabled: boolean = false
+  @Input() element!: FieldInterface
+  @Input() selectedElement!: any
+  @Input() typeId!: any
+  @Input() viewMapId!: string
+  @Input() inMagicModal: boolean = false
+  @Output() valueChange = new EventEmitter<any>()
+  @Input() tableInput!: any
+  @ViewChild('labelContent') labelContent!: ElementRef
+  @Input() parentComponent!: string
+  @Input() insideTableCard: boolean = false
+  @Input() rowId!: number
+  @Input() tableId!: string
+  @Input() isError: boolean = false
+  tableCardAffectedChangesSubscription!: Subscription
+  tooltipText: any = ''
 
-  chips: string[] = [];
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
-  valOptions: any[] = [];
-  newDataSubscription!: Subscription;
-  hardcodeAffectedSubscription!: Subscription;
-  isExpression: boolean = false;
-  isSelection: boolean = false;
-  isCss: boolean = false;
-  isCode: boolean = false;
-  inputValue: string = '';
-  emailValid: boolean = true;
-  getModel: string = '';
-  @Input() activeTab!: number;
-  @Output() chipAdded = new EventEmitter<string>();
+  chips: string[] = []
+  VISIBILITY_ENUM = VISIBILITY_ENUM
+  valOptions: any[] = []
+  newDataSubscription!: Subscription
+  hardcodeAffectedSubscription!: Subscription
+  isExpression: boolean = false
+  isSelection: boolean = false
+  isCss: boolean = false
+  isCode: boolean = false
+  inputValue: string = ''
+  emailValid: boolean = true
+  getModel: string = ''
+  @Input() activeTab!: number
+  @Output() chipAdded = new EventEmitter<string>()
   convertToChip(event: Event) {
-    const keyboardEvent = event as KeyboardEvent;
+    const keyboardEvent = event as KeyboardEvent
     if (keyboardEvent.key === 'Enter') {
-      keyboardEvent.preventDefault();
+      keyboardEvent.preventDefault()
 
-      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-      const inputElement = keyboardEvent.target as HTMLInputElement;
-      const textValue = inputElement.value.trim();
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+      const inputElement = keyboardEvent.target as HTMLInputElement
+      const textValue = inputElement.value.trim()
 
       // Check if input matches email format
       if (emailPattern.test(textValue)) {
-        this.chips.push(textValue);
-        this.inputValue = ''; // Clear input after adding valid email
-        this.emailValid = true; // Email is valid
+        this.chips.push(textValue)
+        this.inputValue = '' // Clear input after adding valid email
+        this.emailValid = true // Email is valid
       } else {
         // Handle invalid email
-        this.emailValid = false; // Flag for error style in template
+        this.emailValid = false // Flag for error style in template
       }
     }
   }
@@ -129,12 +129,12 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       isVisible: true,
       fValue: '',
     },
-  };
+  }
   openCronInput(event: any) {
     if (this.element['1240'].valRepresentation == 70) {
       // event?.preventDefault();
-      console.log('openCronInputopenCronInputopenCronInput');
-      this.cronInputModalPolicy['00000123'].fValue = this.element.fValue;
+      console.log('openCronInputopenCronInputopenCronInput')
+      this.cronInputModalPolicy['00000123'].fValue = this.element.fValue
       const dialogRef = this.dialog.open(PopupComponent, {
         height: '30rem', // 55rem
         width: '40rem', // 35rem
@@ -160,52 +160,51 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           cronInput: this.element.fValue,
           modalPolicy: this.cronInputModalPolicy,
         },
-      });
+      })
       dialogRef.afterClosed().subscribe((value) => {
         if (isPresent(value)) {
-          console.log('dialogdialogdialog ', value);
+          console.log('dialogdialogdialog ', value)
           this.inputChanges({
             target: {
               value: value,
             },
-          });
-          this.element.fValue = value;
-          this.humanInput = this.parseCronToHuman();
+          })
+          this.element.fValue = value
+          this.humanInput = this.parseCronToHuman()
         }
-      });
+      })
     }
   }
 
   parseCronToHuman(): string {
-    const [min, hour, dom, month, dow] = this.element.fValue.trim().split(' ');
+    const [min, hour, dom, month, dow] = this.element.fValue.trim().split(' ')
 
     // Helper functions
-    const isEvery = (val: string, total: number) =>
-      val === '*' || val === `*/1`;
+    const isEvery = (val: string, total: number) => val === '*' || val === `*/1`
     const to12Hr = (h: number) => {
-      const period = h >= 12 ? 'PM' : 'AM';
-      const hr = h % 12 || 12;
-      return `${hr} ${period}`;
-    };
+      const period = h >= 12 ? 'PM' : 'AM'
+      const hr = h % 12 || 12
+      return `${hr} ${period}`
+    }
     const formatTime = (h: string, m: string) => {
       if (h.includes('-')) {
-        const timeMatch: any = h.trim().match(/^(\d+)\s*(-)\s*(\d+)$/);
-        console.log('timeMatch ', timeMatch, '-', h, '-');
-        const hourtStart = parseInt(timeMatch[1], 10);
-        const ampmStart = hourtStart >= 12 ? 'PM' : 'AM';
-        const hour12Start = hourtStart % 12 || 12;
+        const timeMatch: any = h.trim().match(/^(\d+)\s*(-)\s*(\d+)$/)
+        console.log('timeMatch ', timeMatch, '-', h, '-')
+        const hourtStart = parseInt(timeMatch[1], 10)
+        const ampmStart = hourtStart >= 12 ? 'PM' : 'AM'
+        const hour12Start = hourtStart % 12 || 12
 
-        const hourtEnd = parseInt(timeMatch[3], 10);
-        const ampmEnd = hourtEnd >= 12 ? 'PM' : 'AM';
-        const hour12End = hourtEnd % 12 || 12;
-        return `between ${hour12Start} ${ampmStart} to ${hour12End} ${ampmEnd}`;
+        const hourtEnd = parseInt(timeMatch[3], 10)
+        const ampmEnd = hourtEnd >= 12 ? 'PM' : 'AM'
+        const hour12End = hourtEnd % 12 || 12
+        return `between ${hour12Start} ${ampmStart} to ${hour12End} ${ampmEnd}`
       }
-      const hour = parseInt(h, 10);
-      const minute = parseInt(m, 10);
-      const ampm = hour >= 12 ? 'PM' : 'AM';
-      const hour12 = hour % 12 || 12;
-      return `at ${hour12}:${minute.toString().padStart(2, '0')} ${ampm}`;
-    };
+      const hour = parseInt(h, 10)
+      const minute = parseInt(m, 10)
+      const ampm = hour >= 12 ? 'PM' : 'AM'
+      const hour12 = hour % 12 || 12
+      return `at ${hour12}:${minute.toString().padStart(2, '0')} ${ampm}`
+    }
 
     if (
       /^\*\/\d+$/.test(min) &&
@@ -214,7 +213,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       month === '*' &&
       dow === '*'
     ) {
-      return `Every ${min.replace('*/', '')} minutes`;
+      return `Every ${min.replace('*/', '')} minutes`
     }
 
     if (
@@ -224,7 +223,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       month === '*' &&
       dow === '*'
     ) {
-      return `Every ${min}th minute of the hour`;
+      return `Every ${min}th minute of the hour`
     }
 
     if (
@@ -234,7 +233,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       month === '*' &&
       dow === '*'
     ) {
-      return `Every ${hour.replace('*/', '')} hours`;
+      return `Every ${hour.replace('*/', '')} hours`
     }
 
     if (
@@ -244,7 +243,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       month === '*' &&
       dow === '*'
     ) {
-      return `Every hour`;
+      return `Every hour`
     }
 
     if (
@@ -254,8 +253,8 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       month === '*' &&
       dow === '*'
     ) {
-      const [from, to] = hour.split('-').map(Number);
-      return `Every day between ${to12Hr(from)} to ${to12Hr(to)}`;
+      const [from, to] = hour.split('-').map(Number)
+      return `Every day between ${to12Hr(from)} to ${to12Hr(to)}`
     }
 
     if (
@@ -265,7 +264,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       month === '*' &&
       dow === '*'
     ) {
-      return `Every day at 12:00 AM`;
+      return `Every day at 12:00 AM`
     }
 
     if (
@@ -275,14 +274,14 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       month === '*' &&
       dow === '1-5'
     ) {
-      return `Every weekday`;
+      return `Every weekday`
     }
 
     if (dow === '1-5') {
-      return `Every weekday ${formatTime(hour, min)}`;
+      return `Every weekday ${formatTime(hour, min)}`
     }
     if (dow === '6,0') {
-      return `Every weekend ${formatTime(hour, min)}`;
+      return `Every weekend ${formatTime(hour, min)}`
     }
 
     if (/^[0-6]$/.test(dow) && dom === '*' && month === '*') {
@@ -294,28 +293,28 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         'Thursday',
         'Friday',
         'Saturday',
-      ];
-      return `Every ${days[parseInt(dow)]} ${formatTime(hour, min)}`;
+      ]
+      return `Every ${days[parseInt(dow)]} ${formatTime(hour, min)}`
     }
 
     if (dow === '6,0') {
-      return `Every weekend ${formatTime(hour, min)}`;
+      return `Every weekend ${formatTime(hour, min)}`
     }
 
     if (dom === '1' && month === '*' && dow === '*') {
-      return `Every 1st of the month ${formatTime(hour, min)}`;
+      return `Every 1st of the month ${formatTime(hour, min)}`
     }
 
     if (dom === '7' && month === '*' && dow === '*') {
-      return `Every 7th of the month ${formatTime(hour, min)}`;
+      return `Every 7th of the month ${formatTime(hour, min)}`
     }
 
     if (dom === '1' && hour === '0' && min === '0') {
-      return `Every month`;
+      return `Every month`
     }
 
     if (dom === '28-31' && month === '*' && dow === '*') {
-      return `Every last day of the month ${formatTime(hour, min)}`;
+      return `Every last day of the month ${formatTime(hour, min)}`
     }
     if (
       !isNaN(parseInt(min, 10)) &&
@@ -324,21 +323,21 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       month === '*' &&
       dow === '*'
     ) {
-      return `Every day at ${formatTime(hour, min)}`;
+      return `Every day at ${formatTime(hour, min)}`
     }
-    return `Unrecognized cron expression`;
+    return `Unrecognized cron expression`
   }
   getOrdinal(n: string | number): string {
-    const num = typeof n === 'string' ? parseInt(n) : n;
-    if ([11, 12, 13].includes(num % 100)) return 'th';
-    const lastDigit = num % 10;
-    return ['th', 'st', 'nd', 'rd'][lastDigit] || 'th';
+    const num = typeof n === 'string' ? parseInt(n) : n
+    if ([11, 12, 13].includes(num % 100)) return 'th'
+    const lastDigit = num % 10
+    return ['th', 'st', 'nd', 'rd'][lastDigit] || 'th'
   }
 
   openExpressionBuilder() {
-    let isInsideTable = false;
+    let isInsideTable = false
     if (this.tableInput != undefined) {
-      isInsideTable = true;
+      isInsideTable = true
     }
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
@@ -355,12 +354,12 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
             collection: this.element.dbConfig?.source,
           },
         },
-      }) as any;
+      }) as any
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       const magicModalDbConfigSource =
-        this.commonService.getMagicModalDbConfigSource();
+        this.commonService.getMagicModalDbConfigSource()
       if (magicModalDbConfigSource && magicModalDbConfigSource.length > 0) {
-        (this.element as any)['relation.source'] = magicModalDbConfigSource;
+        ;(this.element as any)['relation.source'] = magicModalDbConfigSource
       }
 
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
@@ -378,14 +377,14 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
             collection: this.element.dbConfig?.source,
           },
         },
-      }) as any;
+      }) as any
     }
   }
   isEditable() {
-    return (this.element.edit && !this.element.edit.isEditable) as boolean;
+    return (this.element.edit && !this.element.edit.isEditable) as boolean
   }
   openCodeEditor() {
-    console.log('$openCodeEditor', this.element);
+    console.log('$openCodeEditor', this.element)
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '75vh', // 55rem
@@ -424,14 +423,14 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           inMagicModal: this.inMagicModal,
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
-      });
+      })
       this.dialogRef.afterClosed().subscribe((result) => {
-        console.log('CLOSING CODE EDITOR', result);
+        console.log('CLOSING CODE EDITOR', result)
         if (result != undefined) {
           // this.valueChanged(this.element.fValue)
           // this.commonService.setUpdateModalData()
         }
-      });
+      })
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '75vh', //'44.18rem', // 55rem
@@ -474,13 +473,13 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           inMagicModal: this.inMagicModal,
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
-      });
+      })
       this.dialogRef.afterClosed().subscribe((result) => {
-        console.log('CLOSING CODE EDITOR', result);
+        console.log('CLOSING CODE EDITOR', result)
         if (result != undefined) {
           // this.valueChanged(this.element.fValue)
         }
-      });
+      })
     }
   }
   openJsonEditor() {
@@ -524,17 +523,17 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         viewmapId: this.viewMapId,
         // toBeUpdated: this.selectedElement['1240.theme'],
       },
-    });
+    })
     this.dialogRef.afterClosed().subscribe((result) => {
-      console.log('CLOSING CODE EDITOR', result);
+      console.log('CLOSING CODE EDITOR', result)
       if (result != undefined) {
         // this.valueChanged(this.element.fValue)
       }
-    });
+    })
   }
   openValOptions(valOptions: any) {
-    let action = 'edit';
-    console.log('Valoptions element', this.selectedElement);
+    let action = 'edit'
+    console.log('Valoptions element', this.selectedElement)
 
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
@@ -550,24 +549,24 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           collectionKey: 'fields',
         },
       },
-    });
+    })
   }
-  humanInput!: string;
+  humanInput!: string
   ngOnInit() {
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
     ) {
-      this.magicModeEnabled = true;
+      this.magicModeEnabled = true
     } else {
-      this.magicModeEnabled = false;
+      this.magicModeEnabled = false
     }
     if (this.tableInput != undefined) {
-      this.element = structuredClone(this.element);
+      this.element = structuredClone(this.element)
     }
     if (this.element['1240'].valRepresentation == 70) {
-      this.humanInput = this.parseCronToHuman();
-    } else this.formatValue();
+      this.humanInput = this.parseCronToHuman()
+    } else this.formatValue()
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
 
     // if (
@@ -612,76 +611,76 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
               ) {
                 row?.$affected?.forEach((aff: any) => {
                   if (aff.key == this.element.key) {
-                    this.element = structuredClone(this.element);
-                    this.element = updateJSON(this.element, aff);
-                    console.log('$VALUS SET ', row, row._id, this.element);
-                    this.formatValue();
+                    this.element = structuredClone(this.element)
+                    this.element = updateJSON(this.element, aff)
+                    console.log('$VALUS SET ', row, row._id, this.element)
+                    this.formatValue()
                   }
-                });
+                })
               }
-            });
+            })
           }
-        });
+        })
     }
   }
   formatValue() {
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']) {
-      this.isObject = true;
+      this.isObject = true
     }
 
     if (this.element.fValue) {
       if (typeof this.element.fValue == 'string') {
-        this.getModel = this.element.fValue;
+        this.getModel = this.element.fValue
       } else if (typeof this.element.fValue == 'object') {
-        this.getModel = JSON.stringify(this.element.fValue, null, 2);
+        this.getModel = JSON.stringify(this.element.fValue, null, 2)
       }
     } else if (!this.element.fValue) {
       // this.getModel = this.element.placeHolder + '';
     }
 
     if (this.element) {
-      this.selectedElement = structuredClone(this.element);
+      this.selectedElement = structuredClone(this.element)
     }
     if (this.selectedElement.key !== undefined) {
-      const expr = 'expr';
-      console.log('$selectedELelement ', this.selectedElement.key);
-      const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
+      const expr = 'expr'
+      console.log('$selectedELelement ', this.selectedElement.key)
+      const regexForExpr = new RegExp(`^${expr}.*(default|user)$`)
       if (
         /^expr\.(user|default)$/.test(this.selectedElement.key) ||
         this.selectedElement['1240'].valRepresentation == 47
       ) {
-        this.isExpression = true;
-        this.isCode = false;
-        this.isCss = false;
-        this.isObject = false;
+        this.isExpression = true
+        this.isCode = false
+        this.isCss = false
+        this.isObject = false
       } else if (
         this.selectedElement.key == '1240.theme' ||
         this.selectedElement['1240'].valRepresentation == 48
       ) {
-        this.isCode = false;
-        this.isCss = true;
-        this.isExpression = false;
-        this.isObject = false;
+        this.isCode = false
+        this.isCss = true
+        this.isExpression = false
+        this.isObject = false
       } else if (
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         ) ||
         this.selectedElement['1240'].valRepresentation == 28
       ) {
-        this.isCode = true;
-        this.isCss = false;
-        this.isExpression = false;
-        this.isObject = false;
+        this.isCode = true
+        this.isCss = false
+        this.isExpression = false
+        this.isObject = false
       }
       //!THIS IS VERY WRONG
       else if (
         /^(view|access|magicModalview)$/.test(this.selectedElement.key) ||
         this.selectedElement['1240'].valRepresentation == 49
       ) {
-        this.isObject = true;
-        this.isCss = false;
-        this.isExpression = false;
-        this.isCode = false;
+        this.isObject = true
+        this.isCss = false
+        this.isExpression = false
+        this.isCode = false
       }
     }
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
@@ -709,11 +708,11 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     // }
 
     //THIS IS FOR HARDCODE AFFECTED
-    let objectKeys = Object.keys(HARDCODE_AFFECTED);
-    let isHardCodeAffected = false;
+    let objectKeys = Object.keys(HARDCODE_AFFECTED)
+    let isHardCodeAffected = false
     for (let key of objectKeys) {
       if (HARDCODE_AFFECTED[key].change.includes(this.element.key)) {
-        isHardCodeAffected = true;
+        isHardCodeAffected = true
       }
     }
     if (isHardCodeAffected) {
@@ -721,24 +720,24 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         .getHardCodeAffected()
         .subscribe((value: any) => {
           if (value.type == 'valuechange' && value.key == this.element.key) {
-            console.log('HARDCODE EFFECTED FOUND', value);
-            this.element.fValue = value.value;
-            this.element['1240'].fValue = value.value;
-            this.selectedElement.fValue = value.value;
-            this.selectedElement['1240'].fValue = value.value;
-            this.onChange(value.value);
+            console.log('HARDCODE EFFECTED FOUND', value)
+            this.element.fValue = value.value
+            this.element['1240'].fValue = value.value
+            this.selectedElement.fValue = value.value
+            this.selectedElement['1240'].fValue = value.value
+            this.onChange(value.value)
             this.valueChange.emit({
               value: value.value,
               key: this.element.key,
-            });
+            })
             // this.getModel = value.value;
             if (typeof value.value == 'object') {
-              this.getModel = JSON.stringify(value.value, null, 2);
+              this.getModel = JSON.stringify(value.value, null, 2)
             } else {
-              this.getModel = value.value;
+              this.getModel = value.value
             }
           }
-        });
+        })
     }
   }
 
@@ -861,12 +860,12 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       visibility: 1,
       isVisible: true,
     },
-  };
+  }
 
   openModal() {
-    console.log('OPENMODAL ', this.element);
+    console.log('OPENMODAL ', this.element)
     if (this.element['1240'].valRepresentation == 70) {
-      this.openCronInput({});
+      this.openCronInput({})
     } else if (
       (this.element.edit &&
         this.element.edit?.isEditable &&
@@ -901,29 +900,29 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           // }
           if (newCode != undefined) {
             // this.element.fValue = JSON.stringify(structuredClone(newCode));
-            this.element.fValue = newCode;
+            this.element.fValue = newCode
             if (this.isObject) {
-              this.element.fValue = JSON.parse(newCode);
+              this.element.fValue = JSON.parse(newCode)
               // this.getModel = newCode;
             } else {
               // newCode=this.cssStringToJson(newCode)
               this.selectedElement = {
                 ...this.selectedElement,
                 [`${this.element.key}`]: {},
-              };
-              this.selectedElement[`${this.element.key}`] = newCode;
+              }
+              this.selectedElement[`${this.element.key}`] = newCode
             }
             // newCode=JSON.parse(newCode);
 
             // this.onChange("sasaS")
-            this.valueChanged(this.element.fValue);
+            this.valueChanged(this.element.fValue)
 
             //  newCode = JSON.parse(newCode);
             // this.commonService.setDatainMagicNavbar(
             //   `${this.element.key}`,
             //   newCode,
             // );
-            this.newDataSubscription && this.newDataSubscription.unsubscribe();
+            this.newDataSubscription && this.newDataSubscription.unsubscribe()
             // console.log(
             //   'selected element',this.selectedElement,
             //   structuredClone(newCode),
@@ -931,25 +930,25 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           }
           // );
           // }
-        });
+        })
 
       if (this.selectedElement['1240'].valRepresentation == 47) {
-        this.openExpressionBuilder();
+        this.openExpressionBuilder()
       } else if (this.selectedElement['1240'].valRepresentation == 28) {
         if (!this.element.fValue) {
-          this.element.fValue = '';
+          this.element.fValue = ''
         }
-        this.openCodeEditor();
+        this.openCodeEditor()
       } else if (this.selectedElement['1240'].valRepresentation == 48) {
-        this.openCssEditor();
+        this.openCssEditor()
       } else if (this.selectedElement['1240'].valRepresentation == 49) {
-        this.openJsonEditor();
+        this.openJsonEditor()
       } else {
         if (this.element.fValue == undefined) {
-          this.element.fValue = '{}';
+          this.element.fValue = '{}'
         }
 
-        let theme = structuredClone(this.element.fValue);
+        let theme = structuredClone(this.element.fValue)
         if (!(typeof theme == 'string')) {
           // theme = JSON.stringify(theme);
         }
@@ -988,7 +987,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
 
             // toBeUpdated: this.selectedElement['1240.theme'],
           },
-        });
+        })
       }
       // if (this.isExpression && this.activeTab == 3) {
       //   this.openExpressionBuilder();
@@ -1040,8 +1039,8 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       // })
       // }
       this.dialogRef.afterClosed().subscribe(() => {
-        this.newDataSubscription?.unsubscribe();
-      });
+        this.newDataSubscription?.unsubscribe()
+      })
     }
   }
   openCssEditor() {
@@ -1098,47 +1097,47 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         inMagicModal: this.inMagicModal,
         // toBeUpdated: this.selectedElement['1240.theme'],
       },
-    });
+    })
     // }
   }
 
   inputChanges(event: any) {
-    console.log('inputChanges log in text area', event);
-    this.valueChange.emit({ value: event.target.value, key: this.element.key });
-    this.valueChanged(event.target?.value);
+    console.log('inputChanges log in text area', event)
+    this.valueChange.emit({ value: event.target.value, key: this.element.key })
+    this.valueChanged(event.target?.value)
   }
   ngOnChanges(change: SimpleChanges) {
     if (change['tableInput'] != undefined) {
       if (this.tableInput == '--') {
-        this.element.fValue = null;
+        this.element.fValue = null
       } else {
-        this.element.fValue = structuredClone(this.tableInput);
+        this.element.fValue = structuredClone(this.tableInput)
       }
     }
   }
 
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
-      this.tableCardAffectedChangesSubscription?.unsubscribe();
+      this.tableCardAffectedChangesSubscription?.unsubscribe()
     }
     if (this.hardcodeAffectedSubscription) {
-      this.hardcodeAffectedSubscription.unsubscribe();
+      this.hardcodeAffectedSubscription.unsubscribe()
     }
   }
 
   valueChanged(value: any) {
-    this.onChange(value);
-    this.valueChange.emit({ value: value, key: this.element.key });
-    this.element.fValue = value;
+    this.onChange(value)
+    this.valueChange.emit({ value: value, key: this.element.key })
+    this.element.fValue = value
     if (typeof this.element.fValue == 'object') {
-      this.getModel = JSON.stringify(this.element.fValue, null, 2);
+      this.getModel = JSON.stringify(this.element.fValue, null, 2)
     } else {
-      this.getModel = this.element.fValue;
+      this.getModel = this.element.fValue
     }
   }
 
   writeValue(input: any) {
-    this.element.fValue = input;
+    this.element.fValue = input
     if (input != null) {
       if (
         typeof this.element.fValue == 'object' &&
@@ -1151,9 +1150,9 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           this.element['1240'].valRepresentation ==
             REV_VAL_REPRESENTATION['JSON_EDITOR'])
       ) {
-        this.getModel = JSON.stringify(this.element.fValue, null, 2);
+        this.getModel = JSON.stringify(this.element.fValue, null, 2)
       } else {
-        this.getModel = this.element.fValue;
+        this.getModel = this.element.fValue
       }
     }
     // if (
@@ -1190,10 +1189,10 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     // }
   }
 
-  onChange = (input: any) => {};
+  onChange = (input: any) => {}
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
   registerOnTouched(onTouched: any) {}
 
@@ -1205,10 +1204,10 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         this.labelContent?.nativeElement?.scrollWidth >
           this.labelContent?.nativeElement?.offsetWidth
       ) {
-        this.tooltipText = this.element.name;
+        this.tooltipText = this.element.name
       } else {
-        this.tooltipText = undefined;
+        this.tooltipText = undefined
       }
-    }, 1000);
+    }, 1000)
   }
 }

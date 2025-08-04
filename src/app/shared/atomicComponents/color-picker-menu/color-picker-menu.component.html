@@ -303,13 +303,13 @@
         <div class="stopsHeader" style="width: 210px">
           <span>
             {{
-              element?.["1240"]?.valRepresentation ==
-              REV_VAL_REPRESENTATION["LIST_COLORPICKER"]
-                ? "Position"
-                : element?.["1240"]?.valRepresentation ==
-                    REV_VAL_REPRESENTATION["THRESHOLD_COLORPICKER"]
-                  ? "Threshold"
-                  : "Stops"
+              element?.['1240']?.valRepresentation ==
+              REV_VAL_REPRESENTATION['LIST_COLORPICKER']
+                ? 'Position'
+                : element?.['1240']?.valRepresentation ==
+                    REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']
+                  ? 'Threshold'
+                  : 'Stops'
             }}
           </span>
           <button

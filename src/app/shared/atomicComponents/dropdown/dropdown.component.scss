@@ -268,7 +268,7 @@
 
 ::ng-deep:has(.dropdownContainer) {
   .mat-mdc-option .mdc-list-item__primary-text {
-    font-family: "Poppins" !important;
+    font-family: 'Poppins' !important;
     color: var(--text-body-1-color) !important;
   }
 
@@ -296,7 +296,7 @@
   }
   .mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked::after {
     position: absolute;
-    content: "";
+    content: '';
     width: 0.5rem !important;
     height: 0.2rem !important;
     top: 0px !important;
@@ -442,7 +442,7 @@
   }
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background-color: #000000;

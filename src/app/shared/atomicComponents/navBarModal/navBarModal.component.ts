@@ -6,19 +6,19 @@ import {
   ViewChild,
   ElementRef,
   inject,
-} from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+} from '@angular/core'
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 import {
   DisplayGrid,
   GridType,
   CompactType,
   GridsterConfig,
-} from 'angular-gridster2';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
-import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from 'angular-gridster2'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants'
+import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 import {
   CdkDragDrop,
@@ -27,11 +27,11 @@ import {
   CdkDrag,
   CdkDragHandle,
   moveItemInArray,
-} from '@angular/cdk/drag-drop';
-import { ToasterComponent } from '../toaster/toaster.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Subscription } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
+} from '@angular/cdk/drag-drop'
+import { ToasterComponent } from '../toaster/toaster.component'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import { Subscription } from 'rxjs'
+import { ActivatedRoute } from '@angular/router'
 
 enum Mode {
   select = 1,
@@ -44,10 +44,10 @@ enum Mode {
   styleUrls: ['./navBarModal.component.scss'],
 })
 export class NavBarModalComponent implements OnInit, AfterViewInit {
-  elementData: any = {};
-  isLoading: boolean = false;
-  keyFieldChanged: boolean = false;
-  isDropdownLoaded: boolean = true;
+  elementData: any = {}
+  isLoading: boolean = false
+  keyFieldChanged: boolean = false
+  isDropdownLoaded: boolean = true
   constructor(
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NavBarModalComponent>,
@@ -55,7 +55,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
   labelField: FieldInterface = {
     name: 'Name',
@@ -64,7 +64,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     },
     fValue: '',
     placeholder: 'Enter Label',
-  };
+  }
   keyField: FieldInterface = {
     name: 'Key',
     edit: {
@@ -72,7 +72,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     },
     fValue: '',
     placeholder: 'Enter key',
-  };
+  }
   dataBaseField: FieldInterface = {
     name: 'Database Type',
     edit: {
@@ -90,7 +90,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         key: 'timeSeries',
       },
     ],
-  };
+  }
   collectionTypeField: FieldInterface = {
     name: 'Type',
     edit: {
@@ -107,7 +107,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         label: 'Yes',
       },
     ],
-  };
+  }
   foreignKeyField: FieldInterface = {
     name: 'Foreign Key',
     edit: {
@@ -121,32 +121,32 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         label: '_id',
       },
     ],
-  };
+  }
   // editMode: boolean = false;
-  transformedKey: string = '';
-  activatedRouteSubscription!: Subscription;
+  transformedKey: string = ''
+  activatedRouteSubscription!: Subscription
 
-  query: any = [];
-  collection!: string;
-  inputLabel: string = '';
-  existingFieldClicked: boolean = false;
-  currentMode: Mode = 1;
-  currentSelected: number = 0;
-  selectCount: number = 0;
-  selectedType: string = 'no';
-  selectedForeignKey: string = '_id';
-  selectedDatabase: string = 'application';
+  query: any = []
+  collection!: string
+  inputLabel: string = ''
+  existingFieldClicked: boolean = false
+  currentMode: Mode = 1
+  currentSelected: number = 0
+  selectCount: number = 0
+  selectedType: string = 'no'
+  selectedForeignKey: string = '_id'
+  selectedDatabase: string = 'application'
 
   labels: {
-    id: number;
-    name: string;
-    key: string;
-    selected: boolean;
-    'dbConfig.dbType': any;
-    'dbConfig.primaryKey': string;
-    'dbConfig.collectionType': any;
-  }[] = [];
-  filteredLabels = this.labels;
+    id: number
+    name: string
+    key: string
+    selected: boolean
+    'dbConfig.dbType': any
+    'dbConfig.primaryKey': string
+    'dbConfig.collectionType': any
+  }[] = []
+  filteredLabels = this.labels
 
   ngOnInit(): void {
     // console.log("DATAAAAA",this.data);
@@ -157,44 +157,44 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
-          this.collection = params['collection'];
+          this.collection = params['collection']
         }
-      },
-    );
-    let id = this.elementData.buttonId;
-    let idsForQuery: any[] = [];
-    let existingIds = this.commonService.getNavbarFields();
-    let existingNavbarFields = this.commonService.getNavbarPolicy();
+      }
+    )
+    let id = this.elementData.buttonId
+    let idsForQuery: any[] = []
+    let existingIds = this.commonService.getNavbarFields()
+    let existingNavbarFields = this.commonService.getNavbarPolicy()
     for (let id in existingNavbarFields['body']) {
-      idsForQuery.push(existingNavbarFields['body'][id]['_id']);
+      idsForQuery.push(existingNavbarFields['body'][id]['_id'])
     }
     // for (let ids in existingIds) {
     //   idsForQuery.push(existingIds[ids]);
     // }
-    this.query = `dbConfig.source eq 'navbars' and fType in [12] and state eq 0 and dbConfig.dbType eq 0`;
+    this.query = `dbConfig.source eq 'navbars' and fType in [12] and state eq 0 and dbConfig.dbType eq 0`
     // if (idsForQuery.length > 0) {
     //   this.query += `and _id nin [${idsForQuery
     //     .map((id) => `'${id}'`)
     //     .join(', ')}] `;
     // }
     if (this.currentMode == 3) {
-      this.isLoading = true;
-      this.getExistingFields();
+      this.isLoading = true
+      this.getExistingFields()
     }
   }
 
   ngOnDestroy() {
     if (this.activatedRouteSubscription)
-      this.activatedRouteSubscription.unsubscribe();
+      this.activatedRouteSubscription.unsubscribe()
   }
   next() {
-    this.currentMode = 2;
+    this.currentMode = 2
   }
   ngAfterViewInit(): void {}
   getExistingFields(source: string = 'devices') {
     //! OLD INPUT
-    this.isLoading = true;
-    const userCredentials = this.commonService.getUserCredentials();
+    this.isLoading = true
+    const userCredentials = this.commonService.getUserCredentials()
     const data = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -216,17 +216,17 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         query: '',
       },
       collection: 'fields',
-    };
-    this.isLoading = true;
+    }
+    this.isLoading = true
     // this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('this is new result');
+        console.log('this is new result')
         if (
           result.result.data.listTable &&
           result.result.data.listTable.length > 0
         )
-          this.labels = [];
+          this.labels = []
         result.result.data.listTable.forEach((field: FieldInterface) => {
           let existingField: any = {
             // ...field,
@@ -236,37 +236,37 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
             // selected: false
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
-          };
+          }
           // existingField['_id'] = field['_id'];
           // existingField['name'] = field.name;
           // existingField['key'] = field.key;
           // existingField['type'] = field.type;
           // existingField['dbConfig.source'] = field.dbConfig?.source;
           // existingField['relation.source'] = field.relation?.source;
-          existingField = field;
+          existingField = field
 
-          let updatedExistingField = { ...existingField, selected: false };
+          let updatedExistingField = { ...existingField, selected: false }
 
           // this.existingFieldList.push(existingField);
-          this.labels.push(updatedExistingField);
-        });
+          this.labels.push(updatedExistingField)
+        })
         // this.filteredLabels=[]
-        this.filteredLabels = this.labels;
-        this.isLoading = false;
+        this.filteredLabels = this.labels
+        this.isLoading = false
       },
       (err) => {
-        this.isLoading = false;
+        this.isLoading = false
 
-        console.log('getExistingFields error: ');
-      },
-    );
+        console.log('getExistingFields error: ')
+      }
+    )
   }
   applyFilter(filterValue: string) {
-    filterValue = filterValue.trim(); // Remove whitespace
-    filterValue = filterValue.toLowerCase(); // Convert to lowercase
+    filterValue = filterValue.trim() // Remove whitespace
+    filterValue = filterValue.toLowerCase() // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.name.toLowerCase().includes(filterValue),
-    );
+      item.name.toLowerCase().includes(filterValue)
+    )
   }
   backButtonClicked(event: Event) {
     // if(this.currentMode!=1){
@@ -274,104 +274,102 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     // }
     if (this.existingFieldClicked) {
       if (this.currentMode == 2) {
-        this.currentMode = 3;
-        this.labelField.fValue = '';
-        this.keyField.fValue = '';
-        this.transformedKey = '';
-        this.inputLabel = '';
-        this.selectedDatabase = '';
-        this.selectedForeignKey = '';
+        this.currentMode = 3
+        this.labelField.fValue = ''
+        this.keyField.fValue = ''
+        this.transformedKey = ''
+        this.inputLabel = ''
+        this.selectedDatabase = ''
+        this.selectedForeignKey = ''
       } else if (this.currentMode == 3) {
-        this.currentMode = 1;
-        this.dataBaseField.edit!.isEditable = true;
-        this.collectionTypeField.edit!.isEditable = true;
-        this.foreignKeyField.edit!.isEditable = true;
-        this.filteredLabels = [];
+        this.currentMode = 1
+        this.dataBaseField.edit!.isEditable = true
+        this.collectionTypeField.edit!.isEditable = true
+        this.foreignKeyField.edit!.isEditable = true
+        this.filteredLabels = []
       }
     } else {
       if ((this.currentMode = 2)) {
-        this.currentMode = 1;
-        this.collectionTypeField.fValue = 'no';
-        this.foreignKeyField.fValue = '_id';
-        this.dataBaseField.fValue = 'application';
+        this.currentMode = 1
+        this.collectionTypeField.fValue = 'no'
+        this.foreignKeyField.fValue = '_id'
+        this.dataBaseField.fValue = 'application'
       }
     }
   }
   valueChanged(event: any, key: string) {
     if (key == 'key') {
-      this.keyFieldChanged = true;
-      this.transformedKey = event.target.value;
+      this.keyFieldChanged = true
+      this.transformedKey = event.target.value
     } else if (key == 'label') {
       if (this.keyFieldChanged == false) {
         this.keyField.fValue = this.labelField.fValue
           .toLowerCase()
-          .replace(/[^a-z]/g, '');
-        this.transformedKey = this.keyField.fValue;
+          .replace(/[^a-z]/g, '')
+        this.transformedKey = this.keyField.fValue
       }
-      this.inputLabel = event.target.value;
+      this.inputLabel = event.target.value
     }
   }
 
   newModel() {
-    this.currentMode = 2;
-    this.existingFieldClicked = false;
-    this.collectionTypeField.fValue = 'no';
-    this.foreignKeyField.fValue = '_id';
-    this.dataBaseField.fValue = 'application';
+    this.currentMode = 2
+    this.existingFieldClicked = false
+    this.collectionTypeField.fValue = 'no'
+    this.foreignKeyField.fValue = '_id'
+    this.dataBaseField.fValue = 'application'
   }
 
   displayModel() {
     //! now it is disabled so commented.
-    this.currentMode = 3;
-    this.existingFieldClicked = true;
+    this.currentMode = 3
+    this.existingFieldClicked = true
     if (!this.filteredLabels || this.filteredLabels.length == 0) {
-      this.isDropdownLoaded = false;
+      this.isDropdownLoaded = false
     }
     if (this.currentMode == 3) {
-      this.getExistingFields();
+      this.getExistingFields()
     }
     // this.currentMode = 2;
   }
 
   selectModel(id: number) {
-    this.selectCount++;
+    this.selectCount++
     if (this.selectCount > 1) {
       // this.labels[this.currentSelected].selected = false;
-      this.filteredLabels[this.currentSelected].selected = false;
-      this.selectCount--;
+      this.filteredLabels[this.currentSelected].selected = false
+      this.selectCount--
     }
     // this.labels[id].selected = true;
-    this.filteredLabels[id].selected = true;
-    this.currentSelected = id;
+    this.filteredLabels[id].selected = true
+    this.currentSelected = id
     // this.transformedKey = this.labels[id].key;
-    this.transformedKey = this.filteredLabels[id].key;
+    this.transformedKey = this.filteredLabels[id].key
     // this.inputLabel = this.labels[id].name;
-    this.inputLabel = this.filteredLabels[id].name;
+    this.inputLabel = this.filteredLabels[id].name
     this.selectedDatabase =
       // this.labels[id]['dbConfig.dbType'] == 0 ? 'application' : 'timeSeries';
       this.filteredLabels[id]['dbConfig.dbType'] == 0 ||
       this.filteredLabels[id]['dbConfig.dbType'] == 'application'
         ? 'application'
-        : 'timeSeries';
+        : 'timeSeries'
     // this.labels[id]['dbConfig.dbType'] = this.selectedDatabase;
-    this.filteredLabels[id]['dbConfig.dbType'] = this.selectedDatabase;
+    this.filteredLabels[id]['dbConfig.dbType'] = this.selectedDatabase
     // this.selectedForeignKey = this.labels[id]['dbConfig.primaryKey'];
-    this.selectedForeignKey = this.filteredLabels[id]['dbConfig.primaryKey'];
+    this.selectedForeignKey = this.filteredLabels[id]['dbConfig.primaryKey']
     // this.labels[id]['dbConfig.primaryKey'] = this.selectedForeignKey;
-    this.filteredLabels[id]['dbConfig.primaryKey'] = this.selectedForeignKey;
+    this.filteredLabels[id]['dbConfig.primaryKey'] = this.selectedForeignKey
     // this.keyField.fValue=this.labels[id].key;
-    this.dataBaseField.fValue = this.selectedDatabase;
-    this.foreignKeyField.fValue = '_id';
+    this.dataBaseField.fValue = this.selectedDatabase
+    this.foreignKeyField.fValue = '_id'
     // this.labelField.fValue=this.labels[id].name
     this.collectionTypeField.fValue =
       // this.labels[id]['dbConfig.collectionType'] == false ? 'no' : 'yes';
-      this.filteredLabels[id]['dbConfig.collectionType'] == false
-        ? 'no'
-        : 'yes';
+      this.filteredLabels[id]['dbConfig.collectionType'] == false ? 'no' : 'yes'
     if (this.existingFieldClicked) {
-      this.dataBaseField.edit!.isEditable = false;
-      this.collectionTypeField.edit!.isEditable = false;
-      this.foreignKeyField.edit!.isEditable = false;
+      this.dataBaseField.edit!.isEditable = false
+      this.collectionTypeField.edit!.isEditable = false
+      this.foreignKeyField.edit!.isEditable = false
     }
   }
 
@@ -389,29 +387,29 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   }
 
   onOptionSelected(event: any, dropdown: string) {
-    const value = event.value;
-    console.log('OPTION SELECTED ', value, dropdown);
+    const value = event.value
+    console.log('OPTION SELECTED ', value, dropdown)
 
     switch (dropdown) {
       case 'type':
-        this.selectedType = value;
-        break;
+        this.selectedType = value
+        break
       case 'database':
-        this.selectedDatabase = value;
-        break;
+        this.selectedDatabase = value
+        break
       case 'foreignKey':
-        this.selectedForeignKey = value;
-        break;
+        this.selectedForeignKey = value
+        break
       default:
-        break;
+        break
     }
   }
 
   onNoClick(): void {
-    this.dialogRef.close();
+    this.dialogRef.close()
   }
   action() {
-    let isError = false;
+    let isError = false
     if (
       this.currentMode == 2 &&
       this.inputLabel != '' &&
@@ -424,21 +422,21 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         type: this.selectedType,
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
-      };
+      }
       if (isNotPresent(newModelData) && newModelData.name.length < 2) {
-        this.throwError('Invalid Name Format');
-        isError = true;
+        this.throwError('Invalid Name Format')
+        isError = true
 
-        return;
+        return
       } else if (
         !/^[a-zA-Z]+$/.test(newModelData.key) ||
         newModelData.key.length < 2
       ) {
-        this.throwError('Invalid key Format');
-        isError = true;
-        return;
+        this.throwError('Invalid key Format')
+        isError = true
+        return
       } else {
-        this.dialogRef.close(newModelData);
+        this.dialogRef.close(newModelData)
       }
     } else if (
       this.currentMode == 2 &&
@@ -452,16 +450,16 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         type: this.selectedType,
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
-      };
+      }
       if (isNotPresent(newModelData) && newModelData.name.length < 2) {
-        isError = true;
-        this.throwError('Invalid Name Format');
+        isError = true
+        this.throwError('Invalid Name Format')
       } else if (
         !/^[a-zA-Z]+$/.test(newModelData.key) ||
         newModelData.key.length < 2
       ) {
-        this.throwError('Invalid Key Format');
-        isError = true;
+        this.throwError('Invalid Key Format')
+        isError = true
       } else {
         if (this.existingFieldClicked) {
           let newerData = {
@@ -471,22 +469,22 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
             // source: this.labels[this.currentSelected].key,
             primaryKey: this.foreignKeyField.fValue,
             source: this.filteredLabels[this.currentSelected].key,
-          };
-          this.dialogRef.close(newerData);
+          }
+          this.dialogRef.close(newerData)
         } else if (!this.existingFieldClicked) {
-          this.dialogRef.close(newModelData);
+          this.dialogRef.close(newModelData)
         }
       }
     } else if (this.transformedKey == '' || this.inputLabel == '') {
       if (this.transformedKey == '' && this.inputLabel == '') {
-        isError = true;
-        this.throwError('Name and Key is required');
+        isError = true
+        this.throwError('Name and Key is required')
       } else if (this.transformedKey == '') {
-        isError = true;
-        this.throwError('Key is required');
+        isError = true
+        this.throwError('Key is required')
       } else {
-        this.throwError('Name is required');
-        isError = true;
+        this.throwError('Name is required')
+        isError = true
       }
     }
     if (this.currentMode == 3 && !isError) {
@@ -505,37 +503,37 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         type: this.filteredLabels[this.currentSelected][
           'dbConfig.collectionType'
         ],
-      };
-      this.currentMode = 2;
-      this.transformedKey = '';
-      this.inputLabel = '';
+      }
+      this.currentMode = 2
+      this.transformedKey = ''
+      this.inputLabel = ''
       // this.dialogRef.close(newData); //pass data here
     }
   }
 
   close() {
-    this.dialogRef.close();
+    this.dialogRef.close()
   }
 
   callCta(item: FieldInterface) {
     if (item['cta'] && item?.cta['click']) {
-      this.commonService.callCta(item);
+      this.commonService.callCta(item)
     }
 
     if (!isNotPresent(item.cta)) {
-      this.commonService.callCta(item);
+      this.commonService.callCta(item)
     }
   }
 
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
-    );
+      showAPIStatus([], message)
+    )
   }
 
   trackById(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
-    return item.id;
+    return item.id
   }
 }

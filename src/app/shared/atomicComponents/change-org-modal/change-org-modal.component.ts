@@ -1,22 +1,22 @@
-import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { FilterComponent } from '../filter/filter.component';
+import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core'
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
+import { ActivatedRoute, Router } from '@angular/router'
+import { Subscription } from 'rxjs'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { FilterComponent } from '../filter/filter.component'
 @Component({
   selector: 'app-change-org-modal',
   templateUrl: './change-org-modal.component.html',
   styleUrls: ['./change-org-modal.component.scss'],
 })
 export class ChangeOrgModalComponent {
-  @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component
-  groupByPaginationSubscription!: Subscription;
-  getSearchTextSubscription!: Subscription;
-  collectionTitle!: string;
+  @ViewChild('searchBar') searchBar!: FilterComponent //Child reference for filter component
+  groupByPaginationSubscription!: Subscription
+  getSearchTextSubscription!: Subscription
+  collectionTitle!: string
   constructor(
     private router: Router,
     private backendService: BackendService,
@@ -26,12 +26,12 @@ export class ChangeOrgModalComponent {
 
     private route: Router,
 
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
-  displayedColumns: string[] = ['check'];
+  displayedColumns: string[] = ['check']
 
-  isLoading: boolean = true;
+  isLoading: boolean = true
 
   closeButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
@@ -54,11 +54,11 @@ export class ChangeOrgModalComponent {
       white: true,
       elementType: 11,
     },
-  };
+  }
 
   ngOnInit() {}
 
   close() {
-    this.dialogRef.close();
+    this.dialogRef.close()
   }
 }

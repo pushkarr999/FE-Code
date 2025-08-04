@@ -1,56 +1,56 @@
-import { EnumInterface, DataInterface } from '../interfaces/common.interface';
-import widgetLayout from '../interfaces/wigetLayout.interface';
-export const RESIZE_DEBOUNCE_TIME_IN_MS = 500;
-export const PROD = true;
-export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
-export const ONE_SECS_IN_MS = 1000;
-export const LINK_EXPIRY_TIME = 900000;
-export const FORM_INPR_FIELD_TIMEOUT = 45000;
-export const LOADER_FALLBACK_TIMEOUT = 20000;
+import { EnumInterface, DataInterface } from '../interfaces/common.interface'
+import widgetLayout from '../interfaces/wigetLayout.interface'
+export const RESIZE_DEBOUNCE_TIME_IN_MS = 500
+export const PROD = true
+export const HOVER_DEBOUNCE_TIME_IN_MS = 100
+export const ONE_SECS_IN_MS = 1000
+export const LINK_EXPIRY_TIME = 900000
+export const FORM_INPR_FIELD_TIMEOUT = 45000
+export const LOADER_FALLBACK_TIMEOUT = 20000
 export const EMAIL_PATTERN =
-  '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
-export const NAME_PATTERN = '^[a-zA-z]{1}[a-zA-z ]{2,24}$';
-export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$';
-export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
+  '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$'
+export const NAME_PATTERN = '^[a-zA-z]{1}[a-zA-z ]{2,24}$'
+export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$'
+export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$'
 // export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
-export const MOBILE_NUM_PATTERN = '^\\d{10}$';
+export const MOBILE_NUM_PATTERN = '^\\d{10}$'
 export const CONFIG = {
   SOCKET_URL: 'https://uatworkflow.eazyiot.in/',
-};
+}
 
 export const PASSWORD_PATTERN =
-  '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,24}$';
+  '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,24}$'
 export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',
   1: 'LIST',
   2: 'DETAIL',
   3: 'SEARCH',
-};
+}
 
 export const VIEW_URL_ENUM: EnumInterface = {
   0: 'navbar',
   1: 'list',
   2: 'detail',
   3: 'search',
-};
+}
 export const DEFAULT_VALUE_OF_TYPES: any = {
   1: 0,
   2: 0.0,
   3: '',
-};
+}
 export const VISIBILITY_ENUM = {
   LABEL: 1,
   LABEL_WITH_COLON_AND_VALUE: 2,
   VALUE: 3,
   LABEL_WITH_VALUE_AND_CAPTION: 4,
   VALUE_WITH_CAPTION: 5,
-};
+}
 export const SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = {
   0: 'DONT_SHOW_FIELDS_AND_FIELDVIEWS',
   1: 'DONT_SHOW_FIELDS',
   2: 'DONT_SHOW_FIELDVIEWS',
   3: 'SHOW_BOTH_FIELDS_AND_FIELDVIEWS',
-};
+}
 export const VAL_REPRESENTATION: EnumInterface = {
   //! If changing any value then also change EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION
   0: 'TEXT',
@@ -125,7 +125,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   69: 'BLUE_OUTLINE_BUTTON',
   70: 'CRON_JOB_BUTTON',
   71: 'CRON_JOB_INPUT',
-};
+}
 
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -144,7 +144,7 @@ export const VALREP_FOR_TYPE: any = {
   16: 39,
   17: 16,
   18: 17,
-};
+}
 export const CTA_ACCESS_ENUM: any = {
   // 0 - DB CONFIG.SOURCE
   // 1 - Relation.source
@@ -204,7 +204,7 @@ export const CTA_ACCESS_ENUM: any = {
   saveM2M: [{ key: 0, accessKeys: ['updt'] }],
   fetchData: [{ key: 0, accessKeys: ['view'] }],
   refreshDataTable: [{ key: 0, accessKeys: ['updt'] }],
-};
+}
 export const REV_VAL_REPRESENTATION = {
   TEXT: 0,
   DIVIDER: 1,
@@ -269,7 +269,7 @@ export const REV_VAL_REPRESENTATION = {
   NAV_LIST_BUTTON: 67,
   BLUE_FILLED_BUTTON: 68,
   BLUE_OUTLINE_BUTTON: 69,
-};
+}
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
   0: 'boolean',
@@ -282,7 +282,7 @@ export const VALUE_TYPE_ENUM: EnumInterface = {
   7: 'array_of_integer',
   8: 'array_of_float',
   9: 'array_of_object',
-};
+}
 export const FTYPE_ENUM: EnumInterface = {
   0: 'boolean ',
   1: 'Integer',
@@ -311,7 +311,7 @@ export const FTYPE_ENUM: EnumInterface = {
   24: 'Computed Field',
   25: 'File',
   26: 'Multipe File',
-};
+}
 
 export const GRID_TYPES: EnumInterface = {
   0: 'ui',
@@ -322,7 +322,7 @@ export const GRID_TYPES: EnumInterface = {
   5: 'tabs',
   6: 'column',
   7: 'accordion',
-};
+}
 
 export const REV_GRID_TYPES: any = {
   ui: 0,
@@ -333,7 +333,7 @@ export const REV_GRID_TYPES: any = {
   tabs: 5,
   column: 6,
   accordion: 7,
-};
+}
 
 export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
   0: '20',
@@ -350,7 +350,7 @@ export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
   11: '11',
   17: '16',
   18: '17',
-};
+}
 
 export const TYPE_ENUM_ICON: EnumInterface = {
   0: 'boolean',
@@ -388,7 +388,7 @@ export const TYPE_ENUM_ICON: EnumInterface = {
   109: 'WIDGET ',
   110: 'TABLE_CARD ',
   111: 'HEADER',
-};
+}
 
 // 0 - boolean
 // 1 - Integer
@@ -501,7 +501,7 @@ export const valTypeData: { [key: number]: any } = {
       key: 18,
     },
   ],
-};
+}
 
 export const keysToInsertInsideScreen: string[] = [
   'valRepresentation',
@@ -536,14 +536,14 @@ export const keysToInsertInsideScreen: string[] = [
   'accessControl',
   // 'isVisible',
   'relation',
-];
+]
 
 export const PREVIEW_FIELDS: {
-  FE: string[];
-  BE: string[];
+  FE: string[]
+  BE: string[]
   BE_DEPENDENT: {
-    [key: string]: string[][];
-  };
+    [key: string]: string[][]
+  }
 } = {
   FE: [
     'name',
@@ -814,8 +814,8 @@ export const PREVIEW_FIELDS: {
       ['src6', 'flds6'],
     ],
   },
-};
-export const screenSizes: string[] = ['1240'];
+}
+export const screenSizes: string[] = ['1240']
 
 export const FIELD_PROPERTIES = [
   '_id',
@@ -871,7 +871,7 @@ export const FIELD_PROPERTIES = [
   'dependent',
   'parentId',
   'visibility',
-];
+]
 
 export const FIELDVIEW_PROPERTIES = [
   '900.theme',
@@ -936,7 +936,7 @@ export const FIELDVIEW_PROPERTIES = [
   'fIcon',
   'headerContents',
   'expandInNav',
-];
+]
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
   1: 'PAGINATOR',
@@ -949,7 +949,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   9: 'MAGIC_ICON_BUTTON',
   10: 'SINGLE_CHECKBOX',
   11: 'ICON_BUTTON',
-};
+}
 
 export const NEW_FIELDS_DATA: DataInterface = {
   0: [
@@ -1449,7 +1449,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-};
+}
 
 export const NEW_COMPONENT_DATA: DataInterface = {
   0: [
@@ -1619,25 +1619,25 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
-};
+}
 
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12', '15', '21'],
   components: ['3', '6'],
   existingField: true,
-};
+}
 
 export const UI_BUILDER_FIELDS: DataInterface = {
   newFields: ['6'],
   components: ['1', '5'],
   existingField: false,
-};
+}
 
 export const ACCORDION_FIELDS: DataInterface = {
   newFields: ['0', '12', '15'],
   components: [],
   existingField: true,
-};
+}
 export const FORM_FIELDS: DataInterface = {
   newFields: [
     '0',
@@ -1657,25 +1657,25 @@ export const FORM_FIELDS: DataInterface = {
   ],
   components: [],
   existingField: true,
-};
+}
 
 export const CONTAINER_FIELDS: DataInterface = {
   newFields: ['6', '8', '15'],
   components: ['0', '4', '5'],
   existingField: true,
-};
+}
 
 export const FILTER_FIELDS: DataInterface = {
   newFields: ['14'],
   components: [],
   existingField: false,
-};
+}
 
 export const GROUPBY_FIELDS: DataInterface = {
   newFields: ['15'],
   components: [],
   existingField: true,
-};
+}
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
@@ -1700,7 +1700,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [12, 21],
   ], //add 3 for accordion
   flow: [[], []],
-};
+}
 
 export const COMPONENT_LIST: any = [
   {
@@ -1771,7 +1771,7 @@ export const COMPONENT_LIST: any = [
     help: 'Heading',
     defaultDisabled: true,
   },
-];
+]
 
 //!THIS SHOULD COME FROM WIDGET DATA
 export const DEFAULT_WIDGET_DIMENSIONS: any = {
@@ -1803,7 +1803,7 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
     minRows: 4,
     maxRows: 12,
   },
-};
+}
 
 export const NEW_FIELD_LIST: any = [
   {
@@ -2058,12 +2058,12 @@ export const NEW_FIELD_LIST: any = [
     defaultDisabled: true,
     id: 15,
   },
-];
+]
 
-export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
+export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar']
 
-export const API_SUCCESS = [200, 201, 202, 204, 205, 206, 207];
-export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
+export const API_SUCCESS = [200, 201, 202, 204, 205, 206, 207]
+export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429]
 export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   minCols: 4,
   maxCols: 12,
@@ -2073,7 +2073,7 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   y: 0,
   cols: 4,
   rows: 4,
-};
+}
 
 export const WIDGET_AFFECTED_KEYS: any = [
   'gaugeWidget',
@@ -2081,7 +2081,7 @@ export const WIDGET_AFFECTED_KEYS: any = [
   'pieWidget',
   'cardWidget',
   'pictorialWidget',
-];
+]
 
 export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
   pieChartV2: {
@@ -2134,7 +2134,7 @@ export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
     cols: 4,
     rows: 5,
   },
-};
+}
 
 export const KEYS_WITH_BINDING_ON_KEY = {
   // viewmaps: ['source'],
@@ -2163,7 +2163,7 @@ export const KEYS_WITH_BINDING_ON_KEY = {
     // 'chkv.condition.dependentField',
     // 'unique.condition.dependentField',
   ],
-};
+}
 
 export const REV_TYPE_ENUM = {
   BOOLEAN: 0,
@@ -2188,7 +2188,7 @@ export const REV_TYPE_ENUM = {
   FILE: 25,
   MULTIPLE_FILE: 26,
   HEADING: 111,
-};
+}
 
 export const REV_VALUETYPE_ENUM = {
   BOOLEAN: 0,
@@ -2201,12 +2201,12 @@ export const REV_VALUETYPE_ENUM = {
   ARRAY_OF_INTEGER: 7,
   ARRAY_OF_FLOAT: 8,
   ARRAY_OF_OBJECT: 9,
-};
+}
 
 //if we add valReps here we have to change in formBuilder addUnits on socket receive
 export const fValueTransformBasedOnValRepresentation: any = {
   60: { useUnits: true },
-};
+}
 
 export const rowsBasedOnValRepresentation: any = {
   // 11: { useValOptions: false, rows: 3 }, // For valRepresentation 11, use rows=3
@@ -2268,31 +2268,31 @@ export const rowsBasedOnValRepresentation: any = {
   63: { useValOptions: false, rows: 5 },
   67: { useValOptions: false, rows: 1 },
   70: { useValOptions: false, rows: 2, ignoreElement: true },
-};
+}
 
-export const FAILURE = -1;
-export const SUCCESS = 1;
+export const FAILURE = -1
+export const SUCCESS = 1
 
 export const CTA_TYPE_ENUM: EnumInterface = {
   1: 'ROUTE',
   0: 'FUNCTION',
-};
+}
 
 export const ALLOWED_PLACEHOLDER = `
   background: #E7F5E9 !important;
   border: none;
-`;
+`
 
 export const NOT_ALLOWED_PLACEHOLDER = `
   background: #F5E7E7 !important;
   border: none;
-`;
+`
 
 export const AFFECTED_ACTION = {
   onLoad: 0,
   onChange: 1,
   onClick: 2,
-};
+}
 
 export const AFFECTED_FIELD_CHANGES = [
   'fValue', //
@@ -2310,7 +2310,7 @@ export const AFFECTED_FIELD_CHANGES = [
   'help',
   'name',
   'value',
-];
+]
 
 //!add all the keys below which are shown and can be changed from magic navbar, to store a copy of the original data
 export const keysToStoreOriginal: string[] = [
@@ -2322,7 +2322,7 @@ export const keysToStoreOriginal: string[] = [
   'visibility',
   'help',
   'name',
-];
+]
 
 export const EMPTY_VALUES_PER_VALUETYPE: any = {
   0: false,
@@ -2335,7 +2335,7 @@ export const EMPTY_VALUES_PER_VALUETYPE: any = {
   7: [],
   8: [],
   9: [],
-};
+}
 export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
   // 0: 'ui',
   // 1: 'form',
@@ -2680,13 +2680,13 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       12: { visibleParentGrids: [0, 7] },
     },
   },
-];
+]
 
 export const PARENT_GRID_TYPES: any = {
   FORM: 0,
   CONTAINER: 1,
   TABLE: 2,
-};
+}
 export const DEFAULT_VALREPS_FOR_TABLE: any = {
   0: {
     edit: 19,
@@ -2740,12 +2740,12 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
     edit: 17,
     read: 0,
   },
-};
+}
 
 export const FORM_READ_SOURCE = {
   SOFTWARE: 0,
   HARDWARE: 1,
-};
+}
 export const FORM_KEYS_FOR_WIDGET_AFFECTED: any = {
   gaugeWidget: ['', 'dataconfigurationgauge'],
   lineWidget: [
@@ -2768,7 +2768,7 @@ export const FORM_KEYS_FOR_WIDGET_AFFECTED: any = {
   ],
   cardWidget: ['', 'dataconfigurationcard'],
   pictorialWidget: ['', 'dataconfigurationforpict'],
-};
+}
 export const HARDCODE_AFFECTED: any = {
   reprtResSrc: {
     action: [0, 1],
@@ -3029,7 +3029,7 @@ export const HARDCODE_AFFECTED: any = {
   // timeOrSmpl1: {
   //   change: [],
   // },
-};
+}
 
 export const GETPARAMS_API: any = {
   fieldVal: {
@@ -3116,4 +3116,4 @@ export const GETPARAMS_API: any = {
     projection: 1,
     fDbType: 1,
   },
-};
+}

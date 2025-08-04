@@ -308,7 +308,7 @@
     font-weight: var(--tabs-header-font-weight);
     line-height: var(--tabs-header-line-height);
     color: var(--body-regular);
-    font-family: "Poppins";
+    font-family: 'Poppins';
   }
 }
 
@@ -329,7 +329,7 @@ body.gridstack-dragging {
 }
 .overlayLoader:before,
 .overlayLoader:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -8px;
   border-radius: 50%;

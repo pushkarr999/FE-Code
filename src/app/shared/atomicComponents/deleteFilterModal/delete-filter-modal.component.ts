@@ -1,7 +1,7 @@
-import { Component, Inject, Input } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Component, Inject, Input } from '@angular/core'
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
+import { ActivatedRoute, Router } from '@angular/router'
+import { Subscription } from 'rxjs'
 
 @Component({
   selector: 'app-delete-filter-modal',
@@ -13,13 +13,13 @@ export class DeleteFilterModalComponent {
     public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
   // @Input() element!:any;
-  modalType!: string;
-  removeRelation: boolean = false;
-  activatedRouteSubscription!: Subscription;
-  collection!: any;
+  modalType!: string
+  removeRelation: boolean = false
+  activatedRouteSubscription!: Subscription
+  collection!: any
   btnElement = {
     name: this.data.key == 'widgetRemove' ? 'Remove' : 'Delete',
     key: 'deleteCurrentFilter',
@@ -40,37 +40,37 @@ export class DeleteFilterModalComponent {
       fIcon: 'magicDelete',
       valRepresentation: 2,
     },
-  };
+  }
 
   ngOnInit() {
     if (this.data.field && this.data.field == 'removeRelation') {
-      this.removeRelation = true;
+      this.removeRelation = true
     }
-    console.log('This is the data in delete filter modal', this.data);
+    console.log('This is the data in delete filter modal', this.data)
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
-          this.collection = params['collection'];
+          this.collection = params['collection']
           // this.viewMapKey =
         }
-      },
-    );
+      }
+    )
   }
 
   modalClose() {
-    this.dialogRef.close();
+    this.dialogRef.close()
   }
   ngOnDestroy() {
-    this.activatedRouteSubscription.unsubscribe();
+    this.activatedRouteSubscription.unsubscribe()
   }
   deleteClicked() {
-    console.log('Delete clicked...');
+    console.log('Delete clicked...')
 
     let obj = {
       action: 'delete',
       element: this.data,
-    };
+    }
 
-    this.dialogRef.close(obj);
+    this.dialogRef.close(obj)
   }
 }

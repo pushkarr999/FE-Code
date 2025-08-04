@@ -1,14 +1,14 @@
-import { UnaryOperator } from '@angular/compiler';
-import { Component, Input, OnInit } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute } from '@angular/router';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ToasterComponent } from '../toaster/toaster.component';
-import { showAPIStatus } from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { Subscription } from 'rxjs';
-import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
+import { UnaryOperator } from '@angular/compiler'
+import { Component, Input, OnInit } from '@angular/core'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import { ActivatedRoute } from '@angular/router'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ToasterComponent } from '../toaster/toaster.component'
+import { showAPIStatus } from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { Subscription } from 'rxjs'
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface'
 
 @Component({
   selector: 'app-role-table',
@@ -16,119 +16,119 @@ import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
   styleUrls: ['./role-table.component.scss'],
 })
 export class RoleTableComponent implements OnInit {
-  isButtonLoading: boolean = false;
-  groupByPaginationSubscription!: Subscription;
-  @Input() element!: FieldInterface;
-  @Input() magicModeEnabled: boolean = false;
-  isTableLoading: boolean = false;
-  isElementSelectedInMagicMode: boolean = false;
-  selectedSubscription!: Subscription;
-  typeFieldKeys!: string[];
+  isButtonLoading: boolean = false
+  groupByPaginationSubscription!: Subscription
+  @Input() element!: FieldInterface
+  @Input() magicModeEnabled: boolean = false
+  isTableLoading: boolean = false
+  isElementSelectedInMagicMode: boolean = false
+  selectedSubscription!: Subscription
+  typeFieldKeys!: string[]
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackbar: MatSnackBar,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
-  displayedColumns: string[] = ['model', 'view', 'updt', 'crt', 'dlt'];
-  itemsPerpage: number = 10;
-  activepage: number = 1;
-  skip: number = 0;
+  displayedColumns: string[] = ['model', 'view', 'updt', 'crt', 'dlt']
+  itemsPerpage: number = 10
+  activepage: number = 1
+  skip: number = 0
 
   page_element: FieldInterface & { page_type: string } = {
     // fValue: 10,
     itemPerPage: this.itemsPerpage,
     pageNumber: this.activepage,
     page_type: 'modal',
-  };
+  }
   dataSource: {
-    model: string;
-    view: boolean;
-    updt: boolean;
-    crt: boolean;
-    dlt: boolean;
-    id: any;
-    key: string;
-  }[] = [];
-  arrayOfModel: any[] = [];
-  parsedArrayOfModel: {}[] = [];
-  resourceId: string = '';
-  updatedArray: {}[] = [];
+    model: string
+    view: boolean
+    updt: boolean
+    crt: boolean
+    dlt: boolean
+    id: any
+    key: string
+  }[] = []
+  arrayOfModel: any[] = []
+  parsedArrayOfModel: {}[] = []
+  resourceId: string = ''
+  updatedArray: {}[] = []
   findMatchingObjectById(
     array: any[],
-    newObject: any,
+    newObject: any
   ): { index: number; exists: boolean } {
     // Iterate over the array and check for a matching _id
-    const index = array.findIndex((item) => item._id === newObject.id);
+    const index = array.findIndex((item) => item._id === newObject.id)
     // console.log('logging updatedarray and element', array, newObject);
     if (index !== -1) {
       // Match found, return the index and true
-      return { index, exists: true };
+      return { index, exists: true }
     }
 
     // No match found, return -1 and false
-    return { index: -1, exists: false };
+    return { index: -1, exists: false }
   }
   ngOnDestroy() {
-    this.selectedSubscription?.unsubscribe();
-    this.groupByPaginationSubscription?.unsubscribe();
+    this.selectedSubscription?.unsubscribe()
+    this.groupByPaginationSubscription?.unsubscribe()
   }
   updateAccessFromArrays(
     updatedArray: any[],
     dataSource: any[],
-    resourceId: string,
+    resourceId: string
   ) {
     return dataSource.map((dataSourceItem) => {
       // Find matching item in updatedArray using id and _id
       const updatedItem = updatedArray.find(
-        (updated) => updated._id === dataSourceItem.id,
-      );
+        (updated) => updated._id === dataSourceItem.id
+      )
 
       if (updatedItem) {
         if (updatedItem.accessControl == true) {
           const matchingModel = this.arrayOfModel.find(
-            (model) => model._id == updatedItem._id,
-          );
-          matchingModel.accessControl = true;
+            (model) => model._id == updatedItem._id
+          )
+          matchingModel.accessControl = true
         }
 
         // Update 'view' if resourceId is in access.view
         if (updatedItem['access.view']?.includes(resourceId)) {
-          dataSourceItem.view = true;
+          dataSourceItem.view = true
         } else {
-          dataSourceItem.view = false;
+          dataSourceItem.view = false
         }
 
         // Update 'control' if resourceId is in access.control
         if (updatedItem['access.updt']?.includes(resourceId)) {
-          dataSourceItem.updt = true;
+          dataSourceItem.updt = true
         } else {
-          dataSourceItem.updt = false;
+          dataSourceItem.updt = false
         }
 
         // Update 'Create' if resourceId is in access.control
         if (updatedItem['access.crt']?.includes(resourceId)) {
-          dataSourceItem.crt = true;
+          dataSourceItem.crt = true
         } else {
-          dataSourceItem.crt = false;
+          dataSourceItem.crt = false
         }
 
         // Update 'delete' if resourceId is in access.control
         if (updatedItem['access.dlt']?.includes(resourceId)) {
-          dataSourceItem.dlt = true;
+          dataSourceItem.dlt = true
         } else {
-          dataSourceItem.dlt = false;
+          dataSourceItem.dlt = false
         }
       }
 
       // Return the (possibly modified) dataSource item
-      console.log(dataSourceItem, 'dataaa', updatedItem, resourceId);
-      return dataSourceItem;
-    });
+      console.log(dataSourceItem, 'dataaa', updatedItem, resourceId)
+      return dataSourceItem
+    })
   }
   updateCalled() {
-    this.isButtonLoading = true;
-    let userCredentials = this.commonService.getUserCredentials();
+    this.isButtonLoading = true
+    let userCredentials = this.commonService.getUserCredentials()
     let data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -136,46 +136,46 @@ export class RoleTableComponent implements OnInit {
       collection: 'fields',
       action: 1,
       data: this.updatedArray,
-    };
+    }
     console.log(
       'update called for role table',
       this.updatedArray,
       data,
-      this.dataSource,
-    );
+      this.dataSource
+    )
     this.updatedArray.forEach((obj: any) => {
       Object.keys(obj).forEach((key) => {
         if (key.startsWith('access.') && obj[key] === null) {
-          obj[key] = [];
+          obj[key] = []
         }
-      });
-    });
+      })
+    })
     this.dataSource = this.updateAccessFromArrays(
       this.updatedArray,
       this.dataSource,
-      this.resourceId,
-    );
+      this.resourceId
+    )
     // console.log("Returning datasource",this.dataSource);
 
     if (this.updatedArray.length > 0) {
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
           // console.log('response from update', result);
-          this.isButtonLoading = false;
-          this.getTableData();
+          this.isButtonLoading = false
+          this.getTableData()
           this.snackbar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(result.data, result.message, 'Update'),
-          );
+            showAPIStatus(result.data, result.message, 'Update')
+          )
         },
         (err: any) => {
-          this.isButtonLoading = false;
+          this.isButtonLoading = false
           this.snackbar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], err.error.message),
-          );
-        },
-      );
+            showAPIStatus([], err.error.message)
+          )
+        }
+      )
     } else if (this.updatedArray.length == 0) {
       this.snackbar.openFromComponent(ToasterComponent, {
         duration: 2000,
@@ -185,22 +185,22 @@ export class RoleTableComponent implements OnInit {
           isInfo: true,
           title: 'No changes to save',
         },
-      });
-      this.isButtonLoading = false;
+      })
+      this.isButtonLoading = false
     }
   }
   updateActionValue(updatedArray: any, changedData: any, action: string): any {
     // Check if the action exists in changedData
     if (changedData.hasOwnProperty(action)) {
       // Update the action value in updatedArray
-      updatedArray[action] = changedData[action];
+      updatedArray[action] = changedData[action]
     }
 
-    return updatedArray;
+    return updatedArray
   }
   transformObjectValuesToArray(data: any[]) {
     return data.map((item) => {
-      const transformedItem = { ...item };
+      const transformedItem = { ...item }
 
       for (const key in transformedItem) {
         if (
@@ -209,26 +209,26 @@ export class RoleTableComponent implements OnInit {
         ) {
           if (
             transformedItem[key].every(
-              (obj: any) => obj && typeof obj === 'object' && '_id' in obj,
+              (obj: any) => obj && typeof obj === 'object' && '_id' in obj
             )
           ) {
             // Convert the array of objects to an array of their `_id` values
             transformedItem[key] = transformedItem[key].map(
-              (obj: any) => obj._id,
-            );
+              (obj: any) => obj._id
+            )
           }
         }
       }
 
-      return transformedItem;
-    });
+      return transformedItem
+    })
   }
   getTableData() {
-    this.isTableLoading = true;
-    const userCredentials = this.commonService.getUserCredentials();
+    this.isTableLoading = true
+    const userCredentials = this.commonService.getUserCredentials()
     this.skip =
       (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
-      this.itemsPerpage;
+      this.itemsPerpage
     let data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -251,18 +251,18 @@ export class RoleTableComponent implements OnInit {
         },
         paginator: 1,
       },
-    };
+    }
 
     if (this.element?.relation?.expr)
-      data.fields.listTable.query += ' and ' + this.element.relation?.expr;
+      data.fields.listTable.query += ' and ' + this.element.relation?.expr
 
     //to filter all types collection
     if (this.typeFieldKeys)
       data.fields.listTable.query += ` and key nin  ['navbars',${this.typeFieldKeys.map(
         (key) => {
-          return `'${key}'`;
-        },
-      )}]`;
+          return `'${key}'`
+        }
+      )}]`
 
     this.backendService.readv4(data).subscribe(
       (result: any) => {
@@ -272,43 +272,43 @@ export class RoleTableComponent implements OnInit {
           itemPerPage: this.itemsPerpage,
           pageNumber: this.activepage > 0 ? this.activepage : 1,
           page_type: 'modal',
-        };
+        }
         if (result?.result?.data?.listTable) {
-          this.arrayOfModel = result.result.data.listTable;
+          this.arrayOfModel = result.result.data.listTable
           // this.dataSource=result.data
-          this.dataSource = this.createDataSource(result.result.data.listTable);
+          this.dataSource = this.createDataSource(result.result.data.listTable)
           console.log(
             'Logging datasource',
             this.dataSource,
             this.updatedArray,
-            this.resourceId,
-          );
+            this.resourceId
+          )
           this.dataSource = this.updateAccessFromArrays(
             this.updatedArray,
             this.dataSource,
-            this.resourceId,
-          );
+            this.resourceId
+          )
         }
-        this.isTableLoading = false;
+        this.isTableLoading = false
       },
       (error: any) => {
-        this.isTableLoading = false;
+        this.isTableLoading = false
         this.snackbar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Fetch'),
-        );
-      },
-    );
+          showAPIStatus([], error.error.message, 'Fetch')
+        )
+      }
+    )
   }
 
   onChecked(element: any, action: string) {
     if (!this.magicModeEnabled) {
-      let matchedObject = this.findObjectById(this.arrayOfModel, element.id);
-      matchedObject = this.extractIdsFromObject(matchedObject);
+      let matchedObject = this.findObjectById(this.arrayOfModel, element.id)
+      matchedObject = this.extractIdsFromObject(matchedObject)
       // this.parsedArrayOfModel = this.transformObjectValuesToArray(
       //   this.arrayOfModel,
       // );
-      let parsedAction = action.replace('access.', '');
+      let parsedAction = action.replace('access.', '')
       // console.log(
       //   'Element parsed action: ',
       //   this.dataSource,
@@ -321,43 +321,43 @@ export class RoleTableComponent implements OnInit {
         //updating access control from dataSource
         let indexFromDataSource = this.getIndexOfArray(
           this.arrayOfModel,
-          matchedObject._id,
-        );
+          matchedObject._id
+        )
         console.log(
           'accessControl is false',
           structuredClone(matchedObject),
           element,
-          indexFromDataSource,
-        );
-        this.arrayOfModel[indexFromDataSource]['accessControl'] = true;
-        ['access.view', 'access.updt', 'access.crt', 'access.dlt'].forEach(
-          (item: any) => this.onChecked(element, item),
-        );
+          indexFromDataSource
+        )
+        this.arrayOfModel[indexFromDataSource]['accessControl'] = true
+        ;['access.view', 'access.updt', 'access.crt', 'access.dlt'].forEach(
+          (item: any) => this.onChecked(element, item)
+        )
       }
 
       let objectAlreadyExist = this.findMatchingObjectById(
         this.updatedArray,
-        element,
-      );
+        element
+      )
 
       if (element[parsedAction] == true) {
         // Handle true condition
         if (!Array.isArray(matchedObject[action])) {
-          matchedObject[action] = [];
-          matchedObject[action].push(this.resourceId);
+          matchedObject[action] = []
+          matchedObject[action].push(this.resourceId)
           console.log(
             'setting resource not array',
             matchedObject[action],
-            matchedObject,
-          );
+            matchedObject
+          )
         } else {
           //to not add duplicate
           if (!matchedObject[action].includes(this.resourceId))
-            matchedObject[action].push(this.resourceId);
-          console.log('setting resource', matchedObject[action], matchedObject);
+            matchedObject[action].push(this.resourceId)
+          console.log('setting resource', matchedObject[action], matchedObject)
         }
         if (!objectAlreadyExist.exists) {
-          this.updatedArray.push(matchedObject);
+          this.updatedArray.push(matchedObject)
         } else if (objectAlreadyExist.exists) {
           // console.log(
           //   'objectAlreadyExist',
@@ -368,22 +368,22 @@ export class RoleTableComponent implements OnInit {
           this.updatedArray[objectAlreadyExist.index] = this.updateActionValue(
             this.updatedArray[objectAlreadyExist.index],
             matchedObject,
-            action,
-          );
+            action
+          )
         }
       } else if (element[parsedAction] == false) {
         // Handle false condition
         // console.log('matchedObject', this.updatedArray);
 
         if (matchedObject[action] && Array.isArray(matchedObject[action])) {
-          let index = matchedObject[action].indexOf(this.resourceId);
+          let index = matchedObject[action].indexOf(this.resourceId)
           if (index > -1) {
-            matchedObject[action].splice(index, 1);
+            matchedObject[action].splice(index, 1)
           }
         }
 
         if (!objectAlreadyExist.exists) {
-          this.updatedArray.push(matchedObject);
+          this.updatedArray.push(matchedObject)
         } else if (objectAlreadyExist.exists) {
           // console.log(
           //   'Updating existing object on false condition',
@@ -394,8 +394,8 @@ export class RoleTableComponent implements OnInit {
           this.updatedArray[objectAlreadyExist.index] = this.updateActionValue(
             this.updatedArray[objectAlreadyExist.index],
             matchedObject,
-            action,
-          );
+            action
+          )
         }
       }
 
@@ -404,63 +404,63 @@ export class RoleTableComponent implements OnInit {
         action != 'access.view' &&
         (element.crt == true || element.updt == true || element.dlt == true)
       ) {
-        element['view'] = true;
-        console.log('access.viewsss FIRS', element, action);
+        element['view'] = true
+        console.log('access.viewsss FIRS', element, action)
 
-        this.onChecked(element, 'access.view');
+        this.onChecked(element, 'access.view')
       }
 
       //to set all false if view is turned off
       if (action == 'access.view' && element[parsedAction] == false) {
-        console.log('access.viewsss', element, action);
-        element['updt'] = false;
-        element['dlt'] = false;
-        element['crt'] = false;
+        console.log('access.viewsss', element, action)
+        element['updt'] = false
+        element['dlt'] = false
+        element['crt'] = false
 
-        this.onChecked(element, 'access.updt');
-        this.onChecked(element, 'access.dlt');
-        this.onChecked(element, 'access.crt');
+        this.onChecked(element, 'access.updt')
+        this.onChecked(element, 'access.dlt')
+        this.onChecked(element, 'access.crt')
       }
 
-      let navbarFields = this.commonService.getNavbarFieldsData();
+      let navbarFields = this.commonService.getNavbarFieldsData()
       //if type true collection, give same acces to its types collection
       if (1) {
         let currentCollection = navbarFields.find(
-          (field) => field._id == element.id,
-        );
-        let typeCollectionKey: any;
+          (field) => field._id == element.id
+        )
+        let typeCollectionKey: any
         if (currentCollection?.dbConfig?.collectionType == true) {
-          typeCollectionKey = currentCollection?.key;
+          typeCollectionKey = currentCollection?.key
           if (typeCollectionKey?.endsWith('s')) {
-            typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types';
+            typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types'
           } else {
-            typeCollectionKey = typeCollectionKey + 'types';
+            typeCollectionKey = typeCollectionKey + 'types'
           }
 
-          let typeRoleData: any; //object to update type collection role if not present in role table
+          let typeRoleData: any //object to update type collection role if not present in role table
 
           let matchedTypeCollection: any = navbarFields.find(
-            (field) => field.key == typeCollectionKey,
-          );
+            (field) => field.key == typeCollectionKey
+          )
           let matchedTypeElement = this.dataSource.find(
-            (field) => field.id == matchedTypeCollection?._id,
-          );
+            (field) => field.id == matchedTypeCollection?._id
+          )
 
           if (1) {
             if (matchedTypeElement) {
               //if already present in role table, update with same element
-              console.log('give same access', matchedTypeElement, element);
+              console.log('give same access', matchedTypeElement, element)
 
-              matchedTypeElement.view = element.view;
-              matchedTypeElement.updt = element.updt;
-              matchedTypeElement.crt = element.crt;
-              matchedTypeElement.dlt = element.dlt;
+              matchedTypeElement.view = element.view
+              matchedTypeElement.updt = element.updt
+              matchedTypeElement.crt = element.crt
+              matchedTypeElement.dlt = element.dlt
 
-              this.onChecked(matchedTypeElement, 'access.view');
-              this.onChecked(matchedTypeElement, 'access.crt');
-              this.onChecked(matchedTypeElement, 'access.dlt');
-              this.onChecked(matchedTypeElement, 'access.updt');
-              console.log('give same access', matchedTypeElement, element);
+              this.onChecked(matchedTypeElement, 'access.view')
+              this.onChecked(matchedTypeElement, 'access.crt')
+              this.onChecked(matchedTypeElement, 'access.dlt')
+              this.onChecked(matchedTypeElement, 'access.updt')
+              console.log('give same access', matchedTypeElement, element)
             } else if (matchedTypeCollection) {
               //if not present, make data to update
               // typeRoleData =
@@ -501,14 +501,14 @@ export class RoleTableComponent implements OnInit {
               //   this.updatedArray.push(typeRoleData);
               // }
 
-              this.updateSameAccessAsElement(element, matchedTypeCollection);
+              this.updateSameAccessAsElement(element, matchedTypeCollection)
             }
             console.log(
               'UpdatedData',
               typeRoleData,
               matchedTypeElement,
-              matchedTypeCollection,
-            );
+              matchedTypeCollection
+            )
           }
         }
       }
@@ -517,24 +517,22 @@ export class RoleTableComponent implements OnInit {
       if (element.key == 'dashboards') {
         //&& action == 'access.view' && element[parsedAction] == true
         let widgetDataItem = this.dataSource.find(
-          (data) => data.key == 'widgets',
-        );
-        let hardcodedData: any;
+          (data) => data.key == 'widgets'
+        )
+        let hardcodedData: any
 
         if (widgetDataItem) {
-          widgetDataItem['view'] = element.view;
-          widgetDataItem['crt'] = element.crt;
-          widgetDataItem['dlt'] = element.dlt;
-          widgetDataItem['updt'] = element.updt;
+          widgetDataItem['view'] = element.view
+          widgetDataItem['crt'] = element.crt
+          widgetDataItem['dlt'] = element.dlt
+          widgetDataItem['updt'] = element.updt
 
-          this.onChecked(widgetDataItem, 'access.view');
-          this.onChecked(widgetDataItem, 'access.crt');
-          this.onChecked(widgetDataItem, 'access.dlt');
-          this.onChecked(widgetDataItem, 'access.updt');
+          this.onChecked(widgetDataItem, 'access.view')
+          this.onChecked(widgetDataItem, 'access.crt')
+          this.onChecked(widgetDataItem, 'access.dlt')
+          this.onChecked(widgetDataItem, 'access.updt')
         } else {
-          let widgetField = navbarFields.find(
-            (field) => field.key == 'widgets',
-          );
+          let widgetField = navbarFields.find((field) => field.key == 'widgets')
           if (widgetField) {
             // hardcodedData={
             //  'name':widgetField?.name,
@@ -543,19 +541,19 @@ export class RoleTableComponent implements OnInit {
             //  'access.view':[...widgetField.access.view,this.resourceId]
             // }
 
-            this.updateSameAccessAsElement(element, widgetField);
+            this.updateSameAccessAsElement(element, widgetField)
           }
 
           let widgetTypeField = navbarFields.find(
-            (field) => field.key == 'widgettypes',
-          );
+            (field) => field.key == 'widgettypes'
+          )
           if (widgetTypeField) {
-            this.updateSameAccessAsElement(element, widgetTypeField);
+            this.updateSameAccessAsElement(element, widgetTypeField)
           }
         }
       }
 
-      console.log('Checked', this.updatedArray, element);
+      console.log('Checked', this.updatedArray, element)
     }
   }
 
@@ -565,41 +563,41 @@ export class RoleTableComponent implements OnInit {
       _id: matchedTypeCollection?._id,
       name: matchedTypeCollection.name,
       accessControl: true,
-    };
+    }
     // updating with same data as element
-    const accessTypes = ['view', 'crt', 'updt', 'dlt'];
+    const accessTypes = ['view', 'crt', 'updt', 'dlt']
 
     accessTypes.forEach((type) => {
-      const currentAccessArray = matchedTypeCollection.access[type] || [];
+      const currentAccessArray = matchedTypeCollection.access[type] || []
       // console.log('accessas',type,currentAccessArray,matchedTypeCollection,matchedTypeCollection.access[type])
 
       if (element[type] == true) {
         if (!currentAccessArray.includes(this.resourceId))
-          roleData[`access.${type}`] = [...currentAccessArray, this.resourceId];
-        else roleData[`access.${type}`] = [...currentAccessArray];
+          roleData[`access.${type}`] = [...currentAccessArray, this.resourceId]
+        else roleData[`access.${type}`] = [...currentAccessArray]
       } else {
         if (currentAccessArray.includes(this.resourceId))
           roleData[`access.${type}`] = currentAccessArray.filter(
-            (access: any) => access != this.resourceId,
-          );
-        else roleData[`access.${type}`] = [...currentAccessArray];
+            (access: any) => access != this.resourceId
+          )
+        else roleData[`access.${type}`] = [...currentAccessArray]
       }
-    });
+    })
 
     // Check if roleData._id exists in updatedArray
     const existingIndex = this.updatedArray.findIndex(
-      (item: any) => item._id == roleData._id,
-    );
+      (item: any) => item._id == roleData._id
+    )
 
     if (existingIndex !== -1) {
       // If it exists, update the item at that index
       this.updatedArray[existingIndex] = {
         ...this.updatedArray[existingIndex],
         ...roleData,
-      };
+      }
     } else {
       // If it doesn't exist, push the new item
-      this.updatedArray.push(roleData);
+      this.updatedArray.push(roleData)
     }
   }
 
@@ -656,7 +654,7 @@ export class RoleTableComponent implements OnInit {
   // }
   extractIdsFromObject(data: any): any {
     // Create a deep copy to avoid mutating the original object
-    const result = JSON.parse(JSON.stringify(data));
+    const result = JSON.parse(JSON.stringify(data))
 
     // Iterate over each key in the object
     for (const key in result) {
@@ -665,20 +663,20 @@ export class RoleTableComponent implements OnInit {
         result[key].every((item: any) => item && typeof item === 'object') // Check if array contains objects
       ) {
         // Replace array of objects with an array of their `_id` values
-        result[key] = result[key].map((item: any) => item._id);
+        result[key] = result[key].map((item: any) => item._id)
       }
     }
 
-    return result;
+    return result
   }
 
   findObjectById(apiResponse: any, id: any) {
-    return apiResponse.find((item: any) => item._id === id);
+    return apiResponse.find((item: any) => item._id === id)
   }
 
   getIndexOfArray(data: any, id: any) {
     //return the index of the array that matches the id
-    return data.findIndex((item: any) => item._id === id);
+    return data.findIndex((item: any) => item._id === id)
   }
 
   createDataSource(apiData: any[]): any[] {
@@ -689,23 +687,23 @@ export class RoleTableComponent implements OnInit {
           model: item.name || '', // Set the name as `model`
           view:
             item['access.view']?.some(
-              (viewItem: any) => viewItem._id == this.resourceId,
+              (viewItem: any) => viewItem._id == this.resourceId
             ) || false, // Check for resourceId in access.view
           updt:
             item['access.updt']?.some(
-              (controlItem: any) => controlItem._id == this.resourceId,
+              (controlItem: any) => controlItem._id == this.resourceId
             ) || false, // Check for resourceId in access.control
           crt:
             item['access.crt']?.some(
-              (createItem: any) => createItem._id == this.resourceId,
+              (createItem: any) => createItem._id == this.resourceId
             ) || false, // Check for resourceId in access.control
           dlt:
             item['access.dlt']?.some(
-              (deleteItem: any) => deleteItem._id == this.resourceId,
+              (deleteItem: any) => deleteItem._id == this.resourceId
             ) || false, // Check for resourceId in access.control
           id: item._id, // Default value
           key: item.key,
-        };
+        }
       } else {
         return {
           model: item.name || '', // Set the name as `model`
@@ -715,9 +713,9 @@ export class RoleTableComponent implements OnInit {
           dlt: true, // Set default value to true
           id: item._id, // Default value
           key: item.key,
-        };
+        }
       }
-    });
+    })
   }
   ngOnInit() {
     //array of keys of types collection, to be used to filter in read api
@@ -725,44 +723,43 @@ export class RoleTableComponent implements OnInit {
       .getNavbarFieldsData()
       .filter((field) => field?.dbConfig?.collectionType === true)
       .map((field) => {
-        let typeCollectionKey = field.key;
+        let typeCollectionKey = field.key
         if (typeCollectionKey?.endsWith('s')) {
-          typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types';
+          typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types'
         } else {
-          typeCollectionKey = typeCollectionKey + 'types';
+          typeCollectionKey = typeCollectionKey + 'types'
         }
-        return typeCollectionKey;
-      });
+        return typeCollectionKey
+      })
     // console.log(this.typeFieldKeys,'navbarFields')
 
     // console.log('Initializing role table');
-    this.commonService.setGridInitialized(this.element.parentGridKey);
+    this.commonService.setGridInitialized(this.element.parentGridKey)
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['resourceId'] != undefined) {
-        this.resourceId = params['resourceId'];
+        this.resourceId = params['resourceId']
       }
-    });
+    })
     this.selectedSubscription = this.commonService
       .getSelectedElement()
       .subscribe((elementKey: GridTypeInterface) => {
-        console.log('This is a table card', elementKey);
+        console.log('This is a table card', elementKey)
 
         if (elementKey.key == this.element._id) {
-          this.isElementSelectedInMagicMode =
-            !this.isElementSelectedInMagicMode;
+          this.isElementSelectedInMagicMode = !this.isElementSelectedInMagicMode
         } else if (elementKey.key != 'addTab') {
-          this.isElementSelectedInMagicMode = false;
+          this.isElementSelectedInMagicMode = false
         }
-      });
+      })
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((pdata: { page: number; group: any }) => {
         // this.dataSource = [];
-        this.activepage = pdata.page;
+        this.activepage = pdata.page
         // this.getTableData();
-        this.getTableData();
+        this.getTableData()
         // this.dataSource=this.updateAccessFromArrays(this.updatedArray,this.dataSource, this.resourceId)
-      });
-    this.getTableData();
+      })
+    this.getTableData()
   }
 }

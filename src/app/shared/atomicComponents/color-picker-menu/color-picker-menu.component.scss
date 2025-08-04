@@ -131,7 +131,7 @@
 
 ::ng-deep {
   .mat-mdc-option .mdc-list-item__primary-text {
-    font-family: "Poppins" !important;
+    font-family: 'Poppins' !important;
   }
 }
 .label {
@@ -429,7 +429,7 @@
   width: 200px;
 }
 
-.stop-item input[type="number"] {
+.stop-item input[type='number'] {
   width: 20px;
   height: 20px;
   border: 1px solid #adb5bd;
@@ -443,7 +443,7 @@
   color: #6c757d;
 }
 
-.stop-item input[type="color"] {
+.stop-item input[type='color'] {
   width: 30px;
   height: 30px;
   border: none;

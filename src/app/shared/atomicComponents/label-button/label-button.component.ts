@@ -4,14 +4,14 @@ import {
   Input,
   Output,
   SimpleChanges,
-} from '@angular/core';
-import { ValOptionsComponent } from '../valOptions/valOptions.component';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { MatDialog } from '@angular/material/dialog';
-import { Subscription } from 'rxjs';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { ControlValueAccessor } from '@angular/forms';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+} from '@angular/core'
+import { ValOptionsComponent } from '../valOptions/valOptions.component'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { MatDialog } from '@angular/material/dialog'
+import { Subscription } from 'rxjs'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { ControlValueAccessor } from '@angular/forms'
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants'
 
 @Component({
   selector: 'app-label-button',
@@ -19,24 +19,24 @@ import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
   styleUrls: ['./label-button.component.scss'],
 })
 export class LabelButtonComponent implements ControlValueAccessor {
-  @Input() element!: FieldInterface;
-  @Input() viewMapId!: any;
-  @Input() selectedElement!: FieldInterface;
-  @Input() inMagicModal: boolean = false;
-  @Output() dataEmitted: EventEmitter<any> = new EventEmitter<any>();
-  newDataSubscription!: Subscription;
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
-  valOptions: any[] = [];
-  private onChange: (value: any) => void = () => {};
-  private onTouched: () => void = () => {};
+  @Input() element!: FieldInterface
+  @Input() viewMapId!: any
+  @Input() selectedElement!: FieldInterface
+  @Input() inMagicModal: boolean = false
+  @Output() dataEmitted: EventEmitter<any> = new EventEmitter<any>()
+  newDataSubscription!: Subscription
+  VISIBILITY_ENUM = VISIBILITY_ENUM
+  valOptions: any[] = []
+  private onChange: (value: any) => void = () => {}
+  private onTouched: () => void = () => {}
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
     // this.element=structuredClone(this.element)
-    this.valOptions = structuredClone(this.element.fValue || []);
+    this.valOptions = structuredClone(this.element.fValue || [])
     // this.valOptions = [
     //   // { label: 'test11', key: 'test11' },
     //   // { label: 'test12', key: 'test12' },
@@ -73,22 +73,22 @@ export class LabelButtonComponent implements ControlValueAccessor {
       edit: {
         isEditable: this.element.edit?.isEditable,
       },
-    };
+    }
   }
   ngOnChanges(changes: SimpleChanges) {
     // console.log();
-    this.valOptions = structuredClone(this.element.fValue || []);
+    this.valOptions = structuredClone(this.element.fValue || [])
   }
   ngOnDestroy(): void {
     if (this.newDataSubscription) {
-      this.newDataSubscription.unsubscribe();
+      this.newDataSubscription.unsubscribe()
     }
   }
 
   openValOptions(valOptions: any, placeHolder: string) {
-    let action = 'edit';
+    let action = 'edit'
 
-    let valueType = this.commonService.getLabelButtonValueType();
+    let valueType = this.commonService.getLabelButtonValueType()
 
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
@@ -107,7 +107,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
         title: this.selectedElement?.name,
         inMagicModal: this.inMagicModal,
       },
-    });
+    })
   }
   onClickAction() {
     // if (this.selectedElement.fType == 4) {
@@ -121,21 +121,21 @@ export class LabelButtonComponent implements ControlValueAccessor {
             return {
               label: item.label,
               key: item.key,
-            };
-          });
+            }
+          })
           // this.selectedElement.valueOptions = updatedArray;
-          this.element.fValue = updatedArray;
-          this.valOptions = updatedArray;
+          this.element.fValue = updatedArray
+          this.valOptions = updatedArray
 
           this.dataEmitted.emit({
             value: this.element.fValue,
-          });
-          this.onChange(this.element.fValue);
-          this.newDataSubscription && this.newDataSubscription.unsubscribe();
+          })
+          this.onChange(this.element.fValue)
+          this.newDataSubscription && this.newDataSubscription.unsubscribe()
         }
-      });
-    this.openValOptions(this.valOptions, this.element.placeHolder + '');
-    this.onChange(this.element.fValue);
+      })
+    this.openValOptions(this.valOptions, this.element.placeHolder + '')
+    this.onChange(this.element.fValue)
   }
   buttonElement: any = {
     name: '',
@@ -174,16 +174,16 @@ export class LabelButtonComponent implements ControlValueAccessor {
     // },
     // fIcon: this.element['1240'].fIcon + '',
     // valRepresentation: 2,
-  };
+  }
   writeValue(input: any) {
-    this.element.fValue = input;
+    this.element.fValue = input
   }
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
   registerOnTouched(onTouched: any) {
-    this.onTouched = onTouched;
+    this.onTouched = onTouched
   }
 }
 

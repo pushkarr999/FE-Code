@@ -74,7 +74,7 @@
       flex-direction: column;
       gap: 1.5rem;
     }
-    input[type="text"],
+    input[type='text'],
     select {
       color: #ffffff;
       width: 100%; /* Full width of container */
@@ -197,7 +197,7 @@
 
 .popup-title {
   text-align: center;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-size: var(--H3);
   font-weight: 600;
   cursor: default;

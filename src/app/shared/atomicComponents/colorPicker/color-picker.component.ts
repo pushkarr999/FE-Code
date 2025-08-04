@@ -4,19 +4,19 @@ import {
   Input,
   SimpleChanges,
   ViewChild,
-} from '@angular/core';
+} from '@angular/core'
 import {
   REV_VAL_REPRESENTATION,
   VISIBILITY_ENUM,
-} from 'src/app/utilities/constants/constants';
-import { MatSelect, MatSelectChange } from '@angular/material/select';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import IValueOptions from 'src/app/utilities/interfaces/common.interface';
-import { OnChanges } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { arraysAreDifferent } from 'src/app/utilities/helpers';
-import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
-import iro from '@jaames/iro';
+} from 'src/app/utilities/constants/constants'
+import { MatSelect, MatSelectChange } from '@angular/material/select'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import IValueOptions from 'src/app/utilities/interfaces/common.interface'
+import { OnChanges } from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { arraysAreDifferent } from 'src/app/utilities/helpers'
+import { MatMenu, MatMenuTrigger } from '@angular/material/menu'
+import iro from '@jaames/iro'
 
 @Component({
   selector: 'app-color-picker',
@@ -31,31 +31,31 @@ import iro from '@jaames/iro';
   ],
 })
 export class ColorPickerComponent implements ControlValueAccessor {
-  @Input() element!: any;
-  @Input() magicModeEnabled!: any;
-  @Input() isGradient: boolean = false;
-  @Input() inMagicModal: boolean = false;
+  @Input() element!: any
+  @Input() magicModeEnabled!: any
+  @Input() isGradient: boolean = false
+  @Input() inMagicModal: boolean = false
 
-  displayLabel: string = '';
-  menuOpened: boolean = false;
+  displayLabel: string = ''
+  menuOpened: boolean = false
 
-  @ViewChild('menuTrigger') menuTrigger!: MatMenuTrigger; // Reference to the MatMenuTrigger
+  @ViewChild('menuTrigger') menuTrigger!: MatMenuTrigger // Reference to the MatMenuTrigger
 
   @ViewChild('colorPickerContainer', { static: false })
-  colorPickerContainer!: ElementRef;
-  colorPicker!: any;
-  colorPickerColor!: string;
-  colorPickerOpacity!: string;
+  colorPickerContainer!: ElementRef
+  colorPicker!: any
+  colorPickerColor!: string
+  colorPickerOpacity!: string
 
-  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION
+  VISIBILITY_ENUM = VISIBILITY_ENUM
 
   ngOnInit() {
-    console.log('Initializations', this.element);
-    this.colorPickerColor = '#000000';
-    this.colorPickerOpacity = '100';
+    console.log('Initializations', this.element)
+    this.colorPickerColor = '#000000'
+    this.colorPickerOpacity = '100'
     // this.element.fValue = "#DC143C99"
-    this.calculateDisplayLabel();
+    this.calculateDisplayLabel()
   }
 
   calculateDisplayLabel() {
@@ -72,7 +72,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
       ) {
         this.displayLabel = Object.entries(this.element.fValue)
           .map(([key, value]) => `${key}: ${value}`)
-          .join(', ');
+          .join(', ')
       }
       //  else {
       //   this.displayLabel = String(this.element?.fValue ?? '');
@@ -80,10 +80,10 @@ export class ColorPickerComponent implements ControlValueAccessor {
     } else {
       const found = this.element.valueOptions.find(
         (item: any) =>
-          item?.key?.toLowerCase() == this.element?.fValue?.toLowerCase(),
-      );
-      console.log(found, 'ada', this.element.fValue, this.element.valueOptions);
-      this.displayLabel = found ? found.label : this.element.fValue;
+          item?.key?.toLowerCase() == this.element?.fValue?.toLowerCase()
+      )
+      console.log(found, 'ada', this.element.fValue, this.element.valueOptions)
+      this.displayLabel = found ? found.label : this.element.fValue
     }
   }
 
@@ -95,50 +95,50 @@ export class ColorPickerComponent implements ControlValueAccessor {
 
   ngAfterViewChecked() {
     const activeTabContent = document.querySelector(
-      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content',
-    );
+      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content'
+    )
     if (activeTabContent) {
-      const contentElement = activeTabContent as HTMLElement;
-      contentElement.style.visibility = 'visible'; // Explicitly set visibility
-      contentElement.style.background = 'white';
+      const contentElement = activeTabContent as HTMLElement
+      contentElement.style.visibility = 'visible' // Explicitly set visibility
+      contentElement.style.background = 'white'
     }
   }
 
   writeValue(input: any) {
-    this.element.fValue = input;
-    this.calculateDisplayLabel();
-    console.log('$settingDropdown writeValue ', input);
+    this.element.fValue = input
+    this.calculateDisplayLabel()
+    console.log('$settingDropdown writeValue ', input)
     if (input != null) {
     }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('chanesasd');
+    console.log('chanesasd')
   }
 
   onChange = (input: any) => {
-    console.log('$dropdownd VALUE onchange', input);
-  };
+    console.log('$dropdownd VALUE onchange', input)
+  }
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
 
   registerOnTouched(onTouched: any) {}
 
   inputClicked(event: MouseEvent) {
-    console.log('inputClicked');
-    event.preventDefault();
-    event.stopPropagation();
+    console.log('inputClicked')
+    event.preventDefault()
+    event.stopPropagation()
   }
 
   stopPropagation(event: any) {
-    event.stopPropagation();
+    event.stopPropagation()
   }
 
   setViewMode() {
     // triggering change to notify colormenu component
-    this.menuOpened = !this.menuOpened;
+    this.menuOpened = !this.menuOpened
 
     if (
       this.element?.['1240'].valRepresentation !=
@@ -148,21 +148,21 @@ export class ColorPickerComponent implements ControlValueAccessor {
       this.element.fValue != null &&
       this.element.fValue.startsWith('linear-gradient')
     ) {
-      this.isGradient = true;
+      this.isGradient = true
     } else {
-      this.isGradient = false;
+      this.isGradient = false
     }
-    console.log('setViewMode', this.isGradient);
+    console.log('setViewMode', this.isGradient)
   }
 
   closed() {
-    this.menuOpened = !this.menuOpened;
+    this.menuOpened = !this.menuOpened
   }
 
   closeMenu() {
-    console.log('closeMenucalled');
-    this.onChange(this.element.fValue);
-    this.menuTrigger.closeMenu();
-    this.calculateDisplayLabel();
+    console.log('closeMenucalled')
+    this.onChange(this.element.fValue)
+    this.menuTrigger.closeMenu()
+    this.calculateDisplayLabel()
   }
 }

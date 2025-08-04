@@ -159,7 +159,7 @@
                       : ''
                   "
                 >
-                  {{ column.value.defaultName || column.value["1240"]?.name }}
+                  {{ column.value.defaultName || column.value['1240']?.name }}
                 </div>
               </div>
 
@@ -779,7 +779,7 @@
         [id]="column.key"
       >
         <div class="grid-stack-content grid-content" gs-autoPosition="false">
-          {{ column.value["1240"].name }}
+          {{ column.value['1240'].name }}
           <mat-icon
             *ngIf="magicModeEnabled"
             class="dragIcon"

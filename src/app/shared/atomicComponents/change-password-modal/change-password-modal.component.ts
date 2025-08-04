@@ -1,15 +1,15 @@
-import { Component } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ToasterComponent } from '../toaster/toaster.component';
-import { showAPIStatus } from 'src/app/utilities/helpers';
-import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { Component } from '@angular/core'
+import { MatDialogRef } from '@angular/material/dialog'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ToasterComponent } from '../toaster/toaster.component'
+import { showAPIStatus } from 'src/app/utilities/helpers'
+import { Router } from '@angular/router'
+import { MatSnackBar } from '@angular/material/snack-bar'
 import {
   BAD_REQUEST,
   UNAUTHORIZED,
-} from 'src/app/utilities/constants/statusCode';
+} from 'src/app/utilities/constants/statusCode'
 
 @Component({
   selector: 'app-change-password-modal',
@@ -22,15 +22,15 @@ export class ChangePasswordModalComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     private router: Router,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   updateClicked($event: Event) {
-    let isNewPassProper = this.checkPasswordRegex();
+    let isNewPassProper = this.checkPasswordRegex()
     console.log(
       'Update clicked',
       this.newPasswordElement.fValue,
-      isNewPassProper,
-    );
+      isNewPassProper
+    )
     if (!isNewPassProper) {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,
@@ -53,8 +53,8 @@ export class ChangePasswordModalComponent {
             },
           },
         },
-      });
-      return;
+      })
+      return
     } else if (
       isNewPassProper &&
       this.currentPasswordElement.fValue == this.newPasswordElement.fValue
@@ -63,12 +63,12 @@ export class ChangePasswordModalComponent {
         ToasterComponent,
         showAPIStatus(
           [],
-          'Please enter password that is not matching with the current password',
-        ),
-      );
-      return;
+          'Please enter password that is not matching with the current password'
+        )
+      )
+      return
     } else if (isNewPassProper && this.currentPasswordElement.fValue != '') {
-      const userCredentials = this.commonService.getUserCredentials();
+      const userCredentials = this.commonService.getUserCredentials()
 
       const data = {
         orgs_id: userCredentials.orgId,
@@ -76,15 +76,15 @@ export class ChangePasswordModalComponent {
         roles_id: userCredentials.roleId,
         oldPass: this.currentPasswordElement.fValue,
         newPass: this.newPasswordElement.fValue,
-      };
+      }
       //Waiting for API payload and endpoint
 
-      console.log('api input', data);
+      console.log('api input', data)
 
       // this.isLoading = true;
       this.backendService.changePassword(data).subscribe(
         (result) => {
-          console.log('resultsuccess', result);
+          console.log('resultsuccess', result)
           // this.isLoading = false;
           // this.commonService.resetAuthDetail();
           this.snackBar.openFromComponent(
@@ -92,16 +92,16 @@ export class ChangePasswordModalComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'changePassword',
-            ),
-          );
-          this.dialogRef.close();
-          localStorage.clear();
-          sessionStorage.clear();
-          this.router.navigate(['/login']);
+              'changePassword'
+            )
+          )
+          this.dialogRef.close()
+          localStorage.clear()
+          sessionStorage.clear()
+          this.router.navigate(['/login'])
         },
         (error) => {
-          console.log('error', error);
+          console.log('error', error)
           // this.isLoading = false;
           // if (
           //   error.status == UNAUTHORIZED &&
@@ -112,10 +112,10 @@ export class ChangePasswordModalComponent {
           // }
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'changePassword'),
-          );
-        },
-      );
+            showAPIStatus([], error.error.message, 'changePassword')
+          )
+        }
+      )
 
       // this.snackBar.openFromComponent(
       //   ToasterComponent,
@@ -131,44 +131,44 @@ export class ChangePasswordModalComponent {
     } else if (this.currentPasswordElement.fValue == '') {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'Current Password field is mandatory.'),
-      );
-      return;
+        showAPIStatus([], 'Current Password field is mandatory.')
+      )
+      return
     }
   }
   checkPasswordRegex() {
     const passwordPattern =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,24}$/;
-    return passwordPattern.test(this.newPasswordElement.fValue);
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,24}$/
+    return passwordPattern.test(this.newPasswordElement.fValue)
   }
   forgotClicked() {
-    const userCredentials = this.commonService.getUserCredentials();
-    console.log('forgot Clicked', userCredentials.emailId);
+    const userCredentials = this.commonService.getUserCredentials()
+    console.log('forgot Clicked', userCredentials.emailId)
     const data = {
       email: userCredentials.emailId,
       type: 'forgot',
-    };
+    }
     this.backendService.sendLink(data).subscribe(
       (result: any) => {
-        this.commonService.setAuthDetail(data);
+        this.commonService.setAuthDetail(data)
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.body.message,
-            'mail',
-          ),
-        );
-        this.dialogRef.close();
-        this.router.navigateByUrl('/verifyMail');
+            'mail'
+          )
+        )
+        this.dialogRef.close()
+        this.router.navigateByUrl('/verifyMail')
       },
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'mail'),
-        );
-      },
-    );
+          showAPIStatus([], error.error.message, 'mail')
+        )
+      }
+    )
   }
   forgotPassBtn = {
     edit: { isEditable: true },
@@ -190,7 +190,7 @@ export class ChangePasswordModalComponent {
       edit: { isEditable: true },
       valRepresentation: 2,
     },
-  };
+  }
   currentPasswordElement = {
     '1240': {
       isVisible: true,
@@ -218,7 +218,7 @@ export class ChangePasswordModalComponent {
     isVisible: true,
     tempfValue: '',
     fValue: '',
-  };
+  }
   newPasswordElement = {
     '1240': {
       isVisible: true,
@@ -249,7 +249,7 @@ export class ChangePasswordModalComponent {
     isVisible: true,
     tempfValue: '',
     fValue: '',
-  };
+  }
   updateBtn = {
     edit: { isEditable: true },
     name: 'Update',
@@ -271,8 +271,8 @@ export class ChangePasswordModalComponent {
       edit: { isEditable: true },
       valRepresentation: 2,
     },
-  };
+  }
   close() {
-    this.dialogRef.close();
+    this.dialogRef.close()
   }
 }

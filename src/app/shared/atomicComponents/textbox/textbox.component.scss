@@ -141,7 +141,7 @@
     // color: #6c757d;
     color: var(--global-value-color);
   }
-  input[type="text"]:disabled {
+  input[type='text']:disabled {
     pointer-events: none; /* Prevent the checkbox from blocking clicks */
     cursor: not-allowed;
   }
@@ -183,7 +183,7 @@
   }
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background-color: #000000;

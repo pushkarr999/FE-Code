@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { ReOrderableDropdownComponent } from './re-orderable-dropdown.component';
+import { ReOrderableDropdownComponent } from './re-orderable-dropdown.component'
 
 describe('ReOrderableDropdownComponent', () => {
-  let component: ReOrderableDropdownComponent;
-  let fixture: ComponentFixture<ReOrderableDropdownComponent>;
+  let component: ReOrderableDropdownComponent
+  let fixture: ComponentFixture<ReOrderableDropdownComponent>
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [ReOrderableDropdownComponent],
-    });
-    fixture = TestBed.createComponent(ReOrderableDropdownComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    })
+    fixture = TestBed.createComponent(ReOrderableDropdownComponent)
+    component = fixture.componentInstance
+    fixture.detectChanges()
+  })
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+    expect(component).toBeTruthy()
+  })
+})

@@ -1,5 +1,5 @@
-import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject } from '@angular/core'
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 
 @Component({
   selector: 'app-save-filter-modal',
@@ -9,7 +9,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class SaveFilterModalComponent {
   constructor(
     public dialogRef: MatDialogRef<SaveFilterModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public elementData: any,
+    @Inject(MAT_DIALOG_DATA) public elementData: any
   ) {}
 
   // clickCount:number = 0;
@@ -26,7 +26,7 @@ export class SaveFilterModalComponent {
       edit: { isEditable: true },
       visibility: 68,
     },
-  };
+  }
 
   btnElement = {
     edit: { isEditable: true },
@@ -47,19 +47,19 @@ export class SaveFilterModalComponent {
     },
     // name: 'Save',
     key: 'saveCurrentFilter',
-  };
+  }
   modalClose() {
-    this.dialogRef.close();
+    this.dialogRef.close()
   }
   SaveClicked() {
     // if(this.clickCount==0){
     //   this.clickCount++
-    console.log('Save clicked...', structuredClone(this.element));
+    console.log('Save clicked...', structuredClone(this.element))
     let obj = {
       action: 'save',
       name: this.element.fValue,
-    };
-    this.dialogRef.close(obj);
+    }
+    this.dialogRef.close(obj)
     // }
   }
 }

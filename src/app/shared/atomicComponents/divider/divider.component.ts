@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { Component, Input } from '@angular/core'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-divider',
@@ -7,5 +7,5 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./divider.component.scss'],
 })
 export class DividerComponent {
-  @Input() element!: FieldInterface;
+  @Input() element!: FieldInterface
 }

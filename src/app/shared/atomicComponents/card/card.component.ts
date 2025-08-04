@@ -4,16 +4,16 @@ import {
   ElementRef,
   Input,
   ViewChild,
-} from '@angular/core';
+} from '@angular/core'
 import {
   CompactType,
   DisplayGrid,
   GridType,
   GridsterConfig,
-} from 'angular-gridster2';
-import { Subscription } from 'rxjs';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from 'angular-gridster2'
+import { Subscription } from 'rxjs'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-card',
@@ -21,10 +21,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./card.component.scss'],
 })
 export class CardComponent implements AfterViewInit {
-  @Input() element!: FieldInterface;
-  @ViewChild('cardContainer') cardContainer!: ElementRef;
-  @Input() magicModeEnabled!: boolean;
-  magicModeToggleSubscription!: Subscription;
+  @Input() element!: FieldInterface
+  @ViewChild('cardContainer') cardContainer!: ElementRef
+  @Input() magicModeEnabled!: boolean
+  magicModeToggleSubscription!: Subscription
 
   constructor(private commonService: CommonService) {}
 
@@ -70,11 +70,11 @@ export class CardComponent implements AfterViewInit {
     disableWindowResize: false,
     disableWarnings: false,
     scrollToNewItems: false,
-  };
+  }
 
   ngOndestroy() {
     if (this.magicModeToggleSubscription)
-      this.magicModeToggleSubscription.unsubscribe();
+      this.magicModeToggleSubscription.unsubscribe()
   }
 
   ngOnInit() {
@@ -82,20 +82,20 @@ export class CardComponent implements AfterViewInit {
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
-          this.magicModeEnabled = element['isMagicEnabled'];
-      });
+          this.magicModeEnabled = element['isMagicEnabled']
+      })
   }
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.setGridsterOptions();
-    }, 500);
+      this.setGridsterOptions()
+    }, 500)
   }
 
   setGridsterOptions() {
     if (this.cardContainer && this.cardContainer.nativeElement) {
-      const headerWidth = this.cardContainer.nativeElement.offsetWidth;
-      const headerHeight = this.cardContainer.nativeElement.offsetHeight;
+      const headerWidth = this.cardContainer.nativeElement.offsetWidth
+      const headerHeight = this.cardContainer.nativeElement.offsetHeight
 
       this.gridsterOptions = {
         gridType: GridType.Fixed,
@@ -139,7 +139,7 @@ export class CardComponent implements AfterViewInit {
         disableWindowResize: false,
         disableWarnings: false,
         scrollToNewItems: false,
-      };
+      }
     }
   }
 }

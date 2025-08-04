@@ -1,6 +1,6 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { AuthGuard } from './core/modules/auth/auth-guard';
+import { NgModule } from '@angular/core'
+import { RouterModule, Routes } from '@angular/router'
+import { AuthGuard } from './core/modules/auth/auth-guard'
 
 const routes: Routes = [
   {
@@ -15,7 +15,7 @@ const routes: Routes = [
     loadChildren: () =>
       import('./core/modules/auth/auth.module').then((m) => m.AuthModule),
   },
-];
+]
 
 @NgModule({
   imports: [RouterModule.forRoot(routes), RouterModule],

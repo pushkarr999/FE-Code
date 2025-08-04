@@ -8,10 +8,10 @@ import {
   QueryList,
   Renderer2,
   ViewChildren,
-} from '@angular/core';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from '@angular/core'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { IGroupBy } from 'src/app/utilities/interfaces/common.interface'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 import {
   addUnits,
   applyAffectedv2,
@@ -21,18 +21,18 @@ import {
   isPresent,
   newGETFormat,
   parseTypeSelectionAndM2MField,
-} from 'src/app/utilities/helpers';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { Subject, Subscription } from 'rxjs';
-import { ActivatedRoute, Router } from '@angular/router';
+} from 'src/app/utilities/helpers'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { Subject, Subscription } from 'rxjs'
+import { ActivatedRoute, Router } from '@angular/router'
 import {
   AFFECTED_ACTION,
   REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
   VAL_REPRESENTATION,
   fValueTransformBasedOnValRepresentation,
-} from 'src/app/utilities/constants/constants';
-import { KeyValue } from '@angular/common';
+} from 'src/app/utilities/constants/constants'
+import { KeyValue } from '@angular/common'
 
 @Component({
   selector: 'app-table-group-by',
@@ -41,82 +41,82 @@ import { KeyValue } from '@angular/common';
 })
 export class TableGroupByComponent {
   // @Input() dataSource!: MatTableDataSource<any>;
-  @Input() dataSource!: any;
-  @Input() column: any;
-  @Input() type!: string;
+  @Input() dataSource!: any
+  @Input() column: any
+  @Input() type!: string
 
-  @Input() columnWidth!: number;
-  @Input() groupId!: number;
-  dynamicHeight: number = 500;
-  @Input() element!: FieldInterface;
-  @Input() fullData: any;
-  @Input() totalColumns!: number;
+  @Input() columnWidth!: number
+  @Input() groupId!: number
+  dynamicHeight: number = 500
+  @Input() element!: FieldInterface
+  @Input() fullData: any
+  @Input() totalColumns!: number
   @Input() set selectAllFromTable(val: { value: boolean }) {
-    console.log('Table groupby select all data ', val.value);
-    if (val.value === false) this.selectedIds = [];
-    this.checkAllListData(this.dataSource, val.value);
+    console.log('Table groupby select all data ', val.value)
+    if (val.value === false) this.selectedIds = []
+    this.checkAllListData(this.dataSource, val.value)
     console.log(
       'Table groupby select all data updated dataSource ',
-      this.dataSource,
-    );
+      this.dataSource
+    )
   }
-  @Input() sourceFieldView?: string = '';
+  @Input() sourceFieldView?: string = ''
 
-  @Output() panelOpenedEvent = new EventEmitter<any>();
-  @Output() panelClosedEvent = new EventEmitter<any>();
-  @Output() listCheckboxEvent = new EventEmitter<any>();
+  @Output() panelOpenedEvent = new EventEmitter<any>()
+  @Output() panelClosedEvent = new EventEmitter<any>()
+  @Output() listCheckboxEvent = new EventEmitter<any>()
 
   @ViewChildren('groupByPanel')
-  expansionPanels!: QueryList<ElementRef>;
+  expansionPanels!: QueryList<ElementRef>
 
-  isGroupbyLoading: boolean = false;
-  groupbyLoadCounter = 0;
+  isGroupbyLoading: boolean = false
+  groupbyLoadCounter = 0
 
-  selectedTree: any = {};
-  parentHeight = 0;
-  expanded = false;
-  isPanelClosing = false;
-  activatedRouteSubscription!: Subscription;
-  collection!: string;
-  isMagicModeEnabled!: boolean;
-  VAL_REPRESENTATION = VAL_REPRESENTATION;
-  displayColumns: Array<string> = [];
-  childs!: { [key: string]: FieldInterface };
-  projection: any;
-  fieldviews_id: any;
-  clickedCheckBoxes: Array<string> = [];
-  isListView!: boolean;
-  selectAllCheckBox: boolean = false;
-  hamburgerItems!: { [key: string]: FieldInterface };
-  checkKey: string = '';
-  idColumnPolicyForCTA!: any;
-  magicModeEnabled: boolean = false;
-  hoveredRowIndex!: number | null;
-  clickedRowIndex!: number | null;
-  activatePage = 1;
-  selectedIds: Array<string> = [];
-  visibleIds: Array<string> = [];
+  selectedTree: any = {}
+  parentHeight = 0
+  expanded = false
+  isPanelClosing = false
+  activatedRouteSubscription!: Subscription
+  collection!: string
+  isMagicModeEnabled!: boolean
+  VAL_REPRESENTATION = VAL_REPRESENTATION
+  displayColumns: Array<string> = []
+  childs!: { [key: string]: FieldInterface }
+  projection: any
+  fieldviews_id: any
+  clickedCheckBoxes: Array<string> = []
+  isListView!: boolean
+  selectAllCheckBox: boolean = false
+  hamburgerItems!: { [key: string]: FieldInterface }
+  checkKey: string = ''
+  idColumnPolicyForCTA!: any
+  magicModeEnabled: boolean = false
+  hoveredRowIndex!: number | null
+  clickedRowIndex!: number | null
+  activatePage = 1
+  selectedIds: Array<string> = []
+  visibleIds: Array<string> = []
 
-  subscription!: Subscription;
+  subscription!: Subscription
 
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
     private router: Router,
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {
-    this.isListView = this.router.url.includes('list');
+    this.isListView = this.router.url.includes('list')
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        console.log('$paramssss', params);
+        console.log('$paramssss', params)
         if (params['collection'] != undefined) {
-          this.collection = params['collection'];
+          this.collection = params['collection']
         }
         if (params['tabId'] == undefined) {
-          this.router.navigateByUrl('noPageFound');
+          this.router.navigateByUrl('noPageFound')
         }
 
         //re-init flag when route params are changed
@@ -125,69 +125,69 @@ export class TableGroupByComponent {
           params['magic'] == 'true' &&
           this.commonService.getMagicModeAccess() == true
         ) {
-          this.isMagicModeEnabled = true;
+          this.isMagicModeEnabled = true
         } else {
-          this.isMagicModeEnabled = false;
+          this.isMagicModeEnabled = false
         }
-      },
-    );
+      }
+    )
 
-    if (this.element.childs) this.childs = this.element.childs;
+    if (this.element.childs) this.childs = this.element.childs
 
-    this.hamburgerItems = structuredClone(this.childs) || {};
+    this.hamburgerItems = structuredClone(this.childs) || {}
 
     Object.keys(this.hamburgerItems).forEach((item: any) => {
       if (this.hamburgerItems[item].key == 'check') {
-        this.checkKey = this.hamburgerItems[item].fieldviews_id || '';
+        this.checkKey = this.hamburgerItems[item].fieldviews_id || ''
       }
-    });
+    })
 
-    let IDKey = '';
+    let IDKey = ''
     Object.keys(this.hamburgerItems).forEach((item: any) => {
       if (this.hamburgerItems[item].key == '_id') {
-        IDKey = this.hamburgerItems[item]._id || '';
+        IDKey = this.hamburgerItems[item]._id || ''
       }
-    });
+    })
 
-    this.idColumnPolicyForCTA = this.childs[IDKey];
-    this.magicModeEnabled = this.commonService.getMagicMode();
+    this.idColumnPolicyForCTA = this.childs[IDKey]
+    this.magicModeEnabled = this.commonService.getMagicMode()
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
 
     // to recursively load previously selected gorupbys when coming back from another page
-    let selected = this.commonService.getGroupbySelected();
+    let selected = this.commonService.getGroupbySelected()
     if (
       Object.keys(selected.selectedTree).length > 0 &&
       Array.isArray(this.dataSource) &&
       this.dataSource.length > 0
     ) {
       //also update selectedtree
-      this.selectedTree = selected.selectedTree;
-      this.getSelectedGroups(this.dataSource, selected.selectedTree);
+      this.selectedTree = selected.selectedTree
+      this.getSelectedGroups(this.dataSource, selected.selectedTree)
     }
   }
 
   applyAffecteeInTable(group: any) {
-    const gridsterPolicy: any = this.commonService.getGridsterPolicy();
-    console.log('$tablecard applyAffecteeInTable', gridsterPolicy['body']);
+    const gridsterPolicy: any = this.commonService.getGridsterPolicy()
+    console.log('$tablecard applyAffecteeInTable', gridsterPolicy['body'])
     for (let table in gridsterPolicy['body']) {
-      console.log('$tablecard perPOl ', table);
+      console.log('$tablecard perPOl ', table)
 
       for (let pol in gridsterPolicy['body'][table].childs) {
         if (gridsterPolicy['body'][table].childs) {
-          const perPol = (gridsterPolicy['body'][table].childs as any)[pol];
-          console.log('$tablecard perPOl ', perPol);
+          const perPol = (gridsterPolicy['body'][table].childs as any)[pol]
+          console.log('$tablecard perPOl ', perPol)
           if (
             (!!perPol.affectee && perPol.affectee.length != 0) ||
             (!!perPol['1240'] &&
               !!perPol['1240'].affectee &&
               perPol['1240'].affectee.length != 0)
           ) {
-            const affectee: any = perPol.affectee;
+            const affectee: any = perPol.affectee
             console.log(
               '$tablecard Per pol affectee is here $tablecard',
-              affectee,
-            );
+              affectee
+            )
             for (let aff of affectee) {
               if (
                 !!aff.action &&
@@ -196,14 +196,11 @@ export class TableGroupByComponent {
                 console.log(
                   'Logging the state of componentPolicy listview',
                   gridsterPolicy,
-                  aff,
-                );
+                  aff
+                )
                 const tableField =
                   //  structuredClone(
-                  findObjectByKey(
-                    gridsterPolicy['body'],
-                    this.element.key + '',
-                  );
+                  findObjectByKey(gridsterPolicy['body'], this.element.key + '')
                 // );
                 group.childs?.data.find((rowValue: any) => {
                   // commonService.setApplyAffectee(aff);
@@ -215,8 +212,8 @@ export class TableGroupByComponent {
                       this.commonService,
                       false,
                       true,
-                      rowValue,
-                    );
+                      rowValue
+                    )
                     tableField.fValue = group.childs.data.map((row: any) => {
                       if (
                         rowValue.sfg_type !== 'group' &&
@@ -233,20 +230,20 @@ export class TableGroupByComponent {
                           rowValue,
                           row.idx == rowValue.idx,
                           row._id == rowValue._id,
-                          structuredClone(rowValue.sfg_type),
-                        );
+                          structuredClone(rowValue.sfg_type)
+                        )
                         // row = rowValue; why? its causing issues in affected
                       }
                       // console.log(row, 'HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH');
-                      return row;
-                    });
-                    group.childs.data = tableField.fValue;
-                    console.log('$tablecard $rowID ', tableField._id, rowValue);
+                      return row
+                    })
+                    group.childs.data = tableField.fValue
+                    console.log('$tablecard $rowID ', tableField._id, rowValue)
 
-                    this.commonService.setTableCardAffectedChanges(tableField);
+                    this.commonService.setTableCardAffectedChanges(tableField)
                     // }, 5000);
                   }
-                });
+                })
 
                 // if (!!genericPolicy) {
                 //   applyAffectedv2({ field: aff }, genericPolicy);
@@ -265,7 +262,7 @@ export class TableGroupByComponent {
     //console.log('dataaaa', this.dataSource);
 
     if ($group.check) {
-      this.setAutoScroll($group);
+      this.setAutoScroll($group)
     }
 
     // this.panelOpenedEvent.emit(group);
@@ -290,36 +287,36 @@ export class TableGroupByComponent {
     query: any,
     projection: any,
     fieldviews_id: string[],
-    group: any,
+    group: any
   ) {
     //subject to emit event when api call is complete
-    const result$ = new Subject<any>();
+    const result$ = new Subject<any>()
 
-    const tableKeys = this.commonService.getTableKeys();
-    const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
+    const tableKeys = this.commonService.getTableKeys()
+    const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort()
     let tablekey = tableKeys.find((tablekey: any) => {
-      return tablekey.elementType == 0;
-    });
+      return tablekey.elementType == 0
+    })
 
-    let skip = '';
-    let limit = '';
-    let sort = '';
-    skip = `${tablekey.key} skip ${limitC * (this.activatePage - 1)}`;
+    let skip = ''
+    let limit = ''
+    let sort = ''
+    skip = `${tablekey.key} skip ${limitC * (this.activatePage - 1)}`
 
     //> update here to get skip, limit and sort from result of getView
     // if (this.limitFromViewMap != undefined) {
-    limit = `${tablekey.key} limit ${limitC}`;
+    limit = `${tablekey.key} limit ${limitC}`
     // } else {
     //   limit = '';
     // }
     //skip = `${tableKeys[0]} skip 0`;
     if (sortC != undefined) {
-      sort = sortC as unknown as string;
+      sort = sortC as unknown as string
     } else {
-      sort = '';
+      sort = ''
     }
 
-    let projectionTemp = structuredClone(projection);
+    let projectionTemp = structuredClone(projection)
     let newFieldFormat = newGETFormat(
       projectionTemp,
       query,
@@ -327,8 +324,8 @@ export class TableGroupByComponent {
       '',
       skip,
       limit,
-      sort,
-    );
+      sort
+    )
 
     console.log(
       'input in get view data....',
@@ -338,44 +335,44 @@ export class TableGroupByComponent {
       structuredClone(projection),
       query,
       ' newFieldFormat ',
-      structuredClone(newFieldFormat),
-    );
+      structuredClone(newFieldFormat)
+    )
 
-    const userCredentials = this.commonService.getUserCredentials();
+    const userCredentials = this.commonService.getUserCredentials()
     const filterObj =
-      this.commonService.getFilter()[this.sourceFieldView as string];
-    let grpArr: Array<any> = [];
-    let currGrp!: string;
+      this.commonService.getFilter()[this.sourceFieldView as string]
+    let grpArr: Array<any> = []
+    let currGrp!: string
     tableKeys.forEach((tableKey: any) => {
       if (filterObj.parameters != undefined && filterObj.parameters) {
-        (filterObj as any).parameters.forEach((fObj: any) => {
+        ;(filterObj as any).parameters.forEach((fObj: any) => {
           if (fObj.type == 'value') {
             newFieldFormat[tableKey.key]['search'] =
               newFieldFormat[tableKey.key]['search'] != undefined
                 ? newFieldFormat[tableKey.key]['search'] +
                   ` ${fObj.key} regex '${fObj.editableValue}'`
-                : `${fObj.key} regex '${fObj.editableValue}'`;
+                : `${fObj.key} regex '${fObj.editableValue}'`
           } else if (fObj.type == 'operator') {
             newFieldFormat[tableKey.key]['search'] =
               newFieldFormat[tableKey.key]['search'] != undefined
                 ? newFieldFormat[tableKey.key]['search'] + ` ${fObj.key} `
-                : `${fObj.key} `;
+                : `${fObj.key} `
           }
-        });
+        })
         // console.log("after assigning chips to search",obj.filterObj.search)
       } else if (
         filterObj.searchText != undefined &&
         filterObj.searchText.length > 0
       ) {
         newFieldFormat[tableKey.key]['search'] =
-          `name regex '${filterObj.searchText}'`;
+          `name regex '${filterObj.searchText}'`
       } else if (
         filterObj.search != undefined &&
         (filterObj as any).search.length > 0
       ) {
-        newFieldFormat[tableKey.key]['search'] = filterObj.search;
+        newFieldFormat[tableKey.key]['search'] = filterObj.search
       }
-    });
+    })
     // if (filterObj.search != undefined && filterObj.search.length > 0) {
     //   tableKeys.forEach((tableKey: any) => {
     //     newFieldFormat[tableKey.key]['search'] = filterObj.search;
@@ -386,31 +383,31 @@ export class TableGroupByComponent {
       group.groupby.groupBy != undefined &&
       group.groupby.groupBy.length > 0
     ) {
-      grpArr = group.groupby.groupBy.split(' ').splice(1);
-      this.commonService.setGroupByArr(structuredClone(grpArr));
-      currGrp = grpArr.shift();
+      grpArr = group.groupby.groupBy.split(' ').splice(1)
+      this.commonService.setGroupByArr(structuredClone(grpArr))
+      currGrp = grpArr.shift()
 
       // this.currGrp = grpArr[0];
       // if (grpArr.length > 1) {
       tableKeys.forEach((tableKey: any) => {
         if (currGrp) {
           newFieldFormat[tableKey.key]['groupBy'] =
-            tableKey.key + " groupBy '" + currGrp + "'";
+            tableKey.key + " groupBy '" + currGrp + "'"
         } else {
-          delete newFieldFormat[tableKey.key]['groupBy'];
+          delete newFieldFormat[tableKey.key]['groupBy']
         }
-      });
+      })
       // }
     } else {
-      grpArr = [];
-      this.commonService.setGroupByArr(grpArr);
+      grpArr = []
+      this.commonService.setGroupByArr(grpArr)
       // this.currGrp = '';
     }
 
     tableKeys.forEach((tableKey: any) => {
-      const queryField = group.groupby.groupBy.split(' ')[0];
+      const queryField = group.groupby.groupBy.split(' ')[0]
       if (group.groupby.query) {
-        newFieldFormat[tableKey.key]['query'] += group.groupby.query;
+        newFieldFormat[tableKey.key]['query'] += group.groupby.query
         if (queryField) {
           newFieldFormat[tableKey.key]['query'] += ` and ${queryField} ${
             group.value == 'Others' ? 'exists' : 'eq'
@@ -420,7 +417,7 @@ export class TableGroupByComponent {
               : typeof group.value === 'string'
                 ? "'" + group.value + "'"
                 : group.value
-          }`;
+          }`
         }
       } else {
         if (queryField) {
@@ -432,32 +429,32 @@ export class TableGroupByComponent {
               : typeof group.value === 'string'
                 ? "'" + group.value + "'"
                 : group.value
-          }`;
+          }`
         }
       }
-    });
+    })
 
     tableKeys.forEach((tableKey: any) => {
       if (
         newFieldFormat[tableKey.key] &&
         newFieldFormat[tableKey.key]['query'].length <= 0
       ) {
-        delete newFieldFormat[tableKey.key]['query'];
+        delete newFieldFormat[tableKey.key]['query']
       }
-    });
+    })
 
     if (tableKeys.length === 1) {
-      const tableKey = tableKeys[0].key;
+      const tableKey = tableKeys[0].key
       if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
-        console.log('input for filter... updatedd');
-        newFieldFormat.paginator = { _id: 1 };
+        console.log('input for filter... updatedd')
+        newFieldFormat.paginator = { _id: 1 }
         if (newFieldFormat[tableKey].query)
-          newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
+          newFieldFormat.paginator.query = newFieldFormat[tableKey].query
         if (newFieldFormat[tableKey].search)
-          newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
+          newFieldFormat.paginator.search = newFieldFormat[tableKey].search
         if (newFieldFormat[tableKey].groupBy && currGrp)
-          newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
-        else delete newFieldFormat.paginator.groupBy;
+          newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy
+        else delete newFieldFormat.paginator.groupBy
       }
     }
 
@@ -469,47 +466,46 @@ export class TableGroupByComponent {
       fieldViews: fieldviews_id,
       collection: this.collection,
       // showHidden: this.showHiddenElement,
-    };
+    }
 
-    console.log('input in read...', structuredClone(data));
+    console.log('input in read...', structuredClone(data))
     // this.commonService.setDeleteTableItems([]);
     // this.commonService.setTableDataLoader(true);
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         // group.loading = true;
-        console.log('!! response from read', result);
+        console.log('!! response from read', result)
         // makeGridsterPolicy()
 
         // makeGridsterPolicy()
         // ! softCode this later
         if (result.result.data) {
-          let tempFilterObj: any = {};
+          let tempFilterObj: any = {}
           tableKeys.forEach((tableKey: any) => {
             if (tableKey.key.includes('listTable')) {
               if (newFieldFormat[tableKey.key]['search'])
-                tempFilterObj['search'] =
-                  newFieldFormat[tableKey.key]['search'];
+                tempFilterObj['search'] = newFieldFormat[tableKey.key]['search']
 
               if (newFieldFormat[tableKey.key]['query'])
-                tempFilterObj['query'] = newFieldFormat[tableKey.key]['query'];
+                tempFilterObj['query'] = newFieldFormat[tableKey.key]['query']
             }
-          });
+          })
 
-          const keys = Object.keys(result.result.data);
-          const matchKey: any = keys?.find((k) => k.includes('listTable'));
+          const keys = Object.keys(result.result.data)
+          const matchKey: any = keys?.find((k) => k.includes('listTable'))
 
-          const listTable = result.result.data[matchKey];
+          const listTable = result.result.data[matchKey]
 
           console.log(
             'This is the key in table groupby',
             newFieldFormat,
             listTable,
-            tempFilterObj,
-          );
+            tempFilterObj
+          )
           listTable?.forEach((fV: any, index: number) => {
             Object.values(this.childs).forEach((col) => {
-              const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
-              fV[col.key as string] = valueReturn;
+              const valueReturn = parseTypeSelectionAndM2MField(col, fV, true)
+              fV[col.key as string] = valueReturn
 
               if (
                 col &&
@@ -518,19 +514,19 @@ export class TableGroupByComponent {
                 isPresent(
                   fValueTransformBasedOnValRepresentation[
                     col['1240'].valRepresentation
-                  ],
+                  ]
                 )
               ) {
                 const transformObject =
                   fValueTransformBasedOnValRepresentation[
                     col['1240'].valRepresentation
-                  ];
-                console.log('$USE UNIT', (col as any)?.unit);
+                  ]
+                console.log('$USE UNIT', (col as any)?.unit)
                 if (transformObject.useUnits) {
-                  addUnits(col);
+                  addUnits(col)
                 }
               }
-            });
+            })
             // Object.values(this.childs).forEach((col) => {
             //   let currentX = 0;
             //   if ( col['1240'].isVisible) {
@@ -541,40 +537,40 @@ export class TableGroupByComponent {
 
             // })
 
-            console.log('$groupBy value ', listTable, fV);
-          });
+            console.log('$groupBy value ', listTable, fV)
+          })
           if (!!listTable && Array.isArray(listTable)) {
-            group.opened = true;
-            if (!group.childs) group.childs = {};
+            group.opened = true
+            if (!group.childs) group.childs = {}
             group.childs.data = listTable.map((d: any) => {
-              d.sfg_type = grpArr.length > 0 || currGrp ? 'group' : 'list';
-              d.parent = group._id;
+              d.sfg_type = grpArr.length > 0 || currGrp ? 'group' : 'list'
+              d.parent = group._id
               d.parentValue =
                 group.parentValue != undefined
                   ? `${group.parentValue}_${group.value}`
-                  : group.value;
-              d.groupId = group.groupId + 1;
+                  : group.value
+              d.groupId = group.groupId + 1
               // d.paginator.fValue = result.result.data.paginator;
               d.groupby = {
                 ...filterObj,
                 ...tempFilterObj,
                 groupBy: group.groupby.groupBy.split(' ').splice(1).join(' '),
-              };
+              }
               if (d.sfg_type === 'list' && !this.visibleIds.includes(d._id))
-                this.visibleIds.push(d._id);
-              return { ...d };
-            });
+                this.visibleIds.push(d._id)
+              return { ...d }
+            })
             // group.childs.data = structuredClone(group.childs.data);
 
             group.childs.sfg_type =
-              grpArr.length > 0 || currGrp ? 'group' : 'list';
+              grpArr.length > 0 || currGrp ? 'group' : 'list'
             group.childs.parentValue =
               group.parentValue != undefined
                 ? `${group.parentValue}_${group.value}`
-                : group.value;
-            group.paginator.fValue = result.result.data.paginator;
-            group.paginator.pageNumber = this.activatePage;
-            group.g_id = `${Math.floor(Math.random() * 10000000)}`;
+                : group.value
+            group.paginator.fValue = result.result.data.paginator
+            group.paginator.pageNumber = this.activatePage
+            group.g_id = `${Math.floor(Math.random() * 10000000)}`
 
             if (group.childs.sfg_type == 'list' && !!this.childs) {
               setTimeout(() => {
@@ -582,7 +578,7 @@ export class TableGroupByComponent {
                   .sort(
                     (a, b) =>
                       this.childs[a]['1240'].layout.x -
-                      this.childs[b]['1240'].layout.y,
+                      this.childs[b]['1240'].layout.y
                   )
                   .forEach((ch, index) => {
                     if (
@@ -590,8 +586,8 @@ export class TableGroupByComponent {
                       this.childs[ch]['1240'] &&
                       this.childs[ch]['1240'].isVisible
                     ) {
-                      const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs?.parentValue}groupby`;
-                      const rowItem = document.getElementById(id);
+                      const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs?.parentValue}groupby`
+                      const rowItem = document.getElementById(id)
 
                       if (!!rowItem) {
                         // if cols of any column is 0 then we are giving it 5
@@ -599,24 +595,24 @@ export class TableGroupByComponent {
                           `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${
                             this.childs[ch]['1240'].layout.cols || 5
                           }"]`,
-                          'width',
-                        );
+                          'width'
+                        )
                         console.log(
                           'Table groupby in getViewData gridWidth ',
                           gridWidth,
                           this.childs[ch],
-                          this.totalColumns,
-                        );
+                          this.totalColumns
+                        )
                         if (gridWidth) {
                           const actualWidth = parseFloat(
-                            gridWidth.slice(0, gridWidth.length - 1),
-                          );
+                            gridWidth.slice(0, gridWidth.length - 1)
+                          )
 
                           this.renderer.setStyle(
                             rowItem,
                             'width',
-                            `${actualWidth}%`,
-                          );
+                            `${actualWidth}%`
+                          )
                         }
                       }
 
@@ -625,151 +621,151 @@ export class TableGroupByComponent {
                         rowItem.parentElement &&
                         index == Object.keys(this.childs).length - 1
                       ) {
-                        rowItem.parentElement.classList.add('show');
+                        rowItem.parentElement.classList.add('show')
                       }
                       // console.log("GET EXPANSION PANEL",document.getElementById("expansion_panel"+index+group.g_id));
                     }
-                  });
+                  })
                 // group.loading = false;
-              }, 100);
-              this.listCheckboxEvent.emit(false);
+              }, 100)
+              this.listCheckboxEvent.emit(false)
             } else {
               // group.loading = false;
             }
-            group.noData = false;
+            group.noData = false
           } else {
-            group.noData = true;
+            group.noData = true
             // group.loading = false;
           }
 
           //trigger event
-          result$.next(result);
-          result$.complete();
+          result$.next(result)
+          result$.complete()
 
           // if (this.activatePage == 1)
           // this.findGroupForLoding(this.dataSource, group, false);
-          this.applyAffecteeInTable(group);
+          this.applyAffecteeInTable(group)
 
-          group.loading = false;
+          group.loading = false
           console.log(
             'Table groupby in getViewData updated group ',
             // structuredClone(group),
             this.childs,
             ' display column ',
             this.displayColumns,
-            this.dataSource,
-          );
+            this.dataSource
+          )
         }
       },
       (error: any) => {
         // this.tableLoading = false;
-        this.commonService.setTableDataLoader(false);
-        result$.error(error);
+        this.commonService.setTableDataLoader(false)
+        result$.error(error)
         // this.isListViewLoading = false;
-        group.noData = true;
-        group.loading = false;
-        console.log('!! error from read', error);
-      },
-    );
+        group.noData = true
+        group.loading = false
+        console.log('!! error from read', error)
+      }
+    )
     //return event of completeion of api call to listen for success for further action
-    return result$.asObservable();
+    return result$.asObservable()
   }
 
   panelClosed(group: any) {
-    this.isPanelClosing = true;
-    group.opened = false;
-    group.init = false;
-    console.log('$tablegroup closingpanel', group);
-    this.activatePage = 1;
+    this.isPanelClosing = true
+    group.opened = false
+    group.init = false
+    console.log('$tablegroup closingpanel', group)
+    this.activatePage = 1
     // this.updateAllHeights(true, group);
-    console.log('dataaa', this.dataSource);
+    console.log('dataaa', this.dataSource)
     //Remove id's from filterIds for current closed group.
     // this.listCheckboxEvent.emit(false);
-    this.removeIdsFromSelectIdsAfterGroupClose(group);
+    this.removeIdsFromSelectIdsAfterGroupClose(group)
 
     const isAllSelect = this.visibleIds.every((vI) =>
-      this.selectedIds.includes(vI),
-    );
+      this.selectedIds.includes(vI)
+    )
 
     if (this.selectedIds.length === 0) {
-      this.listCheckboxEvent.emit(false);
+      this.listCheckboxEvent.emit(false)
     } else if (isAllSelect) {
-      this.listCheckboxEvent.emit(isAllSelect);
+      this.listCheckboxEvent.emit(isAllSelect)
     }
-    if (group.childs) delete group.childs;
+    if (group.childs) delete group.childs
 
     //manually triggering apply affectee for check field
-    let gridsterPolicy: any = this.commonService.getGridsterPolicy();
-    let affectedObj: any;
+    let gridsterPolicy: any = this.commonService.getGridsterPolicy()
+    let affectedObj: any
     if (gridsterPolicy) {
       Object.keys(gridsterPolicy?.['body'] || {})?.forEach((field) => {
-        const fieldData = gridsterPolicy?.['body'][field];
-        if (fieldData?.key == 'listTable') affectedObj = fieldData; // check if key is 'listTable'
-      });
-      console.log('checking affectedObj', affectedObj);
+        const fieldData = gridsterPolicy?.['body'][field]
+        if (fieldData?.key == 'listTable') affectedObj = fieldData // check if key is 'listTable'
+      })
+      console.log('checking affectedObj', affectedObj)
       if (affectedObj.affectee) {
         for (let aff of affectedObj.affectee) {
-          this.commonService.setApplyAffectee(aff);
+          this.commonService.setApplyAffectee(aff)
         }
       }
     }
 
     //also merging old data from commonservice in case of coming back from another page
-    let oldItems = this.commonService.getGroupbySelected();
+    let oldItems = this.commonService.getGroupbySelected()
     this.selectedTree = this.deepMergePath(
       this.selectedTree,
-      oldItems.selectedTree,
-    );
+      oldItems.selectedTree
+    )
 
     console.log(
       'selectedTree asd',
       this.selectedTree,
-      this.findGroupPath(this.dataSource, group),
-    );
+      this.findGroupPath(this.dataSource, group)
+    )
 
     //updating the structure of selected items when group is closed
     this.selectedTree = this.updateJsonStructure(
       this.selectedTree,
-      this.findGroupPath(this.dataSource, group),
-    );
+      this.findGroupPath(this.dataSource, group)
+    )
 
     console.log(
       'selectedTree updated',
       this.selectedTree,
-      this.findGroupPath(this.dataSource, group),
-    );
-    this.commonService.setGroupbySelected(this.selectedTree);
+      this.findGroupPath(this.dataSource, group)
+    )
+    this.commonService.setGroupbySelected(this.selectedTree)
 
     // Add a short delay to reset the closing state
     setTimeout(() => {
-      this.isPanelClosing = false;
-    }, 200);
+      this.isPanelClosing = false
+    }, 200)
     // this.panelClosedEvent.emit(group);
   }
 
   updateAllHeights(isClosing: boolean, group: any) {
     for (let node of this.fullData) {
       // node.parentHeight += 55;
-      this.updateTableHeight(node, isClosing, group);
+      this.updateTableHeight(node, isClosing, group)
     }
   }
 
   updateTableHeight(node: any, isClosing: boolean, group: any): number {
-    const baseHeight = 55;
+    const baseHeight = 55
 
     if (!node.childs || node.childs.data.length === 0) {
       if (node.sfg_type == 'group') {
-        node.parentHeight = baseHeight;
+        node.parentHeight = baseHeight
       } else if (node.sfg_type == 'list') {
-        node.parentHeight = 33;
+        node.parentHeight = 33
       } else {
-        node.parentHeight = baseHeight;
+        node.parentHeight = baseHeight
       }
       // console.log('baaseeeeeeeee',node);
-      return node.parentHeight;
+      return node.parentHeight
     }
 
-    let totalHeight = 0;
+    let totalHeight = 0
 
     for (let child of node.childs.data) {
       // console.log('baase before', structuredClone(group), structuredClone(child));
@@ -778,31 +774,31 @@ export class TableGroupByComponent {
         group.value === child.value &&
         group.parent === child.parent
       ) {
-        child.parentHeight = 0;
+        child.parentHeight = 0
 
         if (isClosing) {
-          this.setChildHeightsToZero(child);
-          totalHeight += baseHeight; // Add base height once for the closed group
+          this.setChildHeightsToZero(child)
+          totalHeight += baseHeight // Add base height once for the closed group
         }
       } else {
         if (!child.isClosed) {
-          totalHeight += this.updateTableHeight(child, isClosing, group);
+          totalHeight += this.updateTableHeight(child, isClosing, group)
         }
       }
     }
 
-    node.parentHeight = totalHeight;
+    node.parentHeight = totalHeight
     // If not closing, add the base height, otherwise use only the totalHeight
-    if (node.sfg_type == 'group') return totalHeight + baseHeight;
-    else return totalHeight;
+    if (node.sfg_type == 'group') return totalHeight + baseHeight
+    else return totalHeight
   }
 
   setChildHeightsToZero(node: any) {
     if (node.childs && node.childs.data.length > 0) {
       for (let child of node.childs.data) {
-        child.parentHeight = 0; // Set child height to 0
-        child.isClosed = true; // Mark the child group as closed
-        this.setChildHeightsToZero(child); // Recursively set height of nested children to 0
+        child.parentHeight = 0 // Set child height to 0
+        child.isClosed = true // Mark the child group as closed
+        this.setChildHeightsToZero(child) // Recursively set height of nested children to 0
       }
     }
   }
@@ -812,13 +808,13 @@ export class TableGroupByComponent {
       ...this.element,
       fValue: group.childs.data,
       _id: `${Math.floor(Math.random() * 10000000)}`,
-    };
+    }
 
     return {
       ...this.element,
       fValue: group.childs.data,
       _id: `${Math.floor(Math.random() * 10000000)}`,
-    };
+    }
   }
 
   callCta(
@@ -826,16 +822,16 @@ export class TableGroupByComponent {
     row: any,
     index: number,
     data: Array<Record<string, any>>,
-    event?: Event,
+    event?: Event
   ) {
-    console.log('Table Clicked', structuredClone(column), row, event);
-    if (event != undefined) event.stopPropagation();
+    console.log('Table Clicked', structuredClone(column), row, event)
+    if (event != undefined) event.stopPropagation()
 
     // COMMENTING BECAUSE ID COLUMN CTA IS NOT WORKING- SARVESH
     // if (!column.edit?.isEditable) return;
-    const magicModeEnabled = this.commonService.getMagicMode();
+    const magicModeEnabled = this.commonService.getMagicMode()
     if (!magicModeEnabled) {
-      let cta = column.cta;
+      let cta = column.cta
 
       //this cta routes
       if (
@@ -845,12 +841,12 @@ export class TableGroupByComponent {
         this.clickedCheckBoxes.length == 0 &&
         !this.isM2oCTA(column.cta)
       ) {
-        cta['click'].detail.url = row['_id'];
-        cta['click'].detail.data.params.resourceId = row['_id'];
-        column.name = row['name'] != undefined ? row['name'] : row['label'];
-        this.commonService.callCta(column);
+        cta['click'].detail.url = row['_id']
+        cta['click'].detail.data.params.resourceId = row['_id']
+        column.name = row['name'] != undefined ? row['name'] : row['label']
+        this.commonService.callCta(column)
       } else if (column.key === 'check') {
-        index = data.findIndex((d) => d['_id'] === row._id);
+        index = data.findIndex((d) => d['_id'] === row._id)
         if (index == -1) {
           // this.selectAllCheckBox = !this.selectAllCheckBox;
           // data.forEach((value: any, index: number) => {
@@ -867,8 +863,8 @@ export class TableGroupByComponent {
             '!!IMP Unkown row is getting selected ',
             row,
             ' column ',
-            column,
-          );
+            column
+          )
           // this.element.fValue.forEach((value: any, index: number) => {
           //   this.element.fValue[index]['check'] = this.selectAllCheckBox;
           //   if (this.selectAllCheckBox) {
@@ -880,20 +876,20 @@ export class TableGroupByComponent {
           //   }
           // });
         } else {
-          data[index]['check'] = !data[index]['check'];
+          data[index]['check'] = !data[index]['check']
 
           //this is to get the active state
           if (data[index]['check'] == true) {
-            this.selectedIds.push(row._id);
+            this.selectedIds.push(row._id)
           } else {
-            this.selectedIds = this.selectedIds.filter((v) => v !== row._id);
+            this.selectedIds = this.selectedIds.filter((v) => v !== row._id)
             // this.listCheckboxEvent.emit(false);
           }
 
           const isAllSelect = this.visibleIds.every((vI) =>
-            this.selectedIds.includes(vI),
-          );
-          this.listCheckboxEvent.emit(isAllSelect);
+            this.selectedIds.includes(vI)
+          )
+          this.listCheckboxEvent.emit(isAllSelect)
 
           // if (this.selectAllCheckBox && data[index]['check'] == false) {
           //   this.selectAllCheckBox = false;
@@ -910,44 +906,44 @@ export class TableGroupByComponent {
           // }
         }
         // this.dataSource = new MatTableDataSource<any>(data);
-        const filteredIds = this.selectedIds;
+        const filteredIds = this.selectedIds
         // .map(
         //   (index) => data[index]['_id']
         // );
-        console.log('Filtered ids ', filteredIds, 'affected ', column);
+        console.log('Filtered ids ', filteredIds, 'affected ', column)
         if (column.visible_edit_affectee) {
           applyAffectee(
             column.visible_edit_affectee as Array<string>,
-            this.commonService,
-          );
+            this.commonService
+          )
         }
         if (column.affectee) {
           // applyAffectee(column.affectee as Array<string>, this.commonService);
-          console.log('Data is here of affectee');
+          console.log('Data is here of affectee')
           for (let aff of column.affectee) {
             if (
               !!aff &&
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onClick'])
             ) {
-              this.commonService.setApplyAffectee(aff);
+              this.commonService.setApplyAffectee(aff)
             }
           }
         }
-        this.commonService.setDeleteTableItems(filteredIds);
+        this.commonService.setDeleteTableItems(filteredIds)
       } else if (
         column.key !== 'kebabMenu' &&
         this.clickedCheckBoxes.length == 0
       ) {
-        let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
+        let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA)
         if (idCTAPolicy) {
-          let idColumn = idCTAPolicy['1240'];
-          let idCTA = idColumn.cta;
-          idCTA['click'].detail.url = row['_id'];
-          idCTA['click'].detail.data.params.resourceId = row['_id'];
-          idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
-          console.log('Column name idCTA ', idColumn);
-          this.commonService.callCta(idColumn);
+          let idColumn = idCTAPolicy['1240']
+          let idCTA = idColumn.cta
+          idCTA['click'].detail.url = row['_id']
+          idCTA['click'].detail.data.params.resourceId = row['_id']
+          idColumn.name = row['name'] != undefined ? row['name'] : row['label']
+          console.log('Column name idCTA ', idColumn)
+          this.commonService.callCta(idColumn)
         }
       }
 
@@ -958,75 +954,72 @@ export class TableGroupByComponent {
         index,
         cta,
         this.clickedCheckBoxes,
-        this.element.fValue,
-      );
+        this.element.fValue
+      )
     }
   }
   getGroupElement(group: any) {
-    return { ...group, ...group.paginator, page_type: 'group' };
+    return { ...group, ...group.paginator, page_type: 'group' }
   }
 
   // to find group from data source recursively return the structural path (1:{2:{}})
   findGroupPath(data: any[], group: any): any {
     function search(current: any[], path: number[] = []): any {
       for (let i = 0; i < current.length; i++) {
-        const dS = current[i];
+        const dS = current[i]
 
         // Match based on condition
         const isMatch =
           (dS.parentValue === group.parentValue && dS.value === group.value) ||
-          (group.groupId === 0 && dS.value === group.value);
+          (group.groupId === 0 && dS.value === group.value)
 
         if (isMatch) {
-          return buildNestedPath([...path, i]);
+          return buildNestedPath([...path, i])
         }
 
         if (dS.childs && Array.isArray(dS.childs.data)) {
-          const result = search(dS.childs.data, [...path, i]);
-          if (result) return result;
+          const result = search(dS.childs.data, [...path, i])
+          if (result) return result
         }
       }
-      return null;
+      return null
     }
 
     function buildNestedPath(indices: number[]): any {
-      return indices.reverse().reduce((acc, index) => ({ [index]: acc }), {});
+      return indices.reverse().reduce((acc, index) => ({ [index]: acc }), {})
     }
-    return search(data);
+    return search(data)
   }
 
   openPanel($event: Event, $group: any, index: number) {
     if (this.isPanelClosing) {
       // Prevent the click event from firing if the panel is closing
-      this.isPanelClosing = false;
-      return;
+      this.isPanelClosing = false
+      return
     }
-    console.log(
-      '$tablegroup closingpanel emitting from tablegb ',
-      $group.check,
-    );
-    $event.stopPropagation();
+    console.log('$tablegroup closingpanel emitting from tablegb ', $group.check)
+    $event.stopPropagation()
     // this.commonService.getItemsPerPage() != undefined
     //   ? this.commonService.getItemsPerPage()
     //   : 10,
-    const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
+    const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort()
     $group['paginator'] = {
       // fValue: $group.count,
       itemPerPage: limitC,
       pageNumber: 1,
       type: 'group',
-    };
+    }
     // this.updateAllHeights(false, null);
     if (!$group.opened) {
-      console.log('Table groupby inside openPanel ', $group);
-      this.projection = this.commonService.getFieldProjection();
-      this.fieldviews_id = this.commonService.getFieldViewsId();
-      const query: any = [];
-      $group.loading = true;
-      $group.opened = true;
-      $group.init = true;
-      this.activatePage = 1;
-      this.getViewData(query, this.projection, this.fieldviews_id, $group);
+      console.log('Table groupby inside openPanel ', $group)
+      this.projection = this.commonService.getFieldProjection()
+      this.fieldviews_id = this.commonService.getFieldViewsId()
+      const query: any = []
+      $group.loading = true
+      $group.opened = true
+      $group.init = true
+      this.activatePage = 1
+      this.getViewData(query, this.projection, this.fieldviews_id, $group)
       // $group.check = structuredClone($group.check);
       // if ($group.parent == undefined) {
       //   this.commonService.setSelectedGroupBy(null);
@@ -1037,42 +1030,42 @@ export class TableGroupByComponent {
       //updating the structure of selected items when new group is opened
       this.selectedTree = this.deepMergePath(
         this.selectedTree,
-        this.findGroupPath(this.dataSource, $group),
-      );
+        this.findGroupPath(this.dataSource, $group)
+      )
     }
 
     //also merging old data from commonservice in case of coming back from another page
-    let oldItems = this.commonService.getGroupbySelected();
+    let oldItems = this.commonService.getGroupbySelected()
     this.selectedTree = this.deepMergePath(
       this.selectedTree,
-      oldItems.selectedTree,
-    );
+      oldItems.selectedTree
+    )
 
-    this.commonService.setGroupbySelected(this.selectedTree, $group);
-    console.log(this.selectedTree, 'selectedTree');
+    this.commonService.setGroupbySelected(this.selectedTree, $group)
+    console.log(this.selectedTree, 'selectedTree')
   }
 
   setAutoScroll($group: IGroupBy) {
     setTimeout(() => {
       // const panel = this.expansionPanels.toArray()[index].nativeElement;
-      const panel = document.getElementById($group?.g_id);
-      this.scrollToPanel(panel as HTMLElement);
-      console.log('panel', panel, $group);
+      const panel = document.getElementById($group?.g_id)
+      this.scrollToPanel(panel as HTMLElement)
+      console.log('panel', panel, $group)
 
       if (panel) {
-        panel.focus();
+        panel.focus()
       }
-    }, 500);
+    }, 500)
   }
 
   scrollToPanel(panel: HTMLElement) {
     if (panel) {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }
   }
 
   compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
-    return a?.value[1240]?.layout.x - b?.value[1240]?.layout.x;
+    return a?.value[1240]?.layout.x - b?.value[1240]?.layout.x
   }
 
   isM2oCTA(cta: any) {
@@ -1082,13 +1075,13 @@ export class TableGroupByComponent {
       Number.isInteger(cta.click.type) &&
       typeof cta.click.detail?.url === 'string' &&
       cta.click.detail.url.includes('m2o')
-    );
+    )
   }
 
   parseTableData(
     element: FieldInterface,
     tableData: any,
-    table: boolean = false,
+    table: boolean = false
   ) {
     if (
       element[1240] != undefined &&
@@ -1101,48 +1094,48 @@ export class TableGroupByComponent {
       ) {
         switch (element.fType) {
           case REV_TYPE_ENUM['SELECTION']:
-            const keyValue = tableData[element.key as string];
+            const keyValue = tableData[element.key as string]
             const valOpValue = element.valueOptions?.find(
-              (vop) => vop.key === keyValue,
-            )?.label;
+              (vop) => vop.key === keyValue
+            )?.label
             tableData[element.key as string] =
-              valOpValue != undefined ? valOpValue : table ? '--' : null;
-            break;
+              valOpValue != undefined ? valOpValue : table ? '--' : null
+            break
           case REV_TYPE_ENUM['BOOLEAN']:
-            const keyValueBOOLEAN = tableData[element.key as string];
+            const keyValueBOOLEAN = tableData[element.key as string]
             const valOpValueBOOLEAN = element.valueOptions?.find(
-              (vop) => vop.key === keyValueBOOLEAN,
-            )?.label;
+              (vop) => vop.key === keyValueBOOLEAN
+            )?.label
             tableData[element.key as string] =
               valOpValueBOOLEAN != undefined
                 ? valOpValueBOOLEAN
                 : table
                   ? '--'
-                  : null;
-            break;
+                  : null
+            break
           case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
             if (
               tableData[element.key as string] != undefined &&
               tableData[element.key as string].value != undefined &&
               tableData[element.key as string].time != undefined
             ) {
-              const $time = new Date(tableData[element.key as string].time);
-              let hours = $time.getHours();
-              let ampm = hours >= 12 ? 'PM' : 'AM';
+              const $time = new Date(tableData[element.key as string].time)
+              let hours = $time.getHours()
+              let ampm = hours >= 12 ? 'PM' : 'AM'
               const ist_time = `${String($time.getDate()).padStart(
                 2,
-                '0',
+                '0'
               )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
-                $time.getFullYear(),
+                $time.getFullYear()
               ).padStart(2, '0')}, ${String(
-                hours % 12 ? hours % 12 : 12,
+                hours % 12 ? hours % 12 : 12
               ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
                 2,
-                '0',
-              )} ${ampm}`;
+                '0'
+              )} ${ampm}`
               tableData[element.key as string] = ` ${
                 tableData[element.key as string].value
-              } \n \n ${ist_time} `;
+              } \n \n ${ist_time} `
             } else {
               tableData[element.key as string] =
                 tableData[element.key as string] != undefined &&
@@ -1150,25 +1143,25 @@ export class TableGroupByComponent {
                   ? tableData[element.key as string].name
                   : tableData
                     ? '--'
-                    : null;
+                    : null
             }
-            break;
+            break
           case REV_TYPE_ENUM['MANY2MANY']:
-            const data = tableData[element.key as string];
-            let fValue = '';
+            const data = tableData[element.key as string]
+            let fValue = ''
             if (!!data && Array.isArray(data)) {
               data.forEach((d: any, index: number) => {
                 if (index == 0) {
-                  if (d.label) fValue += d.label;
-                  else if (d.name) fValue += d.name;
+                  if (d.label) fValue += d.label
+                  else if (d.name) fValue += d.name
                 } else {
-                  if (d.label) fValue += `,${d.label}`;
-                  else if (d.name) fValue += `,${d.name}`;
+                  if (d.label) fValue += `,${d.label}`
+                  else if (d.name) fValue += `,${d.name}`
                 }
-              });
-              return fValue;
+              })
+              return fValue
             } else {
-              return data;
+              return data
             }
           default:
             tableData[element.key as string] =
@@ -1176,8 +1169,8 @@ export class TableGroupByComponent {
                 ? tableData[element.key as string]
                 : table
                   ? '--'
-                  : null;
-            break;
+                  : null
+            break
         }
       } else if (
         element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
@@ -1187,33 +1180,33 @@ export class TableGroupByComponent {
             tableData[element.key as string] =
               tableData[element.key as string] != undefined
                 ? tableData[element.key as string].key
-                : null;
-            break;
+                : null
+            break
           case REV_TYPE_ENUM['MANY2MANY']:
             // return ['00001392', '00001393'];
-            tableData[element.key as string] = tableData[element.key as string];
-            return;
+            tableData[element.key as string] = tableData[element.key as string]
+            return
           default:
             tableData[element.key as string] =
               tableData[element.key as string] != undefined
                 ? tableData[element.key as string]
-                : null;
-            break;
+                : null
+            break
         }
       } else {
-        tableData[element.key as string] = tableData[element.key as string];
+        tableData[element.key as string] = tableData[element.key as string]
       }
     } else {
-      tableData[element.key as string] = tableData[element.key as string];
+      tableData[element.key as string] = tableData[element.key as string]
     }
   }
 
   ngOnDestory() {
     this.activatedRouteSubscription &&
-      this.activatedRouteSubscription.unsubscribe();
-    this.selectedIds = [];
-    this.visibleIds = [];
-    this.commonService.setDeleteTableItems(this.selectedIds);
+      this.activatedRouteSubscription.unsubscribe()
+    this.selectedIds = []
+    this.visibleIds = []
+    this.commonService.setDeleteTableItems(this.selectedIds)
   }
 
   matchGroupInDataSource(dataSource: any, group: any) {
@@ -1223,8 +1216,8 @@ export class TableGroupByComponent {
           (dS.parentValue === group.parentValue && dS.value === group.value) ||
           (group.groupId === 0 && dS.value === group.value)
         ) {
-          console.log('Table groupby data in matchGroupInDataSource ', dS);
-          return dS;
+          console.log('Table groupby data in matchGroupInDataSource ', dS)
+          return dS
         }
 
         if (
@@ -1234,10 +1227,10 @@ export class TableGroupByComponent {
         ) {
           const groupInDataSource: any = this.matchGroupInDataSource(
             dS.childs.data,
-            group,
-          );
+            group
+          )
           if (groupInDataSource) {
-            return groupInDataSource;
+            return groupInDataSource
           }
         }
       }
@@ -1249,13 +1242,13 @@ export class TableGroupByComponent {
       if (dS.childs != undefined && dS.childs.data != undefined) {
         if (dS.childs.sfg_type === 'list') {
           for (let chd of dS.childs.data) {
-            chd.check = check;
+            chd.check = check
             if (check && !this.selectedIds.includes(chd._id))
-              this.selectedIds.push(chd._id);
+              this.selectedIds.push(chd._id)
           }
-          this.commonService.setDeleteTableItems(this.selectedIds);
+          this.commonService.setDeleteTableItems(this.selectedIds)
         } else {
-          this.checkAllListData(dS.childs.data, check);
+          this.checkAllListData(dS.childs.data, check)
         }
       }
     }
@@ -1265,46 +1258,46 @@ export class TableGroupByComponent {
     if (group.childs) {
       if (group.childs.data && group.childs.sfg_type === 'list') {
         this.selectedIds = this.selectedIds.filter(
-          (sI) => !group.childs.data.find((chd: any) => chd._id === sI),
-        );
+          (sI) => !group.childs.data.find((chd: any) => chd._id === sI)
+        )
         this.visibleIds = this.visibleIds.filter(
-          (vI) => !group.childs.data.find((chd: any) => chd._id === vI),
-        );
-        this.commonService.setDeleteTableItems(this.selectedIds);
+          (vI) => !group.childs.data.find((chd: any) => chd._id === vI)
+        )
+        this.commonService.setDeleteTableItems(this.selectedIds)
       } else {
         for (let gdata of group.childs.data) {
-          this.removeIdsFromSelectIdsAfterGroupClose(gdata);
+          this.removeIdsFromSelectIdsAfterGroupClose(gdata)
         }
       }
     }
   }
 
   handleChangePage(pageValue: {
-    page: number;
-    type: string;
-    group: Record<string, any>;
+    page: number
+    type: string
+    group: Record<string, any>
   }) {
-    console.log('Handle Change page in table groupby ', pageValue);
-    this.activatePage = pageValue.page;
-    pageValue.group = { ...pageValue.group, loading: true };
+    console.log('Handle Change page in table groupby ', pageValue)
+    this.activatePage = pageValue.page
+    pageValue.group = { ...pageValue.group, loading: true }
     let groupFromDatasource: any = this.matchGroupInDataSource(
       this.dataSource,
-      pageValue.group,
-    );
+      pageValue.group
+    )
     if (groupFromDatasource) {
       Object.keys(pageValue.group).forEach((grp) => {
         if (!groupFromDatasource.hasOwnProperty(grp)) {
-          groupFromDatasource[grp] = pageValue.group[grp];
+          groupFromDatasource[grp] = pageValue.group[grp]
         }
-      });
-      groupFromDatasource.loading = true;
-      this.removeIdsFromSelectIdsAfterGroupClose(groupFromDatasource);
+      })
+      groupFromDatasource.loading = true
+      this.removeIdsFromSelectIdsAfterGroupClose(groupFromDatasource)
       this.getViewData(
         [],
         this.projection,
         this.fieldviews_id,
-        groupFromDatasource,
-      );
+        groupFromDatasource
+      )
     }
   }
 
@@ -1319,18 +1312,18 @@ export class TableGroupByComponent {
         source[key] !== null
       ) {
         // Merge recursively
-        target[key] = this.deepMergePath(target[key], source[key]);
+        target[key] = this.deepMergePath(target[key], source[key])
       } else {
         // Direct assign
-        target[key] = source[key];
+        target[key] = source[key]
       }
     }
-    return target;
+    return target
   }
 
   //to remove deleted node from the selected items tree
   updateJsonStructure(inputOne: any, inputTwo: any, keepEmptyParents = true) {
-    const result = JSON.parse(JSON.stringify(inputOne));
+    const result = JSON.parse(JSON.stringify(inputOne))
     function removeMatchingPaths(obj: any, paths: any) {
       for (const key in paths) {
         if (obj.hasOwnProperty(key)) {
@@ -1338,68 +1331,68 @@ export class TableGroupByComponent {
             typeof paths[key] === 'object' &&
             Object.keys(paths[key]).length > 0
           ) {
-            removeMatchingPaths(obj[key], paths[key]);
+            removeMatchingPaths(obj[key], paths[key])
 
             // Only delete if not keeping empty parents
             if (!keepEmptyParents && Object.keys(obj[key]).length === 0) {
-              delete obj[key];
+              delete obj[key]
             }
           } else {
-            delete obj[key];
+            delete obj[key]
           }
         }
       }
-      return obj;
+      return obj
     }
-    return removeMatchingPaths(result, inputTwo);
+    return removeMatchingPaths(result, inputTwo)
   }
 
   //to load the data using data source and selected structure
   getSelectedGroups(data: any[], selected: any) {
-    this.isGroupbyLoading = true;
+    this.isGroupbyLoading = true
 
     for (const index in selected) {
-      const i = +index;
-      const selectedGroup = data[i];
-      if (!selectedGroup) continue;
+      const i = +index
+      const selectedGroup = data[i]
+      if (!selectedGroup) continue
 
-      this.groupbyLoadCounter++;
+      this.groupbyLoadCounter++
 
       console.log(
         'Table groupby inside openPanel',
         structuredClone(selectedGroup),
-        selected,
-      );
+        selected
+      )
 
-      this.projection = this.commonService.getFieldProjection();
-      this.fieldviews_id = this.commonService.getFieldViewsId();
+      this.projection = this.commonService.getFieldProjection()
+      this.fieldviews_id = this.commonService.getFieldViewsId()
 
-      const query: any = [];
-      selectedGroup.loading = true;
-      selectedGroup.opened = true;
-      selectedGroup.init = true;
-      this.activatePage = 1;
+      const query: any = []
+      selectedGroup.loading = true
+      selectedGroup.opened = true
+      selectedGroup.init = true
+      this.activatePage = 1
 
       const { limit: limitC, sort: sortC } =
-        this.commonService.getLimitAndSort();
+        this.commonService.getLimitAndSort()
       selectedGroup['paginator'] = {
         itemPerPage: limitC,
         pageNumber: 1,
         type: 'group',
-      };
+      }
 
       console.log(
         'childs present before',
         structuredClone(selectedGroup),
-        selectedGroup['childs'],
-      );
+        selectedGroup['childs']
+      )
 
       //call api and make update data
       this.subscription = this.getViewData(
         query,
         this.projection,
         this.fieldviews_id,
-        selectedGroup,
+        selectedGroup
       ).subscribe(() => {
         //if child presentcall api and make update data
         if (
@@ -1408,30 +1401,30 @@ export class TableGroupByComponent {
           selected[index] &&
           Object.keys(selected[index]).length > 0
         ) {
-          this.getSelectedGroups(selectedGroup.childs.data, selected[index]);
+          this.getSelectedGroups(selectedGroup.childs.data, selected[index])
         }
         // Decrement counter after API completes
-        this.groupbyLoadCounter--;
+        this.groupbyLoadCounter--
 
         // When last API is done, stop the loader
         if (this.groupbyLoadCounter === 0) {
-          this.isGroupbyLoading = false;
-          let lastGroup = this.commonService.getGroupbySelected().lastGroup;
+          this.isGroupbyLoading = false
+          let lastGroup = this.commonService.getGroupbySelected().lastGroup
 
           setTimeout(() => {
             this.setAutoScroll(
-              this.matchGroupInDataSource(this.dataSource, lastGroup),
-            );
-          }, 200);
+              this.matchGroupInDataSource(this.dataSource, lastGroup)
+            )
+          }, 200)
         }
-      });
+      })
     }
   }
 
   ngOnDestroy() {
     // Unsubscring to avoid memory leaks
     if (this.subscription) {
-      this.subscription.unsubscribe();
+      this.subscription.unsubscribe()
     }
   }
 }

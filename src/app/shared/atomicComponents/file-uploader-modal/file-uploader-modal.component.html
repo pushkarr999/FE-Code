@@ -136,7 +136,7 @@
           >
             <p class="uploadedFile" *ngIf="!item.isUploading">
               {{ item?.file?.name }} ({{
-                item?.file?.size / 1024 | number: "1.2-2"
+                item?.file?.size / 1024 | number: '1.2-2'
               }}
               KB)
             </p>
@@ -234,7 +234,7 @@
           #el
           [customToolTip]="checkIfTruncated(el) ? file.name : ''"
         >
-          {{ file?.name }} ({{ file?.size / 1024 | number: "1.2-2" }} KB)
+          {{ file?.name }} ({{ file?.size / 1024 | number: '1.2-2' }} KB)
         </p>
         <div style="padding-left: 24px; gap: 8px; display: flex">
           <mat-icon

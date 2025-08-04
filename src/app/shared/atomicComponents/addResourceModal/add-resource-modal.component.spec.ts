@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { AddRecourceModalComponent } from './add-resource-modal.component';
+import { AddRecourceModalComponent } from './add-resource-modal.component'
 
 describe('AddRecourceModalComponent', () => {
-  let component: AddRecourceModalComponent;
-  let fixture: ComponentFixture<AddRecourceModalComponent>;
+  let component: AddRecourceModalComponent
+  let fixture: ComponentFixture<AddRecourceModalComponent>
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [AddRecourceModalComponent],
-    });
-    fixture = TestBed.createComponent(AddRecourceModalComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    })
+    fixture = TestBed.createComponent(AddRecourceModalComponent)
+    component = fixture.componentInstance
+    fixture.detectChanges()
+  })
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+    expect(component).toBeTruthy()
+  })
+})

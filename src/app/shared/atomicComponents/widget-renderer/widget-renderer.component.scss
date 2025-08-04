@@ -80,7 +80,7 @@
 }
 
 .cardValues.border-right::after {
-  content: "";
+  content: '';
   background: #d9d9d9;
   position: absolute;
   bottom: 1rem;
@@ -96,7 +96,7 @@
   // margin-bottom: 16px; /* Leave a gap of 16px below */
 }
 .cardValues.border-bottom::before {
-  content: "";
+  content: '';
   background: #d9d9d9;
   position: absolute;
   bottom: 0;
@@ -189,7 +189,7 @@
 }
 @container widgetContainer (max-width: 410px) {
   .cardBodyNotPreview {
-    grid-template-areas: "param0" !important;
+    grid-template-areas: 'param0' !important;
     .label {
       white-space: nowrap;
       overflow: hidden;
@@ -216,7 +216,7 @@
 }
 @container widgetContainer (max-width: 280px) {
   .cardBodyNotPreview {
-    grid-template-areas: "param0" !important;
+    grid-template-areas: 'param0' !important;
     .label {
       white-space: nowrap;
       overflow: hidden;
@@ -330,7 +330,7 @@
 
 .overlayLoader:before,
 .overlayLoader:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -8px;
   border-radius: 50%;

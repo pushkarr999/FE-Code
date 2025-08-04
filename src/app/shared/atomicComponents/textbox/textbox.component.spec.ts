@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { TextboxComponent } from './textbox.component';
+import { TextboxComponent } from './textbox.component'
 
 describe('TextboxComponent', () => {
-  let component: TextboxComponent;
-  let fixture: ComponentFixture<TextboxComponent>;
+  let component: TextboxComponent
+  let fixture: ComponentFixture<TextboxComponent>
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [TextboxComponent],
-    });
-    fixture = TestBed.createComponent(TextboxComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    })
+    fixture = TestBed.createComponent(TextboxComponent)
+    component = fixture.componentInstance
+    fixture.detectChanges()
+  })
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+    expect(component).toBeTruthy()
+  })
+})

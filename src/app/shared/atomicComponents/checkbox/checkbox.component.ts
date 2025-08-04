@@ -7,12 +7,12 @@ import {
   Output,
   SimpleChange,
   ViewChild,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
-import { applyAffectee } from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants'
+import { applyAffectee } from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-checkbox',
@@ -27,55 +27,55 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class CheckboxComponent implements ControlValueAccessor, OnInit {
-  @ViewChild('labelContent') labelContent!: ElementRef;
-  tooltipText: any = '';
+  @ViewChild('labelContent') labelContent!: ElementRef
+  tooltipText: any = ''
 
-  @Input() element!: FieldInterface;
-  @Input() rowValue!: any;
-  @Input() tableInput!: any;
-  @Output() valueChange = new EventEmitter<any>();
-  @Input() magicModeEnabled!: boolean;
+  @Input() element!: FieldInterface
+  @Input() rowValue!: any
+  @Input() tableInput!: any
+  @Output() valueChange = new EventEmitter<any>()
+  @Input() magicModeEnabled!: boolean
   @Input() set fValue(value: any) {
-    this.element.fValue = value;
+    this.element.fValue = value
   }
-  @Input() inMagicModal: boolean = false;
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
-  captionLabel: string = '';
-  selectedCheckBoxes: any = {};
+  @Input() inMagicModal: boolean = false
+  VISIBILITY_ENUM = VISIBILITY_ENUM
+  captionLabel: string = ''
+  selectedCheckBoxes: any = {}
 
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
     //if this is a table textbox then deep copy the reference of row
     if (!!this.tableInput) {
-      this.element = structuredClone(this.element);
+      this.element = structuredClone(this.element)
     }
 
     //assigning default value for boolean type
     if (this.element.fType == 0 && this.element.fValue == null) {
-      this.element.fValue = false;
+      this.element.fValue = false
     } else if (this.element.fType == 16 && this.element.fValue == null) {
-      this.element.fValue = [];
+      this.element.fValue = []
     }
 
     //store the selected options
     if (this.element.fType == 16 && this.element.valueOptions) {
       for (let valOption of this.element.valueOptions) {
-        let key: string = valOption.key;
+        let key: string = valOption.key
 
         if (this.element.fValue.includes(key)) {
-          this.selectedCheckBoxes[key] = true;
+          this.selectedCheckBoxes[key] = true
         } else {
-          this.selectedCheckBoxes[key] = false;
+          this.selectedCheckBoxes[key] = false
         }
       }
     }
 
-    this.element = structuredClone(this.element);
+    this.element = structuredClone(this.element)
     if (this.rowValue !== undefined) {
       if (this.element.valueOptions !== undefined)
         this.element.valueOptions[0].key =
-          this.element.valueOptions[0].key + this.rowValue['_id'];
+          this.element.valueOptions[0].key + this.rowValue['_id']
     }
 
     //Set the value of caption label
@@ -84,23 +84,23 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       !!this.element['1240'].visibility &&
       this.element.fType == 0
     ) {
-      const visibility = this.element['1240'].visibility;
+      const visibility = this.element['1240'].visibility
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
         { key: false, label: 'False' },
-      ];
+      ]
       const isCaptionVisible =
         visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
-        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION
 
       if (isCaptionVisible) {
-        const trueOption = valueOptions.find((option) => option.key == true);
-        const falseOption = valueOptions.find((option) => option.key == false);
+        const trueOption = valueOptions.find((option) => option.key == true)
+        const falseOption = valueOptions.find((option) => option.key == false)
 
         if (this.element.fValue) {
-          this.captionLabel = trueOption?.label ?? 'True';
+          this.captionLabel = trueOption?.label ?? 'True'
         } else {
-          this.captionLabel = falseOption?.label ?? 'False';
+          this.captionLabel = falseOption?.label ?? 'False'
         }
       }
     }
@@ -114,16 +114,16 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         this.labelContent?.nativeElement?.scrollWidth >
           this.labelContent?.nativeElement?.offsetWidth
       ) {
-        this.tooltipText = this.element.name;
+        this.tooltipText = this.element.name
       } else {
-        this.tooltipText = undefined;
+        this.tooltipText = undefined
       }
-    }, 1000);
+    }, 1000)
   }
 
   toggleCheckbox(key: string): void {
     if (this.element.fType == 0 && this.element.fValue == null) {
-      this.element.fValue = false;
+      this.element.fValue = false
     }
 
     // Check element type before proceeding
@@ -131,113 +131,113 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       if (this.element.edit?.isEditable) {
         // Initialize fValue properly as an array or boolean
         if (Array.isArray(this.element.fValue)) {
-          const index = this.element.fValue.indexOf(key);
+          const index = this.element.fValue.indexOf(key)
 
           // Toggle the presence of the key in the array
           if (index === -1) {
-            this.element.fValue.push(key);
+            this.element.fValue.push(key)
           } else {
-            this.element.fValue.splice(index, 1);
+            this.element.fValue.splice(index, 1)
           }
         } else if (typeof this.element.fValue === 'boolean') {
           // Toggle boolean value
-          this.element.fValue = !this.element.fValue;
+          this.element.fValue = !this.element.fValue
           //This is for caption label
           if (this.element['1240'] && !!this.element['1240'].visibility) {
-            const visibility = this.element['1240'].visibility;
-            const valueOptions = this.element.valueOptions || [];
+            const visibility = this.element['1240'].visibility
+            const valueOptions = this.element.valueOptions || []
             const isCaptionVisible =
               visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
-              visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+              visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION
 
             if (isCaptionVisible) {
               const trueOption = valueOptions.find(
-                (option) => option.key === this.element.fValue,
-              );
+                (option) => option.key === this.element.fValue
+              )
               const falseOption = valueOptions.find(
-                (option) => option.key === this.element.fValue,
-              );
+                (option) => option.key === this.element.fValue
+              )
 
               if (this.element.fValue) {
-                this.captionLabel = trueOption?.label ?? 'True';
+                this.captionLabel = trueOption?.label ?? 'True'
               } else {
-                this.captionLabel = falseOption?.label ?? 'False';
+                this.captionLabel = falseOption?.label ?? 'False'
               }
             }
           }
         } else {
           // Set fValue to default if undefined or another type
-          this.element.fValue = false;
+          this.element.fValue = false
         }
-        this.onChange(this.element.fValue);
+        this.onChange(this.element.fValue)
         if (this.element.affectee && this.element.affectee.length != 0) {
-          applyAffectee(this.element.affectee, this.commonService);
+          applyAffectee(this.element.affectee, this.commonService)
         }
       }
     } else if (this.element.valueType == 0) {
       if (this.element.fValue == undefined) {
-        this.element.fValue = false;
+        this.element.fValue = false
       }
-      this.element.fValue = !this.element.fValue;
-      this.onChange(this.element.fValue);
+      this.element.fValue = !this.element.fValue
+      this.onChange(this.element.fValue)
       if (this.element.affectee) {
-        applyAffectee(this.element.affectee, this.commonService);
+        applyAffectee(this.element.affectee, this.commonService)
       }
     } else if (this.element.valueType == 16) {
       if (this.element.fValue == undefined) {
-        this.element.fValue = [];
+        this.element.fValue = []
       }
-      this.element.fValue = !this.element.fValue;
-      this.onChange(this.element.fValue);
+      this.element.fValue = !this.element.fValue
+      this.onChange(this.element.fValue)
       if (this.element.affectee) {
-        applyAffectee(this.element.affectee, this.commonService);
+        applyAffectee(this.element.affectee, this.commonService)
       }
     }
   }
 
   writeValue(input: any) {
-    this.valueChange.emit({ value: input, key: this.element.key });
+    this.valueChange.emit({ value: input, key: this.element.key })
     if (this.element.fType == 0) {
-      this.element.fValue = input;
+      this.element.fValue = input
     } else if (this.element.fType == 16) {
       if (input == null) {
-        this.element.fValue = [];
+        this.element.fValue = []
       } else {
         if (this.element.valueOptions) {
           for (let valOption of this.element.valueOptions) {
-            let key: string = valOption.key;
+            let key: string = valOption.key
 
             if (input.includes(key)) {
-              this.selectedCheckBoxes[key] = true;
+              this.selectedCheckBoxes[key] = true
             } else {
-              this.selectedCheckBoxes[key] = false;
+              this.selectedCheckBoxes[key] = false
             }
           }
         }
-        this.element.fValue = input;
+        this.element.fValue = input
       }
     } else {
-      this.element.fValue = input;
+      this.element.fValue = input
     }
   }
 
-  onChange = (input: any) => {};
+  onChange = (input: any) => {}
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
   registerOnTouched(onTouched: any) {}
 
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
-    return item.key;
+    return item.key
   }
 
   isOverflowing(element: HTMLElement) {
     if (element && element.scrollWidth > element.clientWidth) {
-      this.tooltipText = this.element.name?.slice(0, 5); // Return the name if the text is overflowing
+      this.tooltipText = this.element.name?.slice(0, 5) // Return the name if the text is overflowing
     } else {
-      this.tooltipText = undefined; // Return undefined otherwise
+      this.tooltipText = undefined // Return undefined otherwise
     }
   }
 }

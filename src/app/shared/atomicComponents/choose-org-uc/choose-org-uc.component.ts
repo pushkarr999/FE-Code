@@ -6,16 +6,16 @@ import {
   OnInit,
   Output,
   SimpleChanges,
-} from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
-import { GenericDialogModalComponent } from '../generic-dialog-modal/generic-dialog-modal.component';
-import { MatDialog } from '@angular/material/dialog';
-import { OverlayContainer } from '@angular/cdk/overlay';
+} from '@angular/core'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import { Router } from '@angular/router'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component'
+import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers'
+import { GenericDialogModalComponent } from '../generic-dialog-modal/generic-dialog-modal.component'
+import { MatDialog } from '@angular/material/dialog'
+import { OverlayContainer } from '@angular/cdk/overlay'
 
 @Component({
   selector: 'app-choose-org-uc',
@@ -23,13 +23,13 @@ import { OverlayContainer } from '@angular/cdk/overlay';
   styleUrls: ['./choose-org-uc.component.scss'],
 })
 export class ChooseOrgUcComponent implements OnInit, OnChanges {
-  @Input() isChangeOrgModal: boolean = false;
-  @Input() dialogRef!: any;
-  @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
+  @Input() isChangeOrgModal: boolean = false
+  @Input() dialogRef!: any
+  @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>()
   // @Output() loader: EventEmitter<boolean> = new EventEmitter<boolean>();
-  orgId: string = '';
-  orgList: Array<any> = [];
-  filteredOrgList: Array<any> = [];
+  orgId: string = ''
+  orgList: Array<any> = []
+  filteredOrgList: Array<any> = []
   searchOrgElement = {
     placeHolder: 'Search',
     fValue: '',
@@ -43,24 +43,24 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         height: '24px !important;',
       },
     },
-  };
-  getTokenRequest: any;
+  }
+  getTokenRequest: any
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
     private overlayContainer: OverlayContainer,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
-  isLoading: boolean = false;
+  isLoading: boolean = false
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
       return org.title
         .toLowerCase()
-        .includes(this.searchOrgElement.fValue.toLowerCase());
-    });
-    this.filteredOrgList = filtered;
+        .includes(this.searchOrgElement.fValue.toLowerCase())
+    })
+    this.filteredOrgList = filtered
   }
   ngOnChanges(changes: SimpleChanges) {
     // this.loader.emit(this.isLoading)
@@ -69,14 +69,14 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     if (this.dialogRef) {
       this.dialogRef.afterClosed().subscribe((result: any) => {
         if (this.getTokenRequest) {
-          this.getTokenRequest.unsubscribe();
+          this.getTokenRequest.unsubscribe()
         }
-      });
+      })
     }
 
-    const userCredentials = this.commonService.getUserCredentials();
-    this.orgId = userCredentials?.orgId || '';
-    let orgs = this.commonService.getOrgList();
+    const userCredentials = this.commonService.getUserCredentials()
+    this.orgId = userCredentials?.orgId || ''
+    let orgs = this.commonService.getOrgList()
     if (this.isChangeOrgModal) {
       const data = {
         roles_id: userCredentials.roleId,
@@ -92,11 +92,11 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           },
           // query: `_id eq '${userCredentials.userId}'`,
         },
-      };
-      this.isLoading = true;
+      }
+      this.isLoading = true
       this.backendService.readv4(data).subscribe(
         (result: any) => {
-          console.log('orgs list read result', result.result.data);
+          console.log('orgs list read result', result.result.data)
           if (result.result.data.orgs) {
             // orgs = result.result.data.nameOfOrgs.map((org: any) => ({
             //   title: name,
@@ -108,9 +108,9 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
               orgs_id: org?.orgs_id?._id,
               orgs_name: org?.orgs_id?.name,
               icon: 'magicAdd',
-            }));
-            this.orgList = orgs;
-            console.log('$orgList ', this.orgList, userCredentials.orgId);
+            }))
+            this.orgList = orgs
+            console.log('$orgList ', this.orgList, userCredentials.orgId)
             // orgs?.forEach(
             //   (org: { orgs_id: any; orgs_name: any; }) => {
             //     const indexOf = this.orgList.findIndex(
@@ -125,47 +125,47 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
             //     }
             //   },
             // );
-            this.filteredOrgList = this.orgList || [];
+            this.filteredOrgList = this.orgList || []
           }
-          this.isLoading = false;
+          this.isLoading = false
         },
         (error: any) => {
-          this.isLoading = false;
-        },
-      );
+          this.isLoading = false
+        }
+      )
     }
-    this.orgList = [];
+    this.orgList = []
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
-      );
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id
+      )
       if (indexOf == -1) {
         this.orgList.push({
           title: org.orgs_name,
           orgs_id: org.orgs_id,
           departments_id: org.departments_id,
           icon: 'magicAdd',
-        });
+        })
       }
-    });
+    })
 
-    console.log('$chooseOrg Init', orgs, this.orgList);
-    this.filteredOrgList = this.orgList || [];
+    console.log('$chooseOrg Init', orgs, this.orgList)
+    this.filteredOrgList = this.orgList || []
   }
   chooseOrg(org: any) {
     const token = this.isChangeOrgModal
       ? this.getTokenForModal()
-      : this.commonService.getLoginToken();
+      : this.commonService.getLoginToken()
     const type = this.isChangeOrgModal
       ? 'refreshToken'
-      : this.commonService.getLoginTokenType();
+      : this.commonService.getLoginTokenType()
     console.log(
       'Logging the orgs ',
       token,
       type,
       org.orgs_id,
-      org.departments_id,
-    );
+      org.departments_id
+    )
     if (isNotPresent(token) || token?.length == 0) {
       const dialogRef = this.dialog.open(GenericDialogModalComponent, {
         data: {
@@ -174,44 +174,44 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           buttonLabel: 'Sign in Again',
           buttonIcon: '',
         },
-      });
+      })
 
       dialogRef.afterClosed().subscribe(() => {
-        localStorage.clear();
-        sessionStorage.clear();
-        this.router.navigate(['/login']);
+        localStorage.clear()
+        sessionStorage.clear()
+        this.router.navigate(['/login'])
 
-        const overlayElement = this.overlayContainer.getContainerElement();
+        const overlayElement = this.overlayContainer.getContainerElement()
         overlayElement
           .querySelectorAll('.cdk-overlay-pane')
-          .forEach((el) => (el as HTMLElement).remove());
+          .forEach((el) => (el as HTMLElement).remove())
         overlayElement
           .querySelectorAll('.cdk-overlay-backdrop')
-          .forEach((el) => (el as HTMLElement).remove());
-      });
+          .forEach((el) => (el as HTMLElement).remove())
+      })
     } else {
-      this.commonService.clearNotFoundId();
-      this.getToken(token, type, org.orgs_id);
+      this.commonService.clearNotFoundId()
+      this.getToken(token, type, org.orgs_id)
     }
   }
   getTokenForModal(): string {
-    const rememberMe = localStorage.getItem('rememberMe');
-    const sessionToken = sessionStorage.getItem('refreshToken');
-    const localToken = localStorage.getItem('refreshToken');
+    const rememberMe = localStorage.getItem('rememberMe')
+    const sessionToken = sessionStorage.getItem('refreshToken')
+    const localToken = localStorage.getItem('refreshToken')
 
-    console.log('rememberMe flag for choose Org:', rememberMe);
-    console.log('localStorage accessToken:', localToken);
-    console.log('sessionStorage accessToken:', sessionToken);
+    console.log('rememberMe flag for choose Org:', rememberMe)
+    console.log('localStorage accessToken:', localToken)
+    console.log('sessionStorage accessToken:', sessionToken)
 
     if (rememberMe && rememberMe !== 'false') {
       // Use the token from localStorage
-      return localToken ?? '';
+      return localToken ?? ''
     } else if (sessionToken) {
       // Use the token from sessionStorage
-      return sessionToken;
+      return sessionToken
     }
     // Fallback: return an empty string
-    return '';
+    return ''
   }
 
   getToken(token: string, type: string, orgs_id: string) {
@@ -220,57 +220,56 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       type: type,
       orgs_id: orgs_id,
       // departments_id: departments_id,
-    };
-    this.isLoading = true;
+    }
+    this.isLoading = true
     this.getTokenRequest = this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
-        this.orgSelected.emit();
+        this.orgSelected.emit()
 
-        this.commonService.setOrgList([]);
-        const accessToken = getTokenResult.headers.get('access-token');
-        const refreshToken = getTokenResult.headers.get('refresh-token');
-        const workflowToken = getTokenResult.headers.get('workflow-token');
+        this.commonService.setOrgList([])
+        const accessToken = getTokenResult.headers.get('access-token')
+        const refreshToken = getTokenResult.headers.get('refresh-token')
+        const workflowToken = getTokenResult.headers.get('workflow-token')
 
         let rememberMe =
-          localStorage.getItem('rememberMe') == 'true' ? true : false;
+          localStorage.getItem('rememberMe') == 'true' ? true : false
         if (rememberMe == undefined) {
-          rememberMe = true;
+          rememberMe = true
         }
 
         //if we have already logged in and we are changing org, then dont set in localstorage
         if (localStorage.getItem('orgId') != undefined) {
-          rememberMe = false;
-          sessionStorage.setItem('rememberMe', 'false');
+          rememberMe = false
+          sessionStorage.setItem('rememberMe', 'false')
         }
 
-        this.commonService.setToken(accessToken, refreshToken);
-        this.commonService.setWorkflowToken(workflowToken);
+        this.commonService.setToken(accessToken, refreshToken)
+        this.commonService.setWorkflowToken(workflowToken)
 
         if (
           getTokenResult.body.result &&
           getTokenResult.body.result.orgs?.length > 0
         ) {
-          const orgId = getTokenResult.body.result.orgs[0].orgs_id;
-          const userId = getTokenResult.body.result._id;
-          const roleId = getTokenResult.body.result.orgs[0].roles_id;
-          const emailId = getTokenResult.body.result.email;
-          const orgName = getTokenResult.body.result.orgs[0].orgs_name;
-          const userName = getTokenResult.body.result.name;
+          const orgId = getTokenResult.body.result.orgs[0].orgs_id
+          const userId = getTokenResult.body.result._id
+          const roleId = getTokenResult.body.result.orgs[0].roles_id
+          const emailId = getTokenResult.body.result.email
+          const orgName = getTokenResult.body.result.orgs[0].orgs_name
+          const userName = getTokenResult.body.result.name
 
           const hasDeveloperModeAccess =
-            getTokenResult.body.result.developermode;
-          const hasWorkflowAccess =
-            getTokenResult.body.result.hasWorkflowAccess;
-          const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+            getTokenResult.body.result.developermode
+          const hasWorkflowAccess = getTokenResult.body.result.hasWorkflowAccess
+          const hasMagicModeAccess = getTokenResult.body.result.magicmode
           const rolelevel =
             getTokenResult.body.result.roleDoc.rolelevel !== undefined
               ? getTokenResult.body.result.roleDoc.rolelevel
-              : 10;
+              : 10
 
-          this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
-          this.commonService.setWorkflowAccess(hasWorkflowAccess);
-          this.commonService.setMagicModeAccess(hasMagicModeAccess);
-          this.commonService.setRoleLevel(rolelevel);
+          this.commonService.setDeveloperAccess(hasDeveloperModeAccess)
+          this.commonService.setWorkflowAccess(hasWorkflowAccess)
+          this.commonService.setMagicModeAccess(hasMagicModeAccess)
+          this.commonService.setRoleLevel(rolelevel)
 
           const data = {
             orgId: orgId,
@@ -279,18 +278,18 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
             emailId: emailId,
             orgName: orgName,
             userName: userName,
-          };
-          this.commonService.setUserCredentials(data);
+          }
+          this.commonService.setUserCredentials(data)
         }
 
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl('/main');
-          });
+            this.router.navigateByUrl('/main')
+          })
       },
       (error: any) => {
-        this.isLoading = false;
+        this.isLoading = false
         // console.log("jwt expiredddd", error)
         if (error.status == 419) {
           const dialogRef = this.dialog.open(GenericDialogModalComponent, {
@@ -301,28 +300,28 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
               buttonLabel: 'Sign in Again',
               buttonIcon: '',
             },
-          });
+          })
 
           dialogRef.afterClosed().subscribe(() => {
-            localStorage.clear();
-            sessionStorage.clear();
-            this.router.navigate(['/login']);
+            localStorage.clear()
+            sessionStorage.clear()
+            this.router.navigate(['/login'])
 
-            const overlayElement = this.overlayContainer.getContainerElement();
+            const overlayElement = this.overlayContainer.getContainerElement()
             overlayElement
               .querySelectorAll('.cdk-overlay-pane')
-              .forEach((el) => (el as HTMLElement).remove());
+              .forEach((el) => (el as HTMLElement).remove())
             overlayElement
               .querySelectorAll('.cdk-overlay-backdrop')
-              .forEach((el) => (el as HTMLElement).remove());
-          });
+              .forEach((el) => (el as HTMLElement).remove())
+          })
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'chooseOrg'),
-          );
+            showAPIStatus([], error.error.message, 'chooseOrg')
+          )
         }
-      },
-    );
+      }
+    )
   }
 }

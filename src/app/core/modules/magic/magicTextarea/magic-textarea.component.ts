@@ -6,15 +6,15 @@ import {
   OnInit,
   Output,
   SimpleChanges,
-} from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { MagicExpressionBuilderComponent } from '../magic-expression-builder/magic-expression-builder.component';
-import { Subscription } from 'rxjs';
-import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
-import { REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+} from '@angular/core'
+import { MatDialog, MatDialogRef } from '@angular/material/dialog'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { MagicExpressionBuilderComponent } from '../magic-expression-builder/magic-expression-builder.component'
+import { Subscription } from 'rxjs'
+import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component'
+import { REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants'
 
 @Component({
   selector: 'app-magic-textarea',
@@ -25,18 +25,18 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
-  @Input() element!: FieldInterface;
-  @Input() selectedElement!: any;
-  clonedSelectedElement: any;
-  isExpression: boolean = false;
-  isSelection: boolean = false;
-  @Input() activeTab!: number;
-  newDataSubscription!: Subscription;
-  valOptions: any[] = [];
-  valueOptionsFValue: Array<string> = [];
-  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
+  @Input() element!: FieldInterface
+  @Input() selectedElement!: any
+  clonedSelectedElement: any
+  isExpression: boolean = false
+  isSelection: boolean = false
+  @Input() activeTab!: number
+  newDataSubscription!: Subscription
+  valOptions: any[] = []
+  valueOptionsFValue: Array<string> = []
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION
 
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
@@ -51,17 +51,17 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
         apiData: { collection: 'fields' },
       },
-    });
+    })
   }
   openValOptions(valOptions: any) {
-    let action = 'edit';
+    let action = 'edit'
 
     //if it is a boolean type and valOptions are empty then insert manually
     if (this.selectedElement.valueType == 0 && valOptions.length == 0) {
       valOptions = [
         { key: true, label: 'True' },
         { key: false, label: 'False' },
-      ];
+      ]
     }
 
     this.dialog.open(ValOptionsComponent, {
@@ -78,11 +78,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         valueType: this.selectedElement.valueType,
         title: this.selectedElement.name,
       },
-    });
+    })
   }
   ngOnDestroy(): void {
     if (this.newDataSubscription) {
-      this.newDataSubscription.unsubscribe();
+      this.newDataSubscription.unsubscribe()
     }
   }
 
@@ -93,7 +93,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     ) {
       this.element.fValue = this.element.fValue
         ? JSON.stringify(this.element.fValue)
-        : null;
+        : null
     }
 
     if (
@@ -102,42 +102,42 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       this.valueOptionsFValue = this.element.fValue.map(
         (
           fV: { key: string | number | boolean; label: string },
-          index: number,
-        ) => (index != 0 ? ' ' + fV.label : fV.label),
-      );
+          index: number
+        ) => (index != 0 ? ' ' + fV.label : fV.label)
+      )
     }
 
     if (changes['selectedElement']) {
-      this.clonedSelectedElement = structuredClone(this.selectedElement);
+      this.clonedSelectedElement = structuredClone(this.selectedElement)
     }
 
     if (changes['element']) {
       if (this.element.key === 'expr.user') {
-        this.isExpression = true;
-        this.isSelection = false;
+        this.isExpression = true
+        this.isSelection = false
       } else if (
         this.element.key?.includes('.theme') ||
         this.element.valRepresentation ===
           REV_VAL_REPRESENTATION['VALUE_OPTION']
       ) {
-        this.isSelection = true;
-        this.isExpression = false;
+        this.isSelection = true
+        this.isExpression = false
         this.valOptions = this.selectedElement?.originalValueOptions
           ? this.selectedElement?.originalValueOptions
-          : this.selectedElement?.valueOptions;
+          : this.selectedElement?.valueOptions
       } else {
-        this.isExpression = false;
-        this.isSelection = false;
+        this.isExpression = false
+        this.isSelection = false
       }
     }
 
     this.valOptions = this.selectedElement?.originalValueOptions
       ? structuredClone(this.selectedElement?.originalValueOptions || [])
-      : structuredClone(this.selectedElement.valueOptions || []);
+      : structuredClone(this.selectedElement.valueOptions || [])
   }
 
   ngOnInit(): void {
-    this.selectedElement = structuredClone(this.selectedElement);
+    this.selectedElement = structuredClone(this.selectedElement)
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
     // if(this.element.valRepresentation === REV_VAL_REPRESENTATION["VALUE_OPTION"]){
     //   this.element.fValue = this.element.fValue.map((fV: {key: string | number | boolean, label: string}, index: number) => index != 0 ? ' ' + fV.label: fV.label)
@@ -148,25 +148,25 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     ) {
       let selectedValRep = this.selectedElement[1240]?.valRepresentation
         ? this.selectedElement[1240]?.valRepresentation
-        : this.selectedElement?.['1240.valRepresentation'];
+        : this.selectedElement?.['1240.valRepresentation']
 
       // selectedValRep == 12
       if (this.element.key === 'expr.user') {
-        this.isExpression = true;
-        this.isSelection = false;
+        this.isExpression = true
+        this.isSelection = false
       } else if (
         this.element.key?.includes('.theme') ||
         this.element.valRepresentation ===
           REV_VAL_REPRESENTATION['VALUE_OPTION']
       ) {
-        this.isSelection = true;
-        this.isExpression = false;
+        this.isSelection = true
+        this.isExpression = false
         this.valOptions = this.selectedElement?.originalValueOptions
           ? this.selectedElement?.originalValueOptions
-          : this.selectedElement.valueOptions;
+          : this.selectedElement.valueOptions
       } else {
-        this.isExpression = false;
-        this.isSelection = false;
+        this.isExpression = false
+        this.isSelection = false
       }
     }
 
@@ -331,58 +331,58 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       visibility: 1,
       isVisible: true,
     },
-  };
+  }
   removeSpacesOutsideQuotes(inputString: any) {
-    let insideQuotes = false;
+    let insideQuotes = false
     let result = inputString.replace(
       /\s*(("[^"]*")|('[^']*'))\s*|\s+/g,
       function (match: any, p1: any, p2: any) {
         if (p1 || p2) {
-          insideQuotes = !insideQuotes;
-          return match.trim();
+          insideQuotes = !insideQuotes
+          return match.trim()
         }
-        return insideQuotes ? match : '';
-      },
-    );
-    return result;
+        return insideQuotes ? match : ''
+      }
+    )
+    return result
   }
   cssStringToJson(styleString: string) {
     // Remove the surrounding curly braces and trim any leading/trailing whitespace
-    styleString = styleString.replace(/^\{|\}$/g, '').trim();
+    styleString = styleString.replace(/^\{|\}$/g, '').trim()
 
     // Split the input string by semicolons to get individual style properties
-    const styleArray = styleString.split(';');
+    const styleArray = styleString.split(';')
 
     // Initialize an empty object to hold the style properties
-    const styleObject: any = {};
+    const styleObject: any = {}
 
     // Iterate over the styleArray to process each property
     styleArray.forEach((style) => {
       // Split each property by the colon to separate key and value
-      const [key, value] = style.split(':');
+      const [key, value] = style.split(':')
 
       // Check if key and value exist to avoid adding empty properties
       if (key && value) {
         // Trim whitespace
-        const trimmedKey: string = key; //.trim();
-        let trimmedValue: string = value; //.trim();
+        const trimmedKey: string = key //.trim();
+        let trimmedValue: string = value //.trim();
 
         // Remove any existing quotes around the value
         if (trimmedValue.startsWith("'") && trimmedValue.endsWith("'")) {
-          trimmedValue = trimmedValue.slice(1, -1);
+          trimmedValue = trimmedValue.slice(1, -1)
         } else if (trimmedValue.startsWith('"') && trimmedValue.endsWith('"')) {
-          trimmedValue = trimmedValue.slice(1, -1);
+          trimmedValue = trimmedValue.slice(1, -1)
         }
 
         // Wrap the value in double quotes
         //   trimmedValue = `${trimmedValue}`;
 
         // Add the key-value pair to the styleObject
-        styleObject[trimmedKey] = trimmedValue;
+        styleObject[trimmedKey] = trimmedValue
       }
-    });
+    })
 
-    return styleObject;
+    return styleObject
   }
   openModal() {
     this.newDataSubscription = this.commonService
@@ -391,8 +391,8 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         // this.selectedElement['1240.theme'] = JSON.parse(newCode);
         // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
         if (this.isExpression) {
-          this.selectedElement['expr.user'] = newCode;
-          this.element.fValue = newCode;
+          this.selectedElement['expr.user'] = newCode
+          this.element.fValue = newCode
         } else if (this.isSelection && this.activeTab == 3) {
           if (
             this.element.valRepresentation ===
@@ -403,30 +403,30 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
                 return {
                   label: item.label,
                   key: item.key,
-                };
-              },
-            );
+                }
+              }
+            )
 
             // this.selectedElement.valueOptions = newCode;
-            this.element.fValue = updatedArray;
-            this.valOptions = updatedArray;
+            this.element.fValue = updatedArray
+            this.valOptions = updatedArray
             this.valueOptionsFValue = newCode.map(
               (
                 fV: { key: string | number | boolean; label: string },
-                index: number,
-              ) => (index != 0 ? ' ' + fV.label : fV.label),
-            );
+                index: number
+              ) => (index != 0 ? ' ' + fV.label : fV.label)
+            )
           } else {
-            this.selectedElement.valueOptions = newCode;
-            this.element.fValue = newCode;
+            this.selectedElement.valueOptions = newCode
+            this.element.fValue = newCode
           }
         } else {
           console.log(
             'In else of newDataSubscriptions ',
             structuredClone(newCode),
             ' typeof ',
-            typeof newCode,
-          );
+            typeof newCode
+          )
           // if (
           //   newCode != undefined && (newCode.includes('\n') ||
           //   newCode.includes(' '))
@@ -436,25 +436,25 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           //   newCode = this.removeSpacesOutsideQuotes(newCode);
           // }
           if (newCode != undefined) {
-            this.element.fValue = JSON.stringify(structuredClone(newCode));
+            this.element.fValue = JSON.stringify(structuredClone(newCode))
             // newCode=this.cssStringToJson(newCode)
 
             this.selectedElement = {
               ...this.selectedElement,
               [`${this.element.key}`]: {},
-            };
+            }
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
-              structuredClone(newCode),
-            );
+              structuredClone(newCode)
+            )
             // newCode=JSON.parse(newCode);
 
             //  newCode = JSON.parse(newCode);
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
               newCode,
-              'save',
-            );
-            this.newDataSubscription && this.newDataSubscription.unsubscribe();
+              'save'
+            )
+            this.newDataSubscription && this.newDataSubscription.unsubscribe()
             // console.log(
             //   'selected element',this.selectedElement,
             //   structuredClone(newCode),
@@ -462,25 +462,25 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           }
           // );
         }
-      });
+      })
     if (this.isExpression && this.activeTab == 3) {
-      this.openExpressionBuilder();
-      return;
+      this.openExpressionBuilder()
+      return
     } else if (this.isSelection && this.activeTab == 3) {
-      this.openValOptions(this.valOptions);
+      this.openValOptions(this.valOptions)
     } else {
       // if(this.element && this.element.key && /(500|900|1240).theme/.test(this.element.key)){
       if (this.element.fValue == undefined) {
-        this.element.fValue = '{}';
+        this.element.fValue = '{}'
       }
 
-      let theme = structuredClone(this.element.fValue);
+      let theme = structuredClone(this.element.fValue)
       if (!(typeof theme == 'string')) {
         // theme = JSON.stringify(theme);
       }
 
       if (this.element && this.element.key)
-        this.codeModalPolicy['00000123'].key = this.element.key;
+        this.codeModalPolicy['00000123'].key = this.element.key
 
       this.dialog.open(PopupComponent, {
         height: '55rem', // 55rem
@@ -516,7 +516,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           selectedElement: this.selectedElement,
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
-      });
+      })
       // }else{
       //   if (this.element.fValue == undefined) {
       //     this.element.fValue = '{}';

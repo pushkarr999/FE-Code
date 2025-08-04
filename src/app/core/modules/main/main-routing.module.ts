@@ -1,9 +1,9 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes, RouteReuseStrategy } from '@angular/router';
-import { MainComponent } from './main/main.component';
-import { LoaderComponent } from 'src/app/shared/atomicComponents/loader/loader.component';
-import { AuthGuard } from '../auth/auth-guard';
-import { NoPageFoundComponent } from 'src/app/shared/atomicComponents/no-page-found/no-page-found.component';
+import { NgModule } from '@angular/core'
+import { RouterModule, Routes, RouteReuseStrategy } from '@angular/router'
+import { MainComponent } from './main/main.component'
+import { LoaderComponent } from 'src/app/shared/atomicComponents/loader/loader.component'
+import { AuthGuard } from '../auth/auth-guard'
+import { NoPageFoundComponent } from 'src/app/shared/atomicComponents/no-page-found/no-page-found.component'
 
 const routes: Routes = [
   {
@@ -17,7 +17,7 @@ const routes: Routes = [
         path: 'list',
         loadChildren: () =>
           import('../../../modules/listView/list-view.module').then(
-            (m) => m.ListViewModule,
+            (m) => m.ListViewModule
           ),
       },
       {
@@ -27,7 +27,7 @@ const routes: Routes = [
         path: 'detail',
         loadChildren: () =>
           import('../../../modules/detailView/detail-view.module').then(
-            (m) => m.DetailViewModule,
+            (m) => m.DetailViewModule
           ),
       },
       {
@@ -37,7 +37,7 @@ const routes: Routes = [
         path: 'graphical',
         loadChildren: () =>
           import('../../../modules/graphicalView/graphical-view.module').then(
-            (m) => m.GraphicalViewModule,
+            (m) => m.GraphicalViewModule
           ),
       },
       {
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'flow',
         loadChildren: () =>
           import('../../../modules/flowView/flow-view.module').then(
-            (m) => m.FlowViewModule,
+            (m) => m.FlowViewModule
           ),
       },
       {
@@ -56,7 +56,7 @@ const routes: Routes = [
         path: 'search',
         loadChildren: () =>
           import('../../../modules/searchView/search-view.module').then(
-            (m) => m.SearchViewModule,
+            (m) => m.SearchViewModule
           ),
       },
       {
@@ -66,7 +66,7 @@ const routes: Routes = [
         path: 'navbar',
         loadChildren: () =>
           import('../../../modules/navbar/navbar.module').then(
-            (m) => m.NavbarModule,
+            (m) => m.NavbarModule
           ),
         // component:NavbarComponent
       },
@@ -87,7 +87,7 @@ const routes: Routes = [
     component: NoPageFoundComponent,
     // component
   },
-];
+]
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

@@ -1,13 +1,13 @@
-import { Component, HostListener, OnInit } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
-import { BAD_REQUEST } from 'src/app/utilities/constants/statusCode';
-import { showAPIStatus } from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { Component, HostListener, OnInit } from '@angular/core'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import { Router } from '@angular/router'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component'
+import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants'
+import { BAD_REQUEST } from 'src/app/utilities/constants/statusCode'
+import { showAPIStatus } from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-change-password',
@@ -19,7 +19,7 @@ export class ChangePasswordComponent implements OnInit {
     private backendService: BackendService,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
 
   newPassword: any = {
@@ -31,7 +31,7 @@ export class ChangePasswordComponent implements OnInit {
     },
     type: 'password',
     error: 'Password can’t be empty',
-  };
+  }
 
   confirmPassword: any = {
     name: 'Confirm new password',
@@ -43,31 +43,31 @@ export class ChangePasswordComponent implements OnInit {
     type: 'password',
     error: 'Password can’t be empty',
     passType: 'change',
-  };
+  }
 
-  isPasswordValid: boolean = true;
-  arePasswordsDifferent: boolean = false;
-  isLoading: boolean = false;
+  isPasswordValid: boolean = true
+  arePasswordsDifferent: boolean = false
+  isLoading: boolean = false
 
   ngOnInit(): void {
     // this.callLoginApi();
-    this.commonService.setUserVerified(false);
+    this.commonService.setUserVerified(false)
   }
   onValueChanged(
     event: any,
     newPassword: FieldInterface,
-    confirmPassword: FieldInterface,
+    confirmPassword: FieldInterface
   ) {
     if (newPassword.fValue !== confirmPassword.fValue) {
-      this.arePasswordsDifferent = true;
+      this.arePasswordsDifferent = true
     } else if (newPassword.fValue === confirmPassword.fValue) {
-      this.arePasswordsDifferent = false;
+      this.arePasswordsDifferent = false
     }
   }
 
   @HostListener('window:keydown.enter', ['$event'])
   onEnter() {
-    this.resetPassword(this.newPassword, this.confirmPassword);
+    this.resetPassword(this.newPassword, this.confirmPassword)
   }
 
   resetPassword(newPassword: FieldInterface, confirmPassword: FieldInterface) {
@@ -76,14 +76,14 @@ export class ChangePasswordComponent implements OnInit {
       newPassword.fValue != '' &&
       !this.isLoading
     ) {
-      const authData = this.commonService.getAuthDetail();
+      const authData = this.commonService.getAuthDetail()
       const data = {
         password: newPassword.fValue,
         confirmPassword: confirmPassword.fValue,
         token: this.commonService.getLoginToken(),
         email: authData.email,
         type: authData.type,
-      };
+      }
 
       if (!this.validatePassword(confirmPassword.fValue)) {
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -107,40 +107,40 @@ export class ChangePasswordComponent implements OnInit {
               },
             },
           },
-        });
-        return;
+        })
+        return
       }
 
-      this.isLoading = true;
+      this.isLoading = true
       this.backendService.resetPassword(data).subscribe(
         (result) => {
-          this.isLoading = false;
-          this.commonService.resetAuthDetail();
+          this.isLoading = false
+          this.commonService.resetAuthDetail()
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'changePassword',
-            ),
-          );
-          this.router.navigateByUrl('/login');
+              'changePassword'
+            )
+          )
+          this.router.navigateByUrl('/login')
         },
         (error) => {
-          this.isLoading = false;
+          this.isLoading = false
           if (
             error.status == BAD_REQUEST &&
             error.statusText == 'Bad Request'
           ) {
             // this.setError.next(error);
-            this.commonService.setPassError(error);
+            this.commonService.setPassError(error)
           }
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'changePassword'),
-          );
-        },
-      );
+            showAPIStatus([], error.error.message, 'changePassword')
+          )
+        }
+      )
     }
   }
   // callLoginApi() {
@@ -152,6 +152,6 @@ export class ChangePasswordComponent implements OnInit {
       /[a-z]/.test(inputStr) &&
       /[0-9]/.test(inputStr) &&
       /[!@#$%^&*(),.?":{}|<>]/.test(inputStr)
-    );
+    )
   }
 }

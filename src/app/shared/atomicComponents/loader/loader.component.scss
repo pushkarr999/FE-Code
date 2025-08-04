@@ -17,7 +17,7 @@
 }
 .loader:before,
 .loader:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -8px;
   border-radius: 50%;
@@ -48,7 +48,7 @@
 }
 .overlayLoader:before,
 .overlayLoader:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -8px;
   border-radius: 50%;
@@ -167,7 +167,7 @@
 .loading {
   font-size: 24px;
   margin-left: 12px;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-weight: 400;
   text-align: center;
   span {

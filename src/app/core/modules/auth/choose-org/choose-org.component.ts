@@ -1,10 +1,10 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { showAPIStatus } from 'src/app/utilities/helpers';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import { Router } from '@angular/router'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component'
+import { showAPIStatus } from 'src/app/utilities/helpers'
 
 @Component({
   selector: 'app-choose-org',
@@ -12,8 +12,8 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
   styleUrls: ['./choose-org.component.scss'],
 })
 export class ChooseOrgComponent implements OnInit {
-  @Input() isChangeOrgModal: boolean = false;
-  @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
+  @Input() isChangeOrgModal: boolean = false
+  @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>()
   orgList: Array<any> = [
     {
       title: 'Org 1',
@@ -119,8 +119,8 @@ export class ChooseOrgComponent implements OnInit {
       title: 'Org 2',
       icon: 'magicAdd',
     },
-  ];
-  filteredOrgList: Array<any> = [];
+  ]
+  filteredOrgList: Array<any> = []
   searchOrgElement = {
     placeholder: 'Search',
     fValue: '',
@@ -128,26 +128,26 @@ export class ChooseOrgComponent implements OnInit {
       isEditable: true,
     },
     prefixIcon: 'search',
-  };
-  isLoading: boolean = false;
+  }
+  isLoading: boolean = false
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
       return org.title
         .toLowerCase()
-        .includes(this.searchOrgElement.fValue.toLowerCase());
-    });
-    this.filteredOrgList = filtered;
+        .includes(this.searchOrgElement.fValue.toLowerCase())
+    })
+    this.filteredOrgList = filtered
   }
   ngOnInit(): void {
-    let orgs = this.commonService.getOrgList();
+    let orgs = this.commonService.getOrgList()
     if (this.isChangeOrgModal) {
-      const userCredentials = this.commonService.getUserCredentials();
+      const userCredentials = this.commonService.getUserCredentials()
       const data = {
         roles_id: userCredentials.roleId,
         users_id: userCredentials.userId,
@@ -157,72 +157,72 @@ export class ChooseOrgComponent implements OnInit {
           nameOfOrgs: 1,
           query: `_id eq '${userCredentials.userId}'`,
         },
-      };
+      }
       this.backendService.readv4(data).subscribe((result: any) => {
         if (result.result.data.nameOfOrgs) {
           orgs = result.result.data.nameOfOrgs.map((org: any) => ({
             title: name,
             orgs_id: org._id,
             orgs_name: org.name,
-          }));
+          }))
 
           orgs?.forEach((org) => {
             const indexOf = this.orgList.findIndex(
-              (savedOrg) => savedOrg.orgs_id == org.orgs_id,
-            );
+              (savedOrg) => savedOrg.orgs_id == org.orgs_id
+            )
             if (indexOf == -1) {
               this.orgList.push({
                 title: org.orgs_name,
                 orgs_id: org.orgs_id,
                 departments_id: org.departments_id,
                 icon: 'magicAdd',
-              });
+              })
             }
-          });
+          })
         }
-      });
+      })
     }
-    this.orgList = [];
+    this.orgList = []
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
-      );
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id
+      )
       if (indexOf == -1) {
         this.orgList.push({
           title: org.orgs_name,
           orgs_id: org.orgs_id,
           departments_id: org.departments_id,
           icon: 'magicAdd',
-        });
+        })
       }
-    });
+    })
 
-    this.filteredOrgList = this.orgList || [];
+    this.filteredOrgList = this.orgList || []
   }
   chooseOrg(org: any) {
-    this.orgSelected.emit(org);
+    this.orgSelected.emit(org)
     const token = this.isChangeOrgModal
       ? this.getTokenForModal()
-      : this.commonService.getLoginToken();
+      : this.commonService.getLoginToken()
     const type = this.isChangeOrgModal
       ? 'refreshToken'
-      : this.commonService.getLoginTokenType();
-    this.getToken(token, type, org.orgs_id);
+      : this.commonService.getLoginTokenType()
+    this.getToken(token, type, org.orgs_id)
   }
   getTokenForModal(): string {
-    const rememberMe = this.commonService.getRememberMe();
-    const sessionToken = sessionStorage.getItem('refreshToken');
-    const localToken = localStorage.getItem('refreshToken');
+    const rememberMe = this.commonService.getRememberMe()
+    const sessionToken = sessionStorage.getItem('refreshToken')
+    const localToken = localStorage.getItem('refreshToken')
 
     if (rememberMe) {
       // Use the token from localStorage
-      return localToken ?? '';
+      return localToken ?? ''
     } else if (sessionToken) {
       // Use the token from sessionStorage
-      return sessionToken;
+      return sessionToken
     }
     // Fallback: return an empty string
-    return '';
+    return ''
   }
 
   getToken(token: string, type: string, orgs_id: string) {
@@ -231,44 +231,43 @@ export class ChooseOrgComponent implements OnInit {
       type: type,
       orgs_id: orgs_id,
       // departments_id: departments_id,
-    };
-    this.isLoading = true;
+    }
+    this.isLoading = true
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
-        this.commonService.setLoginGetTokenCalled(true);
-        this.isLoading = false;
-        this.commonService.setOrgList([]);
-        const accessToken = getTokenResult.headers.get('access-token');
-        const refreshToken = getTokenResult.headers.get('refresh-token');
-        const workflowToken = getTokenResult.headers.get('workflow-token');
-        this.commonService.setToken(accessToken, refreshToken);
-        this.commonService.setWorkflowToken(workflowToken);
+        this.commonService.setLoginGetTokenCalled(true)
+        this.isLoading = false
+        this.commonService.setOrgList([])
+        const accessToken = getTokenResult.headers.get('access-token')
+        const refreshToken = getTokenResult.headers.get('refresh-token')
+        const workflowToken = getTokenResult.headers.get('workflow-token')
+        this.commonService.setToken(accessToken, refreshToken)
+        this.commonService.setWorkflowToken(workflowToken)
 
         if (
           getTokenResult.body.result &&
           getTokenResult.body.result.orgs?.length > 0
         ) {
-          const orgId = getTokenResult.body.result.orgs[0].orgs_id;
-          const userId = getTokenResult.body.result._id;
-          const roleId = getTokenResult.body.result.orgs[0].roles_id;
-          const emailId = getTokenResult.body.result.email;
-          const orgName = getTokenResult.body.result.orgs[0].orgs_name;
-          const userName = getTokenResult.body.result.name;
+          const orgId = getTokenResult.body.result.orgs[0].orgs_id
+          const userId = getTokenResult.body.result._id
+          const roleId = getTokenResult.body.result.orgs[0].roles_id
+          const emailId = getTokenResult.body.result.email
+          const orgName = getTokenResult.body.result.orgs[0].orgs_name
+          const userName = getTokenResult.body.result.name
 
           const hasDeveloperModeAccess =
-            getTokenResult.body.result.developermode;
-          const hasWorkflowAccess =
-            getTokenResult.body.result.hasWorkflowAccess;
-          const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+            getTokenResult.body.result.developermode
+          const hasWorkflowAccess = getTokenResult.body.result.hasWorkflowAccess
+          const hasMagicModeAccess = getTokenResult.body.result.magicmode
           const rolelevel =
             getTokenResult.body.result.roleDoc.rolelevel !== undefined
               ? getTokenResult.body.result.roleDoc.rolelevel
-              : 10;
+              : 10
 
-          this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
-          this.commonService.setWorkflowAccess(hasWorkflowAccess);
-          this.commonService.setMagicModeAccess(hasMagicModeAccess);
-          this.commonService.setRoleLevel(rolelevel);
+          this.commonService.setDeveloperAccess(hasDeveloperModeAccess)
+          this.commonService.setWorkflowAccess(hasWorkflowAccess)
+          this.commonService.setMagicModeAccess(hasMagicModeAccess)
+          this.commonService.setRoleLevel(rolelevel)
 
           const data = {
             orgId: orgId,
@@ -277,24 +276,24 @@ export class ChooseOrgComponent implements OnInit {
             emailId: emailId,
             orgName: orgName,
             userName: userName,
-          };
-          this.commonService.setUserCredentials(data);
+          }
+          this.commonService.setUserCredentials(data)
         }
 
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl('/main');
-          });
+            this.router.navigateByUrl('/main')
+          })
       },
       (error: any) => {
-        this.isLoading = false;
+        this.isLoading = false
 
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg'),
-        );
-      },
-    );
+          showAPIStatus([], error.error.message, 'chooseOrg')
+        )
+      }
+    )
   }
 }

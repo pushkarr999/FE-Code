@@ -9,12 +9,12 @@ import {
   Output,
   SimpleChanges,
   ViewChild,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { MatMenuTrigger } from '@angular/material/menu';
-import { Subscription } from 'rxjs';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+} from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { MatMenuTrigger } from '@angular/material/menu'
+import { Subscription } from 'rxjs'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants'
 import {
   epochToUtc,
   formatStrDateandTime,
@@ -22,8 +22,8 @@ import {
   localToUtc,
   updateJSON,
   utcToLocal,
-} from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-date-picker',
@@ -38,44 +38,44 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
-  @Input() element!: FieldInterface;
-  @Input() magicModeEnabled!: boolean;
-  @Input() expression = false;
-  @ViewChild('labelContent') labelContent!: ElementRef;
-  tooltipText: any = '';
+  @Input() element!: FieldInterface
+  @Input() magicModeEnabled!: boolean
+  @Input() expression = false
+  @ViewChild('labelContent') labelContent!: ElementRef
+  tooltipText: any = ''
   @Input() set fValue(value: number | string) {
     // this.ngOnInit();
   }
-  @Output() emitOutput: EventEmitter<any> = new EventEmitter();
-  @Input() insideTableCard: boolean = false;
-  @Input() rowId!: number;
-  @Input() tableId!: string;
-  tableCardAffectedChangesSubscription!: Subscription;
-  @Input() tableInput!: any;
-  @Output() valueChange = new EventEmitter<any>();
-  @Input() inMagicModal!: boolean;
+  @Output() emitOutput: EventEmitter<any> = new EventEmitter()
+  @Input() insideTableCard: boolean = false
+  @Input() rowId!: number
+  @Input() tableId!: string
+  tableCardAffectedChangesSubscription!: Subscription
+  @Input() tableInput!: any
+  @Output() valueChange = new EventEmitter<any>()
+  @Input() inMagicModal!: boolean
 
-  showDatepicker: boolean = true;
-  formattedDateTime: string = '';
-  validatedDate: boolean = true;
+  showDatepicker: boolean = true
+  formattedDateTime: string = ''
+  validatedDate: boolean = true
 
-  public dateTimeInput!: Date | null;
-  public dateTimePicker!: Date | null;
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
+  public dateTimeInput!: Date | null
+  public dateTimePicker!: Date | null
+  VISIBILITY_ENUM = VISIBILITY_ENUM
 
-  @ViewChild('dateDialog') menu: any;
-  validDate: boolean = true;
+  @ViewChild('dateDialog') menu: any
+  validDate: boolean = true
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
-      this.tableCardAffectedChangesSubscription.unsubscribe();
+      this.tableCardAffectedChangesSubscription.unsubscribe()
     }
   }
   ngOnInit() {
     if (!!this.tableInput) {
-      this.element = structuredClone(this.element);
-      this.element.fValue = structuredClone(this.tableInput);
+      this.element = structuredClone(this.element)
+      this.element.fValue = structuredClone(this.tableInput)
     }
-    this.formatTime();
+    this.formatTime()
 
     if (this.tableInput !== undefined) {
       this.tableCardAffectedChangesSubscription = this.commonService
@@ -96,23 +96,23 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
               ) {
                 row?.$affected?.forEach((aff: any) => {
                   if (aff.key == this.element.key) {
-                    this.element = structuredClone(this.element);
-                    this.element = updateJSON(this.element, aff);
-                    console.log('$VALUS SET ', row, this.element);
-                    this.formatTime();
+                    this.element = structuredClone(this.element)
+                    this.element = updateJSON(this.element, aff)
+                    console.log('$VALUS SET ', row, this.element)
+                    this.formatTime()
                   }
-                });
+                })
               }
-            });
+            })
           }
-        });
+        })
     }
   }
   formatTime() {
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = new Date();
       // this.valueChanged(this.element.fValue);
-      this.formattedDateTime = '';
+      this.formattedDateTime = ''
       // this.dateTimeInput = new Date();
     } else {
       // this.element.fValue = epochToUtc(this.element.fValue);
@@ -122,13 +122,13 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
         (typeof this.element.fValue === 'string' &&
           this.element.fValue.includes('/'))
       ) {
-        this.dateTimeInput = formatStrDateandTime(this.element.fValue);
+        this.dateTimeInput = formatStrDateandTime(this.element.fValue)
       } else {
-        this.dateTimeInput = utcToLocal(epochToUtc(this.element.fValue));
+        this.dateTimeInput = utcToLocal(epochToUtc(this.element.fValue))
       }
       // this.dateTimeInput.setHours(0, 0, 0, 0);
       // this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
-      this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+      this.formattedDateTime = this.formatDateTime(this.dateTimeInput)
       // setTimeout(() => {
       //   this.valueChanged(this.formattedDateTime);
       // }, 100);
@@ -146,13 +146,13 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
   constructor(private commonService: CommonService) {}
   ngOnChanges(change: SimpleChanges) {
     if (!!change['tableInput']) {
-      this.element.fValue = structuredClone(this.tableInput);
+      this.element.fValue = structuredClone(this.tableInput)
     }
   }
 
   openMatMenu() {
-    this.dateTimePicker = structuredClone(this.dateTimeInput);
-    if (this.validDate) this.showDatepicker = true;
+    this.dateTimePicker = structuredClone(this.dateTimeInput)
+    if (this.validDate) this.showDatepicker = true
     // this.dateTimePicker.open();
   }
 
@@ -163,7 +163,7 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
     //   Math.floor((this.dateTimePicker as any) / 1000)
     // );
     // this.dateTimeInput = this.dateTimePicker;
-    this.showDatepicker = false;
+    this.showDatepicker = false
     // this.emitOutput.emit({
     //   value: Math.floor((this.dateTimePicker as any) / 1000),
     // });
@@ -172,7 +172,7 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
 
   stopPropagation(event: any) {
     if (event.target !== null && event.target.className == 'setButton') {
-      let error = false;
+      let error = false
       //Check date time is correct
       //if not correct throw error
       // else close menu and update value
@@ -182,93 +182,93 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
         this.dateTimeInput.setFullYear(
           this.dateTimePicker.getFullYear(),
           this.dateTimePicker.getMonth(),
-          this.dateTimePicker.getDate(),
-        );
+          this.dateTimePicker.getDate()
+        )
 
-        this.dateTimePicker = this.dateTimeInput;
+        this.dateTimePicker = this.dateTimeInput
       } else {
-        if (this.dateTimePicker) this.dateTimeInput = this.dateTimePicker;
+        if (this.dateTimePicker) this.dateTimeInput = this.dateTimePicker
       }
 
       // this.dateTimeInput = structuredClone(this.dateTimePicker);
-      this.showDatepicker = false;
+      this.showDatepicker = false
       // this.element.fValue = localToUtc(structuredClone(this.dateTimeInput));
-      this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-      this.valueChanged(this.formattedDateTime);
+      this.formattedDateTime = this.formatDateTime(this.dateTimeInput)
+      this.valueChanged(this.formattedDateTime)
     } else {
-      event.stopPropagation();
+      event.stopPropagation()
     }
   }
 
   valueChanged(value: any): void {
-    this.onChange(value);
-    this.valueChange.emit({ value: value, key: this.element.key });
-    this.element.fValue = value;
+    this.onChange(value)
+    this.valueChange.emit({ value: value, key: this.element.key })
+    this.element.fValue = value
   }
   writeValue(input: any) {
-    this.element.fValue = input;
+    this.element.fValue = input
     if (
       this.element.fValue &&
       (this.element.fValue != null || this.element.fValue != undefined)
     ) {
       if (typeof this.element.fValue === 'string') {
-        this.dateTimeInput = formatStrDateandTime(this.element.fValue);
+        this.dateTimeInput = formatStrDateandTime(this.element.fValue)
       } else {
-        this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
+        this.dateTimeInput = new Date(epochToUtc(this.element.fValue))
       }
       this.formattedDateTime = structuredClone(
-        this.formatDateTime(this.dateTimeInput),
-      );
+        this.formatDateTime(this.dateTimeInput)
+      )
     } else {
-      this.formattedDateTime = '';
+      this.formattedDateTime = ''
     }
-    console.log('writevaluedatee', this.formattedDateTime, this.dateTimeInput);
+    console.log('writevaluedatee', this.formattedDateTime, this.dateTimeInput)
   }
 
-  onChange = (input: any) => {};
+  onChange = (input: any) => {}
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
   registerOnTouched(onTouched: any) {}
 
   inputChanges(event: any) {
-    this.valueChanged(event?.target?.value);
-    let date = event?.target?.value;
+    this.valueChanged(event?.target?.value)
+    let date = event?.target?.value
 
-    const expectedLength = 10;
-    const formatRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+    const expectedLength = 10
+    const formatRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/
 
     if (date.length == 0) {
-      this.validatedDate = true;
-      this.dateTimeInput = null;
-      this.dateTimePicker = null;
+      this.validatedDate = true
+      this.dateTimeInput = null
+      this.dateTimePicker = null
     } else if (
       date.length == expectedLength &&
       formatRegex.test(date) &&
       this.isValidDate(date)
     ) {
-      this.validatedDate = true;
+      this.validatedDate = true
       // Split the date and time components
-      let [day, month, year] = date.split('/').map(Number);
-      let localDate = new Date(year, month - 1, day, 0, 0, 0);
-      const timezoneOffset = localDate.getTimezoneOffset(); // in minutes
-      localDate = new Date(localDate.getTime());
-      this.dateTimeInput = localDate;
+      let [day, month, year] = date.split('/').map(Number)
+      let localDate = new Date(year, month - 1, day, 0, 0, 0)
+      const timezoneOffset = localDate.getTimezoneOffset() // in minutes
+      localDate = new Date(localDate.getTime())
+      this.dateTimeInput = localDate
       // this.element.fValue = localDate;
     } else {
-      this.validatedDate = false;
+      this.validatedDate = false
     }
   }
 
   formatDateTime(date: any): string {
-    console.log('formatDateTime', date);
+    console.log('formatDateTime', date)
 
     // Ensure the date is valid
-    const validDate = new Date(date);
+    const validDate = new Date(date)
     if (isNaN(validDate.getTime())) {
-      console.error('Invalid date');
-      return 'Invalid Date';
+      console.error('Invalid date')
+      return 'Invalid Date'
     }
 
     // Format the date without comma and with uppercase AM/PM
@@ -280,49 +280,49 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
       // minute: '2-digit',
       // second: '2-digit',
       hour12: true,
-    };
+    }
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
-    );
+      validDate
+    )
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
     formattedDate = formattedDate
       .replace(',', ' -')
       .replace('am', 'AM')
-      .replace('pm', 'PM');
+      .replace('pm', 'PM')
 
-    return formattedDate;
+    return formattedDate
   }
 
   onDateTimeInputChange(value: string): void {
-    this.valueChanged(value);
+    this.valueChanged(value)
     // Ensure the input has both date and time parts
-    const [datePart, timePart, period] = value.split(' ');
+    const [datePart, timePart, period] = value.split(' ')
     if (!datePart || !timePart || !period) {
-      console.error('Invalid input format');
-      return;
+      console.error('Invalid input format')
+      return
     }
 
-    const [day, month, year] = datePart.split('/');
-    const [hours, minutes] = timePart.split(':');
+    const [day, month, year] = datePart.split('/')
+    const [hours, minutes] = timePart.split(':')
 
     // Default seconds to 00 if not provided
-    let seconds = '00';
+    let seconds = '00'
 
     // Validate date and time parts
     if (!day || !month || !year || !hours || !minutes) {
-      console.error('Incomplete date or time values');
-      return;
+      console.error('Incomplete date or time values')
+      return
     }
 
-    let hours24 = parseInt(hours, 10);
+    let hours24 = parseInt(hours, 10)
 
     // Handle AM/PM conversion
     if (period.toLowerCase() === 'pm' && hours24 < 12) {
-      hours24 += 12;
+      hours24 += 12
     } else if (period.toLowerCase() === 'am' && hours24 === 12) {
-      hours24 = 0; // Midnight case
+      hours24 = 0 // Midnight case
     }
 
     // Ensure that all parts are valid numbers
@@ -341,29 +341,29 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
         +day,
         hours24,
         +minutes,
-        +seconds,
-      );
-      this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+        +seconds
+      )
+      this.formattedDateTime = this.formatDateTime(this.dateTimeInput)
     } else {
-      console.error('Invalid numeric values in date or time');
+      console.error('Invalid numeric values in date or time')
     }
   }
 
   isValidDate(dateStr: string): boolean {
     // Regular expression to check the basic format and days valid for each month
-    const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4})$/;
+    const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4})$/
 
     // If the regex doesn't match, return false (invalid format)
-    const match = dateStr.match(regex);
-    if (!match) return false;
+    const match = dateStr.match(regex)
+    if (!match) return false
 
     // Extract the day, month, and year from the matched string
-    const [, day, month, year] = match;
+    const [, day, month, year] = match
 
     // Convert to numbers
-    const dayInt = +day;
-    const monthInt = +month;
-    const yearInt = +year;
+    const dayInt = +day
+    const monthInt = +month
+    const yearInt = +year
 
     // Function to calculate the number of days in a given month
     const daysInMonth = (m: number, y: number): number => {
@@ -371,13 +371,13 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
         ? y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)
           ? 29
           : 28 // February leap year check
-        : [31, 30, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; // Other months
-    };
+        : [31, 30, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1] // Other months
+    }
 
     // Validate day range for the specific month
-    if (dayInt > daysInMonth(monthInt, yearInt)) return false;
+    if (dayInt > daysInMonth(monthInt, yearInt)) return false
 
-    return true; // The date is valid
+    return true // The date is valid
   }
 
   ngAfterViewInit() {
@@ -388,10 +388,10 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
         this.labelContent?.nativeElement?.scrollWidth >
           this.labelContent?.nativeElement?.offsetWidth
       ) {
-        this.tooltipText = this.element.name;
+        this.tooltipText = this.element.name
       } else {
-        this.tooltipText = undefined;
+        this.tooltipText = undefined
       }
-    }, 1000);
+    }, 1000)
   }
 }

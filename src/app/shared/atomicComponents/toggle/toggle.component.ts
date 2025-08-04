@@ -7,17 +7,17 @@ import {
   Output,
   SimpleChanges,
   ViewChild,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+} from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { CommonService } from 'src/app/core/commonServices/common.service'
 import {
   AFFECTED_ACTION,
   VISIBILITY_ENUM,
-} from 'src/app/utilities/constants/constants';
-import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { OnInit, OnChanges } from '@angular/core';
-import { Subscription } from 'rxjs';
+} from 'src/app/utilities/constants/constants'
+import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { OnInit, OnChanges } from '@angular/core'
+import { Subscription } from 'rxjs'
 @Component({
   selector: 'app-toggle',
   templateUrl: './toggle.component.html',
@@ -33,32 +33,32 @@ import { Subscription } from 'rxjs';
 export class ToggleComponent
   implements ControlValueAccessor, OnInit, OnChanges, OnDestroy
 {
-  @Input() element!: FieldInterface;
+  @Input() element!: FieldInterface
   // @Input() element.fValue!: FieldInterface;
-  @Input() magicModeEnabled!: boolean;
-  @Input() inDashboard!: boolean;
-  @Input() hideLabel!: boolean;
-  @Input() isInsideForm = false;
-  @Input() tableInput!: any;
-  @Input() inMagicModal: boolean = false;
+  @Input() magicModeEnabled!: boolean
+  @Input() inDashboard!: boolean
+  @Input() hideLabel!: boolean
+  @Input() isInsideForm = false
+  @Input() tableInput!: any
+  @Input() inMagicModal: boolean = false
   @Input() set fValue(value: boolean) {
     // console.log("Checking fValue and value before setting it to onchange", this.element.fValue, value)
-    this.onChange(value);
+    this.onChange(value)
   }
-  @Output() valueChange = new EventEmitter<any>();
-  @ViewChild('labelContent') labelContent!: ElementRef;
-  @Input() insideTableCard: boolean = false;
-  @Input() rowId!: number;
-  @Input() tableId!: string;
-  tableCardAffectedChangesSubscription!: Subscription;
-  tooltipText: any = '';
+  @Output() valueChange = new EventEmitter<any>()
+  @ViewChild('labelContent') labelContent!: ElementRef
+  @Input() insideTableCard: boolean = false
+  @Input() rowId!: number
+  @Input() tableId!: string
+  tableCardAffectedChangesSubscription!: Subscription
+  tooltipText: any = ''
 
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
-  captionLabel = '';
+  VISIBILITY_ENUM = VISIBILITY_ENUM
+  captionLabel = ''
   constructor(private commonService: CommonService) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
-      this.tableCardAffectedChangesSubscription.unsubscribe();
+      this.tableCardAffectedChangesSubscription.unsubscribe()
     }
   }
   ngOnInit(): void {
@@ -73,19 +73,19 @@ export class ToggleComponent
 
     //if this is a table textbox then deep copy the reference of row
     if (this.tableInput != undefined) {
-      this.element = structuredClone(this.element);
+      this.element = structuredClone(this.element)
 
       this.element.fValue =
         typeof this.tableInput === 'string'
           ? this.tableInput.toLowerCase() == 'true'
-          : structuredClone(this.tableInput);
+          : structuredClone(this.tableInput)
     }
 
     //!WHAT WAS THIS USED FOR
     //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string,
-    );
+      this.element.key as string
+    )
     // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
       !isNotPresent(toggleValue) &&
@@ -96,14 +96,14 @@ export class ToggleComponent
       this.element.fValue =
         typeof toggleValue === 'string'
           ? (toggleValue as string).toLowerCase() == 'true'
-          : toggleValue;
+          : toggleValue
     }
 
-    let developerMode = this.commonService.getDeveloperMode();
-    let developerAccess = this.commonService.getDeveloperAccess();
+    let developerMode = this.commonService.getDeveloperMode()
+    let developerAccess = this.commonService.getDeveloperAccess()
     if (developerMode == true && developerAccess == false) {
-      developerMode = false;
-      this.commonService.setDeveloperModeSubscription(developerMode);
+      developerMode = false
+      this.commonService.setDeveloperModeSubscription(developerMode)
     }
     if (
       developerMode &&
@@ -113,7 +113,7 @@ export class ToggleComponent
       this.element.fValue =
         typeof developerMode === 'string'
           ? (developerMode as string).toLowerCase() == 'true'
-          : developerMode;
+          : developerMode
     }
 
     //Set the value of caption label
@@ -122,23 +122,23 @@ export class ToggleComponent
       !!this.element['1240'].visibility &&
       this.tableInput == undefined
     ) {
-      const visibility = this.element['1240'].visibility;
+      const visibility = this.element['1240'].visibility
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
         { key: false, label: 'False' },
-      ];
+      ]
       const isCaptionVisible =
         visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
-        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION
 
       if (isCaptionVisible) {
-        const trueOption = valueOptions.find((option) => option.key == true);
-        const falseOption = valueOptions.find((option) => option.key == false);
+        const trueOption = valueOptions.find((option) => option.key == true)
+        const falseOption = valueOptions.find((option) => option.key == false)
 
         if (this.element.fValue) {
-          this.captionLabel = trueOption?.label ?? 'True';
+          this.captionLabel = trueOption?.label ?? 'True'
         } else {
-          this.captionLabel = falseOption?.label ?? 'False';
+          this.captionLabel = falseOption?.label ?? 'False'
         }
       }
     }
@@ -164,40 +164,40 @@ export class ToggleComponent
               ) {
                 row?.$affected?.forEach((aff: any) => {
                   if (aff.key == this.element.key) {
-                    this.element = structuredClone(this.element);
-                    this.element = updateJSON(this.element, aff);
+                    this.element = structuredClone(this.element)
+                    this.element = updateJSON(this.element, aff)
 
-                    const visibility = this.element['1240'].visibility;
+                    const visibility = this.element['1240'].visibility
                     const valueOptions = this.element.valueOptions || [
                       { key: true, label: 'True' },
                       { key: false, label: 'False' },
-                    ];
+                    ]
                     const isCaptionVisible =
                       visibility ===
                         VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
-                      visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+                      visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION
 
                     if (isCaptionVisible) {
                       const trueOption = valueOptions.find(
-                        (option) => option.key == true,
-                      );
+                        (option) => option.key == true
+                      )
                       const falseOption = valueOptions.find(
-                        (option) => option.key == false,
-                      );
+                        (option) => option.key == false
+                      )
 
                       if (this.element.fValue) {
-                        this.captionLabel = trueOption?.label ?? 'True';
+                        this.captionLabel = trueOption?.label ?? 'True'
                       } else {
-                        this.captionLabel = falseOption?.label ?? 'False';
+                        this.captionLabel = falseOption?.label ?? 'False'
                       }
                     }
-                    console.log('$VALUS SETTOGGLE ', row, this.element);
+                    console.log('$VALUS SETTOGGLE ', row, this.element)
                   }
-                });
+                })
               }
-            });
+            })
           }
-        });
+        })
     }
   }
 
@@ -209,42 +209,42 @@ export class ToggleComponent
         this.labelContent?.nativeElement?.scrollWidth >
           this.labelContent?.nativeElement?.offsetWidth
       ) {
-        this.tooltipText = this.element.name;
+        this.tooltipText = this.element.name
       } else {
-        this.tooltipText = undefined;
+        this.tooltipText = undefined
       }
-    }, 1000);
+    }, 1000)
   }
-  runAffectedOnce = false;
+  runAffectedOnce = false
   ngOnChanges(changes: SimpleChanges) {
     // console.log("CHANGE HAS TRIGGERED");
     if (changes['tableInput'] != undefined) {
       this.element.fValue =
         typeof changes['tableInput'].currentValue === 'string'
           ? changes['tableInput'].currentValue.toLowerCase() === 'true'
-          : changes['tableInput'].currentValue;
+          : changes['tableInput'].currentValue
     } else {
       this.element.fValue =
         typeof this.element.fValue === 'string'
           ? this.element.fValue === 'true'
-          : this.element.fValue;
+          : this.element.fValue
       if (!this.runAffectedOnce) {
-        this.runAffectedOnce = true;
+        this.runAffectedOnce = true
         this.commonService.setHardCodeAffected({
           changed: this.element.key,
           type: this.element.type,
           value: this.element.fValue,
           action: 'load',
-        });
+        })
       }
     }
   }
   stopPropogation(event: any) {
-    console.log('Clicked the toggle', event, this.element.key);
+    console.log('Clicked the toggle', event, this.element.key)
 
     //!HARDCODE FOR NOW
     if (this.element.key == 'developerToggle') {
-      event.stopPropagation();
+      event.stopPropagation()
     }
   }
   valueChanged(value: boolean) {
@@ -252,38 +252,38 @@ export class ToggleComponent
     this.element.fValue =
       typeof value === 'string'
         ? (value as string).toLowerCase() === 'true'
-        : value;
+        : value
     this.commonService.setHardCodeAffected({
       changed: this.element.key,
       type: this.element.type,
       value: this.element.fValue,
       action: 'change',
-    });
+    })
     // console.log("FORM RAW VALUIE ",value);
 
-    this.valueChange.emit({ value: value, key: this.element.key });
+    this.valueChange.emit({ value: value, key: this.element.key })
     //This is for caption label
     if (this.element['1240'] && !!this.element['1240'].visibility) {
-      const visibility = this.element['1240'].visibility;
-      const valueOptions = this.element.valueOptions || [];
+      const visibility = this.element['1240'].visibility
+      const valueOptions = this.element.valueOptions || []
       const isCaptionVisible =
         visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
-        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION
 
       if (isCaptionVisible) {
-        const trueOption = valueOptions.find((option) => option.key === value);
-        const falseOption = valueOptions.find((option) => option.key === value);
+        const trueOption = valueOptions.find((option) => option.key === value)
+        const falseOption = valueOptions.find((option) => option.key === value)
 
         if (value) {
-          this.captionLabel = trueOption?.label ?? 'True';
+          this.captionLabel = trueOption?.label ?? 'True'
         } else {
-          this.captionLabel = falseOption?.label ?? 'False';
+          this.captionLabel = falseOption?.label ?? 'False'
         }
       }
     }
 
-    this.onChange(value);
-    this.commonService.setCanvasState(this.element.key as string, value);
+    this.onChange(value)
+    this.commonService.setCanvasState(this.element.key as string, value)
   }
 
   writeValue(input: any) {
@@ -293,29 +293,29 @@ export class ToggleComponent
       this.element.fValue =
         typeof this.tableInput === 'string'
           ? this.tableInput.toLowerCase() === 'true'
-          : structuredClone(this.tableInput);
+          : structuredClone(this.tableInput)
     } else {
       this.element.fValue =
-        typeof input === 'string' ? input.toLowerCase() === 'true' : input;
+        typeof input === 'string' ? input.toLowerCase() === 'true' : input
     }
     if (this.element['1240'] && !!this.element['1240'].visibility) {
-      const visibility = this.element['1240'].visibility;
+      const visibility = this.element['1240'].visibility
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
         { key: false, label: 'False' },
-      ];
+      ]
       const isCaptionVisible =
         visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
-        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION
 
       if (isCaptionVisible) {
-        const trueOption = valueOptions.find((option) => option.key == true);
-        const falseOption = valueOptions.find((option) => option.key == false);
+        const trueOption = valueOptions.find((option) => option.key == true)
+        const falseOption = valueOptions.find((option) => option.key == false)
 
         if (this.element.fValue) {
-          this.captionLabel = trueOption?.label ?? 'True';
+          this.captionLabel = trueOption?.label ?? 'True'
         } else {
-          this.captionLabel = falseOption?.label ?? 'False';
+          this.captionLabel = falseOption?.label ?? 'False'
         }
       }
     }
@@ -330,7 +330,7 @@ export class ToggleComponent
             !!aff.action &&
             aff.action.includes(AFFECTED_ACTION['onClick'])
           ) {
-            this.commonService.setApplyAffectee(aff);
+            this.commonService.setApplyAffectee(aff)
           }
         }
       }
@@ -351,7 +351,7 @@ export class ToggleComponent
               key: this.element.key,
               // valueOptions: this.element.valueOptions,
             },
-          });
+          })
           // this.commonService.setApplyAffectee(aff);
         }
       }
@@ -367,25 +367,25 @@ export class ToggleComponent
           ) {
             // console.log('$toggle cta devmode', this.element);
             setTimeout(() => {
-              this.commonService.setApplyAffectee(aff);
-            }, 500);
+              this.commonService.setApplyAffectee(aff)
+            }, 500)
           }
         }
       }
     }
     // setTimeout(() => { //why timeout
-    this.commonService.callCta(this.element);
+    this.commonService.callCta(this.element)
     // console.log('$toggle cta ', this.element);
     // }, 500);
-  };
+  }
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
   registerOnTouched(onTouched: any) {}
 
   isOverflowing(element: HTMLElement): void {
     if (!!element)
-      console.log('overflw', element.clientWidth, element.scrollWidth);
+      console.log('overflw', element.clientWidth, element.scrollWidth)
   }
 }

@@ -1,16 +1,16 @@
-import { Component, HostListener } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { Component, HostListener } from '@angular/core'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import { Router } from '@angular/router'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component'
 import {
   EMAIL_PATTERN,
   MOBILE_NUM_PATTERN,
   PASSWORD_PATTERN,
-} from 'src/app/utilities/constants/constants';
-import { showAPIStatus } from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from 'src/app/utilities/constants/constants'
+import { showAPIStatus } from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-signup',
@@ -31,57 +31,57 @@ export class SignupComponent {
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
     status: '',
-  };
+  }
 
   @HostListener('window:keydown.enter', ['$event'])
   onEnter() {
-    this.sendSignupLink();
+    this.sendSignupLink()
   }
 
   constructor(
     private router: Router,
     private _backendService: BackendService,
     private _snackbar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   navigate(link: string) {
-    this.router.navigateByUrl(link);
+    this.router.navigateByUrl(link)
   }
   setInvalid(value: string, field: any) {
-    console.log('$invalid', value);
+    console.log('$invalid', value)
     if (value == 'INVALID') {
-      field.invalid = true;
+      field.invalid = true
     } else {
-      field.invalid = false;
+      field.invalid = false
     }
   }
   sendSignupLink() {
     if (this.emailElement.invalid) {
-      return;
+      return
     }
-    const sendLinkData = { email: this.emailElement.fValue, type: 'register' };
+    const sendLinkData = { email: this.emailElement.fValue, type: 'register' }
     this._backendService.sendLink(sendLinkData).subscribe(
       (sendLinkResult) => {
-        console.log('$sendLinkResult', sendLinkResult);
+        console.log('$sendLinkResult', sendLinkResult)
         this._snackbar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
             sendLinkResult.data || [{ isSuccess: true }],
             sendLinkResult.body.message,
-            'sendMail',
-          ),
-        );
+            'sendMail'
+          )
+        )
 
-        this.commonService.setAuthDetail(sendLinkData);
+        this.commonService.setAuthDetail(sendLinkData)
 
-        this.router.navigateByUrl('verifyMail');
+        this.router.navigateByUrl('verifyMail')
       },
       (error) => {
         this._snackbar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'sendMail'),
-        );
-      },
-    );
+          showAPIStatus([], error.error.message, 'sendMail')
+        )
+      }
+    )
   }
 }

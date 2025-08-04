@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { Component } from '@angular/core'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-no-page-found',
@@ -14,5 +14,5 @@ export class NoPageFoundComponent {
       valRepresentation: 2,
       theme: { color: '#326EE9', border: '1px solid #326EE9' },
     },
-  };
+  }
 }

@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { Component, Input } from '@angular/core'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-heading',
@@ -7,5 +7,5 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./heading.component.scss'],
 })
 export class HeadingComponent {
-  @Input() element!: FieldInterface;
+  @Input() element!: FieldInterface
 }

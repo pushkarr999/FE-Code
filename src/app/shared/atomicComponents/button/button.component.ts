@@ -1,4 +1,4 @@
-import { OverlayContainer } from '@angular/cdk/overlay';
+import { OverlayContainer } from '@angular/cdk/overlay'
 import {
   Component,
   EventEmitter,
@@ -10,21 +10,21 @@ import {
   SimpleChanges,
   OnDestroy,
   forwardRef,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { MatMenuTrigger } from '@angular/material/menu';
-import { ActivatedRoute, Router } from '@angular/router';
-import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
-import { Subscription } from 'rxjs';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+} from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { MatMenuTrigger } from '@angular/material/menu'
+import { ActivatedRoute, Router } from '@angular/router'
+import { CompactType, DisplayGrid, GridType } from 'angular-gridster2'
+import { Subscription } from 'rxjs'
+import { CommonService } from 'src/app/core/commonServices/common.service'
 import {
   AFFECTED_ACTION,
   ELEMENT_TYPES,
   VAL_REPRESENTATION,
-} from 'src/app/utilities/constants/constants';
-import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
-import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from 'src/app/utilities/constants/constants'
+import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers'
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-button',
@@ -39,69 +39,69 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class ButtonComponent implements ControlValueAccessor, OnDestroy {
-  @Input() element!: FieldInterface;
-  @Input() insideAccordion: boolean = false;
-  @Input() insideForm: boolean = false;
-  @Input() resourceId: string = '';
-  @Input() canvasId: string = '';
-  @Input() matMenuElement: any;
-  @Input() insideTableCard: boolean = false;
-  @Input() insideTable: boolean = false;
-  @Input() rowId!: string;
-  @Input() tableId!: string;
-  @Input() showLoader!: boolean;
-  @Input() dontCheckMagicMode: boolean = false;
-  tableCardAffectedChangesSubscription!: Subscription;
-  @ViewChild('labelContent') labelContent!: ElementRef;
-  tooltipText: any = '';
+  @Input() element!: FieldInterface
+  @Input() insideAccordion: boolean = false
+  @Input() insideForm: boolean = false
+  @Input() resourceId: string = ''
+  @Input() canvasId: string = ''
+  @Input() matMenuElement: any
+  @Input() insideTableCard: boolean = false
+  @Input() insideTable: boolean = false
+  @Input() rowId!: string
+  @Input() tableId!: string
+  @Input() showLoader!: boolean
+  @Input() dontCheckMagicMode: boolean = false
+  tableCardAffectedChangesSubscription!: Subscription
+  @ViewChild('labelContent') labelContent!: ElementRef
+  tooltipText: any = ''
 
-  @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
-  @Output() clickEmitter: EventEmitter<any> = new EventEmitter();
-  @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
-  isMenuOpen: boolean = false;
-  isLinkActive: boolean = false;
-  isMagicMode: boolean = false;
-  isLoading: boolean = false;
-  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
-  ELEMENT_TYPES: EnumInterface = ELEMENT_TYPES;
-  activatedRouteSubscription!: Subscription;
-  elementType: number = -1;
+  @Output() submitEmitter: EventEmitter<any> = new EventEmitter()
+  @Output() clickEmitter: EventEmitter<any> = new EventEmitter()
+  @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger
+  isMenuOpen: boolean = false
+  isLinkActive: boolean = false
+  isMagicMode: boolean = false
+  isLoading: boolean = false
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION
+  ELEMENT_TYPES: EnumInterface = ELEMENT_TYPES
+  activatedRouteSubscription!: Subscription
+  elementType: number = -1
   constructor(
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
-  private internalValue: any;
-  private onChange = (value: any) => {};
-  private onTouched = () => {};
+  private internalValue: any
+  private onChange = (value: any) => {}
+  private onTouched = () => {}
 
   writeValue(value: any): void {
-    this.internalValue = value;
+    this.internalValue = value
   }
 
   registerOnChange(fn: any): void {
-    this.onChange = fn;
+    this.onChange = fn
   }
 
   registerOnTouched(fn: any): void {
-    this.onTouched = fn;
+    this.onTouched = fn
   }
 
   // You must call this when value changes from the template
   onInputChange(value: any): void {
-    this.internalValue = value;
-    this.onChange(value);
-    this.onTouched();
+    this.internalValue = value
+    this.onChange(value)
+    this.onTouched()
   }
   // setDisabledState?(isDisabled: boolean): void {
   //   throw new Error('Method not implemented.');
   // }
 
   ngOnInit() {
-    this.elementType = this.element?.['1240']?.elementType || -1;
+    this.elementType = this.element?.['1240']?.elementType || -1
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -111,14 +111,14 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
           this.commonService.getMagicModeAccess() == true &&
           !this.dontCheckMagicMode
         )
-          this.isMagicMode = true;
+          this.isMagicMode = true
         else {
-          this.isMagicMode = false;
+          this.isMagicMode = false
         }
-      },
-    );
+      }
+    )
     if (this.insideTable) {
-      this.element = structuredClone(this.element);
+      this.element = structuredClone(this.element)
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
@@ -131,22 +131,22 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
               ) {
                 row?.$affected?.forEach((aff: any) => {
                   if (aff.key == this.element.key) {
-                    this.element = structuredClone(this.element);
-                    this.element = updateJSON(this.element, aff);
+                    this.element = structuredClone(this.element)
+                    this.element = updateJSON(this.element, aff)
                     // this.element = {};
                     console.log(
                       '$VALUS SETBUTTOn ',
                       row,
                       structuredClone(this.element),
 
-                      document.getElementById('00057184'),
-                    );
+                      document.getElementById('00057184')
+                    )
                   }
-                });
+                })
               }
-            });
+            })
           }
-        });
+        })
     }
   }
 
@@ -155,33 +155,33 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.activatedRouteSubscription?.unsubscribe();
-    this.tableCardAffectedChangesSubscription?.unsubscribe();
+    this.activatedRouteSubscription?.unsubscribe()
+    this.tableCardAffectedChangesSubscription?.unsubscribe()
   }
 
   callCta(item: FieldInterface, event: Event, type: string) {
-    console.log('caaliing cta');
+    console.log('caaliing cta')
 
     if (!this.isLoading) {
-      this.isMenuOpen = !this.isMenuOpen;
+      this.isMenuOpen = !this.isMenuOpen
 
-      this.clickEmitter.emit(event);
+      this.clickEmitter.emit(event)
       if (type === 'menu') {
-        this.commonService.setMenuOpen(true, this.menuTrigger);
+        this.commonService.setMenuOpen(true, this.menuTrigger)
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel',
-        );
+          '.cdk-overlay-pane .mat-mdc-menu-panel'
+        )
         if (overlayPane) {
-          (overlayPane as HTMLElement).style.marginTop = '8px';
+          ;(overlayPane as HTMLElement).style.marginTop = '8px'
         }
       } else {
-        const menuOpen = this.commonService.getMenuOpen();
+        const menuOpen = this.commonService.getMenuOpen()
         if (menuOpen.open && menuOpen.matMenuTrigger) {
-          menuOpen.matMenuTrigger.closeMenu();
-          this.commonService.setMenuOpen(false, null);
+          menuOpen.matMenuTrigger.closeMenu()
+          this.commonService.setMenuOpen(false, null)
         }
       }
-      console.log('$calling cta ', this.resourceId, item);
+      console.log('$calling cta ', this.resourceId, item)
       if (
         item?.edit &&
         item.edit?.isEditable &&
@@ -190,7 +190,7 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
         item.cta['click']?.detail?.data?.params != undefined &&
         this.resourceId
       ) {
-        item.cta['click'].detail.data.params.resourceId = this.resourceId;
+        item.cta['click'].detail.data.params.resourceId = this.resourceId
       }
 
       if (
@@ -200,7 +200,7 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'closeMagic'
       ) {
-        this.commonService.callCta(item);
+        this.commonService.callCta(item)
       } else if (
         item?.edit &&
         item.edit?.isEditable &&
@@ -209,15 +209,15 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
         item.cta['click'].type == 1
       ) {
         if (this.resourceId != '') {
-          item.cta['click'].detail.url = this.resourceId;
-          item.cta['click'].detail.data.params.resourceId = this.resourceId;
-          this.commonService.callCta(item);
+          item.cta['click'].detail.url = this.resourceId
+          item.cta['click'].detail.data.params.resourceId = this.resourceId
+          this.commonService.callCta(item)
         } else {
           if (!isNotPresent(item.cta)) {
-            this.commonService.callCta(item);
+            this.commonService.callCta(item)
           }
 
-          this.submitEmitter.emit();
+          this.submitEmitter.emit()
         }
       }
       //! ADDED ELSE IF IN PLACE OF IF IT WAS CAUSING
@@ -229,11 +229,11 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
         item.cta['click'].detail.url == 'removeWidget'
       ) {
         if (this.matMenuElement) {
-          this.matMenuElement.closeMenu();
+          this.matMenuElement.closeMenu()
         }
-        item['resourceId'] = this.resourceId;
-        item['canvasId'] = this.canvasId;
-        this.commonService.callCta(item);
+        item['resourceId'] = this.resourceId
+        item['canvasId'] = this.canvasId
+        this.commonService.callCta(item)
       } else if (
         item?.edit &&
         item.edit?.isEditable &&
@@ -241,8 +241,8 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'addWidgetModalInDetail'
       ) {
-        item['resourceId'] = this.resourceId;
-        this.commonService.callCta(item);
+        item['resourceId'] = this.resourceId
+        this.commonService.callCta(item)
       } else if (
         item?.edit &&
         item.edit?.isEditable &&
@@ -250,17 +250,17 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'download'
       ) {
-        item['resourceId'] = this.resourceId;
-        this.commonService.callCta(item);
+        item['resourceId'] = this.resourceId
+        this.commonService.callCta(item)
       } else {
         if (this.matMenuElement) {
-          this.matMenuElement.closeMenu();
+          this.matMenuElement.closeMenu()
         }
 
         if (!isNotPresent(item?.cta)) {
-          this.commonService.callCta(item);
+          this.commonService.callCta(item)
         }
-        if (!this.insideForm) this.submitEmitter.emit();
+        if (!this.insideForm) this.submitEmitter.emit()
       }
 
       if (item?.affectee) {
@@ -270,7 +270,7 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
             !!aff.action &&
             aff.action.includes(AFFECTED_ACTION['onClick'])
           ) {
-            this.commonService.setApplyAffectee(aff);
+            this.commonService.setApplyAffectee(aff)
           }
         }
       }
@@ -284,11 +284,11 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
   setContainerStyle($event: any) {}
 
   closeMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
+    this.isMenuOpen = !this.isMenuOpen
   }
 
   isEditable() {
-    return (this.element.edit && !this.element.edit.isEditable) as boolean;
+    return (this.element.edit && !this.element.edit.isEditable) as boolean
   }
   ngAfterViewInit() {
     //for overflow
@@ -299,10 +299,10 @@ export class ButtonComponent implements ControlValueAccessor, OnDestroy {
         this.labelContent?.nativeElement?.scrollWidth >
           this.labelContent?.nativeElement?.offsetWidth
       ) {
-        this.tooltipText = this.element.name;
+        this.tooltipText = this.element.name
       } else {
-        this.tooltipText = undefined;
+        this.tooltipText = undefined
       }
-    }, 1000);
+    }, 1000)
   }
 }

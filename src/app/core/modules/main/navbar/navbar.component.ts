@@ -1,4 +1,4 @@
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 import {
   AfterViewInit,
   Component,
@@ -6,20 +6,20 @@ import {
   HostListener,
   Input,
   ViewChild,
-} from '@angular/core';
+} from '@angular/core'
 import {
   CompactType,
   DisplayGrid,
   GridType,
   GridsterConfig,
-} from 'angular-gridster2';
-import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
-import { GridStackOptions } from 'gridstack';
-import { Subscription, debounceTime } from 'rxjs';
-import { applyAffectedv2, isNotPresent } from 'src/app/utilities/helpers';
+} from 'angular-gridster2'
+import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ActivatedRoute, Router } from '@angular/router'
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface'
+import { GridStackOptions } from 'gridstack'
+import { Subscription, debounceTime } from 'rxjs'
+import { applyAffectedv2, isNotPresent } from 'src/app/utilities/helpers'
 
 @Component({
   selector: 'app-navbar',
@@ -27,38 +27,38 @@ import { applyAffectedv2, isNotPresent } from 'src/app/utilities/helpers';
   styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent {
-  getMagicToggleSubscription!: Subscription;
-  getReCalculateNavbarSubscription!: Subscription;
-  applyAffecteeSubscription!: Subscription;
-  ctaSubscription!: Subscription;
-  isMagicModeEnabled: boolean = false;
+  getMagicToggleSubscription!: Subscription
+  getReCalculateNavbarSubscription!: Subscription
+  applyAffecteeSubscription!: Subscription
+  ctaSubscription!: Subscription
+  isMagicModeEnabled: boolean = false
   constructor(
     private commonService: CommonService,
     private router: Router,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
         if (data && data.field && !this.isMagicModeEnabled) {
-          console.log('THIS IS THE DATA', data, this.navBarPolicy, this.policy);
+          console.log('THIS IS THE DATA', data, this.navBarPolicy, this.policy)
 
-          applyAffectedv2(data, this.policy, this.commonService, true, true);
+          applyAffectedv2(data, this.policy, this.commonService, true, true)
         }
-      });
+      })
   }
 
-  isDarkMode = false;
+  isDarkMode = false
 
-  hideSideNav: boolean = false;
-  sideNavHover: boolean = false;
+  hideSideNav: boolean = false
+  sideNavHover: boolean = false
 
-  @ViewChild('header') header!: ElementRef;
-  @ViewChild('footer') footer!: ElementRef;
+  @ViewChild('header') header!: ElementRef
+  @ViewChild('footer') footer!: ElementRef
 
-  openTab: string = '';
+  openTab: string = ''
 
-  hoverTimeout!: ReturnType<typeof setTimeout>;
+  hoverTimeout!: ReturnType<typeof setTimeout>
   gridstackOptions: GridStackOptions = {
     staticGrid: false,
     animate: false,
@@ -74,7 +74,7 @@ export class NavbarComponent {
       handle: '.drag',
       scroll: true,
     },
-  };
+  }
   gridstackHeaderOptions: GridStackOptions = {
     staticGrid: true,
     animate: false,
@@ -90,7 +90,7 @@ export class NavbarComponent {
       handle: '.drag',
       scroll: true,
     },
-  };
+  }
   gridstackFooterOptions: GridStackOptions = {
     staticGrid: true,
     animate: false,
@@ -106,99 +106,99 @@ export class NavbarComponent {
       handle: '.drag',
       scroll: true,
     },
-  };
-  activatedRouteSubscription!: Subscription;
+  }
+  activatedRouteSubscription!: Subscription
   // @Input() policy: any;
-  @Input() navBarPolicy!: ViewMapInterface;
-  @Input() viewMap!: ViewMapInterface;
-  @Input() viewMapId!: string;
-  @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {};
-  @Input() magicMode: boolean = false;
+  @Input() navBarPolicy!: ViewMapInterface
+  @Input() viewMap!: ViewMapInterface
+  @Input() viewMapId!: string
+  @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {}
+  @Input() magicMode: boolean = false
   ngOnInit() {
-    console.log('RESIZE NAVBARinit', this.navBarPolicy, this.policy);
+    console.log('RESIZE NAVBARinit', this.navBarPolicy, this.policy)
 
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    this.isDarkMode = savedTheme === 'dark';
-    document.documentElement.setAttribute('data-theme', savedTheme);
+    const savedTheme = localStorage.getItem('theme') || 'light'
+    this.isDarkMode = savedTheme === 'dark'
+    document.documentElement.setAttribute('data-theme', savedTheme)
 
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
     ) {
-      this.isMagicModeEnabled = true;
+      this.isMagicModeEnabled = true
     }
 
     //set the current dbConfig on init
-    const currentKey = this.activatedRoute.snapshot.paramMap.get('key');
-    let policyBody = this.policy['body'];
-    let objectKeys = Object.keys(policyBody);
+    const currentKey = this.activatedRoute.snapshot.paramMap.get('key')
+    let policyBody = this.policy['body']
+    let objectKeys = Object.keys(policyBody)
     objectKeys.forEach((key: string) => {
       if (policyBody[key].key == currentKey) {
-        this.commonService.setDbConfig(policyBody[key].dbConfig);
-        this.commonService.setNavigationKey(currentKey);
+        this.commonService.setDbConfig(policyBody[key].dbConfig)
+        this.commonService.setNavigationKey(currentKey)
       }
-    });
+    })
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        let magicModeAccess = this.commonService.getMagicModeAccess();
-        console.log('$magicModeacces ', params, magicModeAccess);
+        let magicModeAccess = this.commonService.getMagicModeAccess()
+        console.log('$magicModeacces ', params, magicModeAccess)
         if (
           params['magic'] != undefined &&
           params['magic'] == 'true' &&
           magicModeAccess == false
         ) {
-          this.magicMode = false;
+          this.magicMode = false
         }
         if (params['magic'] == undefined) {
-          this.magicMode = false;
-          console.log('RESIZE NAVBAR', this.navBarPolicy, this.policy);
-          let navPolicyBody = this.policy['body'];
+          this.magicMode = false
+          console.log('RESIZE NAVBAR', this.navBarPolicy, this.policy)
+          let navPolicyBody = this.policy['body']
 
-          this.fixNavbarLayout(navPolicyBody);
+          this.fixNavbarLayout(navPolicyBody)
         }
-      },
-    );
+      }
+    )
 
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() != false
     ) {
-      this.magicMode = true;
+      this.magicMode = true
     } else {
-      this.magicMode = false;
+      this.magicMode = false
     }
 
     //this is to make link in nav active on load
     for (let link in this.policy['body']) {
-      let element = this.policy['body'][link][1240];
+      let element = this.policy['body'][link][1240]
       if (element != undefined) {
-        element['stroke'] = false;
+        element['stroke'] = false
 
         if (element.cta !== undefined) {
           const url: string =
             '/' +
             element?.cta['click']?.detail?.view +
             '/' +
-            element?.cta['click']?.detail?.url;
+            element?.cta['click']?.detail?.url
 
           if (url == this.router.url) {
-            element['stroke'] = true;
+            element['stroke'] = true
           }
 
           if (element.hasOwnProperty('childs')) {
             for (let child in element['childs']) {
               if (element['childs'][child][1240]?.cta !== undefined) {
-                let cta = element['childs'][child]?.cta;
+                let cta = element['childs'][child]?.cta
                 if (cta !== undefined) {
                   const childUrl: string =
                     '/' +
                     cta['click']?.detail?.view +
                     '/' +
-                    cta['click']?.detail?.url;
+                    cta['click']?.detail?.url
                   if (childUrl == this.router.url) {
-                    element['childs'][child][1240]['stroke'] = true;
-                    element['stroke'] = true;
+                    element['childs'][child][1240]['stroke'] = true
+                    element['stroke'] = true
                   }
                 }
               }
@@ -213,20 +213,20 @@ export class NavbarComponent {
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
         if (element.cta && element?.cta['click']?.type === 1) {
-          let currentNavKey = this.commonService.getNavigationKey();
+          let currentNavKey = this.commonService.getNavigationKey()
           let newCollection =
-            element.cta['click'].detail?.data?.params?.collection['_id'];
+            element.cta['click'].detail?.data?.params?.collection['_id']
           //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
           if (currentNavKey != newCollection) {
-            let policyBody = this.policy['body'];
-            let objectKeys = Object.keys(policyBody);
+            let policyBody = this.policy['body']
+            let objectKeys = Object.keys(policyBody)
             objectKeys.forEach((key: string) => {
               if (policyBody[key]._id == newCollection) {
-                this.commonService.setDbConfig(policyBody[key].dbConfig);
-                this.commonService.setNavigationKey(newCollection);
-                policyBody[key]['1240'].stroke = true;
+                this.commonService.setDbConfig(policyBody[key].dbConfig)
+                this.commonService.setNavigationKey(newCollection)
+                policyBody[key]['1240'].stroke = true
               }
-            });
+            })
           }
           // if(element.key == 'widgetDetail'){
           //   let policyBody = this.policy['body'];
@@ -241,96 +241,96 @@ export class NavbarComponent {
           //   });
           // }
 
-          const url: string = element?.cta['click']?.detail?.view as string;
+          const url: string = element?.cta['click']?.detail?.view as string
           //  +
           // '/' +
           // element?.cta['click']?.detail?.url;
-          const queryParams: any = element?.cta['click']?.detail?.data.params;
+          const queryParams: any = element?.cta['click']?.detail?.data.params
           // this.router
           //   .navigateByUrl('/loader', { skipLocationChange: true })
           //   .then(() => {
           //     this.router.navigate([url], { queryParams });
           //   });
           for (let link in this.policy['body']) {
-            let elementLink = this.policy['body'][link][1240];
+            let elementLink = this.policy['body'][link][1240]
             if (elementLink) {
               if (elementLink.key !== element.key) {
-                elementLink['stroke'] = false;
+                elementLink['stroke'] = false
               }
 
               //if any of the accordion childs is selected
               if (elementLink.hasOwnProperty('childs')) {
                 for (let child in elementLink['childs']) {
                   if (elementLink['childs'][child][1240].key === element.key) {
-                    elementLink['stroke'] = true;
+                    elementLink['stroke'] = true
                   } else {
-                    elementLink['childs'][child]['stroke'] = false;
+                    elementLink['childs'][child]['stroke'] = false
                   }
                 }
               }
             }
           }
         }
-      });
+      })
 
     this.getMagicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('THESE ARE THE PARAMS', element);
+        console.log('THESE ARE THE PARAMS', element)
 
-        this.magicMode = element['magicMode'] as boolean;
+        this.magicMode = element['magicMode'] as boolean
         setTimeout(() => {
           // this.setHeaderOptions();
           // this.setFooterOptions();
-        }, 500);
-      });
+        }, 500)
+      })
 
     this.getReCalculateNavbarSubscription = this.commonService
       .getReCalculateNavbar()
       .pipe(debounceTime(300))
       .subscribe((data) => {
-        console.log('RESIZE NAVBAR', this.navBarPolicy, this.policy);
-        let navPolicyBody = this.policy['body'];
+        console.log('RESIZE NAVBAR', this.navBarPolicy, this.policy)
+        let navPolicyBody = this.policy['body']
 
-        this.fixNavbarLayout(navPolicyBody);
-      });
+        this.fixNavbarLayout(navPolicyBody)
+      })
   }
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
       )
-      .join('&');
+      .join('&')
   }
 
   ngOnDestroy() {
     if (this.activatedRouteSubscription)
-      this.activatedRouteSubscription.unsubscribe();
-    if (this.ctaSubscription) this.ctaSubscription.unsubscribe();
+      this.activatedRouteSubscription.unsubscribe()
+    if (this.ctaSubscription) this.ctaSubscription.unsubscribe()
     if (this.getMagicToggleSubscription)
-      this.getMagicToggleSubscription.unsubscribe();
+      this.getMagicToggleSubscription.unsubscribe()
     if (this.getReCalculateNavbarSubscription)
-      this.getReCalculateNavbarSubscription.unsubscribe();
+      this.getReCalculateNavbarSubscription.unsubscribe()
   }
 
-  resizeTimeout!: ReturnType<typeof setTimeout>;
+  resizeTimeout!: ReturnType<typeof setTimeout>
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
-    clearTimeout(this.resizeTimeout);
+    clearTimeout(this.resizeTimeout)
     this.resizeTimeout = setTimeout(() => {
       // this.setHeaderOptions();
       // this.setFooterOptions();
-    }, 500);
+    }, 500)
   }
 
   toggleHoverState(value: boolean) {
     /**
      * This function is used to track the hover state of any link
      */
-    clearTimeout(this.hoverTimeout);
+    clearTimeout(this.hoverTimeout)
     this.hoverTimeout = setTimeout(() => {
-      this.sideNavHover = value;
-    }, HOVER_DEBOUNCE_TIME_IN_MS);
+      this.sideNavHover = value
+    }, HOVER_DEBOUNCE_TIME_IN_MS)
   }
 
   fixNavbarLayout(policy: any) {
@@ -379,11 +379,11 @@ export class NavbarComponent {
   }
 
   toggleTheme() {
-    this.isDarkMode = !this.isDarkMode;
-    const theme = this.isDarkMode ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', theme);
+    this.isDarkMode = !this.isDarkMode
+    const theme = this.isDarkMode ? 'dark' : 'light'
+    document.documentElement.setAttribute('data-theme', theme)
     // document.body.classList.toggle('dark-mode', this.isDarkMode);
     // document.body.classList.toggle('light-mode', !this.isDarkMode);
-    localStorage.setItem('theme', theme);
+    localStorage.setItem('theme', theme)
   }
 }

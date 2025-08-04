@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { HeadingComponent } from './heading.component';
+import { HeadingComponent } from './heading.component'
 
 describe('HeadingComponent', () => {
-  let component: HeadingComponent;
-  let fixture: ComponentFixture<HeadingComponent>;
+  let component: HeadingComponent
+  let fixture: ComponentFixture<HeadingComponent>
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [HeadingComponent],
-    });
-    fixture = TestBed.createComponent(HeadingComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    })
+    fixture = TestBed.createComponent(HeadingComponent)
+    component = fixture.componentInstance
+    fixture.detectChanges()
+  })
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+    expect(component).toBeTruthy()
+  })
+})

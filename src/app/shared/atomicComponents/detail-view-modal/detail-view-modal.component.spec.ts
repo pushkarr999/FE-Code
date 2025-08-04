@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { DetailViewModalComponent } from './detail-view-modal.component';
+import { DetailViewModalComponent } from './detail-view-modal.component'
 
 describe('DetailViewModalComponent', () => {
-  let component: DetailViewModalComponent;
-  let fixture: ComponentFixture<DetailViewModalComponent>;
+  let component: DetailViewModalComponent
+  let fixture: ComponentFixture<DetailViewModalComponent>
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [DetailViewModalComponent],
-    });
-    fixture = TestBed.createComponent(DetailViewModalComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    })
+    fixture = TestBed.createComponent(DetailViewModalComponent)
+    component = fixture.componentInstance
+    fixture.detectChanges()
+  })
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+    expect(component).toBeTruthy()
+  })
+})

@@ -210,7 +210,7 @@
                   [value]="dropdownValue"
                   *ngIf="!isDropdownValueArray"
                 >
-                  {{ idNameMap[dropdownValue] || "--" }}
+                  {{ idNameMap[dropdownValue] || '--' }}
                 </mat-option>
 
                 <!-- Handle multiple selection ftype -->
@@ -223,7 +223,7 @@
                   "
                 >
                   <mat-option *ngIf="j < 6" [value]="selectedKey">
-                    {{ idNameMap[selectedKey] || "--" }}
+                    {{ idNameMap[selectedKey] || '--' }}
                   </mat-option>
                 </div>
               </ng-container>
@@ -247,7 +247,7 @@
                             : 0)
                   "
                 >
-                  {{ data.label || data.name || "--" }}
+                  {{ data.label || data.name || '--' }}
                 </mat-option>
               </div>
             </div>
@@ -328,7 +328,7 @@
             <!-- preview -->
             <div *cdkDragPreview [ngClass]="'drag-preview-normal'">
               <span [ngClass]="'dragPreviewLabelNormal'">
-                {{ idNameMap[selectedKey] || "--" }}
+                {{ idNameMap[selectedKey] || '--' }}
               </span>
             </div>
 
@@ -348,7 +348,7 @@
 
             <!-- label -->
             <div class="ucLabelTexts">
-              {{ idNameMap[selectedKey] || "--" }}
+              {{ idNameMap[selectedKey] || '--' }}
             </div>
           </div>
         </div>

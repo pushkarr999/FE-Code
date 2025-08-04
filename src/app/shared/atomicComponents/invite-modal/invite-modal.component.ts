@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ToasterComponent } from '../toaster/toaster.component';
-import { ActivatedRoute, Router } from '@angular/router';
-import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import { Component } from '@angular/core'
+import { MatDialogRef } from '@angular/material/dialog'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ToasterComponent } from '../toaster/toaster.component'
+import { ActivatedRoute, Router } from '@angular/router'
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface'
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants'
 import {
   BAD_REQUEST,
   CREATED,
@@ -15,7 +15,7 @@ import {
   NOT_FOUND,
   SUCCESSFUL,
   UNAUTHORIZED,
-} from 'src/app/utilities/constants/statusCode';
+} from 'src/app/utilities/constants/statusCode'
 
 @Component({
   selector: 'app-invite-modal',
@@ -23,35 +23,35 @@ import {
   styleUrls: ['./invite-modal.component.scss'],
 })
 export class InviteModalComponent {
-  chips: string[] = [];
-  inputValue: string = '';
-  emailValid: boolean = true;
-  selectedRole: string = '';
-  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
-  magicModeEnabled: boolean = false;
-  isLoading: boolean = false;
+  chips: string[] = []
+  inputValue: string = ''
+  emailValid: boolean = true
+  selectedRole: string = ''
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION
+  magicModeEnabled: boolean = false
+  isLoading: boolean = false
   constructor(
     private router: Router,
     private commonService: CommonService,
     private backendService: BackendService,
     public dialogRef: MatDialogRef<InviteModalComponent>,
-    private snackbar: MatSnackBar,
+    private snackbar: MatSnackBar
   ) {}
   ngOnInit(): void {
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
     ) {
-      this.magicModeEnabled = true;
+      this.magicModeEnabled = true
     } else {
-      this.magicModeEnabled = false;
+      this.magicModeEnabled = false
     }
     setTimeout(() => {
       const inputElement = document.getElementById(
-        '.input-span',
-      ) as HTMLInputElement;
-      inputElement?.focus(); // Focus the input field when the modal opens
-    }, 0);
+        '.input-span'
+      ) as HTMLInputElement
+      inputElement?.focus() // Focus the input field when the modal opens
+    }, 0)
   }
 
   callAPI() {
@@ -61,7 +61,7 @@ export class InviteModalComponent {
       this.element.fType == 8 ||
       this.element.fType == 7
     ) {
-      const userCredentials = this.commonService.getUserCredentials();
+      const userCredentials = this.commonService.getUserCredentials()
 
       const apiInput: any = {
         orgs_id: userCredentials.orgId,
@@ -71,74 +71,74 @@ export class InviteModalComponent {
         // collection: this.element.relation?.source,
         collection: 'roles',
         showHidden: false,
-      };
+      }
 
-      apiInput.fields['listTable'] = {};
+      apiInput.fields['listTable'] = {}
 
-      apiInput.fields['listTable']['_id'] = 1;
+      apiInput.fields['listTable']['_id'] = 1
 
       // apiInput.fields['listTable']['query'] = element.relation.expr.replace(
       //   '${dbConfig.source}',
       //   `'${element.dbConfig.source}'`,
       // );
 
-      apiInput.fields['listTable']['name'] = 1;
+      apiInput.fields['listTable']['name'] = 1
 
       this.backendService.readv4(apiInput).subscribe((result: any) => {
         result.result.data.listTable = result.result.data.listTable.map(
           (item: { _id: any; name: any; key: any }) => {
             if (item._id && item.name) {
-              return { key: item._id, name: item.name };
+              return { key: item._id, name: item.name }
             } else if (item.key && item.name) {
-              return item;
+              return item
             } else {
-              return item;
+              return item
             }
-          },
-        );
-        this.element.valueOptions = result.result.data.listTable;
+          }
+        )
+        this.element.valueOptions = result.result.data.listTable
         // this.ids = result.result.data.listTable.map((item: { key: any }) => {
         //   return item.key;
         // });
-      });
+      })
     }
   }
   callDropDownCta(element: any) {}
   convertToChip(event: Event) {
-    const keyboardEvent = event as KeyboardEvent;
+    const keyboardEvent = event as KeyboardEvent
     if (keyboardEvent.key === 'Enter') {
-      keyboardEvent.preventDefault();
+      keyboardEvent.preventDefault()
 
-      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-      const inputElement = keyboardEvent.target as HTMLInputElement;
-      const textValue = inputElement.value.trim();
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+      const inputElement = keyboardEvent.target as HTMLInputElement
+      const textValue = inputElement.value.trim()
 
       // Check if input matches email format
       if (emailPattern.test(textValue)) {
-        this.chips.push(textValue);
-        this.inputValue = ''; // Clear input after adding valid email
-        this.emailValid = true; // Email is valid
+        this.chips.push(textValue)
+        this.inputValue = '' // Clear input after adding valid email
+        this.emailValid = true // Email is valid
         const textareaElement = document.querySelector(
-          '.textArea',
-        ) as HTMLTextAreaElement;
+          '.textArea'
+        ) as HTMLTextAreaElement
         if (textareaElement) {
-          textareaElement.scrollTop = textareaElement.scrollHeight;
+          textareaElement.scrollTop = textareaElement.scrollHeight
         }
       } else {
         // Handle invalid email
-        this.emailValid = false; // Flag for error style in template
+        this.emailValid = false // Flag for error style in template
       }
     }
   }
 
   removeChip(chip: string) {
-    this.chips = this.chips.filter((c) => c !== chip); // Remove chip
+    this.chips = this.chips.filter((c) => c !== chip) // Remove chip
   }
   handleChipAdded(newChip: string) {
-    this.chips.push(newChip);
+    this.chips.push(newChip)
   }
   handleChipRemoved(chip: string): void {
-    this.chips = this.chips.filter((c) => c !== chip); // Remove chip from the array
+    this.chips = this.chips.filter((c) => c !== chip) // Remove chip from the array
   }
   element = {
     '1240': {
@@ -188,7 +188,7 @@ export class InviteModalComponent {
     fType: 7,
     placeHolder: 'Select a role',
     valueOptions: [],
-  };
+  }
   inviteBtn = {
     edit: { isEditable: true },
     name: 'Invite',
@@ -210,33 +210,33 @@ export class InviteModalComponent {
       isVisible: true,
       valRepresentation: 2,
     },
-  };
+  }
   inviteClicked() {
     //adding chip if invite clicked but not converted to chip
 
     if (this.inputValue != '') {
-      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
       // const inputElement = keyboardEvent.target as HTMLInputElement;
-      const textValue = this.inputValue.trim();
+      const textValue = this.inputValue.trim()
 
       // Check if input matches email format
       if (emailPattern.test(textValue)) {
-        this.chips.push(textValue);
-        this.inputValue = ''; // Clear input after adding valid email
-        this.emailValid = true; // Email is valid
+        this.chips.push(textValue)
+        this.inputValue = '' // Clear input after adding valid email
+        this.emailValid = true // Email is valid
         const textareaElement = document.querySelector(
-          '.textArea',
-        ) as HTMLTextAreaElement;
+          '.textArea'
+        ) as HTMLTextAreaElement
         if (textareaElement) {
-          textareaElement.scrollTop = textareaElement.scrollHeight;
+          textareaElement.scrollTop = textareaElement.scrollHeight
         }
       } else {
         // Handle invalid email
-        this.emailValid = false; // Flag for error style in template
+        this.emailValid = false // Flag for error style in template
       }
     }
 
-    this.selectedRole = this.element.fValue;
+    this.selectedRole = this.element.fValue
     //   {
     //     "orgs_id": "00000001",
     //     "users_id": "00000001",
@@ -256,7 +256,7 @@ export class InviteModalComponent {
     //         }
     //     ]
     // }
-    const userCredentials = this.commonService.getUserCredentials();
+    const userCredentials = this.commonService.getUserCredentials()
 
     const apiInput: any = {
       orgs_id: userCredentials.orgId,
@@ -269,7 +269,7 @@ export class InviteModalComponent {
         orgs_id: userCredentials.orgId,
         roles_id: this.selectedRole,
       })),
-    };
+    }
 
     if (Object.keys(apiInput.invites).length == 0 || this.selectedRole == '') {
       if (this.selectedRole == '' && Object.keys(apiInput.invites).length > 0) {
@@ -282,7 +282,7 @@ export class InviteModalComponent {
             message: 'Please select role',
             title: 'Error',
           },
-        });
+        })
       } else if (
         this.selectedRole != '' &&
         Object.keys(apiInput.invites).length == 0
@@ -296,7 +296,7 @@ export class InviteModalComponent {
             message: 'Please enter mails',
             title: 'Error',
           },
-        });
+        })
       } else {
         this.snackbar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -307,28 +307,28 @@ export class InviteModalComponent {
             message: 'Please enter all information',
             title: 'Error',
           },
-        });
+        })
       }
     } else {
-      this.isLoading = true;
+      this.isLoading = true
       this.backendService.sendLink(apiInput).subscribe((data: any) => {
         for (let key in data.body.data) {
-          const statuses = data.body.data.map((item: any) => item.status);
+          const statuses = data.body.data.map((item: any) => item.status)
           const allSuccess = statuses.every(
-            (status: any) => status === SUCCESSFUL || status === CREATED,
-          );
+            (status: any) => status === SUCCESSFUL || status === CREATED
+          )
           const allFailure = statuses.every(
             (status: any) =>
               status === BAD_REQUEST ||
               status === UNAUTHORIZED ||
               status === FORBIDDEN ||
               status === NOT_FOUND ||
-              status === INTERNAL_SERVER_ERROR,
-          );
+              status === INTERNAL_SERVER_ERROR
+          )
           const failedCount = statuses.filter(
-            (status: any) => status !== SUCCESSFUL && status !== CREATED,
-          ).length;
-          const totalCount = data.body.data.length;
+            (status: any) => status !== SUCCESSFUL && status !== CREATED
+          ).length
+          const totalCount = data.body.data.length
 
           if (allSuccess) {
             //logic for all success: Success Toaster and Close the Modal
@@ -341,9 +341,9 @@ export class InviteModalComponent {
                 message: 'E-Mails Sent Successfully',
                 title: 'Success!',
               },
-            });
-            this.close(data);
-            return;
+            })
+            this.close(data)
+            return
           } else if (allFailure) {
             //logic for all fail: Error Toaster and Keep the Modal Opened
             this.snackbar.openFromComponent(ToasterComponent, {
@@ -355,8 +355,8 @@ export class InviteModalComponent {
                 message: 'Failed to send emails',
                 title: 'Error!',
               },
-            });
-            return;
+            })
+            return
           } else {
             //logic for partial success: Error Toaster and Close the Modal
             this.snackbar.openFromComponent(ToasterComponent, {
@@ -370,16 +370,16 @@ export class InviteModalComponent {
                   totalCount - failedCount
                 } out of the ${totalCount} emails were sent successfully`,
               },
-            });
-            this.close(data);
-            return;
+            })
+            this.close(data)
+            return
           }
-          this.isLoading = false;
+          this.isLoading = false
         }
-      });
+      })
     }
   }
   close(data: any) {
-    this.dialogRef.close(data);
+    this.dialogRef.close(data)
   }
 }

@@ -1,9 +1,9 @@
-import { Component, Inject, Input } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { isNotPresent, isPresent } from 'src/app/utilities/helpers';
+import { Component, Inject, Input } from '@angular/core'
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
+import { ActivatedRoute, Router } from '@angular/router'
+import { Subscription } from 'rxjs'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { isNotPresent, isPresent } from 'src/app/utilities/helpers'
 
 @Component({
   selector: 'app-generic-dialog-modal',
@@ -16,13 +16,13 @@ export class GenericDialogModalComponent {
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private activatedRoute: ActivatedRoute,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   // @Input() element!:any;
   // modalType!: string;
   // removeRelation: boolean = false;
-  activatedRouteSubscription!: Subscription;
-  collection!: any;
+  activatedRouteSubscription!: Subscription
+  collection!: any
   btnElement = {
     // name:  this.data.key == 'widgetRemove' ? "Remove" : 'Delete',
     name: 'Save',
@@ -53,46 +53,46 @@ export class GenericDialogModalComponent {
         },
       },
     },
-  };
+  }
 
   ngOnInit() {
     // if (this.data.field && this.data.field == 'removeRelation') {
     //   // this.removeRelation = true;
     // }
-    console.log('This is the data in delete filter modal', this.data);
+    console.log('This is the data in delete filter modal', this.data)
     if (isPresent(this.data)) {
-      this.btnElement.name = this.data.buttonLabel ?? 'Save';
-      this.btnElement['1240'].fIcon = this.data.buttonIcon ?? 'Save';
+      this.btnElement.name = this.data.buttonLabel ?? 'Save'
+      this.btnElement['1240'].fIcon = this.data.buttonIcon ?? 'Save'
     }
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
-          this.collection = params['collection'];
+          this.collection = params['collection']
           // this.viewMapKey =
         }
-      },
-    );
+      }
+    )
   }
 
   modalClose() {
-    this.dialogRef.close();
-    this.commonService.setDashboardChanged(false);
+    this.dialogRef.close()
+    this.commonService.setDashboardChanged(false)
   }
   ngOnDestroy() {
-    this.activatedRouteSubscription.unsubscribe();
+    this.activatedRouteSubscription.unsubscribe()
   }
   buttonClicked() {
-    console.log('button clicked...');
+    console.log('button clicked...')
 
     let obj = {
       action: 'delete',
       element: this.data,
-    };
+    }
 
-    this.commonService.setDashboardChanged(false);
+    this.commonService.setDashboardChanged(false)
 
-    this.commonService.callCta(this.btnElement[1240]);
+    this.commonService.callCta(this.btnElement[1240])
 
-    this.dialogRef.close(obj);
+    this.dialogRef.close(obj)
   }
 }

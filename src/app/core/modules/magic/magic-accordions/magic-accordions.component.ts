@@ -1,20 +1,20 @@
-import { Location } from '@angular/common';
+import { Location } from '@angular/common'
 import {
   Component,
   Input,
   OnChanges,
   OnInit,
   SimpleChanges,
-} from '@angular/core';
-import { Router } from '@angular/router';
+} from '@angular/core'
+import { Router } from '@angular/router'
 import {
   GridItemHTMLElement,
   GridStack,
   GridStackNode,
   GridStackOptions,
-} from 'gridstack';
-import { Subscribable, Subscription } from 'rxjs';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+} from 'gridstack'
+import { Subscribable, Subscription } from 'rxjs'
+import { CommonService } from 'src/app/core/commonServices/common.service'
 import {
   ALL_VALREPS_FOR_MAGIC_ACCORDION,
   GRID_TYPES,
@@ -23,9 +23,9 @@ import {
   REV_TYPE_ENUM,
   REV_VALUETYPE_ENUM,
   VIEW_MAP_TYPE,
-} from 'src/app/utilities/constants/constants';
-import { isNotPresent, isPresent } from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from 'src/app/utilities/constants/constants'
+import { isNotPresent, isPresent } from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-magic-accordions',
@@ -33,29 +33,29 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./magic-accordions.component.scss'],
 })
 export class MagicAccordionsComponent implements OnInit, OnChanges {
-  @Input() label!: string;
-  @Input() existingFieldList!: any[];
-  @Input() element!: any;
-  @Input() gridElement!: any;
-  isLoading: boolean = false;
-  widgetDroppedSubscription!: Subscription;
-  widgetDeletedSubscription!: Subscription;
-  gridstackInitSubscription!: Subscription;
-  draggedItem: any;
-  @Input() selectedViews!: any;
-  @Input() isColumn!: boolean;
+  @Input() label!: string
+  @Input() existingFieldList!: any[]
+  @Input() element!: any
+  @Input() gridElement!: any
+  isLoading: boolean = false
+  widgetDroppedSubscription!: Subscription
+  widgetDeletedSubscription!: Subscription
+  gridstackInitSubscription!: Subscription
+  draggedItem: any
+  @Input() selectedViews!: any
+  @Input() isColumn!: boolean
 
-  filteredList!: any[];
-  searchText!: string;
+  filteredList!: any[]
+  searchText!: string
   searchField: FieldInterface = {
     placeholder: 'Search',
     edit: { isEditable: true },
     fIcon: 'search',
-  };
+  }
 
   //array of all possible valreps
 
-  allValReps: any[] = [];
+  allValReps: any[] = []
 
   //magic dropdown Element for Edit Visualization type
   editVisualizationDropdown: any = {
@@ -65,7 +65,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     edit: { isEditable: true },
     disabled: false,
     valueOptions: [],
-  };
+  }
 
   commonVisualisationDropdown: any = {
     name: 'Visualization types',
@@ -74,7 +74,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [],
     canEdit: true,
     disabled: false,
-  };
+  }
   //magic dropdown Element for Read Visualization type
   readVisualizationDropdown: any = {
     name: 'Read Visualization',
@@ -83,7 +83,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     edit: { isEditable: true },
     disabled: false,
     valueOptions: [],
-  };
+  }
 
   //magic dropdown Element for visibility
   visibilityDropdown: any = {
@@ -114,7 +114,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         label: 'Value with Caption',
       },
     ],
-  };
+  }
 
   //STRING
   stringDropdown1440: any = {
@@ -167,7 +167,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   stringDropdown900: any = {
     name: 'Visualization types',
@@ -219,7 +219,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   stringDropdown600: any = {
     name: 'Visualization types',
@@ -271,7 +271,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   stringDropdown500: any = {
     name: 'Visualization types',
@@ -323,7 +323,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //MULTI SELECTION
   multiSelectionDropdown1440: any = {
@@ -345,7 +345,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   multiSelectionDropdown900: any = {
     name: 'Visualization types',
@@ -366,7 +366,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   multiSelectionDropdown600: any = {
     name: 'Visualization types',
@@ -387,7 +387,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   multiSelectionDropdown500: any = {
     name: 'Visualization types',
@@ -408,7 +408,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //SELECTION
   selectionDropdown1440: any = {
@@ -430,7 +430,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   selectionDropdown900: any = {
     name: 'Visualization types',
@@ -451,7 +451,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   selectionDropdown600: any = {
     name: 'Visualization types',
@@ -472,7 +472,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   selectionDropdown500: any = {
     name: 'Visualization types',
@@ -493,7 +493,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //INT FLOAT
   intFloatDropdown1440: any = {
@@ -540,7 +540,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   intFloatDropdown900: any = {
     name: 'Visualization types',
@@ -586,7 +586,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   intFloatDropdown600: any = {
     name: 'Visualization types',
@@ -632,7 +632,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   intFloatDropdown500: any = {
     name: 'Visualization types',
@@ -678,7 +678,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //BOOLEAN
   booleanDropdown1440: any = {
@@ -718,7 +718,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   booleanDropdown900: any = {
     name: 'Visualization types',
@@ -757,7 +757,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   booleanDropdown600: any = {
     name: 'Visualization types',
@@ -796,7 +796,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   booleanDropdown500: any = {
     name: 'Visualization types',
@@ -835,7 +835,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //DATE TIME
   dateTimeDropdown1440: any = {
@@ -857,7 +857,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   dateTimeDropdown900: any = {
     name: 'Visualization types',
@@ -878,7 +878,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   dateTimeDropdown600: any = {
     name: 'Visualization types',
@@ -899,7 +899,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   dateTimeDropdown500: any = {
     name: 'Visualization types',
@@ -920,7 +920,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //ONE TO MANY MANY TO MANY
 
@@ -937,7 +937,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   oneToManyDropdown900: any = {
     name: 'Visualization types',
@@ -952,7 +952,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   oneToManyDropdown600: any = {
     name: 'Visualization types',
@@ -967,7 +967,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   oneToManyDropdown500: any = {
     name: 'Visualization types',
@@ -982,7 +982,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   manyToManyDropdown1440: any = {
     name: 'Visualization types',
@@ -997,7 +997,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   manyToManyDropdown900: any = {
     name: 'Visualization types',
@@ -1012,7 +1012,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   manyToManyDropdown600: any = {
     name: 'Visualization types',
@@ -1027,7 +1027,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   manyToManyDropdown500: any = {
     name: 'Visualization types',
@@ -1042,7 +1042,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //ONE TO MANY, MANY TO ONE, MANY TO MANY
   manyToOneDropdown1440: any = {
@@ -1058,7 +1058,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   manyToOneDropdown900: any = {
     name: 'Visualization types',
@@ -1073,7 +1073,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   manyToOneDropdown600: any = {
     name: 'Visualization types',
@@ -1088,7 +1088,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   manyToOneDropdown500: any = {
     name: 'Visualization types',
@@ -1103,7 +1103,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //RELATED
   relatedDropdown1440: any = {
@@ -1148,7 +1148,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   relatedDropdown900: any = {
     name: 'Visualization types',
@@ -1192,7 +1192,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   relatedDropdown600: any = {
     name: 'Visualization types',
@@ -1236,7 +1236,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   relatedDropdown500: any = {
     name: 'Visualization types',
@@ -1280,7 +1280,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   valRepresentationDropdown1240: any = {
     name: 'Visualization types',
@@ -1295,7 +1295,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //DATE
   dateDropdown1240: any = {
@@ -1316,7 +1316,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //TIME
   timeDropdown1240: any = {
@@ -1337,7 +1337,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   //DEFAULT VIEW
   defaultViewDropdown1440: any = {
@@ -1347,7 +1347,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
   unixFormat: any = {
     name: 'Format',
     key: '1240.unixFormat',
@@ -1355,7 +1355,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeholder: 'Choose a format',
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
   unixFormatValOptions = [
     { key: 'MM/DD/YYYY', label: '02/19/2025', visibleTypes: [5, 17, 1] },
     { key: 'DD-MMM-YYYY', label: '19-Feb-2025', visibleTypes: [5, 17, 1] },
@@ -1425,7 +1425,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     { key: 'YY', label: '25', visibleTypes: [5, 17, 1] },
     { key: 'YYYY', label: '2025', visibleTypes: [5, 17, 1] },
     { key: 'hh', label: '02', visibleTypes: [5, 18, 1] },
-  ];
+  ]
 
   defaultViewDropdown1240: any = {
     name: 'Default View',
@@ -1434,7 +1434,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   defaultViewDropdown900: any = {
     name: 'Default View',
@@ -1443,7 +1443,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   defaultViewDropdown600: any = {
     name: 'Default View',
@@ -1452,7 +1452,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
   defaultViewDropdown500: any = {
     name: 'Default View',
@@ -1461,9 +1461,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeholder: 'Choose a default view ',
     edit: { isEditable: true },
     disabled: false,
-  };
+  }
 
-  gridExistingFields!: GridStack;
+  gridExistingFields!: GridStack
   rowOptions: GridStackOptions = {
     staticGrid: false,
     animate: false,
@@ -1479,28 +1479,28 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       handle: '.drag',
       scroll: true,
     },
-  };
-  isSubView = false;
+  }
+  isSubView = false
 
   constructor(
     private commonService: CommonService,
     public router: Router,
-    public location: Location,
+    public location: Location
   ) {
     this.isSubView =
       this.router.url.includes('list?') &&
-      this.location.path().includes('detail?');
+      this.location.path().includes('detail?')
   }
 
   ngOnInit(): void {
-    this.allValReps = ALL_VALREPS_FOR_MAGIC_ACCORDION;
+    this.allValReps = ALL_VALREPS_FOR_MAGIC_ACCORDION
     if (this.element) {
       //setting valueoptions for visualisation types dropdown based on fType
-      let fType = this.element.fType;
+      let fType = this.element.fType
       if (fType === 9) {
-        fType = this.element['relation.rfType'];
+        fType = this.element['relation.rfType']
         if (isNotPresent(fType)) {
-          fType = this.element.fType;
+          fType = this.element.fType
         }
       }
       let valueoptions = this.allValReps.filter((item) => {
@@ -1509,13 +1509,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           // Get the visibleParentGrids for the current fType from visibleFTypesPerParentGrids
           const visibleParentGridsForFType =
             item.visibleFTypesPerParentGrids[this.element.fType]
-              ?.visibleParentGrids;
+              ?.visibleParentGrids
 
           // Check if the visibleParentGrids for the current fType includes the parent grid type
           if (
             visibleParentGridsForFType &&
             visibleParentGridsForFType.includes(
-              REV_GRID_TYPES[this.gridElement?.parentGrid],
+              REV_GRID_TYPES[this.gridElement?.parentGrid]
             )
           ) {
             // Check for visibleValueTypes condition (if present)
@@ -1523,19 +1523,19 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
               !item.visibleValueTypes ||
               item.visibleValueTypes.includes(this.element.valueType)
             ) {
-              return true; // Include this item in the filtered results
+              return true // Include this item in the filtered results
             } // Include this item in the filtered results
           }
         }
-        return false; // Exclude this item from the filtered results
-      });
+        return false // Exclude this item from the filtered results
+      })
       console.log(
         'LOGGING VALOPTIONS',
         valueoptions,
         this.allValReps,
         this.gridElement?.parentGrid,
-        this.element.fType,
-      );
+        this.element.fType
+      )
       //Handling exceptional case for m2o and dbType influx (also for influx dbType int and float fields)
       if (
         (this.element.fType === 7 ||
@@ -1544,14 +1544,14 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         // this.element['dbConfig.dbType'] === 1 &&
         this.gridElement?.parentGrid == 'form'
       ) {
-        const modelFields: any = this.commonService.getNavbarFieldsData();
+        const modelFields: any = this.commonService.getNavbarFieldsData()
 
-        console.log('modelFields ', modelFields);
+        console.log('modelFields ', modelFields)
         const relatedModal = modelFields.find((field: any) => {
           if (field.key == this.element['relation.source']) {
-            return field;
+            return field
           }
-        });
+        })
         if (
           relatedModal?.dbConfig?.dbType == 1 ||
           this.element?.['dbConfig.dbType'] == 1
@@ -1564,19 +1564,19 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             canEdit: true,
             visibleTypes: [7, 1, 2],
             visibleParentGrids: [1],
-          });
+          })
         }
       }
-      const filteredValReps = structuredClone(valueoptions);
-      const readValReps = structuredClone(valueoptions);
-      this.commonVisualisationDropdown.valueOptions = filteredValReps;
+      const filteredValReps = structuredClone(valueoptions)
+      const readValReps = structuredClone(valueoptions)
+      this.commonVisualisationDropdown.valueOptions = filteredValReps
       console.log(
         'ValueOptions after filtering',
         this.element,
         this.gridElement,
         valueoptions,
-        this.commonVisualisationDropdown,
-      );
+        this.commonVisualisationDropdown
+      )
       readValReps.push(
         {
           key: 0,
@@ -1591,32 +1591,32 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           valRepresentation: 46,
           edit: { isEditable: true },
           visibleTypes: [6, 7, 8, 16],
-        },
-      );
-      this.readVisualizationDropdown.valueOptions = readValReps;
-      this.editVisualizationDropdown.valueOptions = valueoptions;
+        }
+      )
+      this.readVisualizationDropdown.valueOptions = readValReps
+      this.editVisualizationDropdown.valueOptions = valueoptions
       let unixValueOptions = this.unixFormatValOptions.filter((item) =>
-        item.visibleTypes.includes(this.element.fType),
-      );
-      this.unixFormat.valueOptions = unixValueOptions;
+        item.visibleTypes.includes(this.element.fType)
+      )
+      this.unixFormat.valueOptions = unixValueOptions
       //setting fvalue for visibility
       this.visibilityDropdown.fValue = this.element?.['original1240.visibility']
         ? this.element['original1240.visibility']
-        : this.element['1240.visibility'];
+        : this.element['1240.visibility']
       //setting fvalue for read and edit Visualization
       this.readVisualizationDropdown.fValue =
-        this.element['1240.readRepresentation'];
+        this.element['1240.readRepresentation']
       this.editVisualizationDropdown.fValue =
-        this.element['1240.editRepresentation'];
+        this.element['1240.editRepresentation']
       if (this.element.fType != 0) {
         this.visibilityDropdown.valueOptions =
-          this.visibilityDropdown.valueOptions.slice(0, 3);
+          this.visibilityDropdown.valueOptions.slice(0, 3)
       }
       if (!this.isSubView) {
         this.commonVisualisationDropdown.fValue =
           this.element?.['original1240.valRepresentation'] !== undefined
             ? this.element['original1240.valRepresentation']
-            : this.element['1240.valRepresentation'];
+            : this.element['1240.valRepresentation']
       }
 
       if (
@@ -1626,67 +1626,63 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.commonVisualisationDropdown.fValue =
           this.element?.['original1240.valRepresentation'] !== undefined
             ? this.element['original1240.valRepresentation']
-            : this.element['1240.valRepresentation'];
-        this.stringDropdown1440.fValue = this.element['1440.valRepresentation'];
+            : this.element['1240.valRepresentation']
+        this.stringDropdown1440.fValue = this.element['1440.valRepresentation']
 
         // this.stringDropdown1240.fValue = this.element['1240.valRepresentation'];
 
-        this.stringDropdown900.fValue = this.element['900.valRepresentation'];
+        this.stringDropdown900.fValue = this.element['900.valRepresentation']
 
-        this.stringDropdown600.fValue = this.element['600.valRepresentation'];
+        this.stringDropdown600.fValue = this.element['600.valRepresentation']
 
-        this.stringDropdown500.fValue = this.element['500.valRepresentation'];
+        this.stringDropdown500.fValue = this.element['500.valRepresentation']
       }
       //SHOULD DEPEND ON VALUETYPE AND NOT TYPE
       if (
         this.element.valueType == REV_VALUETYPE_ENUM['BOOLEAN'] &&
         this.element.fType == REV_TYPE_ENUM['BOOLEAN']
       ) {
-        this.booleanDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+        this.booleanDropdown1440.fValue = this.element['1440.valRepresentation']
 
         // this.booleanDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
-        this.booleanDropdown900.fValue = this.element['900.valRepresentation'];
+        this.booleanDropdown900.fValue = this.element['900.valRepresentation']
 
-        this.booleanDropdown600.fValue = this.element['600.valRepresentation'];
+        this.booleanDropdown600.fValue = this.element['600.valRepresentation']
 
-        this.booleanDropdown500.fValue = this.element['500.valRepresentation'];
+        this.booleanDropdown500.fValue = this.element['500.valRepresentation']
       }
 
       if (this.element.fType == REV_TYPE_ENUM['MULTI_SELECTION']) {
         this.multiSelectionDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+          this.element['1440.valRepresentation']
 
         // this.multiSelectionDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
         this.multiSelectionDropdown900.fValue =
-          this.element['900.valRepresentation'];
+          this.element['900.valRepresentation']
 
         this.multiSelectionDropdown600.fValue =
-          this.element['600.valRepresentation'];
+          this.element['600.valRepresentation']
 
         this.multiSelectionDropdown500.fValue =
-          this.element['500.valRepresentation'];
+          this.element['500.valRepresentation']
       }
 
       if (this.element.fType == REV_TYPE_ENUM['SELECTION']) {
         this.selectionDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+          this.element['1440.valRepresentation']
 
         // this.selectionDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
-        this.selectionDropdown900.fValue =
-          this.element['900.valRepresentation'];
+        this.selectionDropdown900.fValue = this.element['900.valRepresentation']
 
-        this.selectionDropdown600.fValue =
-          this.element['600.valRepresentation'];
+        this.selectionDropdown600.fValue = this.element['600.valRepresentation']
 
-        this.selectionDropdown500.fValue =
-          this.element['500.valRepresentation'];
+        this.selectionDropdown500.fValue = this.element['500.valRepresentation']
       }
       if (
         (this.element.valueType == REV_VALUETYPE_ENUM['INTEGER'] &&
@@ -1695,16 +1691,16 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element.valueType == REV_TYPE_ENUM['FLOAT'])
       ) {
         this.intFloatDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+          this.element['1440.valRepresentation']
 
         // this.intFloatDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
-        this.intFloatDropdown900.fValue = this.element['900.valRepresentation'];
+        this.intFloatDropdown900.fValue = this.element['900.valRepresentation']
 
-        this.intFloatDropdown600.fValue = this.element['600.valRepresentation'];
+        this.intFloatDropdown600.fValue = this.element['600.valRepresentation']
 
-        this.intFloatDropdown500.fValue = this.element['500.valRepresentation'];
+        this.intFloatDropdown500.fValue = this.element['500.valRepresentation']
       }
 
       if (
@@ -1712,143 +1708,136 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.element.valueType == REV_VALUETYPE_ENUM['INTEGER']
       ) {
         this.dateTimeDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+          this.element['1440.valRepresentation']
 
         // this.dateTimeDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
-        this.dateTimeDropdown900.fValue = this.element['900.valRepresentation'];
+        this.dateTimeDropdown900.fValue = this.element['900.valRepresentation']
 
-        this.dateTimeDropdown600.fValue = this.element['600.valRepresentation'];
+        this.dateTimeDropdown600.fValue = this.element['600.valRepresentation']
 
-        this.dateTimeDropdown500.fValue = this.element['500.valRepresentation'];
+        this.dateTimeDropdown500.fValue = this.element['500.valRepresentation']
       }
 
       if (
         this.element.fType == REV_TYPE_ENUM['MANY2ONE'] &&
         this.element.valueType == REV_TYPE_ENUM['MANY2ONE']
       ) {
-        console.log('[FOUND] found a many to one field');
+        console.log('[FOUND] found a many to one field')
 
         this.manyToOneDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+          this.element['1440.valRepresentation']
 
         // this.manyToOneDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
-        this.manyToOneDropdown900.fValue =
-          this.element['900.valRepresentation'];
+        this.manyToOneDropdown900.fValue = this.element['900.valRepresentation']
 
-        this.manyToOneDropdown600.fValue =
-          this.element['600.valRepresentation'];
+        this.manyToOneDropdown600.fValue = this.element['600.valRepresentation']
 
-        this.manyToOneDropdown500.fValue =
-          this.element['500.valRepresentation'];
+        this.manyToOneDropdown500.fValue = this.element['500.valRepresentation']
       }
 
       if (
         this.element.fType == REV_TYPE_ENUM['MANY2MANY'] &&
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']
       ) {
-        console.log('[FOUND] found a many to many field');
+        console.log('[FOUND] found a many to many field')
 
         this.manyToManyDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+          this.element['1440.valRepresentation']
 
         // this.manyToManyDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
         this.manyToManyDropdown900.fValue =
-          this.element['900.valRepresentation'];
+          this.element['900.valRepresentation']
 
         this.manyToManyDropdown600.fValue =
-          this.element['600.valRepresentation'];
+          this.element['600.valRepresentation']
 
         this.manyToManyDropdown500.fValue =
-          this.element['500.valRepresentation'];
+          this.element['500.valRepresentation']
       }
 
       if (
         this.element.fType == REV_TYPE_ENUM['ONE2MANY'] &&
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']
       ) {
-        console.log('[FOUND] found a many to many field');
+        console.log('[FOUND] found a many to many field')
 
         this.oneToManyDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+          this.element['1440.valRepresentation']
 
         // this.oneToManyDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
-        this.oneToManyDropdown900.fValue =
-          this.element['900.valRepresentation'];
+        this.oneToManyDropdown900.fValue = this.element['900.valRepresentation']
 
-        this.oneToManyDropdown600.fValue =
-          this.element['600.valRepresentation'];
+        this.oneToManyDropdown600.fValue = this.element['600.valRepresentation']
 
-        this.oneToManyDropdown500.fValue =
-          this.element['500.valRepresentation'];
+        this.oneToManyDropdown500.fValue = this.element['500.valRepresentation']
       }
 
       if (this.element.fType == REV_TYPE_ENUM['LINK']) {
-        this.relatedDropdown1440.fValue =
-          this.element['1440.valRepresentation'];
+        this.relatedDropdown1440.fValue = this.element['1440.valRepresentation']
 
         // this.relatedDropdown1240.fValue =
         //   this.element['1240.valRepresentation'];
 
-        this.relatedDropdown900.fValue = this.element['900.valRepresentation'];
+        this.relatedDropdown900.fValue = this.element['900.valRepresentation']
 
-        this.relatedDropdown600.fValue = this.element['600.valRepresentation'];
+        this.relatedDropdown600.fValue = this.element['600.valRepresentation']
 
-        this.relatedDropdown500.fValue = this.element['500.valRepresentation'];
+        this.relatedDropdown500.fValue = this.element['500.valRepresentation']
       }
       if (this.element.fType == REV_TYPE_ENUM['TIME']) {
-        this.timeDropdown1240.fValue = this.element['1240.valRepresentation'];
+        this.timeDropdown1240.fValue = this.element['1240.valRepresentation']
       }
       if (this.element.fType == REV_TYPE_ENUM['DATE']) {
-        this.dateDropdown1240.fValue = this.element['1240.valRepresentation'];
+        this.dateDropdown1240.fValue = this.element['1240.valRepresentation']
       }
     }
-    this.filteredList = structuredClone(this.existingFieldList);
+    this.filteredList = structuredClone(this.existingFieldList)
 
     this.gridstackInitSubscription = this.commonService
       .getGridStackInitListener()
       .subscribe((key: string) => {
         setTimeout(() => {
-          if (this.filteredList) this.initializeGridStack();
-        }, 100);
-      });
+          if (this.filteredList) this.initializeGridStack()
+        }, 100)
+      })
 
     this.widgetDroppedSubscription = this.commonService
       .getWidgetDropped()
       .subscribe((draggedItem: any) => {
         // draggedItem.setAttribute('gs-y', '1');
-        console.log('Widget Adding', draggedItem);
-        const id = draggedItem.id;
+        console.log('Widget Adding', draggedItem)
+        const id = draggedItem.id
         // Create the new div element
         if (id == 'existingField') {
           if (this.draggedItem) {
-            draggedItem.setAttribute('gs-x', 0);
-            draggedItem.setAttribute('gs-y', this.draggedItem.y);
-            draggedItem.setAttribute('gs-w', 12);
-            draggedItem.setAttribute('gs-h', 1);
+            draggedItem.setAttribute('gs-x', 0)
+            draggedItem.setAttribute('gs-y', this.draggedItem.y)
+            draggedItem.setAttribute('gs-w', 12)
+            draggedItem.setAttribute('gs-h', 1)
 
             // Append the new div to gridNewFields
             if (this.gridExistingFields.el != undefined)
-              this.gridExistingFields.el.appendChild(draggedItem);
-            console.log('Widget Adding', draggedItem);
+              this.gridExistingFields.el.appendChild(draggedItem)
+            console.log('Widget Adding', draggedItem)
             // Make the new div a widget
-            this.gridExistingFields.makeWidget(draggedItem);
+            this.gridExistingFields.makeWidget(draggedItem)
           }
         }
-      });
+      })
   }
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.initializeGridStack();
-    }, 100);
+      this.initializeGridStack()
+    }, 100)
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -1868,8 +1857,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         edit: { isEditable: true },
         label: 'Search View',
       },
-    ];
-    const defaultViewOption: any[] = [];
+    ]
+    const defaultViewOption: any[] = []
     // this.selectedViews?.forEach((view: any) => {
     //   console.log("SELECTED VIEW ", view);
 
@@ -1884,12 +1873,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         defaultViewOption.push({
           key: view.key,
           label: view.label,
-        });
+        })
       }
-    });
+    })
 
     if (this.element) {
-      ((this.defaultViewDropdown1440.fValue =
+      ;((this.defaultViewDropdown1440.fValue =
         this.element['1440.defaultView'] == undefined
           ? ''
           : this.element['1440.defaultView']),
@@ -1908,11 +1897,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         (this.defaultViewDropdown500.fValue = this.element['500.defaultView']
           ? this.element['500.defaultView']
           : ''),
-        (this.defaultViewDropdown1440.valueOptions = defaultViewOption));
-      this.defaultViewDropdown1240.valueOptions = defaultViewOption;
-      this.defaultViewDropdown900.valueOptions = defaultViewOption;
-      this.defaultViewDropdown600.valueOptions = defaultViewOption;
-      this.defaultViewDropdown500.valueOptions = defaultViewOption;
+        (this.defaultViewDropdown1440.valueOptions = defaultViewOption))
+      this.defaultViewDropdown1240.valueOptions = defaultViewOption
+      this.defaultViewDropdown900.valueOptions = defaultViewOption
+      this.defaultViewDropdown600.valueOptions = defaultViewOption
+      this.defaultViewDropdown500.valueOptions = defaultViewOption
       //why are we converting to string
       // (this.stringDropdown1240.fValue =
       //   this.element['1240.valRepresentation'] + ''),
@@ -1933,71 +1922,71 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       //   (this.relatedDropdown1240.fValue =
       //     this.element['1240.valRepresentation'] + '');
     }
-    this.filteredList = structuredClone(this.existingFieldList);
+    this.filteredList = structuredClone(this.existingFieldList)
   }
 
   ngOnDestroy() {
     if (this.gridExistingFields) {
-      this.gridExistingFields.destroy(false);
+      this.gridExistingFields.destroy(false)
     }
     if (this.widgetDeletedSubscription) {
-      this.widgetDeletedSubscription.unsubscribe();
+      this.widgetDeletedSubscription.unsubscribe()
     }
     if (this.widgetDroppedSubscription) {
-      this.widgetDroppedSubscription.unsubscribe();
+      this.widgetDroppedSubscription.unsubscribe()
     }
 
     if (this.gridstackInitSubscription) {
-      this.gridstackInitSubscription.unsubscribe();
+      this.gridstackInitSubscription.unsubscribe()
     }
   }
 
   destroyGrid() {
     if (this.gridExistingFields) {
-      this.gridExistingFields.destroy();
+      this.gridExistingFields.destroy()
     }
   }
 
-  hashmap: any;
+  hashmap: any
   onChange(event: any) {
     // this.gridExistingFields.removeAll(false);
     // this.gridExistingFields.destroy(true);
 
-    this.searchText = (event?.target?.value).toLowerCase();
+    this.searchText = (event?.target?.value).toLowerCase()
     let tempList = this.existingFieldList.filter((field) => {
-      return field.label?.toLowerCase().includes(this.searchText.toLowerCase());
-    });
+      return field.label?.toLowerCase().includes(this.searchText.toLowerCase())
+    })
     if (this.searchText.length == 0) {
-      tempList = this.existingFieldList;
+      tempList = this.existingFieldList
     }
 
     let hashmapResult = tempList.reduce(
       (acc, item) => {
-        acc[item._id] = item;
-        return acc;
+        acc[item._id] = item
+        return acc
       },
-      {} as { [key: string]: any },
-    );
+      {} as { [key: string]: any }
+    )
 
-    this.gridExistingFields.batchUpdate(true);
+    this.gridExistingFields.batchUpdate(true)
     tempList.forEach((item: any, index) => {
-      let el = this.hashmap[item._id];
-      this.gridExistingFields.update(el, { x: 0, y: index, w: 12, h: 1 });
-      el.style.visibility = 'visible';
-    });
+      let el = this.hashmap[item._id]
+      this.gridExistingFields.update(el, { x: 0, y: index, w: 12, h: 1 })
+      el.style.visibility = 'visible'
+    })
 
     for (let map in this.hashmap) {
       if (!hashmapResult[map]) {
-        this.hashmap[map].style.visibility = 'hidden';
+        this.hashmap[map].style.visibility = 'hidden'
       }
     }
-    this.gridExistingFields.batchUpdate(false);
+    this.gridExistingFields.batchUpdate(false)
 
     // this.filteredList = tempList;
   }
 
   setProperty(value: any, key: string) {
-    this.element[key] = value;
+    this.element[key] = value
     if (value == 8 && !this.element.fIcon) {
       // this.element = { ...this.element, fIcon: 'onlineDot' };
       // this.element.fIcon = 'onlineDot';
@@ -2006,72 +1995,72 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   private initializeGridStack(): void {
-    const existingFields = document.getElementById('gridExistingFields');
+    const existingFields = document.getElementById('gridExistingFields')
     if (existingFields) {
       if (this.gridExistingFields) {
-        this.gridExistingFields.destroy(true);
+        this.gridExistingFields.destroy(true)
       }
 
-      this.gridExistingFields = GridStack.init(this.rowOptions, existingFields);
+      this.gridExistingFields = GridStack.init(this.rowOptions, existingFields)
 
-      this.gridExistingFields.column(12);
+      this.gridExistingFields.column(12)
 
-      let previousState = this.gridExistingFields.getGridItems();
+      let previousState = this.gridExistingFields.getGridItems()
 
       this.hashmap = previousState.reduce(
         (acc, item) => {
-          let contentElement = item.querySelector('.grid-stack-content');
+          let contentElement = item.querySelector('.grid-stack-content')
           let id: string = contentElement
             ? contentElement.id.substring(0, 8)
-            : '';
-          acc[id] = item;
-          return acc;
+            : ''
+          acc[id] = item
+          return acc
         },
-        {} as { [key: string]: any },
-      );
+        {} as { [key: string]: any }
+      )
 
       this.gridExistingFields.on(
         'dragstart',
         (event: Event, el: GridItemHTMLElement) => {
-          let node: GridStackNode = el.gridstackNode || {};
+          let node: GridStackNode = el.gridstackNode || {}
           this.draggedItem = {
             x: node.x,
             y: node.y,
             w: node.w,
             h: node.h,
-          };
+          }
 
-          let contentElement = el?.querySelector('.grid-stack-content');
+          let contentElement = el?.querySelector('.grid-stack-content')
           let id: string = contentElement
             ? contentElement.id.substring(0, 8)
-            : '';
+            : ''
 
-          const field = this.filteredList.find((field: any) => field._id == id);
+          const field = this.filteredList.find((field: any) => field._id == id)
 
-          el.setAttribute('name', field.name);
-          el.setAttribute('field_id', id);
-          el.setAttribute('key', field.key);
+          el.setAttribute('name', field.name)
+          el.setAttribute('field_id', id)
+          el.setAttribute('key', field.key)
 
-          let jsonString = JSON.stringify(field.typeId);
+          let jsonString = JSON.stringify(field.typeId)
           if (jsonString) {
             // Replace double quotes with single quotes to match the original format
-            jsonString = jsonString.replace(/"/g, "'");
-            el.setAttribute('typeId', jsonString);
+            jsonString = jsonString.replace(/"/g, "'")
+            el.setAttribute('typeId', jsonString)
           }
           if (this.router.url.includes('list?')) {
-            node.w = 1;
+            node.w = 1
           }
           if (this.router.url.includes('detail?')) {
-            node.w = 1;
+            node.w = 1
           }
           if (this.router.url.includes('navbar?')) {
-            node.w = 12;
-            node.h = 1;
+            node.w = 12
+            node.h = 1
           }
 
-          this.commonService.setWidgetDragStart(event, el);
-        },
-      );
+          this.commonService.setWidgetDragStart(event, el)
+        }
+      )
 
       this.gridExistingFields.on(
         'dragstop',
@@ -2081,15 +2070,15 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             x: 0,
             y: this.draggedItem.y,
             h: 1,
-          });
-          this.commonService.setWidgetDragStop(event, el);
-        },
-      );
+          })
+          this.commonService.setWidgetDragStop(event, el)
+        }
+      )
     }
   }
 
   trackById(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
-    return item._id;
+    return item._id
   }
 }

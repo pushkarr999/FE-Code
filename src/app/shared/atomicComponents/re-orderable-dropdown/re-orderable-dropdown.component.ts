@@ -9,12 +9,12 @@ import {
   SimpleChanges,
   ElementRef,
   NgZone,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { MatSelect, MatSelectChange } from '@angular/material/select';
-import { ActivatedRoute } from '@angular/router';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+} from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { MatSelect, MatSelectChange } from '@angular/material/select'
+import { ActivatedRoute } from '@angular/router'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
 import {
   VALUE_TYPE_ENUM,
   VISIBILITY_ENUM,
@@ -22,14 +22,14 @@ import {
   REV_VALUETYPE_ENUM,
   AFFECTED_ACTION,
   HARDCODE_AFFECTED,
-} from 'src/app/utilities/constants/constants';
-import IValueOptions from 'src/app/utilities/interfaces/common.interface';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { SeeMoreModalComponent } from '../seeMoreModal/seeMoreModal.component';
-import { MatDialog } from '@angular/material/dialog';
-import { arraysAreDifferent, isNotPresent } from 'src/app/utilities/helpers';
-import { Subscription } from 'rxjs';
-import { CdkDragDrop, DragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+} from 'src/app/utilities/constants/constants'
+import IValueOptions from 'src/app/utilities/interfaces/common.interface'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { SeeMoreModalComponent } from '../seeMoreModal/seeMoreModal.component'
+import { MatDialog } from '@angular/material/dialog'
+import { arraysAreDifferent, isNotPresent } from 'src/app/utilities/helpers'
+import { Subscription } from 'rxjs'
+import { CdkDragDrop, DragDrop, moveItemInArray } from '@angular/cdk/drag-drop'
 
 @Component({
   selector: 'app-re-orderable-dropdown',
@@ -46,65 +46,65 @@ import { CdkDragDrop, DragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 export class ReOrderableDropdownComponent
   implements OnInit, OnChanges, ControlValueAccessor
 {
-  apiInput: any;
+  apiInput: any
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
     private dragDrop: DragDrop,
-    private zone: NgZone,
+    private zone: NgZone
   ) {}
 
-  @ViewChild('scrollMe') scrollMe!: ElementRef;
+  @ViewChild('scrollMe') scrollMe!: ElementRef
 
-  @Input() element: FieldInterface = {};
-  @Input() magicModeEnabled!: boolean;
-  @Input() inMagicModal: boolean = false;
-  @Input() isLoading: boolean = false;
-  @Input() isTimeDropDown: boolean = false;
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
-  @Input() isIcon: boolean = false;
-  @Input() resourceId: string = '';
-  @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
+  @Input() element: FieldInterface = {}
+  @Input() magicModeEnabled!: boolean
+  @Input() inMagicModal: boolean = false
+  @Input() isLoading: boolean = false
+  @Input() isTimeDropDown: boolean = false
+  VISIBILITY_ENUM = VISIBILITY_ENUM
+  @Input() isIcon: boolean = false
+  @Input() resourceId: string = ''
+  @Output() selectEmitter: EventEmitter<any> = new EventEmitter()
 
-  @Input() tableInput!: any;
-  @Input() valueOptions!: any;
-  @Output() valueChange = new EventEmitter<any>();
+  @Input() tableInput!: any
+  @Input() valueOptions!: any
+  @Output() valueChange = new EventEmitter<any>()
 
-  @ViewChild('labelContent') labelContent!: ElementRef;
-  tooltipText: any = '';
-  activatedRouteSubscription!: Subscription;
-  hardcodeAffectedSubscription!: Subscription;
-  filteredOptions: any[] = [];
-  searchQuery!: string;
-  keyToMap: keyof IValueOptions = '_id';
-  isError: boolean = false;
-  placeHolder!: string;
-  isDropdownLoaded: boolean = false;
-  selectedIds: string[] = [];
+  @ViewChild('labelContent') labelContent!: ElementRef
+  tooltipText: any = ''
+  activatedRouteSubscription!: Subscription
+  hardcodeAffectedSubscription!: Subscription
+  filteredOptions: any[] = []
+  searchQuery!: string
+  keyToMap: keyof IValueOptions = '_id'
+  isError: boolean = false
+  placeHolder!: string
+  isDropdownLoaded: boolean = false
+  selectedIds: string[] = []
   // getModel: any = ['brand1'];
-  dropdownValue: any = [];
-  ids: any;
-  idFvalue: any;
-  selectedCollection!: string;
+  dropdownValue: any = []
+  ids: any
+  idFvalue: any
+  selectedCollection!: string
 
-  fValueCount: number = 0; //number of items present in fvalue
-  isMultiple: boolean = false; //for multiselect dropdown
-  totalCount: number | undefined = 0; //total items present in (dropdown api call from paginator)/valueoptions
-  dropDownApiLimit: number = 0; //limit of items to call in dropdown api or rendering value options
-  showSeeMore: boolean = false; //see more button ngIf
-  fvalueCopy!: any; //to store copy of fvalue to compare changes
+  fValueCount: number = 0 //number of items present in fvalue
+  isMultiple: boolean = false //for multiselect dropdown
+  totalCount: number | undefined = 0 //total items present in (dropdown api call from paginator)/valueoptions
+  dropDownApiLimit: number = 0 //limit of items to call in dropdown api or rendering value options
+  showSeeMore: boolean = false //see more button ngIf
+  fvalueCopy!: any //to store copy of fvalue to compare changes
 
-  unselectedOptions: any[] = []; // to store and render unselected options
-  isDropdownValueArray: boolean = false;
-  idNameMap: { [key: string]: string } = {}; //mapping _id with label to render label by providing id
+  unselectedOptions: any[] = [] // to store and render unselected options
+  isDropdownValueArray: boolean = false
+  idNameMap: { [key: string]: string } = {} //mapping _id with label to render label by providing id
 
-  hoveredRow: any;
+  hoveredRow: any
 
-  @ViewChild('dropdown') dropdown!: MatSelect;
+  @ViewChild('dropdown') dropdown!: MatSelect
   ngOnInit(): void {
-    this.isDropdownValueArray = this.checkDropdownValueisArray();
+    this.isDropdownValueArray = this.checkDropdownValueisArray()
     // console.log('$dropdownAPiLIMIT ', structuredClone(this.dropDownApiLimit), structuredClone(this.fValueCount), this.element.name, this.element.fValue);
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
@@ -113,22 +113,22 @@ export class ReOrderableDropdownComponent
         this.element.fType == 9 ||
         this.element.fType == 16)
     ) {
-      this.isMultiple = true;
-      this.fValueCount = this.element.fValue?.length;
-      this.dropDownApiLimit = 6 - this.fValueCount;
+      this.isMultiple = true
+      this.fValueCount = this.element.fValue?.length
+      this.dropDownApiLimit = 6 - this.fValueCount
 
       if (this.element.fType == 16)
-        this.totalCount = this.element.valueOptions?.length; //get total count of items from valueOptions (ftype multiselection)
+        this.totalCount = this.element.valueOptions?.length //get total count of items from valueOptions (ftype multiselection)
     }
     //(this.element.valueType == 1 || this.element.valueType == 2 || this.element.valueType == 3 || this.element.valueType == 0) &&
     else if (
       this.element.fType == 4 || //typeof this.element.fValue == 'string' &&
       this.element.fType == 7 //typeof this.element.fValue == 'object' &&
     ) {
-      this.isMultiple = false;
+      this.isMultiple = false
 
-      if (this.element.fValue != null) this.fValueCount = 1;
-      this.dropDownApiLimit = 6 - this.fValueCount;
+      if (this.element.fValue != null) this.fValueCount = 1
+      this.dropDownApiLimit = 6 - this.fValueCount
 
       //handling null fvalues
       if (
@@ -137,38 +137,38 @@ export class ReOrderableDropdownComponent
         this.element.valueOptions &&
         this.element?.valueOptions?.length == 0
       ) {
-        this.fValueCount = 0;
-        this.dropDownApiLimit = 6;
+        this.fValueCount = 0
+        this.dropDownApiLimit = 6
       }
       if (this.element.fValue == null && this.element.fType == 4) {
-        this.fValueCount = 0;
-        this.dropDownApiLimit = 6;
+        this.fValueCount = 0
+        this.dropDownApiLimit = 6
       }
       if (this.element.fType == 4 && this.element.valueOptions) {
-        this.totalCount = this.element.valueOptions?.length;
-        this.showSeeMore = this.totalCount > 6;
+        this.totalCount = this.element.valueOptions?.length
+        this.showSeeMore = this.totalCount > 6
       }
     }
     if (this.element.fType == 16 && this.element.valueOptions) {
-      this.totalCount = this.element.valueOptions?.length;
-      this.showSeeMore = this.totalCount > 6;
+      this.totalCount = this.element.valueOptions?.length
+      this.showSeeMore = this.totalCount > 6
     }
 
     //change selected collection
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params: any) => {
         if (params['collection']) {
-          this.selectedCollection = params['collection'];
+          this.selectedCollection = params['collection']
         }
-      },
-    );
+      }
+    )
 
     //THIS IS FOR HARDCODE AFFECTED
-    let objectKeys = Object.keys(HARDCODE_AFFECTED);
-    let isHardCodeAffected = false;
+    let objectKeys = Object.keys(HARDCODE_AFFECTED)
+    let isHardCodeAffected = false
     for (let key of objectKeys) {
       if (HARDCODE_AFFECTED[key].change.includes(this.element.key)) {
-        isHardCodeAffected = true;
+        isHardCodeAffected = true
       }
     }
     if (isHardCodeAffected) {
@@ -176,27 +176,27 @@ export class ReOrderableDropdownComponent
         .getHardCodeAffected()
         .subscribe((value: any) => {
           if (value.type == 'valuechange' && value.key == this.element.key) {
-            this.element.fValue = value.value;
-            this.dropdownValue = value.value;
+            this.element.fValue = value.value
+            this.dropdownValue = value.value
 
             //reset dropdown
-            this.fValueCount = 0;
-            this.dropDownApiLimit = 6;
-            this.filteredOptions = [];
-            this.fvalueCopy = value.value;
-            this.idFvalue = value.value;
-            this.idNameMap = {};
+            this.fValueCount = 0
+            this.dropDownApiLimit = 6
+            this.filteredOptions = []
+            this.fvalueCopy = value.value
+            this.idFvalue = value.value
+            this.idNameMap = {}
             //-----------------------
 
-            this.isDropdownValueArray = this.checkDropdownValueisArray();
-            this.onChange(value.value);
+            this.isDropdownValueArray = this.checkDropdownValueisArray()
+            this.onChange(value.value)
             this.valueChange.emit({
               value: value.value,
               key: this.element.key,
-            });
-            this.elementChanged();
+            })
+            this.elementChanged()
           }
-        });
+        })
     }
 
     if (
@@ -204,7 +204,7 @@ export class ReOrderableDropdownComponent
       this.element.fType == 16 ||
       this.element.fType == 0
     ) {
-      this.keyToMap = 'key';
+      this.keyToMap = 'key'
     }
     //set to empty if it is null
     if (this.element.fValue == null) {
@@ -213,7 +213,7 @@ export class ReOrderableDropdownComponent
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER'] ||
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']
       ) {
-        this.element.fValue = [];
+        this.element.fValue = []
       }
     }
 
@@ -232,19 +232,19 @@ export class ReOrderableDropdownComponent
       ) {
         this.idFvalue = structuredClone(this.element.fValue).map(
           (item: { _id: any }) => {
-            return item?._id || item;
-          },
-        );
+            return item?._id || item
+          }
+        )
 
         //assign empty if already undefined
         if (this.idFvalue == null || this.idFvalue == undefined) {
-          this.idFvalue = [];
+          this.idFvalue = []
         }
       } else {
-        this.idFvalue = structuredClone(this.element.fValue);
+        this.idFvalue = structuredClone(this.element.fValue)
       }
     } else {
-      this.idFvalue = structuredClone(this.element.fValue);
+      this.idFvalue = structuredClone(this.element.fValue)
     }
 
     //insert _id in valueOptions
@@ -254,8 +254,8 @@ export class ReOrderableDropdownComponent
         'valueOps before',
         this.element.key,
         structuredClone(this.element.valueOptions),
-        this.element,
-      );
+        this.element
+      )
     this.element.valueOptions = this.element.valueOptions?.map(
       (valueOption: any) => {
         return {
@@ -264,11 +264,11 @@ export class ReOrderableDropdownComponent
           label: valueOption.name || valueOption.label,
           oldKey: valueOption['key'],
           key: valueOption[this.keyToMap],
-        };
-      },
-    );
+        }
+      }
+    )
     // }
-    console.log('valueOps after', structuredClone(this.element.valueOptions));
+    console.log('valueOps after', structuredClone(this.element.valueOptions))
 
     //if for types m2o,m2m,o2m
     if (
@@ -276,18 +276,18 @@ export class ReOrderableDropdownComponent
       this.element.fType == 7 ||
       this.element.fType == 8
     ) {
-      this.placeHolder = this.element.placeHolder + '';
+      this.placeHolder = this.element.placeHolder + ''
 
       //tells if we have to map valueOptions with key or _id
-      this.keyToMap = '_id';
-      const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
+      this.keyToMap = '_id'
+      const keyArray: any = KEYS_WITH_BINDING_ON_KEY
 
       //for keys like dbConfig.source map with key
       if (
         keyArray[this.selectedCollection] &&
         keyArray[this.selectedCollection].includes(this.element.key)
       ) {
-        this.keyToMap = 'key';
+        this.keyToMap = 'key'
       }
     }
     //multi-select for type o2m,m2m and multi-select
@@ -296,9 +296,9 @@ export class ReOrderableDropdownComponent
       this.element.fType == 8 ||
       this.element.fType == 16
     ) {
-      this.element['isMultiSelect'] = true;
+      this.element['isMultiSelect'] = true
     } else {
-      this.element['isMultiSelect'] = false;
+      this.element['isMultiSelect'] = false
     }
 
     //these types do not fetch dropdown valueOptions from read API so they are already loaded
@@ -308,7 +308,7 @@ export class ReOrderableDropdownComponent
       this.element.fType != 8 &&
       this.element.fType != 7
     ) {
-      this.isDropdownLoaded = true;
+      this.isDropdownLoaded = true
     }
 
     if (this.element.fType != 6 && this.element.fType != 8) {
@@ -317,13 +317,13 @@ export class ReOrderableDropdownComponent
         typeof this.element.fValue == 'number' &&
         this.element.valueType != 2
       ) {
-        this.dropdownValue = this.element.fValue + '';
+        this.dropdownValue = this.element.fValue + ''
       } else {
-        this.dropdownValue = this.element.fValue;
+        this.dropdownValue = this.element.fValue
       }
     } else if (this.element.fType == 8) {
       if (this.idFvalue == undefined) {
-        this.idFvalue = [];
+        this.idFvalue = []
       }
 
       //handles condition and inserts correct value in idFvalue array
@@ -334,14 +334,14 @@ export class ReOrderableDropdownComponent
       // }
       // this.element.fValue = this.idFvalue;
       //ngModel is binded on this
-      this.dropdownValue = this.element.fValue;
+      this.dropdownValue = this.element.fValue
     }
     if (
       this.element.relation?.queryKey != null &&
       this.element.relation?.queryKey != undefined &&
       this.element.relation?.queryKey
     ) {
-      this.keyToMap = this.element.relation?.queryKey || (this.keyToMap as any);
+      this.keyToMap = this.element.relation?.queryKey || (this.keyToMap as any)
     }
 
     //calculate unselected options on init for selection type
@@ -350,7 +350,7 @@ export class ReOrderableDropdownComponent
       this.element.fType == 4 ||
       this.element.fType == 0
     ) {
-      this.unselectedOptions = this.getUnselectedOptions();
+      this.unselectedOptions = this.getUnselectedOptions()
     }
 
     //recalculating idnameMap
@@ -360,7 +360,7 @@ export class ReOrderableDropdownComponent
       this.element.fType == 9 ||
       this.element.fType == 7
     ) {
-      this.idNameMap = {};
+      this.idNameMap = {}
 
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
         this.element.valueOptions?.forEach((item: any) => {
@@ -370,39 +370,39 @@ export class ReOrderableDropdownComponent
             this.element.relation?.queryKey
           ) {
             this.keyToMap =
-              this.element.relation?.queryKey || (this.keyToMap as any);
+              this.element.relation?.queryKey || (this.keyToMap as any)
             if (this.keyToMap == 'key') {
-              this.keyToMap = 'oldKey' as any;
+              this.keyToMap = 'oldKey' as any
             }
           }
 
           this.idNameMap[item[this.keyToMap]] = item.label
             ? item.label
-            : item.name;
-        });
+            : item.name
+        })
     } else if (this.element.fType == 4 || this.element.fType == 16) {
-      this.idNameMap = {};
+      this.idNameMap = {}
       if (
         this.element.valueOptions &&
         Array.isArray(this.element.valueOptions)
       ) {
         this.element.valueOptions?.forEach((item: any) => {
-          this.idNameMap[item.key] = item.label;
-        });
+          this.idNameMap[item.key] = item.label
+        })
       }
     } else if (this.element.fType == 0) {
-      this.idNameMap = {};
+      this.idNameMap = {}
       this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item.key] = item.label;
-      });
+        this.idNameMap[item.key] = item.label
+      })
     }
   }
 
   ngOnDestroy() {
     if (this.hardcodeAffectedSubscription)
-      this.hardcodeAffectedSubscription.unsubscribe();
+      this.hardcodeAffectedSubscription.unsubscribe()
     if (this.activatedRouteSubscription)
-      this.activatedRouteSubscription.unsubscribe();
+      this.activatedRouteSubscription.unsubscribe()
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -505,23 +505,23 @@ export class ReOrderableDropdownComponent
           typeof this.element.fValue == 'number' &&
           this.element.valueType != 2
         ) {
-          this.dropdownValue = this.element.fValue + '';
+          this.dropdownValue = this.element.fValue + ''
         } else if (
           typeof this.element.fValue == 'object' &&
           !Array.isArray(this.element.fValue) &&
           this.element.fType == 7
         ) {
           if (this.element.fValue._id) {
-            this.dropdownValue = this.element.fValue._id;
+            this.dropdownValue = this.element.fValue._id
           }
         } else if (this.element.fValue == '--') {
-          this.dropdownValue = '';
+          this.dropdownValue = ''
         } else {
-          this.dropdownValue = this.element.fValue;
+          this.dropdownValue = this.element.fValue
         }
       } else if (this.element.fType == 8) {
         if (this.idFvalue == undefined) {
-          this.idFvalue = [];
+          this.idFvalue = []
         }
         //handles condition and inserts correct value in idFvalue array
         // if (
@@ -534,7 +534,7 @@ export class ReOrderableDropdownComponent
         // }
         // this.element.fValue = this.idFvalue;
         //ngModel is binded on this
-        this.dropdownValue = this.element.fValue;
+        this.dropdownValue = this.element.fValue
       }
     }
   }
@@ -547,11 +547,11 @@ export class ReOrderableDropdownComponent
         this.labelContent?.nativeElement?.scrollWidth >
           this.labelContent?.nativeElement?.offsetWidth
       ) {
-        this.tooltipText = this.element.name;
+        this.tooltipText = this.element.name
       } else {
-        this.tooltipText = undefined;
+        this.tooltipText = undefined
       }
-    }, 1000);
+    }, 1000)
   }
 
   //this calls read API for type o2m,m2o,m2m,related
@@ -560,7 +560,7 @@ export class ReOrderableDropdownComponent
       if (element.affectee) {
         for (let aff of element.affectee) {
           if (!!aff.action && aff.action.includes(AFFECTED_ACTION['onClick'])) {
-            this.commonService.setApplyAffectee(aff);
+            this.commonService.setApplyAffectee(aff)
           }
         }
       }
@@ -575,9 +575,9 @@ export class ReOrderableDropdownComponent
         element.fType == 9
       ) {
         //start loader
-        this.isDropdownLoaded = false;
+        this.isDropdownLoaded = false
 
-        const userCredentials = this.commonService.getUserCredentials();
+        const userCredentials = this.commonService.getUserCredentials()
         this.apiInput = {
           orgs_id: userCredentials.orgId,
           users_id: userCredentials.userId,
@@ -585,12 +585,12 @@ export class ReOrderableDropdownComponent
           fields: {},
           collection: element.relation?.source,
           showHidden: false,
-        };
+        }
 
-        this.apiInput.fields['listTable'] = {};
+        this.apiInput.fields['listTable'] = {}
 
         if (element.relation?.projectionKey) {
-          this.apiInput.fields['listTable'][element.relation.projectionKey] = 1;
+          this.apiInput.fields['listTable'][element.relation.projectionKey] = 1
         }
 
         //make query from expr in relation
@@ -599,10 +599,10 @@ export class ReOrderableDropdownComponent
             this.apiInput.fields['listTable']['query'] =
               element.relation.expr.replace(
                 '${dbConfig.source}',
-                `'${element.dbConfig.source}'`,
-              );
+                `'${element.dbConfig.source}'`
+              )
           } else {
-            this.apiInput.fields['listTable']['query'] = element.relation.expr;
+            this.apiInput.fields['listTable']['query'] = element.relation.expr
           }
         }
 
@@ -611,39 +611,39 @@ export class ReOrderableDropdownComponent
           if (this.apiInput.fields['listTable']['query'] != '') {
             if (element.relation?.source == 'users') {
               this.apiInput.fields['listTable']['query'] +=
-                ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
+                ` and orgs.orgs_id eq '${userCredentials.orgId}'`
             } else {
               this.apiInput.fields['listTable']['query'] +=
-                ` and orgs_id eq '${userCredentials.orgId}'`;
+                ` and orgs_id eq '${userCredentials.orgId}'`
             }
           } else {
             if (element.relation?.source == 'users') {
               this.apiInput.fields['listTable']['query'] =
-                `orgs.orgs_id eq '${userCredentials.orgId}'`;
+                `orgs.orgs_id eq '${userCredentials.orgId}'`
             } else {
               this.apiInput.fields['listTable']['query'] =
-                `orgs_id eq '${userCredentials.orgId}'`;
+                `orgs_id eq '${userCredentials.orgId}'`
             }
           }
         } else {
           if (element.relation?.source == 'users') {
             this.apiInput.fields['listTable']['query'] =
-              `orgs.orgs_id eq '${userCredentials.orgId}'`;
+              `orgs.orgs_id eq '${userCredentials.orgId}'`
           } else {
             this.apiInput.fields['listTable']['query'] =
-              `orgs_id eq '${userCredentials.orgId}'`;
+              `orgs_id eq '${userCredentials.orgId}'`
           }
         }
 
         //setting limit
         if (this.dropDownApiLimit > 0)
           this.apiInput.fields['listTable']['limit'] =
-            `listTable limit ${this.dropDownApiLimit}`;
+            `listTable limit ${this.dropDownApiLimit}`
         // apiInput.fields['listTable']['limit'] = `listTable limit 6`;
         //asking for paginator data
         this.apiInput.fields['paginator'] = {
           _id: 1,
-        };
+        }
 
         //setting query to not include already chosen data present in fvalue
         if (element.fValue) {
@@ -659,13 +659,13 @@ export class ReOrderableDropdownComponent
                 this.element.fValue['_id']
                   ? this.element.fValue['_id']
                   : this.element.fValue['key']
-              }'] `;
+              }'] `
             else if (this.keyToMap == 'key')
               this.apiInput.fields.listTable.query += ` and key nin ['${
                 this.element.fValue['_id']
                   ? this.element.fValue['_id']
                   : this.element.fValue['key']
-              }'] `;
+              }'] `
             // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
           } else if (
             typeof this.element.fValue == 'string' &&
@@ -675,9 +675,9 @@ export class ReOrderableDropdownComponent
             //   `and _id ne '${this.element.fValue['key']}'`;
 
             if (this.keyToMap == '_id')
-              this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue}'] `;
+              this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue}'] `
             else if (this.keyToMap == 'key')
-              this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue}'] `;
+              this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue}'] `
             // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
           } else if (
             Array.isArray(this.element.fValue) &&
@@ -693,15 +693,15 @@ export class ReOrderableDropdownComponent
             if (this.keyToMap == '_id') {
               this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
                 (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                },
-              )}] `;
+                  return `'${item?._id || item?.key || item}'`
+                }
+              )}] `
             } else if (this.keyToMap == 'key') {
               this.apiInput.fields.listTable.query += ` and key nin [${this.element.fValue.map(
                 (item: any) => {
-                  return `'${item._id}'`;
-                },
-              )}] `;
+                  return `'${item._id}'`
+                }
+              )}] `
             }
           }
         }
@@ -710,17 +710,17 @@ export class ReOrderableDropdownComponent
         // }
 
         if (element.relation?.queryKey) {
-          this.apiInput.fields['listTable'][element.relation.queryKey] = 1;
-          this.apiInput.fields['listTable']['key'] = 1;
+          this.apiInput.fields['listTable'][element.relation.queryKey] = 1
+          this.apiInput.fields['listTable']['key'] = 1
         }
-        this.apiInput.fields['listTable']['_id'] = 1;
+        this.apiInput.fields['listTable']['_id'] = 1
         // this.isError = false;
-        this.isLoading = true;
+        this.isLoading = true
         this.backendService.readv4(this.apiInput).subscribe(
           (result: any) => {
             //storing total count of items from read result
-            this.totalCount = result?.result?.data?.paginator;
-            if (this.totalCount) this.showSeeMore = this.totalCount > 6;
+            this.totalCount = result?.result?.data?.paginator
+            if (this.totalCount) this.showSeeMore = this.totalCount > 6
 
             //check if we got the list data
             //Here listTable has the data that is shown inside valueOptions
@@ -732,9 +732,9 @@ export class ReOrderableDropdownComponent
                     if (item._id) {
                       // Find the key that is not `_id`
                       const otherKey = Object.keys(item).find(
-                        (key) => key !== '_id',
-                      );
-                      const labelValue = otherKey ? item[otherKey] : 'name';
+                        (key) => key !== '_id'
+                      )
+                      const labelValue = otherKey ? item[otherKey] : 'name'
 
                       return {
                         key: item[this.keyToMap],
@@ -742,27 +742,27 @@ export class ReOrderableDropdownComponent
                         oldKey: item['key'],
                         _id: item[this.keyToMap],
                         label: labelValue, // Use the dynamically found key's value as `label`
-                      };
+                      }
                     } else {
                       // If `_id` is missing, return item as-is or handle it differently
-                      return item;
+                      return item
                     }
-                  },
-                );
+                  }
+                )
 
               //assign valueOptions
-              let results: any = result.result.data.listTable;
+              let results: any = result.result.data.listTable
               console.log(
                 'finalresultsbefore',
                 element.valueOptions,
-                result.result.data.listTable,
-              );
+                result.result.data.listTable
+              )
 
               //concat existing and result
-              let valueOptionKeys = [];
-              let existingValOptions = structuredClone(element.valueOptions);
+              let valueOptionKeys = []
+              let existingValOptions = structuredClone(element.valueOptions)
               if (existingValOptions && existingValOptions.length > 0) {
-                valueOptionKeys = results?.map((item: any) => item?.key);
+                valueOptionKeys = results?.map((item: any) => item?.key)
               }
               if (existingValOptions && existingValOptions.length > 0) {
                 for (let option of existingValOptions) {
@@ -771,37 +771,37 @@ export class ReOrderableDropdownComponent
                     !valueOptionKeys.includes(option.key)
                   ) {
                     // option = { ...option, oldKey: option.key}
-                    results.push(option);
+                    results.push(option)
                   }
                 }
               }
-              console.log('finalresults', results);
+              console.log('finalresults', results)
               // element.valueOptions = result.result.data.listTable; concatinating below instead of just assigning
-              element.valueOptions = results;
+              element.valueOptions = results
 
               //stores the _id or key, the ids that are stored in db
               this.ids = result.result.data.listTable.map((item: any) => {
-                return item[this.keyToMap];
-              });
+                return item[this.keyToMap]
+              })
             } else {
               // element.valueOptions = []; //not empyting valueoptions here because selected data might be already present
-              this.isLoading = false;
-              this.isDropdownLoaded = true;
-              this.isError = true;
+              this.isLoading = false
+              this.isDropdownLoaded = true
+              this.isError = true
             }
             //filtering unselected options
-            this.unselectedOptions = this.getUnselectedOptions();
+            this.unselectedOptions = this.getUnselectedOptions()
 
-            this.isLoading = false;
-            this.isDropdownLoaded = true;
+            this.isLoading = false
+            this.isDropdownLoaded = true
           },
           (err) => {
-            this.isLoading = false;
-            this.isDropdownLoaded = true;
-            this.isError = true;
-            this.element.valueOptions = [];
-          },
-        );
+            this.isLoading = false
+            this.isDropdownLoaded = true
+            this.isError = true
+            this.element.valueOptions = []
+          }
+        )
       }
     }
   }
@@ -817,23 +817,23 @@ export class ReOrderableDropdownComponent
         typeof this.element.fValue == 'number' &&
         this.element.valueType != 2
       ) {
-        this.dropdownValue = this.element.fValue + '';
+        this.dropdownValue = this.element.fValue + ''
       } else if (
         typeof this.element.fValue == 'object' &&
         !Array.isArray(this.element.fValue) &&
         this.element.fType == 7
       ) {
         if (this.element.fValue._id) {
-          this.dropdownValue = this.element.fValue._id;
+          this.dropdownValue = this.element.fValue._id
         }
       } else if (this.element.fValue == '--') {
-        this.dropdownValue = '';
+        this.dropdownValue = ''
       } else {
-        this.dropdownValue = this.element.fValue;
+        this.dropdownValue = this.element.fValue
       }
     } else if (this.element.fType == 8) {
       if (this.idFvalue == undefined) {
-        this.idFvalue = [];
+        this.idFvalue = []
       }
       //handles condition and inserts correct value in idFvalue array
       // if (
@@ -846,7 +846,7 @@ export class ReOrderableDropdownComponent
       // }
       // this.element.fValue = this.idFvalue;
       //ngModel is binded on this
-      this.dropdownValue = this.element.fValue;
+      this.dropdownValue = this.element.fValue
     }
   }
   //this is called on selection change event in mat-select
@@ -861,40 +861,40 @@ export class ReOrderableDropdownComponent
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) &&
       this.idFvalue == undefined
     ) {
-      this.idFvalue = [];
+      this.idFvalue = []
     }
 
     //change the value type
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) {
       if (Array.isArray(event.value)) {
-        event.value = event.value.map((str) => parseInt(str, 10));
+        event.value = event.value.map((str) => parseInt(str, 10))
       }
     } else if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) {
       if (Array.isArray(event.value)) {
-        event.value = event.value.map((str) => parseFloat(str));
+        event.value = event.value.map((str) => parseFloat(str))
       }
     }
 
     //set the idFvalue to the select dropdown state
-    this.idFvalue = event.value;
-    console.log('recalc', this.idFvalue);
+    this.idFvalue = event.value
+    console.log('recalc', this.idFvalue)
     //handles condition and inserts correct value in idFvalue array
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
-        const value: any = this.getObjectById(key);
-        console.log('recalc value', value, key);
-        return value[this.keyToMap];
-      });
+        const value: any = this.getObjectById(key)
+        console.log('recalc value', value, key)
+        return value[this.keyToMap]
+      })
     }
 
     if (this.element.valueType == REV_VALUETYPE_ENUM['BOOLEAN']) {
-      this.idFvalue = JSON.parse(this.idFvalue);
+      this.idFvalue = JSON.parse(this.idFvalue)
     }
 
-    this.element.fValue = event.value;
-    this.valueChange.emit({ value: event.value, key: this.element.key });
+    this.element.fValue = event.value
+    this.valueChange.emit({ value: event.value, key: this.element.key })
     //ngModel is binded on this
-    this.dropdownValue = this.element.fValue;
+    this.dropdownValue = this.element.fValue
 
     //recalculating the id label map
     if (
@@ -904,93 +904,93 @@ export class ReOrderableDropdownComponent
       this.element.fType == 9 ||
       this.element.fType == 7
     ) {
-      this.idNameMap = {};
+      this.idNameMap = {}
       this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item[this.keyToMap]] = item.label || item.name;
-      });
+        this.idNameMap[item[this.keyToMap]] = item.label || item.name
+      })
     } else if (this.element.fType == 4 || this.element.fType == 16) {
-      this.idNameMap = {};
+      this.idNameMap = {}
       this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item.key] = item.label;
-      });
+        this.idNameMap[item.key] = item.label
+      })
     }
 
     //recalculating the fvaluecount
-    if (this.element.fValue) this.fValueCount = this.element.fValue.length;
+    if (this.element.fValue) this.fValueCount = this.element.fValue.length
     if (
       (typeof this.element.fValue == 'string' ||
         typeof this.element.fValue == 'object') &&
       this.element.fValue != null
     ) {
-      this.fValueCount = 1;
+      this.fValueCount = 1
     }
     //recalculating the unselected options
 
-    this.unselectedOptions = this.getUnselectedOptions();
+    this.unselectedOptions = this.getUnselectedOptions()
 
-    this.isDropdownValueArray = this.checkDropdownValueisArray();
-    this.onChange(this.idFvalue);
+    this.isDropdownValueArray = this.checkDropdownValueisArray()
+    this.onChange(this.idFvalue)
   }
 
   getObjectById(id: string) {
-    console.log('recalcobj', id, this.element.valueOptions);
+    console.log('recalcobj', id, this.element.valueOptions)
     let value = this.element.valueOptions?.find(
-      (option: IValueOptions) => option['key'] == id,
-    );
+      (option: IValueOptions) => option['key'] == id
+    )
     if (value == undefined) {
       value = this.element.valueOptions?.find(
-        (option: IValueOptions) => option['_id'] == id,
-      );
+        (option: IValueOptions) => option['_id'] == id
+      )
     }
-    return value;
+    return value
   }
 
   //The writeValue() method updates the value of the custom form control and calls the onChange() callback function.
   writeValue(input: any) {
-    this.element.fValue = input;
-    this.fvalueCopy = structuredClone(input);
+    this.element.fValue = input
+    this.fvalueCopy = structuredClone(input)
     //mapping id with name
     if (
       input &&
       Array.isArray(input) &&
       (this.element.fType == 8 || this.element.fType == 9)
     ) {
-      this.idNameMap = {};
+      this.idNameMap = {}
       if (input.length > 0 && typeof input[0] == 'object') {
         input.forEach((item: any) => {
-          this.idNameMap[item[this.keyToMap]] = item.name || item.label;
-        });
+          this.idNameMap[item[this.keyToMap]] = item.name || item.label
+        })
       } else {
         if (this.element.valueOptions) {
           this.element.valueOptions.forEach((item: any) => {
-            this.idNameMap[item[this.keyToMap]] = item.name || item.label;
-          });
+            this.idNameMap[item[this.keyToMap]] = item.name || item.label
+          })
         }
       }
     } else if (
       (input && Array.isArray(input) && this.element.fType == 16) ||
       this.element.fType == 4
     ) {
-      this.idNameMap = {};
+      this.idNameMap = {}
 
       if (
         this.element.valueOptions &&
         Array.isArray(this.element.valueOptions)
       ) {
         this.element.valueOptions?.forEach((item: any) => {
-          this.idNameMap[item.key] = item.label || item.name;
-        });
+          this.idNameMap[item.key] = item.label || item.name
+        })
       }
     } else if (input && typeof input == 'object' && this.element.fType == 7) {
-      let tempKeytomap = structuredClone(this.keyToMap);
+      let tempKeytomap = structuredClone(this.keyToMap)
       if (isNotPresent(input[this.keyToMap])) {
-        tempKeytomap = 'key' as any;
+        tempKeytomap = 'key' as any
       }
-      this.idNameMap = {};
+      this.idNameMap = {}
       // this.idNameMap[input[this.keyToMap]] = input.name;
       this.idNameMap[input[tempKeytomap]] = input.name
         ? input['name']
-        : input['label'];
+        : input['label']
     }
 
     //if dropdown in multi-select
@@ -1006,7 +1006,7 @@ export class ReOrderableDropdownComponent
               key: input._id,
               label: input.name || input.label,
             },
-          ];
+          ]
         } else {
           //fill valueOptions for type 8
           if (input.length > 0 && typeof input[0] == 'object') {
@@ -1016,63 +1016,63 @@ export class ReOrderableDropdownComponent
                 oldKey: valueOption['key'],
                 key: valueOption[this.keyToMap],
                 label: valueOption['name'] || valueOption['label'],
-              };
-            });
+              }
+            })
           }
         }
       }
 
       if (this.element.fType != 8 && this.element.fType != 16) {
         // this.dropdownValue = input[this.keyToMap];
-        let tempKeytomap = structuredClone(this.keyToMap);
+        let tempKeytomap = structuredClone(this.keyToMap)
         if (isNotPresent(input[this.keyToMap])) {
-          tempKeytomap = 'key' as any;
+          tempKeytomap = 'key' as any
         }
-        this.dropdownValue = input[tempKeytomap];
+        this.dropdownValue = input[tempKeytomap]
         // this.dropdownValue = input['key'] ? input['key'] : input['_id'];
       } else if (
         this.element.fType != 8 &&
         this.element.fType != 16 &&
         this.element.fType == 7
       ) {
-        console.log('writevaluessssin dropdo');
-        let tempKeytomap = structuredClone(this.keyToMap);
+        console.log('writevaluessssin dropdo')
+        let tempKeytomap = structuredClone(this.keyToMap)
         if (isNotPresent(input[this.keyToMap])) {
-          tempKeytomap = 'key' as any;
+          tempKeytomap = 'key' as any
         }
         // this.dropdownValue = input['key'] ? input['key'] : input['_id'];
-        this.dropdownValue = input[tempKeytomap];
+        this.dropdownValue = input[tempKeytomap]
         // console.log('calculatedVlueaa',structuredClone(this.dropdownValue),structuredClone(input))
       } else if (this.element.fType == 16) {
-        this.dropdownValue = input;
+        this.dropdownValue = input
       } else {
         if (
           Array.isArray(input) &&
           input.length > 0 &&
           typeof input[0] == 'object'
         )
-          this.dropdownValue = input.map((i: any) => i[this.keyToMap]);
+          this.dropdownValue = input.map((i: any) => i[this.keyToMap])
         else {
-          this.dropdownValue = structuredClone(this.element.fValue);
+          this.dropdownValue = structuredClone(this.element.fValue)
         }
       }
-      this.unselectedOptions = this.getUnselectedOptions();
+      this.unselectedOptions = this.getUnselectedOptions()
     } else {
       if (typeof input == 'number' && this.element.valueType != 2) {
-        this.dropdownValue = input + '';
+        this.dropdownValue = input + ''
       } else {
-        this.dropdownValue = input;
+        this.dropdownValue = input
       }
-      this.unselectedOptions = this.getUnselectedOptions();
+      this.unselectedOptions = this.getUnselectedOptions()
     }
     if (this.element.valueType == 2) {
-      this.element.fValue = parseFloat(this.element.value);
-      input = parseFloat(input);
+      this.element.fValue = parseFloat(this.element.value)
+      input = parseFloat(input)
     }
   }
 
   openSeeMoreModal(select: MatSelect) {
-    select.close();
+    select.close()
 
     //recalculating idnameMap
     if (
@@ -1081,21 +1081,21 @@ export class ReOrderableDropdownComponent
       this.element.fType == 9 ||
       this.element.fType == 7
     ) {
-      this.idNameMap = {};
+      this.idNameMap = {}
       this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item[this.keyToMap]] = item.name || item.label;
-      });
+        this.idNameMap[item[this.keyToMap]] = item.name || item.label
+      })
     } else if (this.element.fType == 4 || this.element.fType == 16) {
-      this.idNameMap = {};
+      this.idNameMap = {}
       this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item.key] = item.label;
-      });
+        this.idNameMap[item.key] = item.label
+      })
     }
 
-    const valueMap = new Map<any, any>();
+    const valueMap = new Map<any, any>()
 
     //recalculating fvalueCount
-    if (this.element.fValue) this.fValueCount = this.element.fValue.length;
+    if (this.element.fValue) this.fValueCount = this.element.fValue.length
     if (
       (typeof this.element.fValue == 'string' ||
         typeof this.element.fValue == 'number' ||
@@ -1103,7 +1103,7 @@ export class ReOrderableDropdownComponent
       (this.element.fType == 7 || this.element.fType == 4) &&
       this.element.fValue != null
     )
-      this.fValueCount = 1;
+      this.fValueCount = 1
     let data = {
       fValueCopy: this.fvalueCopy,
       fValueMap: this.idNameMap,
@@ -1116,7 +1116,7 @@ export class ReOrderableDropdownComponent
       totalCount: this.totalCount,
       key: this.element.key,
       queryKey: this.element.relation?.queryKey || 'key',
-    };
+    }
     if (!this.magicModeEnabled || this.inMagicModal) {
       // element['collection'] = this.collection;
       const openDialog = this.dialog.open(SeeMoreModalComponent, {
@@ -1125,11 +1125,11 @@ export class ReOrderableDropdownComponent
         height: '80vh',
         width: '60vw',
         data: data,
-      });
+      })
 
       openDialog.afterClosed().subscribe((result) => {
         if (result != null) {
-          console.log('final data in dropdown', result);
+          console.log('final data in dropdown', result)
 
           //change the value type
           if (
@@ -1137,32 +1137,32 @@ export class ReOrderableDropdownComponent
           ) {
             if (Array.isArray(result.returnData)) {
               result.returnData = result.returnData.map((str: any) =>
-                parseInt(str, 10),
-              );
+                parseInt(str, 10)
+              )
             }
           } else if (
             this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']
           ) {
             if (Array.isArray(result.returnData)) {
               result.returnData = result.returnData.map((str: any) =>
-                parseFloat(str),
-              );
+                parseFloat(str)
+              )
             }
           }
-          console.log('final data in dropdown after', result);
+          console.log('final data in dropdown after', result)
 
-          this.element.fValue = result.returnData;
-          this.fvalueCopy = result.returnData;
+          this.element.fValue = result.returnData
+          this.fvalueCopy = result.returnData
 
           //adding new valueoptions without duplication
           if (this.element.valueOptions)
             this.element.valueOptions = this.mergeArraysWithoutDuplicates(
               this.element?.valueOptions,
-              result.valueOptions,
-            );
-          this.dropdownValue = result.returnData;
-          this.isDropdownValueArray = this.checkDropdownValueisArray();
-          this.unselectedOptions = this.getUnselectedOptions();
+              result.valueOptions
+            )
+          this.dropdownValue = result.returnData
+          this.isDropdownValueArray = this.checkDropdownValueisArray()
+          this.unselectedOptions = this.getUnselectedOptions()
 
           //recalculating idNameMap
           if (
@@ -1173,133 +1173,133 @@ export class ReOrderableDropdownComponent
             this.element.fType == 9 ||
             this.element.fType == 7
           ) {
-            this.idNameMap = {};
+            this.idNameMap = {}
             this.element.valueOptions?.forEach((item: any) => {
-              this.idNameMap[item[this.keyToMap]] = item.name || item.label;
-            });
+              this.idNameMap[item[this.keyToMap]] = item.name || item.label
+            })
           } else if (this.element.fType == 4 || this.element.fType == 16) {
-            this.idNameMap = {};
+            this.idNameMap = {}
             this.element.valueOptions?.forEach((item: any) => {
-              this.idNameMap[item.key] = item.label;
-            });
+              this.idNameMap[item.key] = item.label
+            })
           }
 
           // this.idFvalue={key:result,label:"STS Slave 1"}
           // this.element.valueOptions?.push({key:result,name:"STS Slave 1",_id:result})
-          this.element = structuredClone(this.element);
-          this.element = { ...this.element };
-          this.onChange(result.returnData);
+          this.element = structuredClone(this.element)
+          this.element = { ...this.element }
+          this.onChange(result.returnData)
           this.valueChange.emit({
             value: result.returnData,
             key: this.element.key,
-          });
+          })
         }
         if (result == null || result == undefined) {
         }
-      });
+      })
     }
   }
 
-  onChange = (input: any) => {};
+  onChange = (input: any) => {}
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
 
   registerOnTouched(onTouched: any) {}
 
   //used for some mat-icon??
   setValue(value: any) {
-    this.element.fValue = value;
+    this.element.fValue = value
     if (this.element.cta) {
-      this.element['resourceId'] = this.resourceId;
-      this.commonService.callCta(this.element);
+      this.element['resourceId'] = this.resourceId
+      this.commonService.callCta(this.element)
     }
   }
 
   //used for icon dropdown
   giveValueOptionsLabel(value: string) {
-    let label: any = '';
+    let label: any = ''
     if (this.element.valueOptions) {
       this.element.valueOptions?.forEach((option: FieldInterface) => {
         if (option.key == value) {
-          label = option.label;
+          label = option.label
         }
-      });
-      return label;
+      })
+      return label
     }
   }
 
   //for search filtering
   filterOptions(event: MouseEvent): any {
-    const query = this.searchQuery.toLowerCase();
+    const query = this.searchQuery.toLowerCase()
 
     // Ensure that valueOptions exists before trying to filter
     if (this.element.valueOptions && this.searchQuery != '') {
       // Filter options based on the search query
       this.filteredOptions = this.element.valueOptions.map((option: any) => {
-        const matches = option.label.toLowerCase().includes(query);
+        const matches = option.label.toLowerCase().includes(query)
 
         // Set the 'hidden' property to true for non-matching options
         return {
           ...option,
           hidden: !matches,
-        };
-      });
+        }
+      })
     } else if (this.searchQuery == '') {
       this.filteredOptions = this.filteredOptions.map((option: any) => {
         return {
           ...option,
           hidden: false,
-        };
-      });
+        }
+      })
     }
   }
 
   inputClicked(event: MouseEvent) {
-    event.preventDefault();
-    event.stopPropagation();
+    event.preventDefault()
+    event.stopPropagation()
   }
 
   //for search in dropdown
   onClose() {
-    this.searchQuery = '';
+    this.searchQuery = ''
     //clearing filters on options
     if (this.filteredOptions && Array.isArray(this.filteredOptions))
       this.filteredOptions = this.filteredOptions?.map((option: any) => {
         return {
           ...option,
           hidden: false,
-        };
-      });
+        }
+      })
   }
 
   getUnselectedOptions(): any[] {
-    if (!this.dropdownValue) return this.element.valueOptions || [];
+    if (!this.dropdownValue) return this.element.valueOptions || []
 
     const selectedKeys = Array.isArray(this.dropdownValue)
       ? this.dropdownValue
-      : [this.dropdownValue];
+      : [this.dropdownValue]
     if (
       (this.element.fType == 4 &&
         this.element.valueType != REV_VALUETYPE_ENUM['BOOLEAN']) ||
       this.element.fType == 16
     ) {
-      let options: any = [];
+      let options: any = []
       if (
         this.element.valueOptions &&
         Array.isArray(this.element.valueOptions)
       ) {
-        options = this.element.valueOptions;
+        options = this.element.valueOptions
       }
       if (typeof selectedKeys[0] == 'string') {
         return options.filter(
-          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap])),
-        );
+          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap]))
+        )
       } else {
         return options.filter(
-          (opt: any) => !selectedKeys.includes(opt[this.keyToMap]),
-        );
+          (opt: any) => !selectedKeys.includes(opt[this.keyToMap])
+        )
       }
     } //for boolean
     else if (
@@ -1307,90 +1307,90 @@ export class ReOrderableDropdownComponent
       this.element.valueType == REV_VALUETYPE_ENUM['BOOLEAN']
     ) {
       if (typeof selectedKeys[0] == 'boolean') {
-        let options: any = [];
+        let options: any = []
         if (
           this.element.valueOptions &&
           Array.isArray(this.element.valueOptions)
         ) {
-          options = this.element.valueOptions;
+          options = this.element.valueOptions
         }
         return options.filter(
-          (opt: any) => !selectedKeys.includes(Boolean(opt[this.keyToMap])),
-        );
+          (opt: any) => !selectedKeys.includes(Boolean(opt[this.keyToMap]))
+        )
       } else if (typeof selectedKeys[0] == 'string') {
-        let options: any = [];
+        let options: any = []
         if (
           this.element.valueOptions &&
           Array.isArray(this.element.valueOptions)
         ) {
-          options = this.element.valueOptions;
+          options = this.element.valueOptions
         }
         return options.filter(
-          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap])),
-        );
+          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap]))
+        )
       } else {
-        return [];
+        return []
       }
     } else {
       // console.log("At this point in dropdown")
-      let options: any = [];
+      let options: any = []
       if (
         this.element.valueOptions &&
         Array.isArray(this.element.valueOptions)
       ) {
-        options = this.element.valueOptions;
+        options = this.element.valueOptions
       }
 
       return options.filter(
-        (opt: any) => !selectedKeys.includes(opt['_id'] || opt['key']),
-      );
+        (opt: any) => !selectedKeys.includes(opt['_id'] || opt['key'])
+      )
     }
   }
 
   getOptionLabel(optionKey: string | null): string {
-    if (!optionKey) return '';
+    if (!optionKey) return ''
     const option = this.element.valueOptions?.find(
-      (opt) => opt[this.keyToMap] === optionKey,
-    );
-    return option?.label || option?.name || '';
+      (opt) => opt[this.keyToMap] === optionKey
+    )
+    return option?.label || option?.name || ''
   }
 
   checkDropdownValueisArray(): boolean {
-    return Array.isArray(this.dropdownValue);
+    return Array.isArray(this.dropdownValue)
   }
-  onTouched: any = () => {};
+  onTouched: any = () => {}
 
   isEditable() {
-    return (this.element.edit && !this.element.edit.isEditable) as boolean;
+    return (this.element.edit && !this.element.edit.isEditable) as boolean
   }
   hasAccess() {
-    const navbarFieldsData = this.commonService?.getNavbarFieldsData();
+    const navbarFieldsData = this.commonService?.getNavbarFieldsData()
     // 🔄 Find related modals for each source
-    const roleId = this.commonService?.getUserCredentials().roleId;
+    const roleId = this.commonService?.getUserCredentials().roleId
     const relatedModal = navbarFieldsData?.find(
-      (field: any) => field.key === this.element.relation?.source,
-    );
+      (field: any) => field.key === this.element.relation?.source
+    )
     if (
       relatedModal &&
       relatedModal.accessControl &&
       !relatedModal?.access['updt']?.includes(roleId)
     ) {
-      return false;
+      return false
     }
-    return true;
+    return true
   }
   mergeArraysWithoutDuplicates<T extends { key: any }>(
     arr1: T[],
-    arr2: T[],
+    arr2: T[]
   ): T[] {
-    const map = new Map<any, T>();
+    const map = new Map<any, T>()
     for (const item of arr1) {
-      map.set(item.key, item);
+      map.set(item.key, item)
     }
     for (const item of arr2) {
-      map.set(item.key, item);
+      map.set(item.key, item)
     }
-    return Array.from(map.values());
+    return Array.from(map.values())
   }
   startLoader() {
     if (
@@ -1399,31 +1399,27 @@ export class ReOrderableDropdownComponent
       this.element.fType == 8 ||
       this.element.fType == 9
     ) {
-      this.isLoading = true;
-      this.isDropdownLoaded = false;
-      this.showSeeMore = false;
-      console.log('loader true');
+      this.isLoading = true
+      this.isDropdownLoaded = false
+      this.showSeeMore = false
+      console.log('loader true')
     }
   }
 
   drop(
     event: CdkDragDrop<
       {
-        id: number;
-        label: string;
-        key: string;
-        edit: boolean;
-        isKeyError: boolean;
-        isLabelError: boolean;
+        id: number
+        label: string
+        key: string
+        edit: boolean
+        isKeyError: boolean
+        isLabelError: boolean
       }[]
-    >,
+    >
   ) {
-    moveItemInArray(
-      this.dropdownValue,
-      event.previousIndex,
-      event.currentIndex,
-    );
-    moveItemInArray(this.idFvalue, event.previousIndex, event.currentIndex);
-    this.onChange(this.idFvalue);
+    moveItemInArray(this.dropdownValue, event.previousIndex, event.currentIndex)
+    moveItemInArray(this.idFvalue, event.previousIndex, event.currentIndex)
+    this.onChange(this.idFvalue)
   }
 }

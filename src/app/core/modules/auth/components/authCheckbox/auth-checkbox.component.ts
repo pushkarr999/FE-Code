@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-auth-checkbox',
@@ -7,27 +7,27 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./auth-checkbox.component.scss'],
 })
 export class AuthCheckboxComponent implements OnInit {
-  @Input() element!: FieldInterface;
-  @Input() selectedElement!: FieldInterface;
-  @Output() emitClick: EventEmitter<boolean> = new EventEmitter<boolean>();
+  @Input() element!: FieldInterface
+  @Input() selectedElement!: FieldInterface
+  @Output() emitClick: EventEmitter<boolean> = new EventEmitter<boolean>()
   toggleCheckbox(event: any, key: string | undefined): void {
-    this.emitClick.emit(this.element.fValue);
+    this.emitClick.emit(this.element.fValue)
     if (this.selectedElement)
       (this.selectedElement as any)[this.element.key as string] =
-        this.element.fValue;
-    this.onChange(this.element.fValue);
+        this.element.fValue
+    this.onChange(this.element.fValue)
   }
 
   ngOnInit(): void {}
 
   writeValue(input: any) {
-    this.element.fValue = input;
+    this.element.fValue = input
   }
 
-  onChange = (input: any) => {};
+  onChange = (input: any) => {}
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
   registerOnTouched(onTouched: any) {}
 }

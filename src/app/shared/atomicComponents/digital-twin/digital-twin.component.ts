@@ -4,8 +4,8 @@ import {
   ElementRef,
   Input,
   Renderer2,
-} from '@angular/core';
-import { GridStack, GridStackOptions } from 'gridstack';
+} from '@angular/core'
+import { GridStack, GridStackOptions } from 'gridstack'
 
 @Component({
   selector: 'app-digital-twin',
@@ -13,27 +13,27 @@ import { GridStack, GridStackOptions } from 'gridstack';
   styleUrls: ['./digital-twin.component.scss'],
 })
 export class DigitalTwinComponent implements AfterViewInit {
-  grid!: GridStack;
-  rowOptions!: GridStackOptions;
-  @Input() element: any = {};
-  @Input() isMagicModal = false;
+  grid!: GridStack
+  rowOptions!: GridStackOptions
+  @Input() element: any = {}
+  @Input() isMagicModal = false
   ngAfterViewInit() {
-    this.initializeGridStack();
+    this.initializeGridStack()
   }
   constructor(
     private renderer: Renderer2,
-    private el: ElementRef,
+    private el: ElementRef
   ) {}
   private initializeGridStack(): void {
-    console.log('initializeGridStack in canvas ');
+    console.log('initializeGridStack in canvas ')
     // if (this.element.key !== undefined) {
     let gridELement = document.getElementById(
-      this.element._id + (this.isMagicModal ? 'fullScreen' : ''),
-    );
+      this.element._id + (this.isMagicModal ? 'fullScreen' : '')
+    )
 
     if (gridELement) {
       if (this.grid) {
-        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+        this.grid.destroy(false) // Destroy the existing GridStack instance to reinitialize
       }
 
       this.rowOptions = {
@@ -49,10 +49,10 @@ export class DigitalTwinComponent implements AfterViewInit {
         float: true,
         alwaysShowResizeHandle: true,
         acceptWidgets: function (el) {
-          let id = el.getAttribute('id') || '0';
+          let id = el.getAttribute('id') || '0'
           return (
             id == 'newFields' || id == 'components' || id == 'existingField'
-          );
+          )
         },
         draggable: {
           handle: '.drag',
@@ -61,12 +61,12 @@ export class DigitalTwinComponent implements AfterViewInit {
         resizable: {
           // handles: 'se',
         },
-      };
+      }
 
-      this.grid = GridStack.init(this.rowOptions, gridELement);
-      this.grid.disable();
+      this.grid = GridStack.init(this.rowOptions, gridELement)
+      this.grid.disable()
 
-      this.grid.column(this.element.columnCount || 10, 'none');
+      this.grid.column(this.element.columnCount || 10, 'none')
       // const component = this.el.nativeElement.getElementById(
       //   this.element._id,
       // );

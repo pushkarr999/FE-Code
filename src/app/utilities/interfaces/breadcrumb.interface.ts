@@ -1,8 +1,8 @@
-import { UrlTree } from '@angular/router';
+import { UrlTree } from '@angular/router'
 
 export default interface BreadcrumbInterface {
-  name?: string;
-  label?: string;
-  url?: string;
-  params?: any;
+  name?: string
+  label?: string
+  url?: string
+  params?: any
 }

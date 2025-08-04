@@ -6,12 +6,12 @@ import {
   OnInit,
   Output,
   SimpleChanges,
-} from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { Subscription } from 'rxjs';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+} from '@angular/core'
+import { MatDialog } from '@angular/material/dialog'
+import { Subscription } from 'rxjs'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-magic-label-button',
@@ -19,41 +19,41 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./magic-label-button.component.scss'],
 })
 export class MagicLabelButtonComponent implements OnInit, OnDestroy {
-  @Input() element!: FieldInterface;
-  @Input() selectedElement!: FieldInterface;
-  newDataSubscription!: Subscription;
-  valOptions: any[] = [];
+  @Input() element!: FieldInterface
+  @Input() selectedElement!: FieldInterface
+  newDataSubscription!: Subscription
+  valOptions: any[] = []
 
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
     if (this.selectedElement == undefined) {
-      this.selectedElement = this.element;
+      this.selectedElement = this.element
     }
-    this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
+    this.valOptions = structuredClone(this.selectedElement.valueOptions || [])
   }
   ngOnChanges(changes: SimpleChanges) {
     // console.log();
-    this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
+    this.valOptions = structuredClone(this.selectedElement.valueOptions || [])
   }
   ngOnDestroy(): void {
     if (this.newDataSubscription) {
-      this.newDataSubscription.unsubscribe();
+      this.newDataSubscription.unsubscribe()
     }
   }
 
   openValOptions(valOptions: any) {
-    let action = 'edit';
+    let action = 'edit'
 
     //if it is a boolean type and valOptions are empty then insert manually
     if (this.selectedElement.valueType == 0 && valOptions.length == 0) {
       valOptions = [
         { key: true, label: 'True' },
         { key: false, label: 'False' },
-      ];
+      ]
     }
 
     this.dialog.open(ValOptionsComponent, {
@@ -71,7 +71,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
         valueType: this.selectedElement.valueType,
         title: this.selectedElement.name,
       },
-    });
+    })
   }
   onClickAction() {
     if (
@@ -90,16 +90,16 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
                 return {
                   label: item.label,
                   key: item.key,
-                };
-              },
-            );
+                }
+              }
+            )
             // this.selectedElement.valueOptions = updatedArray;
-            this.element.fValue = updatedArray;
-            this.valOptions = updatedArray;
-            this.newDataSubscription && this.newDataSubscription.unsubscribe();
+            this.element.fValue = updatedArray
+            this.valOptions = updatedArray
+            this.newDataSubscription && this.newDataSubscription.unsubscribe()
           }
-        });
-      this.openValOptions(this.valOptions);
+        })
+      this.openValOptions(this.valOptions)
     }
   }
 }

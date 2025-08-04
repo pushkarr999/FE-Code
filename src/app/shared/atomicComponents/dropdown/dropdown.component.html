@@ -261,7 +261,7 @@
             >
               <!-- Handle single selection ftype -->
               <mat-option [value]="dropdownValue" *ngIf="!isDropdownValueArray">
-                {{ idNameMap[dropdownValue] || "--" }}
+                {{ idNameMap[dropdownValue] || '--' }}
               </mat-option>
 
               <!-- Handle multiple selection ftype -->
@@ -272,7 +272,7 @@
                 "
               >
                 <mat-option *ngIf="j < 6" [value]="selectedKey">
-                  {{ idNameMap[selectedKey] || "--" }}
+                  {{ idNameMap[selectedKey] || '--' }}
                 </mat-option>
               </div>
             </ng-container>
@@ -294,7 +294,7 @@
                           : 0)
                 "
               >
-                {{ data.label || data.name || "--" }}
+                {{ data.label || data.name || '--' }}
               </mat-option>
             </div>
           </div>

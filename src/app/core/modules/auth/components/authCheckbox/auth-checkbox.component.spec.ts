@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { AuthCheckboxComponent } from './auth-checkbox.component';
+import { AuthCheckboxComponent } from './auth-checkbox.component'
 
 describe('AuthCheckboxComponent', () => {
-  let component: AuthCheckboxComponent;
-  let fixture: ComponentFixture<AuthCheckboxComponent>;
+  let component: AuthCheckboxComponent
+  let fixture: ComponentFixture<AuthCheckboxComponent>
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [AuthCheckboxComponent],
-    });
-    fixture = TestBed.createComponent(AuthCheckboxComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    })
+    fixture = TestBed.createComponent(AuthCheckboxComponent)
+    component = fixture.componentInstance
+    fixture.detectChanges()
+  })
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+    expect(component).toBeTruthy()
+  })
+})

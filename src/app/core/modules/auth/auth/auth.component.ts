@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core'
 import {
   NavigationEnd,
   NavigationStart,
   Router,
   RoutesRecognized,
-} from '@angular/router';
-import { filter, pairwise } from 'rxjs';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+} from '@angular/router'
+import { filter, pairwise } from 'rxjs'
+import { CommonService } from 'src/app/core/commonServices/common.service'
 
 @Component({
   selector: 'app-auth',
@@ -16,31 +16,31 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 export class AuthComponent implements OnInit {
   constructor(
     private commonService: CommonService,
-    private router: Router,
+    private router: Router
   ) {
-    this.currentUrl = this.router.url;
+    this.currentUrl = this.router.url
     router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        this.previousUrl = this.currentUrl;
-        this.currentUrl = event.url;
+        this.previousUrl = this.currentUrl
+        this.currentUrl = event.url
       }
-    });
+    })
   }
 
-  enableBack: boolean = false;
-  currentUrl: string;
-  previousUrl!: string;
+  enableBack: boolean = false
+  currentUrl: string
+  previousUrl!: string
 
   ngOnInit(): void {
     this.commonService.setDbConfigDetails({
       btnColor: 'red',
-    });
+    })
 
     // used to handle reload
     this.enableBack =
       this.router.url.includes('forgotPassword') ||
       this.router.url.includes('signInWithLink') ||
-      this.router.url.includes('verify');
+      this.router.url.includes('verify')
 
     // used to handle navigation
     this.router.events.subscribe((value) => {
@@ -48,9 +48,9 @@ export class AuthComponent implements OnInit {
         this.enableBack =
           this.router.url.includes('forgotPassword') ||
           this.router.url.includes('signInWithLink') ||
-          this.router.url.includes('verify');
+          this.router.url.includes('verify')
       }
-    });
+    })
   }
 
   goBack() {
@@ -58,9 +58,9 @@ export class AuthComponent implements OnInit {
       this.router.url.includes('forgotPassword') == true ||
       this.router.url.includes('signInWithLink') == true
     ) {
-      this.router.navigate(['/login']);
+      this.router.navigate(['/login'])
     } else if (this.router.url.includes('verify') == true) {
-      this.router.navigate([this.previousUrl]);
+      this.router.navigate([this.previousUrl])
     }
   }
 }

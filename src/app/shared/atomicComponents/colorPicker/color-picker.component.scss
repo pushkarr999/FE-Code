@@ -132,7 +132,7 @@
 
 ::ng-deep {
   .mat-mdc-option .mdc-list-item__primary-text {
-    font-family: "Poppins" !important;
+    font-family: 'Poppins' !important;
   }
 }
 .label {
@@ -509,7 +509,7 @@ input:focus {
   }
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background-color: #000000;

@@ -1,12 +1,12 @@
-import { Component, HostListener, OnInit } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
-import { showAPIStatus } from 'src/app/utilities/helpers';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { Component, HostListener, OnInit } from '@angular/core'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import { Router } from '@angular/router'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component'
+import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants'
+import { showAPIStatus } from 'src/app/utilities/helpers'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-forgot-password',
@@ -18,7 +18,7 @@ export class ForgotPasswordComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   emailElement: any = {
@@ -31,59 +31,59 @@ export class ForgotPasswordComponent {
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
     status: '',
-  };
+  }
 
-  isEmailInvalid: boolean = false;
-  isLoading: boolean = false;
+  isEmailInvalid: boolean = false
+  isLoading: boolean = false
 
   ngOnInit(): void {
-    this.commonService.resetAuthDetail();
+    this.commonService.resetAuthDetail()
     // this.callLoginApi();
   }
   goBack() {
-    this.router.navigate(['/login']);
+    this.router.navigate(['/login'])
   }
 
   @HostListener('window:keydown.enter', ['$event'])
   onEnter() {
-    this.sendVerificationMail(this.emailElement, this.isEmailInvalid);
+    this.sendVerificationMail(this.emailElement, this.isEmailInvalid)
   }
 
   sendVerificationMail(emailElement: FieldInterface, isEmailInvalid: boolean) {
     if (this.emailElement.status == 'VALID' && !this.isLoading) {
-      this.isLoading = true;
+      this.isLoading = true
 
       // call send link api
 
       const data = {
         email: emailElement.fValue,
         type: 'forgot',
-      };
+      }
 
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
-          this.isLoading = false;
+          this.isLoading = false
 
-          this.commonService.setAuthDetail(data);
+          this.commonService.setAuthDetail(data)
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'mail',
-            ),
-          );
-          this.router.navigateByUrl('/verifyMail');
+              'mail'
+            )
+          )
+          this.router.navigateByUrl('/verifyMail')
         },
         (error: any) => {
-          this.isLoading = false;
+          this.isLoading = false
 
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'mail'),
-          );
-        },
-      );
+            showAPIStatus([], error.error.message, 'mail')
+          )
+        }
+      )
     }
   }
   onValueChanged(event: any, element: FieldInterface) {}

@@ -4,9 +4,9 @@ import {
   Input,
   ViewChild,
   ElementRef,
-} from '@angular/core';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { CommonModule } from '@angular/common';
+} from '@angular/core'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { CommonModule } from '@angular/common'
 
 @Component({
   selector: 'app-image-caroursel',
@@ -17,5 +17,5 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
 })
 export class ImageCarourselComponent {
-  @Input() element: any;
+  @Input() element: any
 }

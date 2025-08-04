@@ -9,22 +9,22 @@ import {
   SimpleChanges,
   ViewChild,
   forwardRef,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { ToasterComponent } from '../toaster/toaster.component';
-import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+} from '@angular/core'
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { MatSnackBar } from '@angular/material/snack-bar'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import { ToasterComponent } from '../toaster/toaster.component'
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface'
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants'
 import {
   formatTimeInDay,
   formatUnixTimestamp,
   isNotPresent,
   isPresent,
   updateJSON,
-} from 'src/app/utilities/helpers';
-import { Subscription } from 'rxjs';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+} from 'src/app/utilities/helpers'
+import { Subscription } from 'rxjs'
+import { CommonService } from 'src/app/core/commonServices/common.service'
 
 @Component({
   selector: 'app-readable-date-time',
@@ -41,59 +41,59 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 export class ReadableDateTimeComponent
   implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor, OnDestroy
 {
-  @Input() item!: FieldInterface;
-  @Input() visibility!: any;
-  @Input() isMagicModeEnabled!: boolean;
-  @Input() format: string = '';
-  @Input() tableInput!: any;
-  @Input() insideTableCard: boolean = false;
-  @Input() rowId!: number;
-  @Input() tableId!: string;
-  tableCardAffectedChangesSubscription!: Subscription;
-  VISIBILITY_ENUM = VISIBILITY_ENUM;
-  headerTooltipText: string | undefined;
-  tooltipText: any = '';
+  @Input() item!: FieldInterface
+  @Input() visibility!: any
+  @Input() isMagicModeEnabled!: boolean
+  @Input() format: string = ''
+  @Input() tableInput!: any
+  @Input() insideTableCard: boolean = false
+  @Input() rowId!: number
+  @Input() tableId!: string
+  tableCardAffectedChangesSubscription!: Subscription
+  VISIBILITY_ENUM = VISIBILITY_ENUM
+  headerTooltipText: string | undefined
+  tooltipText: any = ''
 
-  truncated: boolean = false;
-  beforeTruncated: any = '';
-  @ViewChild('labelContents') labelContent!: ElementRef;
+  truncated: boolean = false
+  beforeTruncated: any = ''
+  @ViewChild('labelContents') labelContent!: ElementRef
   ngOnChanges(changes: SimpleChanges) {
     if (typeof this.item.fValue === 'number') {
-      this.formatValue();
-      this.beforeTruncated = this.item.name;
+      this.formatValue()
+      this.beforeTruncated = this.item.name
       if (
         this.item.name &&
         this.item.name.length > 25 &&
         !this.item.skipValidation &&
         this.item.elementType == 7
       ) {
-        this.item.name = this.item.name.substring(0, 157) + '...';
-        this.truncated = true;
+        this.item.name = this.item.name.substring(0, 157) + '...'
+        this.truncated = true
       } else if (
         this.item.name &&
         this.item.name.length > 25 &&
         !this.item.skipValidation
       ) {
-        this.item.name = this.item.name.substring(0, 22) + '...';
-        this.truncated = true;
+        this.item.name = this.item.name.substring(0, 22) + '...'
+        this.truncated = true
       }
     }
   }
   formatValue() {
     if (isNotPresent(this.format)) {
       if (this.item.fType == 5) {
-        this.format = 'DD-MM-YY, HH:mm:SS a';
+        this.format = 'DD-MM-YY, HH:mm:SS a'
       } else if (this.item.fType == 17) {
-        this.format = 'DD-MM-YY';
+        this.format = 'DD-MM-YY'
       } else if (this.item.fType == 18) {
-        this.format = 'HH:mm:SS a';
+        this.format = 'HH:mm:SS a'
       } else {
-        this.format = 'DD-MM-YY, HH:mm:SS a';
+        this.format = 'DD-MM-YY, HH:mm:SS a'
       }
     }
 
     if (isPresent(this.tableInput)) {
-      this.item.tempfValue = structuredClone(this.tableInput);
+      this.item.tempfValue = structuredClone(this.tableInput)
     }
     // console.log('$readable', structuredClone(this.item.tempfValue));
 
@@ -101,64 +101,64 @@ export class ReadableDateTimeComponent
       if (this.item.fType == 18) {
         const formatedValue = formatTimeInDay(
           this.tableInput || this.item.tempfValue,
-          this.format,
-        );
+          this.format
+        )
         // this.item = { ...this.item, fValue: formatedValue };
-        this.item['fValue'] = formatedValue;
-        console.log('$readable time format', this.item.fValue, formatedValue);
+        this.item['fValue'] = formatedValue
+        console.log('$readable time format', this.item.fValue, formatedValue)
       } else {
         const formatedValue = formatUnixTimestamp(
           this.tableInput || this.item.tempfValue,
-          this.format,
-        );
+          this.format
+        )
         // this.item = { ...this.item, fValue: formatedValue };
-        this.item['fValue'] = formatedValue;
+        this.item['fValue'] = formatedValue
         // console.log('$readable time format', this.item.fValue, formatedValue);
       }
     } else {
-      this.item['fValue'] = '';
+      this.item['fValue'] = ''
     }
   }
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
-      this.tableCardAffectedChangesSubscription.unsubscribe();
+      this.tableCardAffectedChangesSubscription.unsubscribe()
     }
   }
   ngOnInit(): void {
     // console.log('$readableDATETIME FORMAT ', structuredClone(this.item));
     if (this.tableInput !== undefined) {
-      this.item = structuredClone(this.item);
+      this.item = structuredClone(this.item)
     }
     if (isNotPresent(this.format)) {
       if (this.item.fType == 5) {
-        this.format = 'DD-MM-YY, HH:mm:SS a';
+        this.format = 'DD-MM-YY, HH:mm:SS a'
       } else if (this.item.fType == 17) {
-        this.format = 'DD-MM-YY';
+        this.format = 'DD-MM-YY'
       } else if (this.item.fType == 18) {
-        this.format = 'HH:mm:SS a';
+        this.format = 'HH:mm:SS a'
       } else {
-        this.format = 'DD-MM-YY, HH:mm:SS a';
+        this.format = 'DD-MM-YY, HH:mm:SS a'
       }
     }
 
-    this.formatValue();
+    this.formatValue()
 
-    this.beforeTruncated = this.item.name;
+    this.beforeTruncated = this.item.name
     if (
       this.item.name &&
       this.item.name.length > 25 &&
       !this.item.skipValidation &&
       this.item.elementType == 7
     ) {
-      this.item.name = this.item.name.substring(0, 157) + '...';
-      this.truncated = true;
+      this.item.name = this.item.name.substring(0, 157) + '...'
+      this.truncated = true
     } else if (
       this.item.name &&
       this.item.name.length > 25 &&
       !this.item.skipValidation
     ) {
-      this.item.name = this.item.name.substring(0, 22) + '...';
-      this.truncated = true;
+      this.item.name = this.item.name.substring(0, 22) + '...'
+      this.truncated = true
     }
     if (this.tableInput !== undefined) {
       this.tableCardAffectedChangesSubscription = this.commonService
@@ -172,17 +172,17 @@ export class ReadableDateTimeComponent
               ) {
                 row?.$affected?.forEach((aff: any) => {
                   if (aff.key == this.item.key) {
-                    this.item = structuredClone(this.item);
-                    this.item = updateJSON(this.item, aff);
-                    console.log('$VALUS SET ', row, this.item);
-                    this.tableInput = this.item.fValue;
-                    this.formatValue();
+                    this.item = structuredClone(this.item)
+                    this.item = updateJSON(this.item, aff)
+                    console.log('$VALUS SET ', row, this.item)
+                    this.tableInput = this.item.fValue
+                    this.formatValue()
                   }
-                });
+                })
               }
-            });
+            })
           }
-        });
+        })
     }
   }
   ngAfterViewInit() {
@@ -194,37 +194,37 @@ export class ReadableDateTimeComponent
           this.labelContent?.nativeElement?.offsetWidth ||
         this.truncated
       ) {
-        this.tooltipText = this.beforeTruncated;
+        this.tooltipText = this.beforeTruncated
         this.headerTooltipText = this.item.fValue
           ? this.item.fValue
           : this.item.name
             ? this.item.name
-            : '';
+            : ''
       } else {
-        this.tooltipText = undefined;
-        this.headerTooltipText = undefined;
+        this.tooltipText = undefined
+        this.headerTooltipText = undefined
       }
-    }, 1000);
+    }, 1000)
   }
 
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   registerOnChange(onChange: any) {
-    this.onChange = onChange;
+    this.onChange = onChange
   }
   registerOnTouched(onTouched: any) {}
 
   onChange = (input: any) => {
     // console.log('On change triggered ');
-    this.writeValue(input);
-  };
+    this.writeValue(input)
+  }
 
   writeValue(input: any) {
     // console.log('On change triggered', input);
-    this.formatValue();
+    this.formatValue()
   }
 
   copyClicked(label: any) {
@@ -236,6 +236,6 @@ export class ReadableDateTimeComponent
         isSuccess: true,
         title: name + ' copied to clipboard!!',
       },
-    });
+    })
   }
 }

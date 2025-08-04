@@ -2,18 +2,18 @@
   <div class="modalHeader">
     <p *ngIf="!removeRelation">
       {{
-        data.key == "widgetRemove"
-          ? "Remove"
-          : data.key != "archiveAction"
-            ? "Delete "
-            : "Archive "
+        data.key == 'widgetRemove'
+          ? 'Remove'
+          : data.key != 'archiveAction'
+            ? 'Delete '
+            : 'Archive '
       }}
       {{
-        data.key == "archiveAction" || data.key == "removeAction"
+        data.key == 'archiveAction' || data.key == 'removeAction'
           ? collection
-          : data.key == "widgetRemove"
-            ? "Widget"
-            : "Save Search"
+          : data.key == 'widgetRemove'
+            ? 'Widget'
+            : 'Save Search'
       }}
     </p>
     <p *ngIf="removeRelation">Remove Selected Relation?</p>
@@ -27,19 +27,19 @@
     <p *ngIf="!removeRelation">
       Are you sure you want to
       {{
-        data.key == "archiveAction"
-          ? "archive"
-          : data.key == "widgetRemove"
-            ? "remove"
-            : "delete"
+        data.key == 'archiveAction'
+          ? 'archive'
+          : data.key == 'widgetRemove'
+            ? 'remove'
+            : 'delete'
       }}
       this
       {{
-        data.key == "archiveAction" || data.key == "removeAction"
-          ? "Record"
-          : data.key == "widgetRemove"
-            ? "Widget"
-            : "Search"
+        data.key == 'archiveAction' || data.key == 'removeAction'
+          ? 'Record'
+          : data.key == 'widgetRemove'
+            ? 'Widget'
+            : 'Search'
       }}?
     </p>
     <p *ngIf="removeRelation">Are you sure you want to remove this relation?</p>

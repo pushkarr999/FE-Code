@@ -42,7 +42,7 @@
     width: 20rem;
     height: 27.5rem;
     padding-bottom: 1.25rem;
-    input[type="text"] {
+    input[type='text'] {
       height: 2.25rem;
       border: none;
       width: 100%;
@@ -130,7 +130,7 @@
     width: 20rem;
     height: 27.5rem;
     padding-bottom: 1.25rem;
-    input[type="text"] {
+    input[type='text'] {
       height: 2.25rem;
       border: none;
       width: 100%;
@@ -231,7 +231,7 @@
       grid-template-columns: auto 1fr;
       gap: 0.8125rem;
       align-items: center;
-      input[type="text"] {
+      input[type='text'] {
         border: 1px solid #6b7076;
         color: #e3e6e8;
         background-color: #4c4d50;
@@ -289,7 +289,7 @@
       grid-template-columns: auto 1fr;
       gap: 0.8125rem;
       align-items: center;
-      input[type="text"] {
+      input[type='text'] {
         border: 1px solid #adb5bd;
         color: #6c757d;
         background-color: #ffffff;
@@ -302,19 +302,19 @@
         padding-right: 0px;
       }
 
-      input[type="text"]:disabled {
+      input[type='text']:disabled {
         border: 1px solid var(--textbox-border-disabled-color);
         color: #6c757d;
         background-color: #ffffff;
       }
 
-      input[type="text"]:hover {
+      input[type='text']:hover {
         border: 1px solid var(--textbox-border-hover-color);
         color: #6c757d;
         background-color: var(--textbox-background-hover-color);
       }
 
-      input[type="text"]:active {
+      input[type='text']:active {
         border: 1px solid var(--textbox-border-active-color);
         color: #6c757d;
         background-color: var(--textbox-background-hover-color);

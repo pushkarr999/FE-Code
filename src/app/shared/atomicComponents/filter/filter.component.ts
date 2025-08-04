@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT } from '@angular/common'
 import {
   Component,
   ElementRef,
@@ -8,50 +8,50 @@ import {
   Renderer2,
   SimpleChanges,
   ViewChild,
-} from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
-import { MatSnackBar } from '@angular/material/snack-bar';
+} from '@angular/core'
+import { MatDialog } from '@angular/material/dialog'
+import { MatMenu, MatMenuTrigger } from '@angular/material/menu'
+import { MatSnackBar } from '@angular/material/snack-bar'
 
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router'
 import {
   GridItemHTMLElement,
   GridStack,
   GridStackNode,
   GridStackOptions,
-} from 'gridstack';
-import { GridstackComponent } from 'gridstack/dist/angular';
-import { BehaviorSubject, Subject, Subscription, filter } from 'rxjs';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
-import { NOT_FOUND } from 'src/app/utilities/constants/statusCode';
+} from 'gridstack'
+import { GridstackComponent } from 'gridstack/dist/angular'
+import { BehaviorSubject, Subject, Subscription, filter } from 'rxjs'
+import { BackendService } from 'src/app/core/commonServices/backend.service'
+import { CommonService } from 'src/app/core/commonServices/common.service'
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants'
+import { NOT_FOUND } from 'src/app/utilities/constants/statusCode'
 import {
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
   redirectToMainIfCollectionAbsent,
   unflattenObject,
-} from 'src/app/utilities/helpers';
+} from 'src/app/utilities/helpers'
 import {
   EnumInterface,
   IFilter,
-} from 'src/app/utilities/interfaces/common.interface';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
-import { SearchSeeMoreComponent } from '../search-see-more/search-see-more.component';
-import { FocusedSearchComponent } from '../focused-search/focused-search.component';
-import { Overlay } from '@angular/cdk/overlay';
+} from 'src/app/utilities/interfaces/common.interface'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface'
+import { SearchSeeMoreComponent } from '../search-see-more/search-see-more.component'
+import { FocusedSearchComponent } from '../focused-search/focused-search.component'
+import { Overlay } from '@angular/cdk/overlay'
 @Component({
   selector: 'app-filter',
   templateUrl: './filter.component.html',
   styleUrls: ['./filter.component.scss'],
 })
 export class FilterComponent {
-  collection: any;
-  collectionId!: string;
-  tabId: any;
-  abc: any;
+  collection: any
+  collectionId!: string
+  tabId: any
+  abc: any
   constructor(
     private backendService: BackendService,
     private renderer: Renderer2,
@@ -61,14 +61,14 @@ export class FilterComponent {
     private commonService: CommonService,
     private dialog: MatDialog,
     private overlay: Overlay,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
-  @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
-  @ViewChild('menu') filterMenu!: MatMenuTrigger;
-  @ViewChild('inputMenuDropdown', { static: true }) inputMenuDropdown!: MatMenu;
-  @ViewChild('filterInput') filterInput!: ElementRef;
-  @ViewChild('focusedSearch', { static: true }) focusedSearch!: MatMenu;
-  @ViewChild('inputMenu') inputMenu!: MatMenu;
+  @ViewChild('filterIcon') filterIcon!: MatMenuTrigger
+  @ViewChild('menu') filterMenu!: MatMenuTrigger
+  @ViewChild('inputMenuDropdown', { static: true }) inputMenuDropdown!: MatMenu
+  @ViewChild('filterInput') filterInput!: ElementRef
+  @ViewChild('focusedSearch', { static: true }) focusedSearch!: MatMenu
+  @ViewChild('inputMenu') inputMenu!: MatMenu
   // @ViewChild('focusedSearch') focusedSearch!:FocusedSearchComponent
   @Input() element: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
@@ -265,28 +265,28 @@ export class FilterComponent {
     theme: {
       'background-color': 'blue',
     },
-  };
-  @Input() isMagicModeEnabled: boolean = false;
-  @Input() isInsideTableCard: boolean = false;
-  @Input() sourceFieldView?: string = '';
+  }
+  @Input() isMagicModeEnabled: boolean = false
+  @Input() isInsideTableCard: boolean = false
+  @Input() sourceFieldView?: string = ''
   @Input() savedFilter!: {
-    filterAndGroupBy: string;
-    completeQuery: string;
-    saved_section: string;
-    searchText: string;
-    query: string;
-    groupBy: string;
-  };
-  @Input() policy!: FieldInterface;
-  searchText!: string;
-  testFlag: boolean = false;
+    filterAndGroupBy: string
+    completeQuery: string
+    saved_section: string
+    searchText: string
+    query: string
+    groupBy: string
+  }
+  @Input() policy!: FieldInterface
+  searchText!: string
+  testFlag: boolean = false
 
-  policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
+  policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('')
 
-  viewMap!: ViewMapInterface;
-  completeViewMap!: any;
-  fieldViewIds: string[] = [];
-  fieldProjection: any = {};
+  viewMap!: ViewMapInterface
+  completeViewMap!: any
+  fieldViewIds: string[] = []
+  fieldProjection: any = {}
   dataPack: any = {
     completeViewMap: {},
     filterPolicy: {
@@ -294,130 +294,130 @@ export class FilterComponent {
       body: {},
       footer: {},
     },
-  };
-  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
-  fieldData: any;
-  fieldViewData: any;
+  }
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION
+  fieldData: any
+  fieldViewData: any
 
   toggleElement = {
     key: 'toggleElement',
     fValue: '&',
     name: '&',
     data: ['&', '||', '!'],
-  };
+  }
 
   filterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
     footer: {},
-  };
+  }
 
-  headerGrid!: GridStack;
-  bodyGrid!: GridStack;
-  footerGrid!: GridStack;
-  showSeeMore: boolean = false;
+  headerGrid!: GridStack
+  bodyGrid!: GridStack
+  footerGrid!: GridStack
+  showSeeMore: boolean = false
 
-  headerOptions!: GridStackOptions;
-  bodyOptions!: GridStackOptions;
-  unitOptions!: GridStackOptions;
-  footerOptions!: GridStackOptions;
-  updateSubscription!: Subscription;
-  apiData!: any;
+  headerOptions!: GridStackOptions
+  bodyOptions!: GridStackOptions
+  unitOptions!: GridStackOptions
+  footerOptions!: GridStackOptions
+  updateSubscription!: Subscription
+  apiData!: any
 
-  activatedRouteSubscription!: Subscription;
+  activatedRouteSubscription!: Subscription
   // routeEventSubscription!: Subscription;
-  pageListenerSubscription!: Subscription;
-  loading: boolean = false;
-  trigger!: any;
-  currentUrlBeforeReinit: string = '';
-  currentUrlAfterReinit: string = '';
-  routerSubscription!: Subscription;
-  gridInitSubscription!: Subscription;
-  updateDataInPolicySubscription!: Subscription;
-  filter: any;
-  noDataFound = false;
-  tempChips!: any;
-  opened = false;
-  chips: any[] = [];
-  apiCalled = false;
-  isMenuOpen = false;
-  event!: string;
-  showDropdown = false; // Controls visibility of the dropdown
-  dropdownPosition = {}; // Dropdown position dynamically
-  options: { name: string; key: string; check: boolean }[] = []; // Options for the dropdown
-  firstElement!: any;
-  resizeTimeout!: ReturnType<typeof setTimeout>;
-  viewMapFetched!: boolean;
-  noData = false;
-  isLoading = false;
-  gridsInit: number = 0;
-  selectedOptions!: Record<string, any> | undefined;
+  pageListenerSubscription!: Subscription
+  loading: boolean = false
+  trigger!: any
+  currentUrlBeforeReinit: string = ''
+  currentUrlAfterReinit: string = ''
+  routerSubscription!: Subscription
+  gridInitSubscription!: Subscription
+  updateDataInPolicySubscription!: Subscription
+  filter: any
+  noDataFound = false
+  tempChips!: any
+  opened = false
+  chips: any[] = []
+  apiCalled = false
+  isMenuOpen = false
+  event!: string
+  showDropdown = false // Controls visibility of the dropdown
+  dropdownPosition = {} // Dropdown position dynamically
+  options: { name: string; key: string; check: boolean }[] = [] // Options for the dropdown
+  firstElement!: any
+  resizeTimeout!: ReturnType<typeof setTimeout>
+  viewMapFetched!: boolean
+  noData = false
+  isLoading = false
+  gridsInit: number = 0
+  selectedOptions!: Record<string, any> | undefined
 
   enterPressedInFocus(event: any[], trigger: any) {
     // this.tempChips = event;
-    this.onMenuClosed(event);
-    trigger.closeMenu();
+    this.onMenuClosed(event)
+    trigger.closeMenu()
     if (this.filterInput) {
-      this.filterInput.nativeElement.focus();
+      this.filterInput.nativeElement.focus()
     }
     // this.search(this.element);
   }
   onMenuOpened() {
-    this.isMenuOpen = true;
+    this.isMenuOpen = true
   }
 
   onMenuClosed(enterChips: any = null) {
-    this.isMenuOpen = false;
+    this.isMenuOpen = false
     this.tempChips = enterChips
       ? enterChips
-      : this.commonService.getChipsForFilter();
-    const filterData = this.commonService.getFilter();
-    let change = false;
+      : this.commonService.getChipsForFilter()
+    const filterData = this.commonService.getFilter()
+    let change = false
     if (this.tempChips.length !== this.chips.length) {
-      change = true;
+      change = true
     } else {
       for (let tCh = 0; tCh < this.tempChips.length; tCh++) {
         if (
           this.tempChips[tCh].key !== this.chips[tCh].key ||
           this.tempChips[tCh].editableValue != this.chips[tCh].editableValue
         ) {
-          change = true;
-          break;
+          change = true
+          break
         }
       }
     }
     if (change) {
-      this.chips = this.tempChips;
-      this.search(this.element);
+      this.chips = this.tempChips
+      this.search(this.element)
     }
-    console.log('$menuClosed', this.isMenuOpen);
+    console.log('$menuClosed', this.isMenuOpen)
   }
 
   //---handles resize events to resize table width
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
-    clearTimeout(this.resizeTimeout);
+    clearTimeout(this.resizeTimeout)
     this.resizeTimeout = setTimeout(() => {
-      let focusSearchDocument = document.getElementById('focusedSearch');
+      let focusSearchDocument = document.getElementById('focusedSearch')
       if (focusSearchDocument) {
         // Using getBoundingClientRect to get position relative to the viewport
-        const rect = focusSearchDocument.getBoundingClientRect();
+        const rect = focusSearchDocument.getBoundingClientRect()
 
         // Get the left position relative to the document
-        const leftPosition = rect.left + window.scrollX;
-        const topPosition = rect.top + window.scrollY;
+        const leftPosition = rect.left + window.scrollX
+        const topPosition = rect.top + window.scrollY
 
         setTimeout(() => {
-          let overlayRef = this.trigger?._overlayRef?._pane;
+          let overlayRef = this.trigger?._overlayRef?._pane
           if (overlayRef) {
             // Modify the position of the menu by setting the left property
-            overlayRef.style.left = `${0}px`;
-            overlayRef.style.position = 'fixed';
+            overlayRef.style.left = `${0}px`
+            overlayRef.style.position = 'fixed'
             // overlayRef.style.top = `${topPosition+14}px`;
           }
-        }, 0);
+        }, 0)
       }
-    }, 50);
+    }, 50)
   }
 
   onTextTyped(event: string, trigger: any, menu: MatMenu): void {
@@ -425,13 +425,13 @@ export class FilterComponent {
       'Something is being typed in focused-search',
       event,
       trigger,
-      menu,
-    );
+      menu
+    )
     // if (!this.apiCalled) {
     //   this.callReadForDropdown();
     // }
-    this.event = event;
-    this.trigger = trigger;
+    this.event = event
+    this.trigger = trigger
     // if (!this.inputMenuDropdown.) {
     // this.inputMenuDropdown.closed = false;
     if (event.length > 0) {
@@ -460,35 +460,35 @@ export class FilterComponent {
       //   }, 0);
       // }
 
-      console.log('calling open menu');
-      trigger.openMenu(); // open menu – may trigger DOM changes
-      this.opened = true;
+      console.log('calling open menu')
+      trigger.openMenu() // open menu – may trigger DOM changes
+      this.opened = true
 
       if (!this.apiCalled) {
-        this.callReadForDropdown(); // avoid doing heavy work here if possible
+        this.callReadForDropdown() // avoid doing heavy work here if possible
       }
 
       setTimeout(() => {
-        const focusSearchDocument = document.getElementById('focusedSearch');
+        const focusSearchDocument = document.getElementById('focusedSearch')
 
-        if (!focusSearchDocument) return;
+        if (!focusSearchDocument) return
 
-        const rect = focusSearchDocument.getBoundingClientRect(); // read layout
-        const leftPosition = rect.left + window.scrollX;
+        const rect = focusSearchDocument.getBoundingClientRect() // read layout
+        const leftPosition = rect.left + window.scrollX
 
-        const overlayRef = trigger._overlayRef?._pane;
+        const overlayRef = trigger._overlayRef?._pane
 
         if (overlayRef) {
           // Batch DOM writes after reads
-          overlayRef.style.left = '270px';
-          overlayRef.style.top = '171px';
-          overlayRef.style.position = 'fixed';
+          overlayRef.style.left = '270px'
+          overlayRef.style.top = '171px'
+          overlayRef.style.position = 'fixed'
         }
-        this.showDropdown = true; // Show the dropdown on typing
-      }, 0);
+        this.showDropdown = true // Show the dropdown on typing
+      }, 0)
     } else if (event.length <= 0) {
-      trigger.closeMenu();
-      this.opened = false;
+      trigger.closeMenu()
+      this.opened = false
       // this.apiCalled = false;
     }
     // setTimeout(() => {
@@ -504,18 +504,18 @@ export class FilterComponent {
     this.dropdownPosition = {
       top: '200px', // Example value; adjust according to your layout
       left: '300px',
-    };
+    }
   }
   seeMoreClicked(event: Event) {
-    console.log('event before see more called', this.event);
+    console.log('event before see more called', this.event)
     // const eventType= this.event
     this.apiData = {
       ...this.apiData,
       eventType: this.event,
       selectedOption: this.selectedOptions,
-    };
+    }
     if (this.policy && this.policy.expr && this.policy.expr.user) {
-      this.apiData['expr_user'] = this.policy.expr.user;
+      this.apiData['expr_user'] = this.policy.expr.user
     }
     const openDialog = this.dialog.open(SearchSeeMoreComponent, {
       height: '80vh',
@@ -523,13 +523,13 @@ export class FilterComponent {
       data: {
         data: this.apiData,
       },
-    });
+    })
     // this.stopPropagation(event)
   }
   callReadForDropdown() {
-    this.apiCalled = true;
-    this.isLoading = true;
-    const userCredentials = this.commonService.getUserCredentials();
+    this.apiCalled = true
+    this.isLoading = true
+    const userCredentials = this.commonService.getUserCredentials()
     const data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -551,77 +551,77 @@ export class FilterComponent {
           _id: 1,
         },
       },
-    };
+    }
     if (this.policy && this.policy.expr && this.policy.expr.user) {
-      data['fields']['listTable']['query'] += ` and ${this.policy.expr.user}`;
+      data['fields']['listTable']['query'] += ` and ${this.policy.expr.user}`
     }
     this.backendService.readv4(data).subscribe(
       (result) => {
         const getNameField = result.result.data.listTable.find(
-          (lT: any) => lT.key === 'name',
-        );
+          (lT: any) => lT.key === 'name'
+        )
         if (getNameField != undefined) {
-          this.firstElement = getNameField;
+          this.firstElement = getNameField
         } else {
-          this.firstElement = result.result.data.listTable[0];
+          this.firstElement = result.result.data.listTable[0]
         }
         console.log(
           'Logging result for deropdown read',
           result,
           result.result.data.paginator,
-          this.firstElement,
-        );
-        this.apiData = result;
+          this.firstElement
+        )
+        this.apiData = result
         if (result.result.data.paginator > 6) {
-          this.showSeeMore = true;
+          this.showSeeMore = true
           this.options = result.result.data.listTable
             .slice(0, 6)
             .map((item: any) => ({
               name: item.name,
               key: item.key,
               valueType: item.valueType,
-            }));
-          console.log('options in listTable', this.options);
+            }))
+          console.log('options in listTable', this.options)
         } else {
-          this.showSeeMore = false;
+          this.showSeeMore = false
           this.options = result.result.data.listTable
             .slice(0, 6)
             .map((item: any) => ({
               name: item.name,
               key: item.key,
-            }));
+            }))
         }
-        this.isLoading = false;
-        this.noData = false;
+        this.isLoading = false
+        this.noData = false
       },
       (error) => {
-        this.isLoading = false;
-        this.noData = true;
-      },
-    );
+        this.isLoading = false
+        this.noData = true
+      }
+    )
   }
   optionButtonClicked(options: any) {
-    console.log('Option button clicked', options, this.event);
+    console.log('Option button clicked', options, this.event)
     if (this.event != '$pointer$') {
       // this.commonService.setChipsForFilter(this.chips)
-      this.commonService.setDataForChip(options, []);
+      this.commonService.setDataForChip(options, [])
     } else if (this.event == '$pointer$') {
-      this.commonService.setDataForChip([], options);
+      this.commonService.setDataForChip([], options)
     }
   }
   optionChanged(options: any) {
-    console.log('Option changed', options);
+    console.log('Option changed', options)
     // this.commonService.setDataForChip(options);
   }
   ngOnInit() {
-    console.log('on init of filter', this.route.url, this.chips, this.element);
+    console.log('on init of filter', this.route.url, this.chips, this.element)
     // this.commonService.setChipsForFilter=([])
-    this.tempChips = this.commonService.getChipsForFilter();
+    this.tempChips = this.commonService.getChipsForFilter()
     if (this.tempChips && this.tempChips.length > 0) {
-      this.chips = this.tempChips;
+      this.chips = this.tempChips
     }
 
-    this.currentUrlBeforeReinit = window.location.href;
+    this.currentUrlBeforeReinit = window.location.href
     // this.routerSubscription=this.route.events.subscribe(event=>{
     //   console.log('Navigation ended at: ', this.currentUrlAfterReinit,event);
     //   if (event instanceof NavigationEnd) {
@@ -641,30 +641,30 @@ export class FilterComponent {
     this.updateDataInPolicySubscription = this.commonService
       .getUpdateDataInPolicyListener()
       .subscribe((element: any) => {
-        console.log('This is the updated data', element);
+        console.log('This is the updated data', element)
         if (
           element.type == 'field' ||
           element.type == 'form_global_fields' ||
           element.type == 'form_fields'
         ) {
           if (this.fieldData) {
-            const unflattenData: any = unflattenObject(element.data);
+            const unflattenData: any = unflattenObject(element.data)
             for (let field of this.fieldData) {
               if (field._id == element.data._id) {
-                let dataKeys = Object.keys(unflattenData);
+                let dataKeys = Object.keys(unflattenData)
                 for (let dataKey of dataKeys) {
                   if (
                     typeof unflattenData[dataKey] === 'object' &&
                     !Array.isArray(unflattenData[dataKey])
                   ) {
                     for (let subDataKeys of Object.keys(
-                      unflattenData[dataKey],
+                      unflattenData[dataKey]
                     )) {
                       field[dataKey][subDataKeys] =
-                        unflattenData[dataKey][subDataKeys];
+                        unflattenData[dataKey][subDataKeys]
                     }
                   } else {
-                    field[dataKey] = unflattenData[dataKey];
+                    field[dataKey] = unflattenData[dataKey]
                   }
                 }
               }
@@ -674,8 +674,8 @@ export class FilterComponent {
               this.filterPolicy['body'],
               this.fieldData,
               this.fieldViewData,
-              {},
-            );
+              {}
+            )
           }
         }
 
@@ -687,7 +687,7 @@ export class FilterComponent {
           if (this.fieldViewData) {
             for (let fieldView of this.fieldViewData) {
               if (fieldView._id == element.data._id) {
-                if (fieldView.view) fieldView.view = element.data.view;
+                if (fieldView.view) fieldView.view = element.data.view
               }
             }
           }
@@ -696,19 +696,19 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
-          );
+            {}
+          )
         }
 
         if (element.type == 'delete') {
-          let viewMap = element.data.viewMap;
-          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+          let viewMap = element.data.viewMap
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body)
           if (this.fieldViewData) {
             for (let fieldView of this.fieldViewData) {
               for (let fieldViewUpdated of element.data.fieldViews) {
                 if (fieldView._id == fieldViewUpdated.data._id) {
                   if (fieldView.view) {
-                    fieldView.view = fieldViewUpdated.data.view;
+                    fieldView.view = fieldViewUpdated.data.view
                   }
                 }
               }
@@ -719,8 +719,8 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
-          );
+            {}
+          )
         }
 
         if (element.type == 'reorder') {
@@ -729,7 +729,7 @@ export class FilterComponent {
               for (let fieldViewUpdated of element.data.update) {
                 if (fieldView._id == fieldViewUpdated.data._id) {
                   if (fieldView.view) {
-                    fieldView.view = fieldViewUpdated.data.view;
+                    fieldView.view = fieldViewUpdated.data.view
                   }
                 }
               }
@@ -740,26 +740,26 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
-          );
+            {}
+          )
         }
 
         if (element.type == 'create') {
-          let viewMap = element.data.viewMap;
-          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+          let viewMap = element.data.viewMap
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body)
 
           //push field and fieldViews
           if (this.fieldData) {
-            let createdFields = element.data.field;
+            let createdFields = element.data.field
             for (let fields of createdFields) {
-              this.fieldData.push(fields.data);
+              this.fieldData.push(fields.data)
             }
           }
 
           if (this.fieldViewData) {
-            let createdFieldViews = element.data.fieldViews;
+            let createdFieldViews = element.data.fieldViews
             for (let fieldViews of createdFieldViews) {
-              this.fieldViewData.push(fieldViews.data);
+              this.fieldViewData.push(fieldViews.data)
             }
           }
 
@@ -768,7 +768,7 @@ export class FilterComponent {
               for (let fieldViewUpdated of element.data.update) {
                 if (fieldView._id == fieldViewUpdated.data._id) {
                   if (fieldView.view) {
-                    fieldView.view = fieldViewUpdated.data.view;
+                    fieldView.view = fieldViewUpdated.data.view
                   }
                 }
               }
@@ -779,50 +779,50 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
-          );
+            {}
+          )
         }
 
         if (element.type == 'userModeFilterCreate') {
-          let viewMap = element.data.viewMap;
-          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+          let viewMap = element.data.viewMap
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body)
 
           //push field and fieldViews
           if (this.fieldData) {
-            let createdFields = element.data.field;
+            let createdFields = element.data.field
             for (let fields of createdFields) {
-              this.fieldData.push(fields.data);
+              this.fieldData.push(fields.data)
             }
           }
 
           if (this.fieldViewData) {
-            let createdFieldViews = element.data.fieldViews;
+            let createdFieldViews = element.data.fieldViews
             for (let fieldViews of createdFieldViews) {
-              this.fieldViewData.push(fieldViews.data);
+              this.fieldViewData.push(fieldViews.data)
             }
           }
 
           //for triggering ngonchanges in filter-content
-          this.savedFilter = structuredClone(this.savedFilter);
+          this.savedFilter = structuredClone(this.savedFilter)
 
           makeGridsterPolicy(
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
-          );
+            {}
+          )
         }
 
         if (element.type == 'userModeFilterDelete') {
-          let viewMap = element.data.viewMap;
-          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+          let viewMap = element.data.viewMap
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body)
 
           if (this.fieldViewData) {
             for (let fieldView of this.fieldViewData) {
               for (let fieldViewUpdated of element.data.update) {
                 if (fieldView._id == fieldViewUpdated.data._id) {
                   if (fieldView.view) {
-                    fieldView.view = fieldViewUpdated.data.view;
+                    fieldView.view = fieldViewUpdated.data.view
                   }
                 }
               }
@@ -830,31 +830,31 @@ export class FilterComponent {
           }
 
           //for triggering ngonchanges in filter-content
-          this.savedFilter = structuredClone(this.savedFilter);
+          this.savedFilter = structuredClone(this.savedFilter)
 
           makeGridsterPolicy(
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
-          );
+            {}
+          )
         }
-      });
+      })
     this.gridInitSubscription = this.commonService
       .getGridInitialized()
       .pipe(
         filter((element: string) => {
-          return element == 'search' || element == 'searchDestroyed';
-        }),
+          return element == 'search' || element == 'searchDestroyed'
+        })
       )
       .subscribe((element: string) => {
         if (element == 'search') {
-          this.gridsInit += 1;
+          this.gridsInit += 1
           if (this.gridsInit == 3) {
             setTimeout(() => {
-              this.loading = false;
-            }, 100);
-            console.log('This is the search view init');
+              this.loading = false
+            }, 100)
+            console.log('This is the search view init')
           }
         }
         if (element == 'searchDestroyed') {
@@ -862,109 +862,108 @@ export class FilterComponent {
             header: {},
             body: {},
             footer: {},
-          };
+          }
         }
-      });
+      })
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        console.log('params in filter', params);
+        console.log('params in filter', params)
 
         if (params['collectionId'] != undefined) {
-          this.collectionId = params['collectionId'];
+          this.collectionId = params['collectionId']
         }
         if (params['tabId'] != undefined) {
-          this.tabId = params['tabId'];
+          this.tabId = params['tabId']
         }
         if (params['collection'] != undefined) {
-          this.collection = params['collection'];
-          this.tabId = params['tabId'];
+          this.collection = params['collection']
+          this.tabId = params['tabId']
 
-          this.commonService.setNavigationKey(this.tabId);
+          this.commonService.setNavigationKey(this.tabId)
           if (
             this.isMagicModeEnabled &&
             this.route.url.includes('search') &&
             !this.viewMapFetched
           )
-            this.getViewMap('');
+            this.getViewMap('')
         }
 
         if (params['tabId'] == undefined) {
-          this.route.navigateByUrl('noPageFound');
+          this.route.navigateByUrl('noPageFound')
         }
 
-        console.log('Is api already called?', this.apiCalled);
+        console.log('Is api already called?', this.apiCalled)
         // if (!this.apiCalled) {
         //   this.callReadForDropdown();
         // }
-      },
-    );
+      }
+    )
 
-    console.log('on init', structuredClone(this.element));
+    console.log('on init', structuredClone(this.element))
     //! Do not remove this
     // this.getViewMap('00000009');
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .pipe(
-        filter((element: any) => element == 0), // Filter only if filter page change is called
+        filter((element: any) => element == 0) // Filter only if filter page change is called
       )
       .subscribe((page: number) => {
-        console.log('Change page has been called');
+        console.log('Change page has been called')
 
-        this.getViewMap(this.completeViewMap?._id);
-      });
+        this.getViewMap(this.completeViewMap?._id)
+      })
 
     this.updateSubscription = this.commonService
       .getUpdateListener()
       .subscribe((data: any) => {
-        console.log('updateListener', structuredClone(data));
+        console.log('updateListener', structuredClone(data))
 
         // this.getViewMap(this.completeViewMap._id);
-      });
+      })
 
-    let getFilter = this.commonService.getFilter();
+    let getFilter = this.commonService.getFilter()
     if (getFilter && this.sourceFieldView && getFilter[this.sourceFieldView]) {
       this.filter =
-        this.commonService.getFilter()[this.sourceFieldView as string];
+        this.commonService.getFilter()[this.sourceFieldView as string]
     }
     if (
       this.element.page_type != 'modal' &&
       !!this.filter &&
       this.filter['searchText'] != undefined
     ) {
-      this.element.fValue = this.filter['searchText'];
+      this.element.fValue = this.filter['searchText']
     }
-    this.savedFilter = this.filter;
-    console.log('Filter value in component ', this.filter, this.element);
+    this.savedFilter = this.filter
+    console.log('Filter value in component ', this.filter, this.element)
   }
   ngOnDestroy() {
-    console.log('Destroying filter');
+    console.log('Destroying filter')
 
-    this.cleanUpSubscription();
+    this.cleanUpSubscription()
     // this.chips = [];
   }
 
   cleanUpSubscription() {
     if (this.updateDataInPolicySubscription)
-      this.updateDataInPolicySubscription.unsubscribe();
-    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
+      this.updateDataInPolicySubscription.unsubscribe()
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe()
     this.activatedRouteSubscription &&
-      this.activatedRouteSubscription.unsubscribe();
-    this.updateSubscription && this.updateSubscription.unsubscribe();
-    this.pageListenerSubscription &&
-      this.pageListenerSubscription.unsubscribe();
-    this.routerSubscription && this.routerSubscription.unsubscribe();
+      this.activatedRouteSubscription.unsubscribe()
+    this.updateSubscription && this.updateSubscription.unsubscribe()
+    this.pageListenerSubscription && this.pageListenerSubscription.unsubscribe()
+    this.routerSubscription && this.routerSubscription.unsubscribe()
   }
   ngOnChanges(changes: SimpleChanges) {
     console.log(
       'on changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap),
-    );
-    if (this.filterIcon) this.filterIcon.closeMenu();
+      structuredClone(this.viewMap)
+    )
+    if (this.filterIcon) this.filterIcon.closeMenu()
   }
   ngAfterViewInit() {
-    console.log('after view init', this.element);
+    console.log('after view init', this.element)
   }
 
   setGridStackOptions() {
@@ -983,7 +982,7 @@ export class FilterComponent {
         handle: '.drag',
         scroll: true,
       },
-    };
+    }
 
     this.bodyOptions = {
       animate: true,
@@ -1000,7 +999,7 @@ export class FilterComponent {
         handle: '.drag',
         scroll: true,
       },
-    };
+    }
     this.unitOptions = {
       animate: true,
       handle: '.drag',
@@ -1016,7 +1015,7 @@ export class FilterComponent {
         handle: '.drag',
         scroll: true,
       },
-    };
+    }
     this.footerOptions = {
       animate: false,
       handle: '.drag',
@@ -1032,82 +1031,82 @@ export class FilterComponent {
         handle: '.drag',
         scroll: true,
       },
-    };
+    }
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container',
-    );
+      '.cdk-overlay-container'
+    )
     if (overlayContainer) {
-      const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
-      this.renderer.setStyle(overlayContainer, 'z-index', zIndex);
+      const zIndex = this.isMagicModeEnabled ? '0' : '1000000' // Change '1000' to the desired z-index
+      this.renderer.setStyle(overlayContainer, 'z-index', zIndex)
     }
   }
   private initializeGridStack(): void {
-    console.log('initializing in filter component..');
+    console.log('initializing in filter component..')
 
     //> header
-    const header = document.getElementById('headerGrid');
+    const header = document.getElementById('headerGrid')
     if (header) {
       if (this.headerGrid) {
-        this.headerGrid.destroy();
+        this.headerGrid.destroy()
       }
       // this.setGridStackOptions();
 
-      this.headerGrid = GridStack.init(this.headerOptions, header);
+      this.headerGrid = GridStack.init(this.headerOptions, header)
 
-      this.headerGrid.column(12, 'none');
+      this.headerGrid.column(12, 'none')
     }
     //> body
-    const body = document.getElementById('bodyGrid');
+    const body = document.getElementById('bodyGrid')
     if (body) {
       if (this.bodyGrid) {
-        this.bodyGrid.destroy();
+        this.bodyGrid.destroy()
       }
 
       // this.setGridStackOptions();
-      this.bodyGrid = GridStack.init(this.bodyOptions, body);
+      this.bodyGrid = GridStack.init(this.bodyOptions, body)
 
-      this.bodyGrid.column(3, 'none');
+      this.bodyGrid.column(3, 'none')
 
-      const filterBody = this.filterPolicy['body'];
-      const sections = Object.keys(filterBody);
+      const filterBody = this.filterPolicy['body']
+      const sections = Object.keys(filterBody)
       console.log(
         'grid init in body..',
         structuredClone(this.filterPolicy),
-        sections,
-      );
+        sections
+      )
 
       console.log(
         '...check',
         structuredClone(sections),
-        structuredClone(filterBody),
-      );
+        structuredClone(filterBody)
+      )
       sections.forEach((section: any, i: any) => {
-        let currentGrid!: GridStack;
-        const unitSection = document.getElementById(section);
+        let currentGrid!: GridStack
+        const unitSection = document.getElementById(section)
         if (unitSection) {
           if (currentGrid) {
-            currentGrid.destroy();
+            currentGrid.destroy()
           }
-          currentGrid = GridStack.init(this.unitOptions, unitSection);
-          currentGrid.column(12, 'none');
+          currentGrid = GridStack.init(this.unitOptions, unitSection)
+          currentGrid.column(12, 'none')
         }
-      });
+      })
     }
 
     //> footer
-    const footer = document.getElementById('footerGrid');
+    const footer = document.getElementById('footerGrid')
     if (footer) {
       if (this.footerGrid) {
-        this.footerGrid.destroy();
+        this.footerGrid.destroy()
       }
       // this.setGridStackOptions();
-      this.footerGrid = GridStack.init(this.footerOptions, footer);
+      this.footerGrid = GridStack.init(this.footerOptions, footer)
 
-      this.footerGrid.column(12, 'none');
+      this.footerGrid.column(12, 'none')
     }
-    console.log('initialized..', this.bodyGrid);
+    console.log('initialized..', this.bodyGrid)
   }
 
   search(searchElement: any) {
@@ -1123,15 +1122,15 @@ export class FilterComponent {
         query: this.savedFilter?.query || '',
         groupBy: this.savedFilter?.groupBy || '',
         parameters: this.chips || [],
-      },
-    );
-    this.searchText = searchElement.fValue;
-    console.log('Type of page of element', this.element.page_type);
+      }
+    )
+    this.searchText = searchElement.fValue
+    console.log('Type of page of element', this.element.page_type)
     if (this.element.page_type == 'modal') {
-      this.commonService.setResourceModalSearchListener(this.searchText);
+      this.commonService.setResourceModalSearchListener(this.searchText)
     } else {
       //resetting selected groupby items
-      this.commonService.setGroupbySelected({});
+      this.commonService.setGroupbySelected({})
 
       //! Commenting menu close because already it is triggered on enter
       // this.onMenuClosed();
@@ -1151,8 +1150,8 @@ export class FilterComponent {
           groupBy: this.savedFilter?.groupBy || '',
           parameters: this.chips || [],
         },
-      });
-      this.commonService.setChipsForFilter(this.chips);
+      })
+      this.commonService.setChipsForFilter(this.chips)
     }
   }
   getViewMap(_id: string) {
@@ -1169,7 +1168,7 @@ export class FilterComponent {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
-    const userCredentials = this.commonService.getUserCredentials();
+    const userCredentials = this.commonService.getUserCredentials()
     const data = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -1178,20 +1177,20 @@ export class FilterComponent {
       tabId: this.tabId,
       source: this.collectionId,
       viewType: 3,
-    };
-    this.loading = true;
-    this.gridsInit = 0;
+    }
+    this.loading = true
+    this.gridsInit = 0
 
     // if (this.isMagicModeEnabled)
     //   this.commonService.setMagicModeLoaderListener(true);
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        console.log('...getViewMap result');
+        console.log('...getViewMap result')
 
-        console.log('!! response from read', result);
-        this.viewMapFetched = true;
-        this.completeViewMap = result.result.viewmaps[0];
-        this.viewMap = result.result.viewmaps[0].view;
+        console.log('!! response from read', result)
+        this.viewMapFetched = true
+        this.completeViewMap = result.result.viewmaps[0]
+        this.viewMap = result.result.viewmaps[0].view
         // this.sourceCollection = result.result.data.source;
 
         const [
@@ -1200,45 +1199,45 @@ export class FilterComponent {
           tableKeys,
           tableViewIDs,
           tableProjection,
-        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {})
 
-        let query: any = '';
-        let projection = fieldKeys;
-        let fieldviews_id: string[] = fieldViewIDs || [];
+        let query: any = ''
+        let projection = fieldKeys
+        let fieldviews_id: string[] = fieldViewIDs || []
 
-        this.fieldViewIds = fieldViewIDs || [];
-        this.fieldProjection = projection;
+        this.fieldViewIds = fieldViewIDs || []
+        this.fieldProjection = projection
 
         // setTimeout(() => {
-        this.commonService.setCompleteViewMap(this.completeViewMap);
-        this.noDataFound = false;
-        this.getViewData(query, projection, fieldviews_id);
+        this.commonService.setCompleteViewMap(this.completeViewMap)
+        this.noDataFound = false
+        this.getViewData(query, projection, fieldviews_id)
         // }, 2000);
       },
       (error) => {
-        console.log('Error status ', error.s);
-        this.commonService.setMagicModeLoaderListener(false);
-        this.loading = false;
+        console.log('Error status ', error.s)
+        this.commonService.setMagicModeLoaderListener(false)
+        this.loading = false
         if (error.status === NOT_FOUND) {
-          this.noDataFound = true;
+          this.noDataFound = true
         }
-        console.log('!! error from read', error);
+        console.log('!! error from read', error)
 
-        redirectToMainIfCollectionAbsent(error, this.route, this.snackBar);
-      },
-    );
+        redirectToMainIfCollectionAbsent(error, this.route, this.snackBar)
+      }
+    )
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
     console.log(
       'getviewdata...',
       structuredClone(projection),
       fieldviews_id,
-      query,
-    );
+      query
+    )
 
-    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
+    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '')
 
-    const userCredentials = this.commonService.getUserCredentials();
+    const userCredentials = this.commonService.getUserCredentials()
     const data = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -1247,47 +1246,47 @@ export class FilterComponent {
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
       collection: this.collection,
-    };
+    }
 
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('...getViewData result');
-        console.log('!! response from read', result);
+        console.log('...getViewData result')
+        console.log('!! response from read', result)
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header,
-        ) as any;
+          this.viewMap.header
+        ) as any
         result.result.fields.forEach((field: FieldInterface) => {
-          if (field.edit) field.edit.isEditable = true;
-        });
+          if (field.edit) field.edit.isEditable = true
+        })
 
         makeGridsterPolicy(
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {},
-        );
+          {}
+        )
 
-        this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any
         makeGridsterPolicy(
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {},
-        );
+          {}
+        )
 
-        this.fieldData = result.result.fields;
-        this.fieldViewData = result.result.fieldView;
+        this.fieldData = result.result.fields
+        this.fieldViewData = result.result.fieldView
 
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
-        ) as any;
+          this.viewMap.footer
+        ) as any
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
-        );
+          {}
+        )
 
         // Also check if filters are not already applied on savedFilter
         if (
@@ -1299,29 +1298,25 @@ export class FilterComponent {
           )
         ) {
           //disabling all footer buttons on init
-          let footer: any = this.filterPolicy['footer'];
-          let buttons: any = Object.keys(footer);
-          console.log(
-            'disabling buttons',
-            this.filterPolicy['footer'],
-            buttons,
-          );
+          let footer: any = this.filterPolicy['footer']
+          let buttons: any = Object.keys(footer)
+          console.log('disabling buttons', this.filterPolicy['footer'], buttons)
 
           if (footer && buttons) {
             buttons.forEach((button: any) => {
               console.log(
                 'disabling buttons',
                 footer[button],
-                footer[button].key,
-              );
+                footer[button].key
+              )
               if (
                 footer[button].key.includes('saveCurrentFilter') ||
                 footer[button].key.includes('clearFilter') ||
                 footer[button].key.includes('applyFilter')
               ) {
-                footer[button].edit.isEditable = false;
+                footer[button].edit.isEditable = false
               }
-            });
+            })
           }
         }
 
@@ -1329,13 +1324,13 @@ export class FilterComponent {
         // this.dataPack.filterPolicy = this.filterPolicy;
         // this.policyUpdate.next(this.dataPack);
 
-        this.filterPolicy = { ...this.filterPolicy };
-        this.completeViewMap = { ...this.completeViewMap };
+        this.filterPolicy = { ...this.filterPolicy }
+        this.completeViewMap = { ...this.completeViewMap }
 
         setTimeout(() => {
           // this.loading = false;
-          this.commonService.setMagicModeLoaderListener(false);
-        }, 200);
+          this.commonService.setMagicModeLoaderListener(false)
+        }, 200)
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
         // this.route.queryParams.subscribe((params) => {
@@ -1348,19 +1343,19 @@ export class FilterComponent {
         //     }
         //   }
         // });
-        this.noDataFound = false;
+        this.noDataFound = false
       },
       (error) => {
         setTimeout(() => {
-          this.commonService.setMagicModeLoaderListener(false);
-          this.loading = false;
-        }, 200);
+          this.commonService.setMagicModeLoaderListener(false)
+          this.loading = false
+        }, 200)
         if (error.status === NOT_FOUND) {
-          this.noDataFound = true;
+          this.noDataFound = true
         }
-        console.log('!! error from read', error);
-      },
-    );
+        console.log('!! error from read', error)
+      }
+    )
   }
   // showFilterMenu() {
   //   console.log('...showFilterMenu');
@@ -1368,18 +1363,18 @@ export class FilterComponent {
   //   this.getViewMap('00000009');
   // }
   menuOpened() {
-    this.testFlag = true;
-    console.log('... menu opened');
+    this.testFlag = true
+    console.log('... menu opened')
     const overlayPane = document.querySelector(
-      '.cdk-overlay-pane .mat-mdc-menu-panel',
-    );
+      '.cdk-overlay-pane .mat-mdc-menu-panel'
+    )
     if (overlayPane) {
-      (overlayPane as HTMLElement).style.marginTop = '20px';
-      (overlayPane as HTMLElement).style.left = '269px';
-      (overlayPane as HTMLElement).style.position = 'fixed';
+      ;(overlayPane as HTMLElement).style.marginTop = '20px'
+      ;(overlayPane as HTMLElement).style.left = '269px'
+      ;(overlayPane as HTMLElement).style.position = 'fixed'
     }
     // this.commonService.setFilterMenuOpen();
-    if (!this.isMagicModeEnabled) this.getViewMap('');
+    if (!this.isMagicModeEnabled) this.getViewMap('')
     // this.filterIcon.openMenu();
     // this.filterMenu.openMenu();
     // this.commonService
@@ -1387,11 +1382,11 @@ export class FilterComponent {
     // this.initializeGridStack();
   }
   menuClosed() {
-    console.log('menu closed');
-    this.testFlag = false;
+    console.log('menu closed')
+    this.testFlag = false
   }
   stopPropagation(event: Event) {
-    event.stopPropagation();
+    event.stopPropagation()
   }
 
   selectedElement(parent: FieldInterface, child: FieldInterface) {
@@ -1400,7 +1395,7 @@ export class FilterComponent {
       parent.valRepresentation !== undefined &&
       VAL_REPRESENTATION[parent.valRepresentation] === 'CHECKBOX'
     ) {
-      child.fValue = !child.fValue;
+      child.fValue = !child.fValue
 
       if (child.fValue) {
         // checked an unchecked checkbox
@@ -1409,24 +1404,24 @@ export class FilterComponent {
           parent.fValue.length > 0
         ) {
           this.toggleElement['key'] =
-            'toggleChip' + Math.floor(1000 + Math.random() * 9000);
-          parent.fValue.push(structuredClone(this.toggleElement));
+            'toggleChip' + Math.floor(1000 + Math.random() * 9000)
+          parent.fValue.push(structuredClone(this.toggleElement))
         }
-        parent.fValue.push(child);
+        parent.fValue.push(child)
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key,
-        );
+          (obj: any) => obj.key === child.key
+        )
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {
-          parent.fValue.splice(index - 1, 2);
+          parent.fValue.splice(index - 1, 2)
         } else if (
           (parent.key == 'Filter' || parent.key == 'GroupBy') &&
           index == 0
         ) {
-          parent.fValue.splice(index, 2);
+          parent.fValue.splice(index, 2)
         } else {
-          parent.fValue.splice(index, 1);
+          parent.fValue.splice(index, 1)
         }
         // parent.fValue.splice(index-1, 1);
       }
@@ -1436,81 +1431,81 @@ export class FilterComponent {
       parent.valRepresentation !== undefined &&
       VAL_REPRESENTATION[parent.valRepresentation] === 'RADIO'
     ) {
-      child.fValue = true;
-      let childs: any = parent.childs;
-      let childKeys = Object.keys(childs);
-      parent.fValue = [child.key];
+      child.fValue = true
+      let childs: any = parent.childs
+      let childKeys = Object.keys(childs)
+      parent.fValue = [child.key]
       childKeys.forEach((key: string) => {
         if (childs[key].key !== child.key) {
-          childs[key].fValue = false;
+          childs[key].fValue = false
         }
-      });
+      })
     }
 
     //if you have clicked on query then update the fValues of all childs and main filter
     if (parent.key === 'Query') {
-      this.element.fValue = structuredClone(child.data);
+      this.element.fValue = structuredClone(child.data)
       this.element.fValue.forEach((section: any) => {
         if (this.element.childs !== undefined) {
-          let currentSection = this.element.childs[section.key];
-          currentSection.fValue = section.data;
+          let currentSection = this.element.childs[section.key]
+          currentSection.fValue = section.data
 
           //tick the checkboxes and other elements
-          let childs: any = currentSection.childs;
-          const childKeys = Object.keys(childs);
+          let childs: any = currentSection.childs
+          const childKeys = Object.keys(childs)
           childKeys.forEach((field: any) => {
-            let includesArray: any = [];
+            let includesArray: any = []
             currentSection.fValue.forEach((val: any) => {
               if (val.key !== undefined) {
-                includesArray.push(val.key);
+                includesArray.push(val.key)
               }
-            });
+            })
             if (includesArray.includes(childs[field].key)) {
-              childs[field].fValue = true;
+              childs[field].fValue = true
             } else {
-              childs[field].fValue = false;
+              childs[field].fValue = false
             }
-          });
+          })
         }
-      });
+      })
     }
 
     this.element.fValue.forEach((key: any) => {
       if (key.key == parent.key) {
-        key.data = parent.fValue;
+        key.data = parent.fValue
       }
-    });
+    })
   }
 
   removeChip(filter: any, section: any, index: number) {
-    console.log('remove chip..', filter, section.fValue, index);
+    console.log('remove chip..', filter, section.fValue, index)
 
-    const ind = section.fValue.findIndex((obj: any) => obj.key === filter.key);
+    const ind = section.fValue.findIndex((obj: any) => obj.key === filter.key)
     if (ind != 0) {
-      section.fValue.splice(index - 1, 2);
+      section.fValue.splice(index - 1, 2)
     } else if (ind == 0) {
-      section.fValue.splice(index, 2);
+      section.fValue.splice(index, 2)
     }
     // fValue = fValue.filter((obj:string)  => obj !== filter);
     if (this.element.childs !== undefined) {
-      this.element.childs['Filter'].fValue = section.fValue;
+      this.element.childs['Filter'].fValue = section.fValue
 
       //remove the check from filter section
       if (this.element.childs['Filter'].childs !== undefined) {
         for (let child in this.element.childs['Filter'].childs) {
           if (this.element.childs['Filter'].childs[child].key == filter.key) {
-            this.element.childs['Filter'].childs[child].fValue = false;
+            this.element.childs['Filter'].childs[child].fValue = false
           }
         }
       }
-      this.element.fValue[0].data = section.fValue;
+      this.element.fValue[0].data = section.fValue
     }
   }
 
   toggleChip(element: FieldInterface) {
-    element.fValue = structuredClone(element.data.pop());
-    element.name = element.fValue;
-    element.data.unshift(structuredClone(element.fValue));
+    element.fValue = structuredClone(element.data.pop())
+    element.name = element.fValue
+    element.data.unshift(structuredClone(element.fValue))
   }
 
   showFilterDot() {
@@ -1518,27 +1513,27 @@ export class FilterComponent {
       !!this.filter &&
       this.filter['filterAndGroupBy'] &&
       this.filter['filterAndGroupBy'].length != 0
-    );
+    )
   }
 
   onShowChipHighlightHandle($event: Record<string, any>) {
     if ($event != undefined) {
-      this.selectedOptions = $event;
+      this.selectedOptions = $event
       this.options.forEach((op) => {
         if (op.key === $event['key']) {
-          op.check = true;
+          op.check = true
         } else {
-          op.check = false;
+          op.check = false
         }
-      });
+      })
     } else {
-      this.options = this.options.map((op) => ({ ...op, check: false }));
-      this.selectedOptions = undefined;
+      this.options = this.options.map((op) => ({ ...op, check: false }))
+      this.selectedOptions = undefined
     }
   }
 
   dropdownClosed() {
-    this.showDropdown = false;
-    console.log('dropdownclosed');
+    this.showDropdown = false
+    console.log('dropdownclosed')
   }
 }

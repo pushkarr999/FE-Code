@@ -1,5 +1,5 @@
-import { EventEmitter, Component, Input, Output } from '@angular/core';
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { EventEmitter, Component, Input, Output } from '@angular/core'
+import FieldInterface from 'src/app/utilities/interfaces/field.interface'
 
 @Component({
   selector: 'app-auth-button',
@@ -12,9 +12,9 @@ export class AuthButtonComponent {
     edit: {
       isEditable: true,
     },
-  };
+  }
 
-  @Input() isLoading: boolean = false;
+  @Input() isLoading: boolean = false
 
   ngOnInit() {}
 

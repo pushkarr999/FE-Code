@@ -36,11 +36,11 @@
         <mat-panel-title>
           <div class="alignGroup">
             {{
-              group.name != undefined && group.name != "--"
+              group.name != undefined && group.name != '--'
                 ? group.name
                 : group.label
             }}
-            {{ " (" + group.count + ")" }}
+            {{ ' (' + group.count + ')' }}
           </div>
           <div class="margin-2-rem">
             <app-paginator
@@ -110,8 +110,8 @@
             >
               <mat-panel-title>
                 <div class="alignGroup">
-                  {{ ch.name && ch.name !== "--" ? ch.name : ch.label }}
-                  {{ " (" + ch.count + ")" }}
+                  {{ ch.name && ch.name !== '--' ? ch.name : ch.label }}
+                  {{ ' (' + ch.count + ')' }}
                 </div>
                 <div class="margin-2-rem">
                   <app-paginator

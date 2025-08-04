@@ -134,7 +134,7 @@
       line-height: 130%;
       text-align: left;
     }
-    input[type="text"],
+    input[type='text'],
     select {
       color: var(--text-body-2-color);
       width: 100%; /* Full width of container */
@@ -148,7 +148,7 @@
       width: 12.5rem;
       height: 1.5rem;
     }
-    input[type="text"] {
+    input[type='text'] {
       padding-left: 0.625rem;
       width: 11rem;
       height: 1.125rem;
@@ -292,7 +292,7 @@
 }
 
 .popup-title {
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-size: var(--H3);
   font-weight: 600;
   color: #354669;
