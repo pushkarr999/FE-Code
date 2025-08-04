@@ -3829,12 +3829,14 @@ export class TableCardComponent {
           if (
             socketData &&
             socketData.triggeredBy &&
-            socketData.triggeredBy == 'timeout'
+            socketData.triggeredBy == 'timeout' &&
+            this.fetchCalledFromThisInstance
           ) {
             this.clearTimeout()
-            this.commonService.setHardwareFormDisable(false)
-            this.stopInprTimeout = true
             this.tableIconLoading = false
+            this.commonService.setHardwareFormDisable(false)
+            this.fetchCalledFromThisInstance = false
+            this.stopInprTimeout = true
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -4027,6 +4029,10 @@ export class TableCardComponent {
       .getHardwareFormDisable()
       .subscribe((data) => {
         if (data != undefined) {
+          console.log(
+            'This is the data from gethardwareformdisable subscription',
+            data
+          )
           this.isHardwareFormDisable = data
           this.setTableIconDisabledState(data)
           // this.runFetchAffectedLogic()
@@ -4100,7 +4106,12 @@ export class TableCardComponent {
   }
 
   setTableIconDisabledState(state: boolean) {
-    // console.log('Setting table icon disabled statee', this.toggleButtonElement);
+    console.log(
+      'Setting table icon disabled statee',
+      this.toggleButtonElement,
+      state,
+      this.tableIconLoading
+    )
     if (!state && !this.tableIconLoading) {
       this.paginatorElement.edit.isEditable = !state
       this.paginatorElement['1240'].edit.isEditable = !state
