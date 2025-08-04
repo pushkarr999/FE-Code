@@ -11,6 +11,7 @@
     <div class="content">
       <app-textbox
         [element]="element"
+        [inModal]="true"
         *ngIf="!elementData.bodyText"
       ></app-textbox>
       <p class="modalBodyText" *ngIf="elementData.bodyText">

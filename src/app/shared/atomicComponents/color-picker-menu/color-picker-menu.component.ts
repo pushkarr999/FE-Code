@@ -5,9 +5,11 @@ import {
   Input,
   Output,
   SimpleChanges,
-  ViewChild
+  ViewChild,
+  ViewContainerRef
 } from '@angular/core';
 import {
+  CONTAINER_BREAKPOINT,
   REV_VAL_REPRESENTATION,
   VISIBILITY_ENUM
 } from 'src/app/utilities/constants/constants';
@@ -30,6 +32,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import {
+  Overlay,
+  OverlayPositionBuilder,
+  OverlayRef
+} from '@angular/cdk/overlay';
+import { TemplatePortal } from '@angular/cdk/portal';
 
 @Component({
   selector: 'app-color-picker-menu',
@@ -74,12 +82,17 @@ export class ColorPickerMenuComponent {
     // { position: 80, color: '#0000ff', opacity: 100 },
     // { position: 60, color: '#0000ff', opacity: 100 }
   ];
-
+  private overlayRef!: OverlayRef;
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+
+    private overlay: Overlay,
+    private overlayPositionBuilder: OverlayPositionBuilder,
+    private elementRef: ElementRef,
+    private vcr: ViewContainerRef
   ) {}
 
   addButtonPolicy: { [key: string]: any } = {
@@ -409,7 +422,9 @@ export class ColorPickerMenuComponent {
       this.gradientColor = `linear-gradient(to right, ${this.gradientStops
         .map(
           (stop) =>
-            `${this.convertHexOpacity(stop.color, stop.opacity)} ${stop.position}%`
+            `${this.convertHexOpacity(stop.color, stop.opacity)} ${
+              stop.position
+            }%`
         )
         .join(', ')})`;
     } else {
@@ -813,7 +828,10 @@ export class ColorPickerMenuComponent {
 
   // Convert RGB to hex
   rgbToHex(r: any, g: any, b: any) {
-    return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1).toUpperCase()}`;
+    return `#${((1 << 24) | (r << 16) | (g << 8) | b)
+      .toString(16)
+      .slice(1)
+      .toUpperCase()}`;
   }
 
   onColorInputChange(event: any): void {
@@ -959,6 +977,10 @@ export class ColorPickerMenuComponent {
             REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']
             ? '96px'
             : '80px';
+        if (window.innerWidth < CONTAINER_BREAKPOINT) {
+          (dynamicElement as HTMLElement).style.marginRight = '0px';
+          // (dynamicElement as HTMLElement).style.marginTop = '74px';
+        }
       }
     }
   }

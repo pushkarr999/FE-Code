@@ -5,7 +5,7 @@
 >
   <div
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
-    [ngClass]="isChangePassModal ? 'labelAndIconCPM' : 'labelAndIcon'"
+    [ngClass]="[isChangePassModal ? 'labelAndIconCPM' : 'labelAndIcon',inModal?'inModal':'']"
     *ngIf="
       element &&
       ((element[1240] &&

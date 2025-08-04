@@ -207,7 +207,8 @@ export class ContainerComponent {
       if (window.innerWidth < 1000) {
         //ADDING THIS because container sometime does not get proper width during init, this will only work
         this.rowOptions['columnOpts'] = {
-          breakpoints: [{ w: CONTAINER_BREAKPOINT, c: 1 }]
+          breakpoints: [{ w: CONTAINER_BREAKPOINT, c: 1 }],
+          layout: 'list'
           // breakpointForWindow: true,
         };
       }
@@ -1500,10 +1501,10 @@ export class ContainerComponent {
         (inputId == '16' && dropId! == 'compenents')
           ? '323px'
           : inputId == '8' && dropId !== 'components'
-            ? '400px'
-            : inputId == '5' && dropId == 'components'
-              ? '435px'
-              : '350px', //greater height for valuetype and form header(form header configs not implemented yet)
+          ? '400px'
+          : inputId == '5' && dropId == 'components'
+          ? '435px'
+          : '350px', //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',
       data: {
         id:
@@ -1513,15 +1514,15 @@ export class ContainerComponent {
           inputId == '8'
             ? inputId
             : inputId == '5' && dropId == 'components'
-              ? inputId
-              : null,
+            ? inputId
+            : null,
         item: item,
         componentType:
           inputId == '6' || inputId == '8'
             ? 'o2mm2m'
             : inputId == '5' && dropId == 'components'
-              ? 'components'
-              : null
+            ? 'components'
+            : null
       }
     });
 

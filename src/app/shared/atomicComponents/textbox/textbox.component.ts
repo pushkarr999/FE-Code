@@ -50,6 +50,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   @Input() insideTableCard: boolean = false;
   @Input() rowId!: number;
   @Input() tableId!: string;
+  @Input() inModal: boolean = false;
   tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
