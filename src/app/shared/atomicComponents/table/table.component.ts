@@ -554,21 +554,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
         this.previousStateOfGridHashMapForResize = this.grid
           .getGridItems()
-          .reduce(
-            (acc, item) => {
-              const gridItem = {
-                x: parseInt(item.getAttribute('gs-x') || '1'),
-                y: parseInt(item.getAttribute('gs-y') || '1'),
-                h: item.getAttribute('gs-h'),
-                id: item.getAttribute('gs-id'),
-                w: parseInt(item.getAttribute('gs-w') || '1'),
-                el: item,
-              }
-              if (gridItem.id) acc[gridItem.id] = gridItem
-              return acc
-            },
-            {} as { [key: string]: any }
-          )
+          .reduce((acc, item) => {
+            const gridItem = {
+              x: parseInt(item.getAttribute('gs-x') || '1'),
+              y: parseInt(item.getAttribute('gs-y') || '1'),
+              h: item.getAttribute('gs-h'),
+              id: item.getAttribute('gs-id'),
+              w: parseInt(item.getAttribute('gs-w') || '1'),
+              el: item,
+            }
+            if (gridItem.id) acc[gridItem.id] = gridItem
+            return acc
+          }, {} as { [key: string]: any })
         this.sortedPreviousStateOfGridHashMapForResize = Object.keys(
           this.previousStateOfGridHashMapForResize
         ).sort((a, b) => {
@@ -778,21 +775,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       this.previousStateOfGridHashMapForResize = this.grid
         .getGridItems()
-        .reduce(
-          (acc, item) => {
-            const gridItem = {
-              x: parseInt(item.getAttribute('gs-x') || '1'),
-              y: parseInt(item.getAttribute('gs-y') || '1'),
-              h: item.getAttribute('gs-h'),
-              id: item.getAttribute('gs-id'),
-              w: parseInt(item.getAttribute('gs-w') || '1'),
-              el: item,
-            }
-            if (gridItem.id) acc[gridItem.id] = gridItem
-            return acc
-          },
-          {} as { [key: string]: any }
-        )
+        .reduce((acc, item) => {
+          const gridItem = {
+            x: parseInt(item.getAttribute('gs-x') || '1'),
+            y: parseInt(item.getAttribute('gs-y') || '1'),
+            h: item.getAttribute('gs-h'),
+            id: item.getAttribute('gs-id'),
+            w: parseInt(item.getAttribute('gs-w') || '1'),
+            el: item,
+          }
+          if (gridItem.id) acc[gridItem.id] = gridItem
+          return acc
+        }, {} as { [key: string]: any })
 
       this.sortedPreviousStateOfGridHashMapForResize = Object.keys(
         this.previousStateOfGridHashMapForResize
@@ -3801,11 +3795,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if (fValue && fValue.length > 0) {
       let row = fValue[index]
       if (row) {
-        console.log('setting this property', event, index)
         row[key] = value
       }
     }
     this.element.fValue = fValue
+    console.log(
+      'setting this property',
+      event,
+      index,
+      structuredClone(this.element.fValue)
+    )
     this.element.valueOptions = event.value
     this.columnData = fValue
     this.fullData = fValue

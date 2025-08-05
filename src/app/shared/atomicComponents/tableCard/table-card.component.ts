@@ -3659,14 +3659,9 @@ export class TableCardComponent {
               this.gridstackPolicy['body'],
               data.element.key
             )
-            console.log('$tablecard $getTableCardValueChanges ', changedField)
             changedField.valueOptions = data.element.valueOptions
           }
-          console.log(
-            '$tablecard $getTableCardValueChanges ',
-            data,
-            this.gridstackPolicy
-          )
+
           const rowId = data.id
           const tableField = findObjectByKey(
             this.gridstackPolicy['body'],
@@ -3696,7 +3691,21 @@ export class TableCardComponent {
               rowValue
             )
 
-            tableField.fValue = tableField.fValue.map((row: any) => {
+            // tableField.fValue = tableField.fValue.map((row: any) => {
+            //   if (
+            //     (row.idx !== undefined &&
+            //       rowValue.idx !== undefined &&
+            //       row.idx === rowValue.idx) ||
+            //     (row.idx === undefined &&
+            //       rowValue.idx === undefined &&
+            //       row._id === rowValue._id)
+            //   ) {
+            //     row = rowValue
+            //   }
+            //   return row
+            // })
+            for (let i = 0; i < tableField.fValue.length; i++) {
+              const row = tableField.fValue[i]
               if (
                 (row.idx !== undefined &&
                   rowValue.idx !== undefined &&
@@ -3705,10 +3714,9 @@ export class TableCardComponent {
                   rowValue.idx === undefined &&
                   row._id === rowValue._id)
               ) {
-                row = rowValue
+                tableField.fValue[i] = rowValue
               }
-              return row
-            })
+            }
 
             commonService.setTableCardAffectedChanges(tableField)
             // }
@@ -3820,9 +3828,6 @@ export class TableCardComponent {
         if (receivedData.includes(this.element.key || '')) {
           hasMatch = true
         }
-        // this.tableCardLoading = false;
-
-        // if (this.hardwareTimeoutSubscription) {
 
         if (socketData.inpr == 0) {
           console.log('Received data from sockett table inpr0', socketData)
@@ -3837,6 +3842,7 @@ export class TableCardComponent {
             this.commonService.setHardwareFormDisable(false)
             this.fetchCalledFromThisInstance = false
             this.stopInprTimeout = true
+            this.restoreDataInTable()
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -3870,25 +3876,6 @@ export class TableCardComponent {
               },
             })
             this.fetchCalledFromThisInstance = false
-
-            //   for (let aff of this.element?.affectee || []) {
-            //   if (
-            //     !!aff &&
-            //     !!aff.action &&
-            //     (aff.action as any).includes(AFFECTED_ACTION['onChange'])
-            //   ) {
-            //     this.commonService.setTableCardValueChanges({
-            //       // id: this.rowId,
-            //       type: 'affected',
-            //       aff: aff,
-            //       element: {
-            //         key: this.element.key,
-            //         // valueOptions: this.element.valueOptions,
-            //       },
-            //     });
-            //     // this.commonService.setApplyAffectee(aff);
-            //   }
-            // }
           } else if (
             !this.fetchCalledFromThisInstance &&
             !this.stopInprTimeout &&
@@ -3897,26 +3884,6 @@ export class TableCardComponent {
             this.commonService.setHardwareFormDisable(false)
             this.stopInprTimeout = false
           }
-          //THIS CONDITION IS WEIRD
-          // else if (
-          //   this.fetchCalledFromThisInstance &&
-          //   !this.stopInprTimeout &&
-          //   !hasMatch
-          // ) {
-          //   this.commonService.setHardwareFormDisable(false);
-          //   this.stopInprTimeout = false;
-          //   this.snackBar.openFromComponent(ToasterComponent, {
-          //     duration: 5000,
-          //     horizontalPosition: 'start',
-          //     verticalPosition: 'bottom',
-          //     data: {
-          //       isError: true,
-          //       title: 'Error',
-          //       message: 'No Response received',
-          //     },
-          //   });
-          // }
-          // }
         } else if (socketData.inpr == 1) {
           // console.log('This is the inpr status received');
           this.commonService.setHardwareFormDisable(true)
@@ -7711,6 +7678,112 @@ export class TableCardComponent {
     }
   }
 
+  restoreDataInTable() {
+    let keys = Object.keys(this.gridstackPolicy['body'])
+    if (keys.length > 0) {
+      let value = this.gridstackPolicy['body'][keys[0]].fValue
+      let resultData =
+        this.updateDataFromBackend[this.gridstackPolicy['body'][keys[0]].key]
+
+      // Convert array to map using idx as key
+      const map: { [key: number]: any } = resultData.reduce(
+        (acc: any, item: any) => {
+          acc[item.idx] = item // Using idx as the key
+          return acc
+        },
+        {}
+      )
+
+      console.log('TABLE FIELD VALUE', resultData, map, structuredClone(value))
+
+      value.forEach((val: any) => {
+        if (map[val.idx]) {
+          let valueKeys = Object.keys(map[val.idx])
+          valueKeys.forEach((key: string) => {
+            if (val[key] != undefined) {
+              val[key] = map[val.idx][key]
+            }
+          })
+        }
+      })
+
+      this.tablefValue = structuredClone(value)
+
+      const tableField = findObjectByKey(
+        this.gridstackPolicy['body'],
+        this.tableKeys[0].key
+      )
+
+      tableField.fValue = structuredClone(value)
+
+      console.log(
+        'TABLE FIELD VALUE',
+        structuredClone(tableField),
+        structuredClone(value)
+      )
+      const colWithAffectee: any = {}
+      if (this.element && value) {
+        const colKeys = Object.keys(value[0])
+
+        let childkeys = Object.keys(
+          this.gridstackPolicy['body']?.[this.element._id + '']?.childs
+        )
+
+        for (let key of childkeys) {
+          let childObj =
+            this.gridstackPolicy['body']?.[this.element._id + '']?.childs[key]
+
+          for (let aff of childObj.affectee || []) {
+            if (
+              !!aff &&
+              !!aff.action &&
+              (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+            ) {
+              colWithAffectee[childObj.key + ''] = childObj
+            } else {
+              let index = colKeys.findIndex((colKey) => colKey == childObj.key)
+              if (index !== -1) {
+                colKeys.splice(index)
+              }
+            }
+          }
+        }
+        console.log('sockects,', colWithAffectee, colKeys)
+
+        value.forEach((row: any) => {
+          const rowKeys = Object.keys(row)
+          rowKeys.forEach((rowkey: any) => {
+            if (colKeys.includes(rowkey)) {
+              console.log('calling afefe', colWithAffectee, rowkey)
+
+              if (colWithAffectee[rowkey] && colWithAffectee[rowkey].affectee) {
+                for (let aff of colWithAffectee[rowkey].affectee || []) {
+                  if (
+                    !!aff &&
+                    !!aff.action &&
+                    (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+                  ) {
+                    // colWithAffectee[colWithAffectee[rowkey].key + ''] = colWithAffectee[rowkey];
+                    this.commonService.setTableCardValueChanges({
+                      id: row._id || row.idx,
+                      type: 'affected',
+                      aff: aff,
+                      element: {
+                        key: rowkey,
+                        // valueOptions: this.element.valueOptions,
+                      },
+                      socketRow: row,
+                    })
+                  }
+                }
+              }
+            }
+          })
+        })
+      }
+    }
+  }
+
   startTimer(type: string) {
     this.clearTimeout()
     this.hardwareTimeoutSubscription = timer(FORM_INPR_FIELD_TIMEOUT).subscribe(
@@ -7729,36 +7802,8 @@ export class TableCardComponent {
         if (!this.stopInprTimeout && this.fetchCalledFromThisInstance) {
           this.fetchCalledFromThisInstance = false
 
-          let keys = Object.keys(this.gridstackPolicy['body'])
-          if (keys.length > 0) {
-            let value = this.gridstackPolicy['body'][keys[0]].fValue
-            let resultData =
-              this.updateDataFromBackend[
-                this.gridstackPolicy['body'][keys[0]].key
-              ]
+          this.restoreDataInTable()
 
-            // Convert array to map using idx as key
-            const map: { [key: number]: any } = resultData.reduce(
-              (acc: any, item: any) => {
-                acc[item.idx] = item // Using idx as the key
-                return acc
-              },
-              {}
-            )
-
-            value.forEach((val: any) => {
-              if (map[val.idx]) {
-                let valueKeys = Object.keys(map[val.idx])
-                valueKeys.forEach((key: string) => {
-                  if (val[key] != undefined) {
-                    val[key] = map[val.idx][key]
-                  }
-                })
-              }
-            })
-
-            this.tablefValue = structuredClone(value)
-          }
           if (!this.isFirstRead) {
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,

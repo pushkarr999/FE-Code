@@ -152,73 +152,70 @@ export class SocketService {
       })
     } else {
       this.socket.on('commonServiceEmitter', (message) => {
-        // console.log('RECIVED SOCKET:', message);
+        console.log('RECIVED SOCKET:', message)
         if (isNotPresent(message.data) || isNotPresent(message.data.data)) {
           return
         } else {
           const typeSpecificPolicy: any = commonService.getGridsterPolicy()
           const genericPolicy: any = commonService.getGenericGridsterPolicy()
-          if (genericPolicy) {
-            if (genericPolicy['header'])
-              changeDataInPolicy(
-                genericPolicy['header'],
-                message.data.data,
-                commonService
-              )
-            if (genericPolicy['body'])
-              changeDataInPolicy(
-                genericPolicy['body'],
-                message.data.data,
-                commonService
-              )
-            if (genericPolicy['footer'])
-              changeDataInPolicy(
-                genericPolicy['footer'],
-                message.data.data,
-                commonService
-              )
-          }
-          if (typeSpecificPolicy) {
-            if (typeSpecificPolicy['header'])
-              changeDataInPolicy(
-                typeSpecificPolicy['header'],
-                message.data.data,
-                commonService
-              )
-            if (typeSpecificPolicy['body'])
-              changeDataInPolicy(
-                typeSpecificPolicy['body'],
-                message.data.data,
-                commonService
-              )
-
-            if (typeSpecificPolicy['footer'])
-              changeDataInPolicy(
-                typeSpecificPolicy['footer'],
-                message.data.data,
-                commonService
-              )
-
-            // makeGridsterPolicy(
-            //   typeSpecificPolicy['header'],
-            //   viewInformation.typeSpecific.fields,
-            //   viewInformation.typeSpecific.fieldViews,
-            //   message.data
-            // );
-            // makeGridsterPolicy(
-            //   typeSpecificPolicy['body'],
-            //   viewInformation.typeSpecific.fields,
-            //   viewInformation.typeSpecific.fieldViews,
-            //   message.data
-            // );
-            // makeGridsterPolicy(
-            //   typeSpecificPolicy['footer'],
-            //   viewInformation.typeSpecific.fields,
-            //   viewInformation.typeSpecific.fieldViews,
-            //   message.data
-            // );
-          }
-
+          // if (genericPolicy) {
+          //   if (genericPolicy['header'])
+          //     changeDataInPolicy(
+          //       genericPolicy['header'],
+          //       message.data.data,
+          //       commonService
+          //     )
+          //   if (genericPolicy['body'])
+          //     changeDataInPolicy(
+          //       genericPolicy['body'],
+          //       message.data.data,
+          //       commonService
+          //     )
+          //   if (genericPolicy['footer'])
+          //     changeDataInPolicy(
+          //       genericPolicy['footer'],
+          //       message.data.data,
+          //       commonService
+          //     )
+          // }
+          // if (typeSpecificPolicy) {
+          //   if (typeSpecificPolicy['header'])
+          //     changeDataInPolicy(
+          //       typeSpecificPolicy['header'],
+          //       message.data.data,
+          //       commonService
+          //     )
+          //   if (typeSpecificPolicy['body'])
+          //     changeDataInPolicy(
+          //       typeSpecificPolicy['body'],
+          //       message.data.data,
+          //       commonService
+          //     )
+          //   if (typeSpecificPolicy['footer'])
+          //     changeDataInPolicy(
+          //       typeSpecificPolicy['footer'],
+          //       message.data.data,
+          //       commonService
+          //     )
+          //   // makeGridsterPolicy(
+          //   //   typeSpecificPolicy['header'],
+          //   //   viewInformation.typeSpecific.fields,
+          //   //   viewInformation.typeSpecific.fieldViews,
+          //   //   message.data
+          //   // );
+          //   // makeGridsterPolicy(
+          //   //   typeSpecificPolicy['body'],
+          //   //   viewInformation.typeSpecific.fields,
+          //   //   viewInformation.typeSpecific.fieldViews,
+          //   //   message.data
+          //   // );
+          //   // makeGridsterPolicy(
+          //   //   typeSpecificPolicy['footer'],
+          //   //   viewInformation.typeSpecific.fields,
+          //   //   viewInformation.typeSpecific.fieldViews,
+          //   //   message.data
+          //   // );
+          // }
           this.emitData(message.data)
         }
       })
